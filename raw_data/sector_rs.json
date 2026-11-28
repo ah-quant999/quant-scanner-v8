@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-11-29 02:46",
+  "update_time": "2026-11-29 04:29",
   "data_date": "2026-11-27",
   "data_date_source": "kline",
   "fetch_date": "2026-11-29",
@@ -249,14 +249,14 @@
       "pct_60d": -19.67,
       "pct_90d": -18.52,
       "pct_180d": -40.77,
-      "pct_52w": -32.59,
+      "pct_52w": null,
       "relative_5d": 2.13,
       "relative_20d": -8.8,
       "relative_30d": -15.45,
       "relative_60d": -19.67,
       "relative_90d": -18.52,
       "relative_180d": -40.77,
-      "relative_52w": -32.59
+      "relative_52w": null
     },
     {
       "name": "非金属材料",
@@ -321,14 +321,14 @@
       "pct_60d": -10.55,
       "pct_90d": -7.78,
       "pct_180d": -23.9,
-      "pct_52w": -19.76,
+      "pct_52w": null,
       "relative_5d": 5.4,
       "relative_20d": -1.9,
       "relative_30d": -1.72,
       "relative_60d": -10.55,
       "relative_90d": -7.78,
       "relative_180d": -23.9,
-      "relative_52w": -19.76
+      "relative_52w": null
     },
     {
       "name": "光伏设备",
@@ -1401,14 +1401,14 @@
       "pct_60d": -17.66,
       "pct_90d": -7.31,
       "pct_180d": -42.05,
-      "pct_52w": -5.84,
+      "pct_52w": null,
       "relative_5d": 1.86,
       "relative_20d": -11.31,
       "relative_30d": -11.64,
       "relative_60d": -17.66,
       "relative_90d": -7.31,
       "relative_180d": -42.05,
-      "relative_52w": -5.84
+      "relative_52w": null
     },
     {
       "name": "影视院线",
@@ -2491,14 +2491,14 @@
       "pct_60d": -10.55,
       "pct_90d": -7.78,
       "pct_180d": -23.9,
-      "pct_52w": -19.76,
+      "pct_52w": null,
       "relative_5d": 5.4,
       "relative_20d": -1.9,
       "relative_30d": -1.72,
       "relative_60d": -10.55,
       "relative_90d": -7.78,
       "relative_180d": -23.9,
-      "relative_52w": -19.76
+      "relative_52w": null
     },
     {
       "name": "白酒",
@@ -2673,14 +2673,14 @@
       "pct_60d": -10.55,
       "pct_90d": -7.78,
       "pct_180d": -23.9,
-      "pct_52w": -19.76,
+      "pct_52w": null,
       "relative_5d": 5.4,
       "relative_20d": -1.9,
       "relative_30d": -1.72,
       "relative_60d": -10.55,
       "relative_90d": -7.78,
       "relative_180d": -23.9,
-      "relative_52w": -19.76
+      "relative_52w": null
     },
     {
       "name": "白酒",
@@ -4511,14 +4511,14 @@
       "pct_60d": -10.55,
       "pct_90d": -7.78,
       "pct_180d": -23.9,
-      "pct_52w": -19.76,
+      "pct_52w": null,
       "relative_5d": 5.4,
       "relative_20d": -1.9,
       "relative_30d": -1.72,
       "relative_60d": -10.55,
       "relative_90d": -7.78,
       "relative_180d": -23.9,
-      "relative_52w": -19.76
+      "relative_52w": null
     },
     {
       "name": "农产品加工",
