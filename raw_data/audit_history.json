@@ -1,86 +1,5 @@
 [
  {
-  "date": "2026-08-29",
-  "time": "07:35:36",
-  "overall": "fail",
-  "summary": {
-   "ok": 104,
-   "warn": 9,
-   "fail": 4,
-   "total": 117
-  },
-  "warn_items": [
-   {
-    "id": "dom_taskScheduleBody",
-    "name": "DOM #taskScheduleBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttBackBody",
-    "name": "DOM #ttBackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttThrBody",
-    "name": "DOM #ttThrBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttSvlBody",
-    "name": "DOM #ttSvlBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttTrackBody",
-    "name": "DOM #ttTrackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsAdvBody",
-    "name": "DOM #stcrdsAdvBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsEliteBody",
-    "name": "DOM #stcrdsEliteBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_healthCheckBody",
-    "name": "DOM #healthCheckBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "final_enter_stale",
-    "name": "最终推荐入选日期",
-    "message": "最新 enter_date 2026-08-20 早于最近交易日 2026-08-28，最终推荐数据陈旧"
-   }
-  ],
-  "fail_items": [
-   {
-    "id": "CANDIDATE",
-    "name": "候选池",
-    "message": "更新于 3天前 22:36；超过阈值 1145 分钟"
-   },
-   {
-    "id": "STOCK_RPS",
-    "name": "相对强度",
-    "message": "更新于 2天前 19:58；超过阈值 1145 分钟"
-   },
-   {
-    "id": "CRDS_CARD_DATA",
-    "name": "逆势龙头",
-    "message": "更新于 2天前 19:53；超过阈值 1145 分钟"
-   },
-   {
-    "id": "dom_phMacroBody",
-    "name": "DOM #phMacroBody",
-    "message": "未找到元素"
-   }
-  ],
-  "tz": "Asia/Shanghai"
- },
- {
   "date": "2026-08-30",
   "time": "01:45:40",
   "overall": "warn",
@@ -3823,6 +3742,23 @@
  {
   "date": "2026-11-28",
   "time": "06:51:53",
+  "tz": "Asia/Shanghai",
+  "overall": "ok",
+  "summary": {
+   "ok": 147,
+   "warn": 0,
+   "fail": 0,
+   "limited": 0,
+   "info": 0,
+   "other": 0,
+   "total": 147
+  },
+  "warn_items": [],
+  "fail_items": []
+ },
+ {
+  "date": "2026-11-29",
+  "time": "05:50:20",
   "tz": "Asia/Shanghai",
   "overall": "ok",
   "summary": {
