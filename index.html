@@ -1401,8 +1401,13 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/ETF_PULSE.js?v=e12c16f4a8" defer></script>
 <script src="data/ETF_DAILY_MONITOR.js?v=78228b3062" defer></script>
 <script src="data/TOP10_DAILY.js?v=9da207e669" defer></script>
-<!-- 🆕 2026-11-07 主人令①：做T空间（数据源 STOCK_QUOTE 今日high/low，真实日内空间） -->
-<script src="data/DO_T_SPACE.js?v=355d29279f" defer></script>
+<!-- 🔴 2026-11-29 阿狸咪·轻量化（主人令「要轻量版」）：做T空间改**按需加载**。
+     实测 data/DO_T_SPACE.js = 1.64MB / 9,505 只，占开页数据量 5.07MB 的 31%，
+     但渲染入口只有 window.renderDoTSpace(code)（个股查询时才调，见 doV8Query）。
+     故移除本行 script 标签，改由 renderDoTSpace 内按需注入；
+     版本用 10 分钟时间桶（?t=）而非固定 ?v —— 桶内复用浏览器缓存，跨桶必刷新，
+     既不拿旧数据，也不用每次重下 1.64MB。（reconcile_cache_busters 只管页面里的
+     固定 ?v 标签，本处无标签故不受其管辖。） -->
 <!-- 🆕 2026-10-21 主人令「要」：最强共振·回测跟踪（track_resonance.py 每日重算 raw_data/resonance_track.json → update_v8 转换） -->
 <!-- 🗑 2026-11-27：RESONANCE_TRACK.js 注入摘除（最强共振回测卡已下架，回测单调负超额无 edge） -->
 <script src="data/WEEKEND_RUN.js?v=26f5d499ef" defer></script>
@@ -9045,7 +9050,21 @@ window.renderDoTSpace = function(code){
     var body = document.getElementById('doTSpaceBody');
     if(!card || !body || !code) return;
     var D = window.DO_T_SPACE;
-    if(!D || !D.stocks){ card.style.display='none'; return; }
+    if(!D || !D.stocks){
+      // 🔴 2026-11-29 阿狸咪·轻量化：DO_T_SPACE 已改按需加载（原为开页即拉 1.64MB）。
+      //   首次查询时注入脚本，onload 后自动重放本次渲染，用户无感；
+      //   ?t= 取 10 分钟时间桶：同桶内命中缓存，跨桶必取新（数据每 30 分更新）。
+      card.style.display = 'none';
+      if(!window.__doTLoading){
+        window.__doTLoading = 1;
+        var _ds = document.createElement('script');
+        _ds.src = 'data/DO_T_SPACE.js?t=' + Math.floor(Date.now()/600000);
+        _ds.onload = function(){ window.__doTLoading = 0; try{ window.renderDoTSpace(code); }catch(e){} };
+        _ds.onerror = function(){ window.__doTLoading = 0; console.warn('[renderDoTSpace] DO_T_SPACE 加载失败'); };
+        document.head.appendChild(_ds);
+      }
+      return;
+    }
     var v = D.stocks[code];
     if(!v){ card.style.display='none'; return; }
     card.style.display = 'block';
