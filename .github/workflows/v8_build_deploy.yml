@@ -46,6 +46,16 @@ on:
       - '!raw_data/_rps_cache/**'
       - '!raw_data/_tdx_cache/**'
       - '!raw_data/backtest_kline_cache/**'
+      # 🛡 2026-11-29 小九（主人令「防覆盖和小九交接」收口 · 实测归因）：
+      #   raw_data/_peer_monitor_state.json 是 v8_peer_monitor.py 每约 1h 的「双机自证」快照
+      #   （Contents API 单文件推送，不碰工作树）。全链**零消费**：update_v8.py /
+      #   cloud_fetch_v8.py 均不读它、不生成任何 data/*.js，index.html 亦不引用。
+      #   但它是 raw_data/** 成员 ⇒ 每次自证推送都拉起一场全量 update_v8 + Pages（≈14min）：
+      #   实测 11-29 单日 6 次（01:25 / 03:26 / 05:28 / 07:29 / 09:35 / 11:36）。
+      #   摘出触发面：自证照常入库（可审计），只是不再触发构建；前端零损失。
+      #   ⚠️ 注意 runner_status.json 不能摘 —— 它由 update_v8.py 生成 data/RUNNER_STATUS.js，
+      #      前端任务跟踪看板直读（index.html:7537 取 republish_time），摘掉会致看板陈旧。
+      - '!raw_data/_peer_monitor_state.json'
       - 'data/**'
       - '!data/freshness_status.json'
       - 'index.html'

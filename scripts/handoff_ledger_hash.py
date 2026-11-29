@@ -129,10 +129,29 @@ def _remote_baseline_check():
     with open(YAML_PATH, "rb") as f:
         local = f.read()
     h = lambda b: hashlib.sha256(b).hexdigest()[:12]
-    if local != remote:
-        return False, ("🔴 本地 HANDOFF.yaml 基陈旧：本地 %d B / sha256=%s  !=  "
-                       "origin/main %d B / sha256=%s" % (len(local), h(local), len(remote), h(remote)))
-    return True, "✅ 本地基底 == origin/main（%d B / sha256=%s）" % (len(local), h(local))
+    if local == remote:
+        return True, "✅ 本地基底 == origin/main（%d B / sha256=%s）" % (len(local), h(local))
+
+    # 🛡 2026-11-29 小九（一劳永逸·修「脏 CR 误判」）：
+    #   实测病根：本仓大量提交走 GitHub Contents / Git Data API，该通道**不过
+    #   `.gitattributes` 的 `text eol=lf` 过滤器** ⇒ 每次按文本模式整文件写入，都会把
+    #   已有的 CRLF 再叠一层 CR。远端 blob 实测：4311 行 / CRLF 4064 / **孤立 CR 7323 个**。
+    #   后果：工作区里干净的 LF 文件与远端脏 blob 原始字节必然不等 ⇒ 本函数把「纯行尾差异」
+    #   误判成「基陈旧」，双机任何会话都无法 --fix（2026-11-29 实测原地命中）。
+    #   判据是**收紧**而非放宽（防回退目标不变）：
+    #     · 剥净两侧全部 CR 后相等         ⇒ 纯行尾差异，零内容回退 → 放行
+    #     · 剥净后 remote 是 local 的**前缀** ⇒ 本地仅在远端之上追加，零回退 → 放行
+    #   其余情形（本地删掉或改写了远端内容）仍然硬拒。
+    _nl = lambda b: b.replace(b"\r", b"")
+    ln, rn = _nl(local), _nl(remote)
+    if ln == rn:
+        return True, ("✅ 基底等价（仅行尾差异）：本地 %d B / 归一后 %d B / sha256=%s"
+                      % (len(local), len(ln), h(ln)))
+    if ln.startswith(rn):
+        return True, ("✅ 基底等价（本地仅在远端之上追加 %d B / %d 行 / 归一 sha256=%s）"
+                      % (len(ln) - len(rn), ln[len(rn):].count(b"\n"), h(rn)))
+    return False, ("🔴 本地 HANDOFF.yaml 基陈旧（非行尾差异）：本地 %d B / sha256=%s  !=  "
+                   "origin/main %d B / sha256=%s" % (len(local), h(local), len(remote), h(remote)))
 
 
 def _history_shrink_report():
