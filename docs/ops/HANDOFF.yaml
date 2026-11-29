@@ -4433,5 +4433,5 @@ items:
       Disallow: /；抓 /v6_memo.html 断言 404（11-29 实测：200 / 404 均符合）；
       ④ 现取 index.html 断言用户可见文案「量化」为 0（「九宝数据」品牌名保留）；
       ⑤ 门禁侧：最近一次 build_deploy 的 [4/8] align_logic_ops 与 [13/13] ledger 均为 success。
-    updated: "2026-11-29 13:22"
+    updated: "2026-11-29 13:16"
     updated_by: 小九的工程师
