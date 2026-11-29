@@ -2674,8 +2674,8 @@ _LOW_FREQ_FILES = {
     #   进本白名单 + _LOW_FREQ_MAX_AGE 给 3 天红线（容忍漏跑，超 3 天仍 fail 保留真故障可见性）。
     "MARKET_THERMO", "US_HK_MAP",
     # 2026-10-29 一劳永逸：HUIJIN_HOLDINGS（汇金持仓季报，v8_national_team.yml D胶囊 best-effort 兜底）
-    #   + RESONANCE_TRACK（龙虎榜共振回测研究集，track_resonance.py 手动/周期重算，index.html 有真实卡片渲染）
-    #   二者均为**低频/研究型产物**，被 all_ 通用 24h 红线误杀。进白名单跳过 24h，并由 _LOW_FREQ_MAX_AGE 按节拍给红线。
+    #   属**低频/研究型产物**，被 all_ 通用 24h 红线误杀。进本白名单跳过 24h，并由 _LOW_FREQ_MAX_AGE 按节拍给红线。
+    #   （2026-11-27：RESONANCE_TRACK 已随「最强共振·回测跟踪」卡与 track_resonance.py 一并删除，白名单与红线均已摘净）
     "HUIJIN_HOLDINGS", "HUIJIN_ETF_DRILL",
     # 🛡 2026-11-16 主人令「运维失败的一劳永逸修复」：SHAREHOLDER_CHANGE（股东增减持监控）
     #   由 v8_shareholder_change_fetch.yml 工作日 20:30 CST 产出，周末不跑、当日 20:30 前未产出

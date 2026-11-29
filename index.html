@@ -1408,7 +1408,6 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
      版本用 10 分钟时间桶（?t=）而非固定 ?v —— 桶内复用浏览器缓存，跨桶必刷新，
      既不拿旧数据，也不用每次重下 1.64MB。（reconcile_cache_busters 只管页面里的
      固定 ?v 标签，本处无标签故不受其管辖。） -->
-<!-- 🆕 2026-10-21 主人令「要」：最强共振·回测跟踪（track_resonance.py 每日重算 raw_data/resonance_track.json → update_v8 转换） -->
 <!-- 🗑 2026-11-27：RESONANCE_TRACK.js 注入摘除（最强共振回测卡已下架，回测单调负超额无 edge） -->
 <script src="data/WEEKEND_RUN.js?v=26f5d499ef" defer></script>
 <script src="data/W52_HIGH.js?v=52de2821e4" defer></script>
@@ -3536,11 +3535,12 @@ function fmtSigned(v){
 
     <!-- ===== TAB 页面：📊 回测跟踪（2026-11-08 主人令：每日洞察·回测跟踪 + 最终推荐·回测 N 日胜率 两张回测卡迁入集中） ===== -->
     <div id="st-bt" class="st-pane">
-      <!-- 2026-11-15 主人令：本页聚焦「最终推荐自己跑出来的股票的【真实收益率回测】」；
-           第一张=你要的（FINAL_RECOMMEND_BACKTEST 真实信号流），第二张=最强共振（非目标信号·无稳定edge·仅供参考） -->
+      <!-- 2026-11-15 主人令：本页聚焦「最终推荐自己跑出来的股票的【真实收益率回测】」（FINAL_RECOMMEND_BACKTEST 真实信号流）。
+           2026-11-27 主人令：原第二张「最强共振 · 回测跟踪」卡已整卡下架 —— 该信号回测为单调负超额
+           （T+1 +0.31pp → T+5 −1.70 → T+10 −3.69 → T+20 −8.66pp，持有越久越亏），本页只留真实信号流回测。 -->
       <div style="margin-bottom:12px;padding:9px 13px;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.32);border-radius:9px;font-size:12.5px;color:var(--sub);line-height:1.7">
         <b style="color:#22c55e">📊 本页聚焦：最终推荐自己跑出来的股票的【真实收益率回测】</b>（信号层真实流 <code style="padding:1px 4px;border-radius:3px">FINAL_RECOMMEND_BACKTEST</code>，算法链每日真实选股快照）。
-        下方第一张卡即你要的「真实推荐股票收益率回测」；第二张「最强共振」<b style="color:var(--dim)">非你的目标信号</b>——回测已证无稳定超额（次日买入≈抛硬币、中期持有单调负超额），<b style="color:var(--dim)">仅供参考、不参与排选</b>。
+        下方即本页<b>唯一</b>的回测卡 —— 最终推荐真实信号流，与宗旨「选出未来收益率最高的股票」同口径。
       </div>
 
       <!-- 📊 最终推荐 · 回测 N 日胜率（真实信号流 · 你要的，置顶为焦点） -->
