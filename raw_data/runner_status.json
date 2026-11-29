@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-11-29 19:26:41",
+  "update_time": "2026-11-29 21:12:49",
   "status": "ok",
   "process": {
     "ok": true,
@@ -16,15 +16,24 @@
   },
   "worker_logs": {
     "ok": true,
-    "errors": [],
-    "scanned": 0,
-    "message": "最近日志无错误"
+    "errors": [
+      {
+        "file": "Worker_20261129-123019-utc.log",
+        "pattern": "exit code 128",
+        "desc": "git退出码128",
+        "level": "warn",
+        "count": 2,
+        "mtime": "2026-11-29 21:08:04"
+      }
+    ],
+    "scanned": 1,
+    "message": "扫描 1 份日志，发现 1 类错误"
   },
   "github": {
     "ok": true,
     "consecutive_failures": 0,
     "checkout_failures": 0,
-    "latest_run_id": 46239587856,
+    "latest_run_id": 46262367297,
     "latest_failed": false,
     "latest_status": "completed",
     "stuck_min": 0,
@@ -38,7 +47,7 @@
     "message": "阈值=2000（一劳永逸目标 2000）"
   },
   "actions_taken": [],
-  "message": "runner进程=正常; 服务=NOT_FOUND; 日志=最近日志无错误; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) completed",
+  "message": "runner进程=正常; 服务=NOT_FOUND; 日志=扫描 1 份日志，发现 1 类错误; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) completed",
   "run_time": "2026-11-29 16:14:48",
   "category": "post_close",
   "hostname": "",
