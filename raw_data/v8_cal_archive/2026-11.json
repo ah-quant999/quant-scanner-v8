@@ -1,6 +1,6 @@
 {
  "month": "2026年11月",
- "update_time": "2026-11-28 22:59",
+ "update_time": "2026-11-29 08:29",
  "legend": [
   {
    "title": "重要政策",
@@ -546,13 +546,13 @@
     {
      "num": 28,
      "dim": false,
-     "today": true,
+     "today": false,
      "events": []
     },
     {
      "num": 29,
      "dim": false,
-     "today": false,
+     "today": true,
      "events": []
     }
    ]
