@@ -98,3 +98,13 @@ raw_data/ff3_ranksum_history.json
 raw_data/ff3_ranksum_track.json
 raw_data/ff3_ranksum_backtest.json
 raw_data/ff3_upgrade_backtest_report.json
+
+# 🧹 2026-11-29 轻量化收口：本地运行时产物不入库（全部为守护进程自生成，可随时重建）
+#    · backup/nolost —— nolost_guard「只增不删」快照库（181MB），本机安全网，绝不该进 git
+#    · .nolost_daemon.* —— 零丢失守护的 stdout 与状态（runs/4730，每轮刷新）
+#    · tools/nolost_autostart.vbs / 启动零丢失守护.bat —— 本机开机自启入口，非跨机共享资产
+backup/
+.nolost_daemon.out
+.nolost_daemon_state.json
+tools/nolost_autostart.vbs
+tools/启动零丢失守护.bat

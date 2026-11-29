@@ -1,5 +1,5 @@
 {
- "max_next_id_seq": 193,
+ "max_next_id_seq": 194,
  "ids": [
   "cred-ledger-js-build-race-deleted-1115",
   "akshare-unpinned-runner-api-removal-1114",
@@ -98,9 +98,10 @@
   "deploy-trigger-peer-monitor-peel-1129-xiaojiu",
   "v8-slim-residual-decisions-1129-xiaojiu",
   "v8-privacy-freq-cloud-1127-1129-xiaojiu",
-  "deploy-trigger-runner-status-peel-1129-xiaojiu"
+  "deploy-trigger-runner-status-peel-1129-xiaojiu",
+  "v8-slim-cleanup-1129-xiaojiu"
  ],
- "updated": "2026-11-29 14:48",
+ "updated": "2026-11-29 16:09",
  "generated_by": "阿狸咪的工程师",
  "note": "[13/13] 交接状态源守卫的外部锚（只增不减）。推 docs/ops/HANDOFF.yaml 时须同一提交刷新本文件：追加新 id、抬高 max_next_id_seq；每月清理已完成项时同批更新 ids。门禁断言：当前 HANDOFF.yaml 的 ids ⊇ 本文件 ids 且 next_id_seq >= max_next_id_seq。设计理由：单文件下 next_id_seq 与条目序号会一起回滚，「文件内部自洽性」永远检查不出被旧版本覆盖 ⇒ 必须外部锚。",
  "id_content_hashes": {
@@ -198,7 +199,8 @@
   "v8-ai-brief-etf-dedup-judgment-1117": "40d0c29e4551df28",
   "v8-privacy-freq-cloud-1127-1129-xiaojiu": "3986c20055dd1da8",
   "v8-replay-switch-1115": "89a93f3d1d0ffcf1",
-  "v8-slim-residual-decisions-1129-xiaojiu": "ac810d4e4500c5d1",
+  "v8-slim-cleanup-1129-xiaojiu": "8e928ceb57cc3ac5",
+  "v8-slim-residual-decisions-1129-xiaojiu": "3720fccfffdc0e68",
   "verdict-list-gate-oos-1126-xiaojiu": "64cd39191d310df1",
   "watchdog-schedule-deregistered-4th-1110": "f2a17e940ed98990",
   "yearflow-delta-cols-1019": "7363cf5c87a8176a"
