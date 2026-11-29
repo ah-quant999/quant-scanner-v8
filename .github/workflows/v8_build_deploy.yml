@@ -53,9 +53,27 @@ on:
       #   但它是 raw_data/** 成员 ⇒ 每次自证推送都拉起一场全量 update_v8 + Pages（≈14min）：
       #   实测 11-29 单日 6 次（01:25 / 03:26 / 05:28 / 07:29 / 09:35 / 11:36）。
       #   摘出触发面：自证照常入库（可审计），只是不再触发构建；前端零损失。
-      #   ⚠️ 注意 runner_status.json 不能摘 —— 它由 update_v8.py 生成 data/RUNNER_STATUS.js，
-      #      前端任务跟踪看板直读（index.html:7537 取 republish_time），摘掉会致看板陈旧。
+      # 🛡 2026-11-29 同日第二笔 · 推翻本段上一版「runner_status.json 不能摘」的结论，
+      #   附实测依据（原判断只看"前端读 RUNNER_STATUS"，没分清两个写入者的字段边界）：
+      #   runner_status.json 有两个写入者，字段集互不重叠 ——
+      #     · 抓取链 cloud_fetch_v8.py：run_time / category / hostname / modules / summary
+      #     · 守护 v8_runner_guard.py：update_time / status / process / service /
+      #                                worker_logs / github / runner_env / actions_taken / message
+      #   前端任务看板 renderRunnerTrack（index.html:12144）只读前者那四个字段
+      #   （.summary / .status / .run_time / .modules）；后者九个健康字段在 index.html
+      #   实测 **0 次命中**（worker_logs / runner_env / actions_taken / .process / .service
+      #   逐个 grep 全空）⇒ guard 的每轮上报对前端零价值。
+      #   且 update_v8.build() 在「全量 / --category / --detect-changes」三分支**之后**
+      #   无条件 append runner_status.json（update_v8.py:1555-1558）⇒ 只要发生任何一次部署，
+      #   data/RUNNER_STATUS.js 必被重建；抓取链自身提交亦自带该文件（实测近 12 次
+      #   "v8 algo" 提交中 6 次含它）⇒ 摘出触发面不会让看板陈旧。
+      #   成本实证（11-29）：guard 每轮推【两个】文件 —— 状态 :12 与心跳 :12 各一场部署，
+      #   5 轮即 10 场；摘本行后降到 5 场（心跳那场必须留，见下）。
+      #   ⚠️ hb_xiaojiu.json 明确不摘 —— 前端运维卡直读 data/HB_XIAOJIU.js 的 last_time
+      #      （index.html:7560 hbXiaojiuDetail），而抓取链不写该文件、不会顺带重建它；
+      #      摘掉会让心跳灯停更。
       - '!raw_data/_peer_monitor_state.json'
+      - '!raw_data/runner_status.json'
       - 'data/**'
       - '!data/freshness_status.json'
       - 'index.html'

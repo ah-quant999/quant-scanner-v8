@@ -34,7 +34,7 @@ meta:
   #   D 🔴 API 路径（本仓主用）：推单文件前重取该文件 blob sha；与读取时不一致
   #     ⇒ 不是 abort，而是**基于新内容重放**（追加语义天然可重放）
   #   E 推本文件时同一提交同步刷新 docs/ops/HANDOFF.ledger.json（[13/13] 门禁的外部锚）
-  next_id_seq: 192
+  next_id_seq: 193
   # 🔴 2026-11-06 瘦身：done/dropped 共 192 项归档至 docs/ops/HANDOFF.archive.yaml；活跃项仅留 68 项。同提交刷新 ledger.ids。
 items:
   - id: cred-ledger-js-build-race-deleted-1115
@@ -4331,10 +4331,15 @@ items:
       `!raw_data/_peer_monitor_state.json`，置于 `raw_data/**` 之后（GitHub 语义：后匹配者生效）。
       本地模拟断言 6/6 通过：该文件单推=不触发；runner_status.json / candidate.json / index.html /
       data/*.js=仍触发；自证与业务数据同批推送=触发（业务数据仍能构建）。
-      ④ 反例排除（重要，防误伤）：raw_data/runner_status.json **不能摘**。它三天被提交 127 次、是当前
-      更大的触发源，但 update_v8.py:156/1374 由它生成 data/RUNNER_STATUS.js，index.html:7537 取
-      republish_time、12171 读模块四态 ⇒ 摘掉会让运维任务跟踪看板陈旧。是否另开「轻量刷新通道」见
-      item v8-slim-residual-decisions-1129-xiaojiu。
+      ④ 反例排除【11-29 14:46 就地更正 —— 原写「runner_status.json 不能摘」的结论已推翻】：
+      原判据只看到「前端读 data/RUNNER_STATUS.js」，未分清该 json 有两个字段集互不重叠的写入者。
+      实测拆开：抓取链 cloud_fetch_v8.py 写 run_time/category/hostname/modules/summary；
+      守护 v8_runner_guard.py 写 update_time/status/process/service/worker_logs/github/runner_env/
+      actions_taken/message。前端任务看板 renderRunnerTrack（index.html:12144）只读前者四个字段，
+      后者九个健康字段在 index.html 逐个 grep **0 次命中** ⇒ guard 每轮上报对前端零价值。
+      另：update_v8.build() 在三分支之后无条件 append 该文件（update_v8.py:1555-1558），任何一次
+      部署都会重建 RUNNER_STATUS.js；抓取链提交亦自带该文件（近 12 次 algo 提交 6 次含它）。
+      ⇒ 已摘出触发面，落地与断言见 item deploy-trigger-runner-status-peel-1129-xiaojiu。
       ⑤ 同轮按三件套补收口的三笔（11-26~11-29，均为已推 main 生效）：
       · d4f64a79 退役 47 个零引用脚本 + fill_kcbj_concepts.yml（NOLOST_IGNORE 14→62 条先登记后删）；
       · a575c8ef 根目录 99 个历史交接件下线（106→7，保留 11-26~11-29）；
@@ -4354,7 +4359,9 @@ items:
       ③ 现取线上 index.html，断言仍引用 data/RUNNER_STATUS.js，且 RUNNER_STATUS.republish_time
       随构建刷新（证明 runner_status 未被误伤）；
       ④ grep update_v8.py / cloud_fetch_v8.py 对 _peer_monitor_state 命中为 0（判据可复现）。
-    updated: "2026-11-29 13:10"
+      ⑤ 同日 14:46 已就地更正本项 ④ 的「runner_status 不能摘」结论（推导缺陷见该处），
+      实际摘除与 10 例断言落在 item deploy-trigger-runner-status-peel-1129-xiaojiu。
+    updated: "2026-11-29 14:46"
     updated_by: 小九的工程师
 
   - id: v8-slim-residual-decisions-1129-xiaojiu
@@ -4362,13 +4369,14 @@ items:
     priority: P2
     status: todo
     created: 2026-11-29
-    title: v8 轻量化残留 6 项待主人拍板（runner_status 触发面 / 1.7GB 回收目录 / 58 未跟踪 / 11 个零引用 data / 首屏 882KB 外链 / 仓库 public）
+    title: v8 轻量化残留 5 项待主人拍板（1.7GB 回收目录 / 58 未跟踪 / 11 个零引用 data / 首屏 882KB 外链 / 仓库 public）· runner_status 触发面已于 11-29 14:46 销项
     note: >-
       登记方：小九的工程师（11-29 轻量化收口后盘点，均为「需人拍板」项，未擅自执行）。
-      ① runner_status.json 触发面：三天 127 次提交（≈42 次/日），是当前最大部署触发源。
-      A 维持现状（看板最实时，但持续吃 CI 时长）；B 摘出 push 触发（看板只随抓取链 workflow_run
-      更新，滞后 ≤1 个链周期）；C 拆轻量通道（单独 workflow 只重建 RUNNER_STATUS.js，不跑全量
-      update_v8）——C 收益最大但要新写一条链并双登记（align_logic_ops + 运维页），建议 C。
+      ① 【已落地 11-29 14:46】runner_status.json 触发面：原列 A/B/C 三方案、当时建议 C（拆轻量通道）。
+      实测后改走 B+（只摘触发面，不建新链）：C 属过度设计 —— 另写一套 RUNNER_STATUS 生成逻辑会与
+      update_v8 漂移（正是「某模块特立独行」要防的）；且 build() 无条件 append 该文件，任何一次部署
+      都会重建它，无需自建通道。hb_xiaojiu.json 明确不摘（前端运维卡直读 last_time，抓取链不写它）。
+      落地与 10 例断言见 item deploy-trigger-runner-status-peel-1129-xiaojiu（本项 ① 已销项）。
       ② 回收目录 1.7GB 待删：E:/workspace/.trash_20261128（177MB）+ .trash_20261129（1530MB，
       含 96 个 tmp_pack 1.54GB + 618 个交接件）。建议再观察数日、确认 v8 全链正常后删。
       ③ 58 个未跟踪文件：44 个近期交接件（11-26~11-29，按约定留）+ 约 10 个 deploy_*.py
@@ -4383,7 +4391,8 @@ items:
       但仓库 public 意味着源码与 raw_data 可见。
     verify_how: >-
       本项为待拍板清单，无「生效」判据；逐项落地后各自另立 item 或就地改 status 并补 verify_how。
-    updated: "2026-11-29 13:10"
+      ① 已于 11-29 14:46 落地并销项（trigger 面摘除，不建轻量链）。
+    updated: "2026-11-29 14:46"
     updated_by: 小九的工程师
 
   - id: v8-privacy-freq-cloud-1127-1129-xiaojiu
@@ -4434,4 +4443,53 @@ items:
       ④ 现取 index.html 断言用户可见文案「量化」为 0（「九宝数据」品牌名保留）；
       ⑤ 门禁侧：最近一次 build_deploy 的 [4/8] align_logic_ops 与 [13/13] ledger 均为 success。
     updated: "2026-11-29 13:16"
+    updated_by: 小九的工程师
+
+  - id: deploy-trigger-runner-status-peel-1129-xiaojiu
+    owner: 小九的工程师
+    priority: P1
+    status: pending-verify
+    created: 2026-11-29
+    title: 部署触发面收口第二笔 · 摘 raw_data/runner_status.json（推翻上一轮「不能摘」结论，零新链）
+    note: >-
+      登记方：小九的工程师。主人令「按你建议做吧」指向上一条建议 C（拆轻量通道只重建
+      RUNNER_STATUS.js）。**实测后 C 被推翻，改走 B+（只摘触发面、不建新链）**，理由如下：
+      ① 成本实证：v8_runner_guard.py 每轮用 Contents API 推【两个】文件 —— push_status_file
+      写 raw_data/runner_status.json（message「data: runner 状态上报 HHMM」）、
+      push_heartbeat_file 写 raw_data/hb_xiaojiu.json（「data: 小九心跳上报 HHMM」），
+      两次独立 PUT ⇒ 两场全量 update_v8 + Pages。11-29 实测 5 轮（00:08 / 07:12 / 09:32 /
+      11:12 / 13:12）= 10 场部署；摘 runner_status 后降到 5 场。
+      ② 为什么上一轮「不能摘」是错的：该 json 有两个字段集互不重叠的写入者 ——
+      抓取链 cloud_fetch_v8.py（run_time / category / hostname / modules / summary）与
+      守护 v8_runner_guard.py（update_time / status / process / service / worker_logs /
+      github / runner_env / actions_taken / message）。前端 renderRunnerTrack（index.html:12144）
+      只读前者四个字段；后者九个健康字段在 index.html 逐个 grep 实测 0 次命中。
+      ③ 为什么不建轻量通道（C 的否决理由）：update_v8.build() 在「全量 / --category /
+      --detect-changes」三分支之后无条件 append runner_status.json
+      （update_v8.py:1555-1558）⇒ 只要发生任何一次部署，data/RUNNER_STATUS.js 必被重建；
+      抓取链提交本身亦自带该文件（近 12 次「v8 algo」提交 6 次含它）。另写一套生成逻辑会与
+      update_v8 漂移，正是「某模块特立独行」要防的形态。
+      ④ 明确不摘 hb_xiaojiu.json：前端运维卡直读 data/HB_XIAOJIU.js 的 last_time
+      （index.html:7560 hbXiaojiuDetail），且抓取链不写该文件、不会顺带重建它 ⇒ 摘掉会让
+      心跳灯停更。故保留其触发；同时该场部署的 detect-changes（HB_XIAOJIU 类别为
+      intraday,post_close）会顺带 append 重建 RUNNER_STATUS.js，看板不滞后。
+      ⑤ 改动：.github/workflows/v8_build_deploy.yml 的 push.paths 否定块新增
+      '!raw_data/runner_status.json'，置于 'raw_data/**' 之后（GitHub 语义：后匹配者生效）。
+      同步就地更正 item deploy-trigger-peer-monitor-peel-1129 的 ④ 与
+      v8-slim-residual-decisions-1129 的 ①（原结论已失效，留着会误导下一个会话）。
+      ⑥ 本地断言 10/10 通过（见 verify_how）；pre_deploy_audit 16 项全过。
+    verify_how: >-
+      ① 现取 main 的 v8_build_deploy.yml，断言 push.paths 含 '!raw_data/runner_status.json'
+      且下标晚于 'raw_data/**'；
+      ② 模拟断言（按 GitHub 后匹配生效语义）应得：runner_status 单推=不触发；
+      hb_xiaojiu 单推=触发；_peer_monitor_state 单推=不触发；candidate 单推=触发；
+      kline_cache 单推=不触发；index.html / data/*.js / update_v8.py=触发；
+      runner_status+candidate 同批=触发；runner_status+hb_xiaojiu 同批=触发；
+      ③ 观察下一次 guard 状态上报（message 前缀「data: runner 状态上报」）后 build_deploy
+      不新建 run，而同轮心跳上报（「data: 小九心跳上报」）仍应触发一场；
+      ④ 现取线上 index.html，断言仍引用 data/RUNNER_STATUS.js，且 RUNNER_STATUS.republish_time
+      随心跳那场构建继续刷新（证明未误伤看板）；
+      ⑤ grep index.html 对 worker_logs / runner_env / actions_taken / .process / .service
+      命中为 0（本轮判据可复现）。
+    updated: "2026-11-29 14:46"
     updated_by: 小九的工程师

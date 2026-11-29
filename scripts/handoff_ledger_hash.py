@@ -150,6 +150,24 @@ def _remote_baseline_check():
     if ln.startswith(rn):
         return True, ("✅ 基底等价（本地仅在远端之上追加 %d B / %d 行 / 归一 sha256=%s）"
                       % (len(ln) - len(rn), ln[len(rn):].count(b"\n"), h(rn)))
+
+    # 🛡 2026-11-29 小九（同日第二处修正·修「改已有条目被误拒」）：
+    #   病根：上面两道放行只认「相等 / 纯追加」，但本工具的正常用法恰恰是
+    #   **先改工作区（含修改已有 item 的 note/title）→ 跑 --fix → 再提交**。
+    #   此时工作区必然 != 远端，于是「就地更正已有条目」会被误判成「基陈旧」硬拒
+    #   （2026-11-29 14:46 实测原地命中：本轮改了 3 处 note/title 即被拒）。
+    #   正解：本函数要判的语义是「**本地基底**是否落后远端」，而基底 = HEAD 提交里的版本，
+    #   不是含自有改动的工作区。故新增一道更准确的放行：
+    #     HEAD:docs/ops/HANDOFF.yaml 剥净 CR == origin/main 同名文件
+    #     ⇒ 本地基就是远端 tip（零落后），工作区差异全属自有未提交改动 → 放行。
+    #   防回退目标不变：HEAD 落后远端时仍走下面的硬拒，一行不放宽。
+    rc_h, head_blob = _git("show", "HEAD:docs/ops/HANDOFF.yaml", timeout=30)
+    if rc_h == 0 and head_blob:
+        hn = _nl(head_blob)
+        if hn == rn:
+            return True, ("✅ 基底 == origin/main（HEAD 版 %d B / 剥净 CR sha256=%s）；"
+                          "工作区另有自有未提交改动 %+d B" % (len(hn), h(hn), len(ln) - len(hn)))
+
     return False, ("🔴 本地 HANDOFF.yaml 基陈旧（非行尾差异）：本地 %d B / sha256=%s  !=  "
                    "origin/main %d B / sha256=%s" % (len(local), h(local), len(remote), h(remote)))
 
