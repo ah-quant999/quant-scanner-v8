@@ -4385,3 +4385,53 @@ items:
       本项为待拍板清单，无「生效」判据；逐项落地后各自另立 item 或就地改 status 并补 verify_how。
     updated: "2026-11-29 13:10"
     updated_by: 小九的工程师
+
+  - id: v8-privacy-freq-cloud-1127-1129-xiaojiu
+    owner: 小九的工程师
+    priority: P2
+    status: pending-verify
+    created: 2026-11-29
+    title: 主站隐私收尾 + 频控降噪 + 按铃上云（11-27~11-29 八笔补交接记账，均已在 main）
+    note: >-
+      登记方：小九的工程师。11-29 主人令「这几天的都要改后三件套，防覆盖和小九交接」⇒
+      把这几天已推 main、但只落在 commit message 里的八笔统一补进状态源（此前只记账在 git log，
+      下一个会话读状态源看不到，属交接缺口）。
+      ① 8a5ab21118 fix(watchdog)：v8_cn_fetch_watchdog.yml 的 cron 96→41 档/天 ——
+      删 CST 22:00-07:00 共 36 档纯空转；盘前 07:07/07:37/08:07/08:37（30 分）；
+      盘后 16:07-19:37 每 30 分 + 20:37；**盘中 09:07-15:52 每 15 分不动**（主人令）。
+      checkout 改 sparse 非 cone 只取 .github/scripts/：879MB→0.2MB。
+      判据：schedule 名义 96 档，实测 5 天仅 17 次运行 ⇒ 真成本在 checkout 体积而非档数。
+      ② 9311236be9 feat(bell)：按铃器上云 v8_bell_cloud.yml —— 每小时 :30 用
+      ${{ github.token }} 跑脚本，替代「每小时起一次 LLM」；scripts/alimi_bell.py 的
+      _headers() 加 env 兜底（GH_TOKEN / GITHUB_TOKEN 优先，本机 PAT 文件兜底）。
+      实测 run 日志 DISPATCH OK(204)。
+      ③ bd3ef27798 + f40ac11e87 chore(privacy)：三个内部备忘页登记 NOLOST_IGNORE 并下线公开站点；
+      v6_memo / v6_memo.golden / v6_memory 三页从 Pages 产物移除（deploy-v8-site.yml 用 cp *.html
+      无差别拷贝，故改为拷贝后 rm -f 点名删除）。
+      ④ c08dcd9268 + c2dfc4de1f chore(privacy)：全站加
+      <meta name="robots" content="noindex, nofollow, noarchive"> + 根 robots.txt（Disallow: /）。
+      ⚠️ 后者首推后线上 /robots.txt 仍 404 —— 根因是部署白名单只 cp 特定文件、漏 cp robots.txt；
+      补 cp 后实测 200。
+      ⑤ 8d554aefd8 polish(v8)：注释内「轻量化」统一为「精简」（避免与「量化」策略词混淆）。
+      当前线上 index.html 用户可见文案「量化」0 处；代码注释仍有 2 处「轻量化」，
+      系 11-29 新加的按需加载注释，非回退。
+      ⑥ d8c656480c fix(gate)：补齐三处部署门禁红灯 —— v8_bell_cloud 漏双登记、markers 锚点因
+      脱敏消失、README 误删 AGENTS 指针 ⇒ 云端 ubuntu deploy 恢复可通（run 46156688994 首次 success）。
+      ⑦ 事实校正（防误判）：搜「九宝数据」前 5 条无本站 ⇒ 属未被收录而非被索引，改名无收益，
+      故保留品牌名与现有 URL；禁收录改由 noindex + robots 兜底。
+      ⑧ 展示页评估（结论，未落地）：九宝数据_官网展示页 15,635 字节 —— 价格 0 / 表单 0 /
+      链接 3（2 锚点 + 夸克网盘）/ JS 0 ⇒ 无收银台，不构成可收款页面；是否重做待主人拍板。
+      ⑨ 本轮顺带发现的死代码（未动，已记入残留清单）：index.html:19782-19810 的 v6 备忘录
+      iframe 回调（__v6MemoLoaded / message 监听）—— HTML 里 v6MemoFrame / v6MemoError /
+      v6MemoStatus 三元素已不存在，getElementById 恒 null ⇒ 纯死代码约 1.2KB，可删。
+    verify_how: >-
+      ① 现取 main 的 .github/workflows/v8_cn_fetch_watchdog.yml，断言 cron 条目无 CST 22:00-07:00
+      档、盘中档仍为 15 分、checkout 为 sparse + 非 cone；
+      ② 现取 .github/workflows/v8_bell_cloud.yml，断言 cron 为每小时 :30、dispatch 步用
+      ${{ github.token }}，且 scripts/alimi_bell.py 的 _headers 含 GH_TOKEN env 兜底；
+      ③ 线上抓 /index.html 断言含 noindex、不含 v6_memo 真实链接；抓 /robots.txt 断言 200 且含
+      Disallow: /；抓 /v6_memo.html 断言 404（11-29 实测：200 / 404 均符合）；
+      ④ 现取 index.html 断言用户可见文案「量化」为 0（「九宝数据」品牌名保留）；
+      ⑤ 门禁侧：最近一次 build_deploy 的 [4/8] align_logic_ops 与 [13/13] ledger 均为 success。
+    updated: "2026-11-29 13:22"
+    updated_by: 小九的工程师
