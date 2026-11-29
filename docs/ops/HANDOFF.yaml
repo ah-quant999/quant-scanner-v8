@@ -4367,9 +4367,9 @@ items:
   - id: v8-slim-residual-decisions-1129-xiaojiu
     owner: 小九的工程师
     priority: P2
-    status: todo
+    status: done
     created: 2026-11-29
-    title: v8 轻量化残留：仅剩「仓库 public」1 项待主人拍板（回收目录 1.7GB / 58 未跟踪 / 零引用 data / 首屏减重 4 项已于 11-29 16:08 全部处理完毕）
+    title: v8 轻量化残留 6 项全部销项（① trigger 面 ② 回收目录 ③ 未跟踪 ④ 零引用 data ⑤ 首屏减重 ⑥ 仓库 public 已拍板 C 维持）
     note: >-
       登记方：小九的工程师（11-29 轻量化收口后盘点，均为「需人拍板」项，未擅自执行）。
       ① 【已落地 11-29 14:46】runner_status.json 触发面：原列 A/B/C 三方案、当时建议 C（拆轻量通道）。
@@ -4401,9 +4401,15 @@ items:
       （截断必漏标签）、metrics 在 build_candidate_pool.py:1140 被读、first_seen/last_seen 是跨周期
       TTL 续期依据（输出删了下一轮就断代）；STOCK_STOP_DATA / FUNDAMENTAL_QUALITY / GOLD_POOL 均被
       首屏卡片直接渲染。⇒ 503KB / 113 请求（HTTP/2）属该架构合理水位，强拆收益 < 风险。
-      ⑥ 仓库 PUBLIC 三方案：A 转私有（$4/月）B 拆双仓（前端公开 + 算法私有）C 维持现状。
-      前置事实：主站已 noindex+nofollow+robots Disallow，搜索引擎未收录「九宝数据」，改名无收益；
-      但仓库 public 意味着源码与 raw_data 可见。
+      ⑥ 【已拍板 11-29 18:19 · 主人选 C 维持 public】三方案 A 转私有（$4/月）/ B 拆双仓 /
+      C 维持现状 ⇒ **C**。推荐依据（呈报主人后当场拍板）：
+        · 展示页无收银台、无付费入口，短期无收入预期 —— 保密无对应收益；
+        · 算法已实测「不难不稀缺」（87 个 py / 42,346 行 / 433 处 0.xx 硬编码）；
+        · 主站已 noindex+nofollow+robots Disallow，搜「九宝数据」前 5 条无本站 ⇒ 属未收录；
+        · A 有隐藏成本：私有仓库 Actions 仅 3000 分钟/月，本仓 52 个 workflow + guard 每日多轮，
+          很可能超限后额外付费；B 工程量最大且 data/ 必须公开（前端要读）⇒ 数据仍可见，等于没解决。
+      暴露面实测（供日后重估）：pack 2.11 GiB、8945 个跟踪文件（raw_data 7550 / algorithms 87 py /
+      data 146）。若日后真商业化，转私有的前置是先把 data/ 与算法解耦成双仓，而非直接改可见性。
     verify_how: >-
       本项为待拍板清单，无「生效」判据；逐项落地后各自另立 item 或就地改 status 并补 verify_how。
       ① 已于 11-29 14:46 落地并销项（trigger 面摘除，不建轻量链）。
@@ -4411,8 +4417,9 @@ items:
       ③ 已于 11-29 16:08 落地：`git status --porcelain | grep -c '^??'` = 0。
       ④ 已于 11-29 16:08 判定**不可执行**（9/9 有活依赖），销项而非落地 —— 详见 note ④ 的生产方清单。
       ⑤ 已于 11-29 16:08 判定**无空间**（112/113 已 defer、四块大头均拆不动），销项。
-      ⇒ 本项只剩 ⑥「仓库 public」待主人拍板。
-    updated: "2026-11-29 16:08"
+      ⑥ 已于 11-29 18:19 由主人拍板 **C 维持 public**（呈报三方案 + 实测暴露面后当场决定）。
+      ⇒ 本项 6 个分支全部结案（1 项待拍板已拍板，2 项经实测否决并留下可复现判据）。
+    updated: "2026-11-29 18:19"
     updated_by: 小九的工程师
 
   - id: v8-privacy-freq-cloud-1127-1129-xiaojiu
