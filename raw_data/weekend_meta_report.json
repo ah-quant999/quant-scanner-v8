@@ -1,5 +1,5 @@
 {
-"update_time": "2026-11-30 23:00:31",
+"update_time": "2026-12-01 00:42:02",
 "total": 9695,
 "new_listings_count": 5,
 "delisted_count": 7,
@@ -19,7 +19,7 @@
 "02998 金力集团（四千）",
 "08575 浙江联合投资股权"
 ],
-"meta_enriched": 0,
+"meta_enriched": 5,
 "guard_tripped": false,
 "guard_reasons": [],
 "old_universe": 9697,

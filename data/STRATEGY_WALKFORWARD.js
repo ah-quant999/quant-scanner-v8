@@ -1,5 +1,5 @@
 window.STRATEGY_WALKFORWARD = {
-  "update_time": "2026-11-30 23:06:00",
+  "update_time": "2026-12-01 00:48:58",
   "source": "raw_data/history/final_recommend_*.json（57 个每日快照）",
   "method": "因子清账 + 胜率加权 组合的【样本外选股稳定性】walk-forward（非收益率 OOS，历史快照无已实现盈亏）",
   "is_ratio": 0.7,
@@ -363,7 +363,7 @@ window.STRATEGY_WALKFORWARD = {
       "max_industry_pct": 61.7
     },
     {
-      "date": "20261130",
+      "date": "20261201",
       "overlap_ratio": 0.283,
       "industry_hhi": 0.5778,
       "max_industry_pct": 60.0
@@ -875,7 +875,7 @@ window.STRATEGY_WALKFORWARD = {
       "avg_final_score": 4.05
     },
     {
-      "date": "20261130",
+      "date": "20261201",
       "n": 2,
       "overlap": 0,
       "overlap_ratio": 0.0,

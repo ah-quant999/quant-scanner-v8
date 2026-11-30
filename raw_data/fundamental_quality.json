@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-11-30 20:27:12",
+  "update_time": "2026-11-30 22:33:22",
   "total": 1519,
   "grade_summary": {
     "A": 30,
@@ -15370,9 +15370,6 @@
       "revenue_growth": 37.2815,
       "reason": "ROE差(3.6%) | 营收高增(37.3%)",
       "statDate": "2026-06-30",
-      "cfo_to_asset": 1.51,
-      "cfo_to_or": 0.0405,
-      "asset_turn": 0.3728,
       "cf_queried": true
     },
     "sz_513990": {
@@ -15500,9 +15497,6 @@
       "revenue_growth": 7.5333,
       "reason": "ROE差(-0.4%) | 营收持平(7.5%)",
       "statDate": "2026-06-30",
-      "cfo_to_asset": -2.82,
-      "cfo_to_or": -0.3749,
-      "asset_turn": 0.0753,
       "cf_queried": true
     },
     "sz_516780": {

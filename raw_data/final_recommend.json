@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-11-30 23:00:40",
+  "update_time": "2026-12-01 00:42:13",
   "crisis_score": 34.5,
   "crisis_high": false,
   "crisis_note": "逆势龙头已于 2026-10-11 下架，不再并入最终推荐",
@@ -7,7 +7,7 @@
   "top_n": 2,
   "data_degraded": false,
   "signal_edge": {
-    "source": "backtest_expectancy@2026-11-30 22:01:26",
+    "source": "backtest_expectancy@2026-11-30 23:41:50",
     "degraded": false,
     "effective": {
       "jinzuan": -0.451,
@@ -34,7 +34,7 @@
       "jigou": false
     },
     "loaded": {
-      "generated": "2026-11-30 22:01:26",
+      "generated": "2026-11-30 23:41:50",
       "hit": 4,
       "n_snapshots": 119,
       "date_range": [
@@ -79,16 +79,16 @@
   "strong_sectors": [
     "元件",
     "通信设备",
+    "半导体",
+    "电子化学品",
     "IT服务",
     "自动化设备",
-    "电子化学品",
     "消费电子",
-    "半导体",
     "通用设备",
-    "计算机设备",
     "其他电子",
-    "贵金属",
-    "小金属"
+    "军工电子",
+    "小金属",
+    "贵金属"
   ],
   "stocks": [
     {
@@ -105,12 +105,12 @@
       "pct_chg": -1.39,
       "limit_up": false,
       "limit_up_note": null,
-      "stop_loss": 38.32,
+      "stop_loss": 37.79,
       "target_price": 44.16,
-      "risk_reward": 0.37,
+      "risk_reward": 0.52,
       "support": 41.73,
       "resistance": 44.16,
-      "atr": 0.8,
+      "atr": 0.83,
       "sources": [
         "因子榜"
       ],
@@ -133,14 +133,14 @@
       "reason": "因子积分榜入选（第1名）",
       "industry": "货币金融服务",
       "concepts": [
-        "金融地产风格",
-        "MSCI中国",
-        "价值股",
-        "AH股",
+        "大盘价值",
+        "上证50",
+        "茅指数",
         "大盘股",
-        "沪股通",
-        "央视50",
-        "互联网金融"
+        "标准普尔",
+        "AH股",
+        "HS300",
+        "上证180"
       ],
       "tracking": {
         "entry_date": "2026-11-30",
@@ -168,12 +168,12 @@
       "pct_chg": 1.41,
       "limit_up": false,
       "limit_up_note": null,
-      "stop_loss": 29.41,
-      "target_price": 40.39,
-      "risk_reward": 2.36,
+      "stop_loss": 29.83,
+      "target_price": 39.93,
+      "risk_reward": 2.05,
       "support": 28.28,
       "resistance": 34.26,
-      "atr": 1.51,
+      "atr": 1.56,
       "sources": [
         "因子榜"
       ],
@@ -186,16 +186,16 @@
       "sector_hits": [
         {
           "name": "小金属",
-          "pct_5d": 4.61,
-          "relative_5d": 4.61,
+          "pct_5d": 5.42,
+          "relative_5d": 5.42,
           "strong": true
         }
       ],
       "sector_fund": [
         {
           "name": "小金属",
-          "pct_5d": 4.61,
-          "relative_5d": 4.61,
+          "pct_5d": 5.42,
+          "relative_5d": 5.42,
           "strong": true
         }
       ],
@@ -210,14 +210,14 @@
       "reason": "因子积分榜入选（第2名）",
       "industry": "有色金属冶炼和压延加工业",
       "concepts": [
-        "大盘股",
-        "沪股通",
+        "新能源车",
+        "QFII重仓",
+        "锂矿概念",
+        "融资融券",
         "动力电池回收",
-        "周期股",
-        "小金属概念",
         "MSCI中国",
-        "新材料",
-        "锂电池概念"
+        "固态电池",
+        "富时罗素"
       ],
       "tracking": {
         "entry_date": "2026-11-30",
@@ -245,12 +245,12 @@
       "close_source": "STOCK_QUOTE",
       "close_verified": true,
       "pct_chg": 20.01,
-      "stop_loss": 31.22,
-      "target_price": 37.9,
-      "risk_reward": 0.93,
-      "support": 27.49,
-      "resistance": 34.69,
-      "atr": 1.61,
+      "stop_loss": null,
+      "target_price": null,
+      "risk_reward": null,
+      "support": null,
+      "resistance": null,
+      "atr": null,
       "sources": [
         "动量共识",
         "强势跟踪"
@@ -274,14 +274,14 @@
       "reason": "强势跟踪（短线情绪选股）当日新入选·强度分 80；高手强势股跟踪池共振（IMA 状态有效）；动量共识筛选共振（无未来函数版）",
       "industry": "软件和信息技术服务业",
       "concepts": [
-        "MSCI中国",
-        "算力概念",
-        "无人驾驶",
-        "华为海思",
-        "区块链",
-        "华为汽车",
-        "网络安全",
-        "华为概念"
+        "电网概念",
+        "物联网",
+        "创投",
+        "边缘计算",
+        "AI智能体",
+        "深股通",
+        "华为欧拉",
+        "阿里概念"
       ],
       "tracking": {
         "entry_date": "2026-11-30",
@@ -333,14 +333,14 @@
       "reason": "强势跟踪（短线情绪选股）当日新入选·强度分 88；高手强势股跟踪池共振（IMA 状态有效）；高手短线新入选·纳入Top3竞位（2026-11-21 主人令，映射分与因子榜同量纲）",
       "industry": "软件和信息技术服务业",
       "concepts": [
-        "雄安新区",
-        "数字孪生",
-        "微盘股",
         "影视概念",
-        "华为概念",
-        "创业板综",
-        "车联网(车路云)",
-        "元宇宙概念"
+        "数字孪生",
+        "全息技术",
+        "苹果概念",
+        "虚拟数字人",
+        "深圳特区",
+        "QFII重仓",
+        "转债标的"
       ],
       "tracking": {
         "entry_date": "2026-11-30",
@@ -378,14 +378,14 @@
       ],
       "industry": "软件和信息技术服务业",
       "concepts": [
-        "雄安新区",
-        "数字孪生",
-        "微盘股",
         "影视概念",
-        "华为概念",
-        "创业板综",
-        "车联网(车路云)",
-        "元宇宙概念"
+        "数字孪生",
+        "全息技术",
+        "苹果概念",
+        "虚拟数字人",
+        "深圳特区",
+        "QFII重仓",
+        "转债标的"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": null,
@@ -416,19 +416,19 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "金融地产风格",
-        "MSCI中国",
-        "价值股",
-        "AH股",
+        "大盘价值",
+        "上证50",
+        "茅指数",
         "大盘股",
-        "沪股通",
-        "央视50",
-        "互联网金融"
+        "标准普尔",
+        "AH股",
+        "HS300",
+        "上证180"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 38.32,
+      "stop_loss": 37.79,
       "target_price": 44.16,
-      "risk_reward": 0.37,
+      "risk_reward": 0.52,
       "support": 41.73,
       "resistance": 44.16,
       "factor_actions": []
@@ -454,19 +454,19 @@
       ],
       "industry": "有色金属冶炼和压延加工业",
       "concepts": [
-        "大盘股",
-        "沪股通",
+        "新能源车",
+        "QFII重仓",
+        "锂矿概念",
+        "融资融券",
         "动力电池回收",
-        "周期股",
-        "小金属概念",
         "MSCI中国",
-        "新材料",
-        "锂电池概念"
+        "固态电池",
+        "富时罗素"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 29.41,
-      "target_price": 40.39,
-      "risk_reward": 2.36,
+      "stop_loss": 29.83,
+      "target_price": 39.93,
+      "risk_reward": 2.05,
       "support": 28.28,
       "resistance": 34.26,
       "factor_actions": []
@@ -493,14 +493,14 @@
       ],
       "industry": "软件和信息技术服务业",
       "concepts": [
-        "虚拟机器人",
-        "数字水印",
-        "东数西算",
-        "超跌股",
-        "区块链",
-        "网络安全",
-        "昨日高振幅",
-        "Web3.0"
+        "化债(AMC)概念",
+        "创投",
+        "昨日高换手",
+        "边缘计算",
+        "深股通",
+        "移动支付",
+        "百度概念",
+        "阿里概念"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": null,
@@ -531,19 +531,19 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "金融地产风格",
-        "MSCI中国",
-        "红利破净股",
-        "区块链",
-        "一带一路",
-        "大盘股",
         "参股银行",
-        "沪股通"
+        "大盘价值",
+        "上证50",
+        "大盘股",
+        "参股保险",
+        "标准普尔",
+        "行业龙头",
+        "AH股"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 8.19,
+      "stop_loss": 8.1,
       "target_price": 9.49,
-      "risk_reward": 0.43,
+      "risk_reward": 0.54,
       "support": 8.17,
       "resistance": 9.49,
       "factor_actions": []
@@ -569,21 +569,21 @@
       ],
       "industry": "软件和信息技术服务业",
       "concepts": [
+        "电子后视镜",
+        "超清视频",
+        "转债标的",
         "创业板综",
-        "机构重仓",
-        "半导体概念",
+        "融资融券",
         "智慧城市",
-        "鸿蒙概念",
-        "股权激励",
         "小盘股",
-        "安防概念"
+        "鸿蒙概念"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 75.61,
+      "stop_loss": 77.13,
       "target_price": 89.88,
-      "risk_reward": 0.7,
+      "risk_reward": 0.49,
       "support": 60.15,
-      "resistance": 86.48,
+      "resistance": 88.48,
       "factor_actions": []
     },
     {
@@ -607,21 +607,21 @@
       ],
       "industry": "计算机、通信和其他电子设备制造业",
       "concepts": [
-        "证金持股",
         "参股银行",
         "裸眼3D",
-        "央国企改革",
-        "贬值受益",
         "数据中心",
-        "光通信模块",
-        "卫星互联网"
+        "贬值受益",
+        "证金持股",
+        "PCB",
+        "融资融券",
+        "富时罗素"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 20.3,
+      "stop_loss": 19.84,
       "target_price": 27.74,
-      "risk_reward": 2.3,
+      "risk_reward": 2.59,
       "support": 15.85,
-      "resistance": 22.84,
+      "resistance": 23.85,
       "factor_actions": []
     },
     {
@@ -645,21 +645,21 @@
       ],
       "industry": "保险业",
       "concepts": [
-        "金融地产风格",
-        "MSCI中国",
-        "红利破净股",
-        "深圳特区",
-        "区块链",
-        "大盘股",
         "参股银行",
-        "沪股通"
+        "大盘价值",
+        "上证50",
+        "互联医疗",
+        "大盘股",
+        "独角兽",
+        "标准普尔",
+        "AH股"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 49.51,
+      "stop_loss": 50.22,
       "target_price": 58.01,
-      "risk_reward": 0.55,
-      "support": 52.41,
-      "resistance": 55.46,
+      "risk_reward": 0.4,
+      "support": 52.66,
+      "resistance": 56.57,
       "factor_actions": []
     },
     {
@@ -683,21 +683,21 @@
       ],
       "industry": "酒、饮料和精制茶制造业",
       "concepts": [
-        "MSCI中国",
-        "东方财富热股",
-        "酿酒概念",
-        "消费风格",
-        "大盘股",
-        "沪股通",
         "白酒",
-        "央视50"
+        "上证50",
+        "茅指数",
+        "大盘股",
+        "百元股",
+        "标准普尔",
+        "行业龙头",
+        "消费风格"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 1325.12,
-      "target_price": 1489.09,
-      "risk_reward": 0.11,
+      "stop_loss": 1318.95,
+      "target_price": 1490.0,
+      "risk_reward": 0.17,
       "support": 1388.11,
-      "resistance": 1489.09,
+      "resistance": 1490.0,
       "factor_actions": []
     },
     {
@@ -723,18 +723,18 @@
       "industry": "通用设备制造业",
       "concepts": [
         "华为概念",
-        "创业板综",
+        "低空经济",
         "机器视觉",
-        "工业互联",
-        "物联网",
+        "创业板综",
+        "融资融券",
         "工业母机",
-        "机器人概念",
-        "小盘股"
+        "物联网",
+        "飞行汽车(eVTOL)"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 24.88,
+      "stop_loss": 29.86,
       "target_price": 41.94,
-      "risk_reward": 5.17,
+      "risk_reward": 2.64,
       "support": 22.97,
       "resistance": 34.24,
       "factor_actions": []
@@ -760,19 +760,19 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "金融地产风格",
-        "MSCI中国",
-        "中字头",
-        "红利破净股",
+        "上证50",
         "大盘股",
-        "沪股通",
-        "央视50",
-        "互联网金融"
+        "标准普尔",
+        "AH股",
+        "中特估",
+        "HS300",
+        "上证180",
+        "央国企改革"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 6.6,
+      "stop_loss": 6.56,
       "target_price": 7.57,
-      "risk_reward": 0.33,
+      "risk_reward": 0.38,
       "support": 6.66,
       "resistance": 7.57,
       "factor_actions": []
@@ -798,19 +798,19 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "金融地产风格",
-        "MSCI中国",
-        "红利破净股",
+        "大盘价值",
+        "上证50",
         "大盘股",
-        "沪股通",
-        "互联网金融",
-        "长江三角",
-        "上证180"
+        "破增发价股",
+        "标准普尔",
+        "AH股",
+        "中特估",
+        "HS300"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 8.12,
+      "stop_loss": 7.89,
       "target_price": 9.34,
-      "risk_reward": 0.35,
+      "risk_reward": 0.65,
       "support": 8.06,
       "resistance": 9.34,
       "factor_actions": []
@@ -836,19 +836,19 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "金融地产风格",
-        "MSCI中国",
-        "红利破净股",
+        "大盘价值",
+        "上证50",
         "大盘股",
-        "沪股通",
-        "互联网金融",
-        "上证180",
-        "权重股"
+        "标准普尔",
+        "AH股",
+        "中特估",
+        "HS300",
+        "上证180"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 7.07,
+      "stop_loss": 6.92,
       "target_price": 8.06,
-      "risk_reward": 0.25,
+      "risk_reward": 0.48,
       "support": 7.12,
       "resistance": 8.06,
       "factor_actions": []
@@ -874,19 +874,19 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "金融地产风格",
-        "MSCI中国",
-        "红利破净股",
+        "大盘价值",
         "大盘股",
-        "沪股通",
-        "央视50",
-        "互联网金融",
-        "上证180"
+        "标准普尔",
+        "AH股",
+        "中特估",
+        "HS300",
+        "上证180",
+        "央国企改革"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 11.17,
+      "stop_loss": 11.1,
       "target_price": 12.78,
-      "risk_reward": 0.3,
+      "risk_reward": 0.36,
       "support": 11.45,
       "resistance": 12.78,
       "factor_actions": []
@@ -912,19 +912,19 @@
       ],
       "industry": "电力、热力生产和供应业",
       "concepts": [
-        "绿色电力",
-        "MSCI中国",
-        "核能核电",
-        "中字头",
-        "可控核聚变",
+        "储能概念",
         "大盘股",
-        "沪股通",
-        "上证180"
+        "绿色电力",
+        "标准普尔",
+        "中特估",
+        "HS300",
+        "上证180",
+        "央国企改革"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 8.89,
+      "stop_loss": 8.72,
       "target_price": 10.06,
-      "risk_reward": 0.18,
+      "risk_reward": 0.38,
       "support": 9.41,
       "resistance": 10.06,
       "factor_actions": []
@@ -950,19 +950,19 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "金融地产风格",
-        "MSCI中国",
-        "价值股",
-        "区块链",
+        "大盘价值",
+        "深股通",
         "大盘股",
-        "互联网金融",
-        "长期破净",
-        "机构重仓"
+        "标准普尔",
+        "深证100R",
+        "HS300",
+        "深圳特区",
+        "深成500"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 11.01,
+      "stop_loss": 11.0,
       "target_price": 12.51,
-      "risk_reward": 0.23,
+      "risk_reward": 0.24,
       "support": 11.42,
       "resistance": 12.51,
       "factor_actions": []
@@ -988,19 +988,19 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "大盘股",
-        "沪股通",
-        "红利股",
-        "金融地产风格",
-        "MSCI中国",
         "小米概念",
+        "金融地产风格",
+        "融资融券",
+        "参股保险",
+        "破净股",
+        "MSCI中国",
         "互联网金融",
-        "破净股"
+        "富时罗素"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 5.58,
+      "stop_loss": 5.49,
       "target_price": 6.34,
-      "risk_reward": 0.23,
+      "risk_reward": 0.39,
       "support": 5.7,
       "resistance": 6.34,
       "factor_actions": []
@@ -1026,19 +1026,19 @@
       ],
       "industry": "专业技术服务业",
       "concepts": [
-        "多模态AI",
-        "算力概念",
+        "飞行汽车(eVTOL)",
+        "新型工业化",
+        "深股通",
         "数字孪生",
-        "无人驾驶",
-        "汽车热管理",
-        "华为汽车",
-        "创业板综",
-        "减速器"
+        "充电桩",
+        "减速器",
+        "算力概念",
+        "新能源车"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 11.35,
+      "stop_loss": 11.85,
       "target_price": 15.91,
-      "risk_reward": 2.62,
+      "risk_reward": 2.08,
       "support": 9.62,
       "resistance": 15.91,
       "factor_actions": []
@@ -1067,21 +1067,21 @@
       ],
       "industry": "软件和信息技术服务业",
       "concepts": [
-        "MSCI中国",
-        "算力概念",
-        "无人驾驶",
-        "华为海思",
-        "区块链",
-        "华为汽车",
-        "网络安全",
-        "华为概念"
+        "电网概念",
+        "物联网",
+        "创投",
+        "边缘计算",
+        "AI智能体",
+        "深股通",
+        "华为欧拉",
+        "阿里概念"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 31.22,
-      "target_price": 37.9,
-      "risk_reward": 0.93,
-      "support": 27.49,
-      "resistance": 34.69,
+      "stop_loss": null,
+      "target_price": null,
+      "risk_reward": null,
+      "support": null,
+      "resistance": null,
       "factor_actions": []
     },
     {
@@ -1105,21 +1105,21 @@
       ],
       "industry": "造纸和纸制品业",
       "concepts": [
-        "沪股通",
+        "低价股",
+        "中药概念",
+        "通信技术",
+        "5G概念",
+        "节能环保",
         "央国企改革",
         "造纸印刷",
-        "低价股",
-        "光通信模块",
-        "通信技术",
-        "节能环保",
-        "5G概念"
+        "沪股通"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 3.65,
-      "target_price": 4.24,
-      "risk_reward": 0.44,
-      "support": 2.75,
-      "resistance": 4.24,
+      "stop_loss": 3.77,
+      "target_price": 4.37,
+      "risk_reward": 0.43,
+      "support": 2.78,
+      "resistance": 4.37,
       "factor_actions": []
     },
     {
@@ -1143,21 +1143,21 @@
       ],
       "industry": "电气机械和器材制造业",
       "concepts": [
-        "净水概念",
-        "MSCI中国",
-        "价值股",
-        "消费风格",
-        "大盘股",
         "参股银行",
-        "液冷概念",
-        "物联网"
+        "空气能热泵",
+        "物联网",
+        "医疗器械概念",
+        "深股通",
+        "茅指数",
+        "趋势股",
+        "大盘股"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 83.69,
-      "target_price": 95.99,
+      "stop_loss": 83.32,
+      "target_price": 95.5,
       "risk_reward": 0.32,
-      "support": 86.36,
-      "resistance": 95.99,
+      "support": 85.88,
+      "resistance": 95.5,
       "factor_actions": []
     },
     {
@@ -1181,21 +1181,21 @@
       ],
       "industry": "计算机、通信和其他电子设备制造业",
       "concepts": [
-        "毫米波概念",
-        "无人驾驶",
+        "电网概念",
+        "物联网",
+        "边缘计算",
+        "小盘股",
         "卫星互联网",
-        "通信技术",
-        "昨日高振幅",
-        "华为概念",
-        "沪股通",
-        "物联网"
+        "移动支付",
+        "破增发价股",
+        "机器视觉"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 77.09,
-      "target_price": 88.8,
-      "risk_reward": 0.37,
-      "support": 60.0,
-      "resistance": 88.8,
+      "stop_loss": 84.8,
+      "target_price": 113.06,
+      "risk_reward": 2.0,
+      "support": 64.1,
+      "resistance": 94.22,
       "factor_actions": []
     },
     {
@@ -1220,19 +1220,19 @@
       ],
       "industry": "通用设备制造业",
       "concepts": [
-        "机器人概念",
-        "风能",
-        "减速器",
-        "长江三角",
         "2026中报预增",
         "融资融券",
+        "机器人执行器",
+        "机器人概念",
         "深股通",
-        "机器人执行器"
+        "长江三角",
+        "风能",
+        "减速器"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 20.85,
+      "stop_loss": 22.94,
       "target_price": 25.54,
-      "risk_reward": 1.02,
+      "risk_reward": 0.02,
       "support": 16.31,
       "resistance": 25.54,
       "factor_actions": []
@@ -1259,14 +1259,14 @@
       ],
       "industry": "造纸和纸制品业",
       "concepts": [
-        "商业航天",
         "算力概念",
+        "小盘成长",
+        "包装材料",
+        "融资融券",
+        "生态农业",
         "土壤修复",
         "小盘股",
-        "小盘成长",
-        "电子烟",
-        "包装材料",
-        "生态农业"
+        "商业航天"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": null,
@@ -1298,13 +1298,13 @@
       ],
       "industry": "汽车制造业",
       "concepts": [
+        "新能源车",
         "创业板综",
         "人脑工程",
-        "新能源车",
         "超跌股",
-        "专精特新",
         "深股通",
-        "人形机器人"
+        "人形机器人",
+        "专精特新"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": null,
@@ -1335,19 +1335,19 @@
       ],
       "industry": "金属制品业",
       "concepts": [
-        "MSCI中国",
-        "可控核聚变",
-        "昨日高振幅",
-        "养老金",
-        "大盘股",
+        "PCB",
+        "医疗器械概念",
         "创投",
-        "2026中报预增",
-        "PCB"
+        "深股通",
+        "大盘股",
+        "深证100R",
+        "新材料",
+        "HS300"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 32.74,
-      "target_price": 69.4,
-      "risk_reward": 9.08,
+      "stop_loss": 35.14,
+      "target_price": 65.98,
+      "risk_reward": 6.9,
       "support": 32.06,
       "resistance": 43.16,
       "factor_actions": []
@@ -1373,26 +1373,26 @@
       ],
       "industry": "计算机、通信和其他电子设备制造业",
       "concepts": [
+        "新能源车",
         "创业板综",
+        "融资融券",
+        "PCB",
+        "车联网(车路云)",
         "机器人概念",
         "无人驾驶",
-        "新能源车",
-        "光通信模块",
-        "PCB",
-        "融资融券",
-        "车联网(车路云)"
+        "深股通"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 52.9,
+      "stop_loss": 55.17,
       "target_price": 79.38,
-      "risk_reward": 3.5,
+      "risk_reward": 2.95,
       "support": 41.16,
-      "resistance": 59.99,
+      "resistance": 62.9,
       "factor_actions": []
     }
   ],
   "factor_chain": {
-    "update_time": "2026-11-30 23:00:40",
+    "update_time": "2026-12-01 00:42:13",
     "score_formula": "final_score = 因子榜 TOP10_DAILY.total_score（2026-09-20 唯一口径：第二套 final_score 公式已整段清除）",
     "where": "algorithms/final_recommend.py :: 方案B 因子融合 + scored 计分",
     "gate": {
@@ -1444,6 +1444,15 @@
     "reason": "候选源正常",
     "ima_data_date": "2026-11-30",
     "ima_pool_total": 8,
-    "assessed_at": "2026-11-30 23:00:40"
+    "assessed_at": "2026-12-01 00:42:13"
+  },
+  "intake_diag": {
+    "factor_top10_n": 20,
+    "factor_top10_update": "2026-11-30 23:45:26",
+    "factor_into_pool_n": 20,
+    "ima_pool_n": 8,
+    "ima_data_date": "2026-11-30",
+    "pool_total": 27,
+    "price_snapshot_date": "2026-11-30"
   }
 }
