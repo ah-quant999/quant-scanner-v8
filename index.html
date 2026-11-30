@@ -145,7 +145,7 @@ window.__domReadyFns=[];
     <script src="data/ETF_SUBSCRIPTION_TYPE.js?v=2557ad0449" defer></script>
 
     <script src="data/SECTOR_FUND_FLOW_TREND.js?v=5de920855d" defer></script>
-    <script src="data/SECTOR_FUND_FLOW_INTRADAY.js?v=b773ff6822" defer></script>
+    <script src="data/SECTOR_FUND_FLOW_INTRADAY.js?v=5316cbf4eb" defer></script>
     <script src="data/DO_NOT_DELETE.js?v=e8a7d8d5e2" defer></script>
     <script src="data/CRED_LEDGER.js?v=4edde6dfc3" defer></script>
     <!-- 2026-08-31 精简：data/ANALYST_RATINGS.js（3.5 KB）前端零引用，停止注入（省 3.5 KB） -->
@@ -184,7 +184,7 @@ window.__domReadyFns=[];
 <!-- 🚨 2026-09-23 主人令：大基金 增减持监控（暂未上架 > 观测类）。
      数据由 algorithms/fetch_dajijin_reduction.py 产出（主源数据中心·股东增减持，按股东全名精确匹配
      国家集成电路产业投资基金一期/二期/三期）。此处漏注入 = 死块（恒 undefined）+ 卡面永久加载中。 -->
-<script src="data/DAJIJIN_REDUCTION.js?v=4a942fc91e" defer></script>
+<script src="data/DAJIJIN_REDUCTION.js?v=9016fa9ef0" defer></script>
 <script src="data/SHAREHOLDER_CHANGE.js?v=fb7d8aabce" defer></script>
 <script src="data/INVEST_AVOID.js?v=2081b2059b" defer></script><!-- 投资避雷针 consolidate 单一源（盘前链 v8_morning_plan.yml 07:50 刷新） -->
 <!-- 🆕 2026-10-30 主人令：严重异动雷达 + 重要公告速览（孤儿模块，全站零重复）；🆕 2026-11-05 主人令：重要公告速览卡迁「今日事件」页；🆕 2026-11-08 主人令：严重异动雷达卡迁「盘后数据」页（股东增减持·结构化监控卡下方）。 -->
@@ -1369,7 +1369,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/LIMIT_UP_HEATMAP.js?v=0471cf48d9" defer></script>
 <!-- 📚 2026-09-16 主人令「放宽，用于累积」：板块周期档案（累积型重要数据，禁止误删）
      记录每个板块的「启动 → 退潮」周期区间，可跨年回查；由 build_sector_cycle_archive.py 派生。 -->
-<script src="data/SECTOR_CYCLE_ARCHIVE.js?v=f781c209d3" defer></script>
+<script src="data/SECTOR_CYCLE_ARCHIVE.js?v=eb05b51924" defer></script>
 <script src="data/LIMIT_UP_BROKEN.js?v=4c830b93b2" defer></script>
 <script src="data/VOLATILITY.js?v=97b28eb21b" defer></script>
 <script src="data/CAPITAL_FLOW_DATA.js?v=050837a076" defer></script>
@@ -1420,7 +1420,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/HB_XIAOJIU.js?v=fb545ffa52" defer></script>
     <script src="data/AUDIT_TRAIL.js?v=b8fb07962e" defer></script>
 <script src="data/HEALTH_CHECK.js?v=4384683bc7" defer></script>
-    <script src="data/COMMODITY_ELASTICITY.js?v=1bb2c66993" defer></script>
+    <script src="data/COMMODITY_ELASTICITY.js?v=1cbb4f4640" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
     <script src="data/KONDRATIEV.js?v=aa19026c80" defer></script>
     <!-- 📊 2026-11-23 10:00 主人打包令·任务A：增持榜回测数据源，gen_shareholder_increase_backtest.py 上游全量增持公告真实回测 -->
