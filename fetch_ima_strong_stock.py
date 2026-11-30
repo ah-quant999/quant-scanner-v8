@@ -67,7 +67,10 @@ DATA_DIR = os.path.join(ROOT, "data")
 SNAPSHOT_MD = os.path.join(RAW_DIR, "ima_strong_stock_full.md")
 SNAPSHOT_META = os.path.join(RAW_DIR, "ima_strong_stock_full.json")
 
-# ── 水源常量（与 v8/fetch_chan_buy_point.py 同源同库，三元组勿再丢）──────────
+# ── 水源常量（与已删除的 v8/fetch_chan_buy_point.py 同源同库；该兄弟脚本 2026-11-30 已下线归档）──
+#   🔴 2026-11-30 主人令「会误导的都删除干净」：本库「缠论买点每日推荐」旧夹自 2026-09-30 起
+#   已改名并迁至 FOLDER_MAIN「短线情绪选股」，旧信号账本（chan_buy_point_signals.json）永久停更，
+#   已随脚本一并从仓库删除。本脚本只服务「强势跟踪/短线情绪选股」这一条链，勿再引入缠论旧账本。
 WIKI_SHARE_ID = "32c01f1da52044f743a01e4aa995d72e7940cc8e99cf413cc5f4c2eb39b4d389"
 WIKI_API = "https://ima.qq.com/cgi-bin/knowledge_share_get/get_share_info"
 WIKI_PAGE = "https://ima.qq.com/wiki/"
