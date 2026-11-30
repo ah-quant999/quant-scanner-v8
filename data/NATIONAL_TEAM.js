@@ -1,7 +1,7 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-11-27",
-  "update_time": "2026-11-30 17:06:44",
-  "source_time": "2026-11-30 17:06:40",
+  "update_time": "2026-11-30 17:25:25",
+  "source_time": "2026-11-30 17:25:18",
   "score": 66.8,
   "verdict": "偏活跃",
   "verdict_color": "#f59e0b",
@@ -48,7 +48,7 @@ window.NATIONAL_TEAM = {
       "freq": "盘中",
       "value": 1.71,
       "unit": "×",
-      "detail": "易方达创业板ETF 当日成交 225.6 亿 = 20日均 1.71×（非下跌日·放量不判护盘），覆盖 5/6 只",
+      "detail": "易方达创业板ETF 当日成交 225.6 亿 = 20日均 1.71×（非下跌日·放量不判护盘），覆盖 6/6 只",
       "status": "🟡中性"
     }
   ],
