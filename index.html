@@ -2178,7 +2178,7 @@ window.STRATEGY_WALKFORWARD = {
 <main>
   <!-- ============ 🏆 最终推荐（2026-08-08 新建：全站唯一买卖决策入口） ============ -->
   <section id="sec-final" class="active">
-    <div class="sec-head"><h2>🏆 最终推荐</h2><span class="tag" id="finalHeaderTag">指标积分榜同序同分 · Top5 · --</span></div>
+    <div class="sec-head"><h2>🏆 最终推荐</h2><span class="tag" id="finalHeaderTag">指标积分榜同序同分 · Top3 · --</span></div>
 
     <!-- ═══════════════════════════════════════════════════════════════════════
          🎯 综合研判 · 唯一卡头（2026-11-26 主人令第四轮收口）
@@ -2193,16 +2193,16 @@ window.STRATEGY_WALKFORWARD = {
          ═══════════════════════════════════════════════════════════════════════ -->
 
     <!-- 子 Tab 导航 -->
-    <!-- 子 Pane：最终推荐 Top5（2026-09-20 主人令唯一口径；🔴 2026-10-20 主人令「要口径和评分都一致」重申并废止 10-14 混排竞位；🔴 2026-10-27 主人令：保留 Top5，统一口径去掉 Top3 重复展示）
-         口径 = 当日指标积分榜（TOP10_DAILY）按「指标综合分」（11 维指标加总，非收益预测）降序前 5 名，同序同分；
+    <!-- 子 Pane：最终推荐 Top3（2026-09-20 主人令唯一口径；🔴 2026-10-20 主人令「要口径和评分都一致」重申并废止 10-14 混排竞位；🔴 2026-10-27 曾升 Top5；🔴 2026-11-30 主人令「1改完直接top3上线」：全链回调为 Top3，主推/徽标/文案/管线说明四处同口径，不留 Top5 残迹）
+         口径 = 当日指标积分榜（TOP10_DAILY）按「指标综合分」（11 维指标加总，非收益预测）降序前 3 名，同序同分；
          强势跟踪当日新入选仍入候选池展示，但不凭强度分竞位 Top3（事故：迪安诊断 78.0 插队致两榜对不上）。 -->
     <div id="final-pane-rec" class="final-pane active">
       <div class="card" style="margin-bottom:16px;border-left:4px solid #ffd024">
-        <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="ic">🏆</span>最终推荐 · Top<span id="finalTopN">5</span>
+        <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="ic">🏆</span>最终推荐 · Top<span id="finalTopN">3</span>
           <span id="finalStatusBadges" style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap"></span>
         </h3>
         <div style="font-size:11.5px;line-height:1.65;color:var(--sub);background:rgba(255,208,36,.06);border-left:3px solid #ffd02466;border-radius:0 6px 6px 0;padding:6px 9px;margin:0 2px 8px">
-          <b style="color:#ffd024">这 5 只是「候选」，不是「买入信号」。</b>
+          <b style="color:#ffd024">这 3 只是「候选」，不是「买入信号」。</b>
         </div>
         <div id="finalRecBody" style="padding:4px 2px 2px"><div class="note">加载中…</div></div>
       </div>
@@ -6173,12 +6173,12 @@ c.innerHTML = h;
     }
     window.__dsbRetry = 0;
     var FR = window.FINAL_RECOMMEND_DATA || {};
-    // 🔴 2026-10-26 主人令：🏷「最终推荐」标记改用 终选输出 Top5（TOP10_DAILY.top10 按 total_score 降序前5）；🔴 2026-10-27 主人令：随最终推荐口径升为 Top5
+    // 🔴 2026-10-26 主人令：🏷「最终推荐」标记改用 终选输出 Top3（TOP10_DAILY.top10 按 total_score 降序前3）；🔴 2026-10-27 曾升 Top5；🔴 2026-11-30 主人令回 Top3（与主推卡 slice 同数，禁止两处再次分叉）
     //   与「终选输出卡 / 最终推荐页」同源同序；不再依赖可能错批的 FINAL_RECOMMEND_DATA.stocks。
     var _rec = {};
     (function(){
       var _sl = (window.TOP10_DAILY && window.TOP10_DAILY.top10) || [];
-      _sl.slice().sort(function(a,b){ return (Number(b.total_score)||0)-(Number(a.total_score)||0); }).slice(0,5).forEach(function(x){
+      _sl.slice().sort(function(a,b){ return (Number(b.total_score)||0)-(Number(a.total_score)||0); }).slice(0,3).forEach(function(x){
         if(x && x.code != null) _rec[String(x.code).replace(/[^0-9]/g,'')] = true;
       });
     })();
@@ -6375,7 +6375,9 @@ c.innerHTML = h;
     var bd = document.getElementById('dsbBadge');
     if(bd){
       var _nRec = rows.filter(function(x){ return _rec[String(x.code==null?'':x.code).replace(/[^0-9]/g,'')]; }).length;
-      bd.innerHTML = '共 <b style="color:var(--txt)">'+rows.length+'</b> 只 · <b style="color:#ff5252">'+_nRec+'</b> 只在当日推荐名单' + _ts;
+      /* 🔴 2026-11-30 主人令：旧文案「N 只在当日推荐名单」名不符实 —— _nRec 数的是「总分前3打标」，
+         与 FINAL_RECOMMEND_DATA.stocks（另一条独立管线，可能为 0 只）不是同一口径，会误导。此处如实写标注口径。 */
+      bd.innerHTML = '共 <b style="color:var(--txt)">'+rows.length+'</b> 只 · 🏷 <b style="color:#ff5252">'+_nRec+'</b> 只标「总分前 3」' + _ts;
     }
   };
 
@@ -8042,7 +8044,7 @@ function switchSec(sec,el){
     // 🔴 2026-09-17 主人令「统一口径不要打架」：本页所有静态星级占位统一走委员会
     try{ window.__renderCommitteeStars(); }catch(e){}
   },80);
-  // 最终推荐：进入时渲染 Top5 + 今日可入手候选
+  // 最终推荐：进入时渲染 Top3 + 今日可入手候选
   if(sec==='final' && typeof window.__renderFinalSec==='function') setTimeout(window.__renderFinalSec,60);
   // 个股查询：静态交互，无需渲染；切换时隐藏下拉
   if(sec==='query'){ var dd=document.getElementById('v8QueryDropdown'); if(dd) dd.style.display='none'; }
@@ -12304,7 +12306,7 @@ function drawUpDownChart(){
 
         cards:[
 
-          {name:'最终推荐·Top5', source:'TOP10_DAILY', freq:'收盘后1次', slots:['19:15','20:15'], note:'指标积分榜前5同序同分（2026-10-20 主人令：口径和评分都一致；2026-10-27 升 Top5）'},
+          {name:'最终推荐·Top3', source:'TOP10_DAILY', freq:'收盘后1次', slots:['19:15','20:15'], note:'指标积分榜前3同序同分（2026-10-20 主人令：口径和评分都一致；2026-10-27 曾升 Top5，2026-11-30 主人令回 Top3）'},
 
           {name:'今日推荐候选池聚合', source:'CANDIDATE', freq:'收盘后1次', slots:['2','0',':','0','0'], note:'候选池聚合'},
 
@@ -14883,7 +14885,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     const f=(x)=> (x>0?'+':'')+Number(x).toFixed(2)+'%';
     const P = window.PULLBACK_POOL || {};
     // 🔴 2026-11-22 主人令「为什么最终推荐的股不一致，应该统一口径」：
-    //   主站「最终推荐Top5」卡唯一真源 = TOP10_DAILY.top10（renderFinalRecInner 同款），
+    //   主站「最终推荐Top3」卡唯一真源 = TOP10_DAILY.top10（renderFinalRecInner 同款），
     //   FINAL_RECOMMEND_DATA.stocks 是已弃用的陈旧错批字段（主站代码已明注）。本卡必须同源同序，
     //   否则对比卡右侧与上方最终推荐卡名单对不上（实测：前者08:55的国泰海通/大唐发，后者11-20的广联航空/招商证券/国泰海通）。
     const TD = window.TOP10_DAILY || {};
@@ -14891,7 +14893,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     const pb = (P.stocks && Array.isArray(P.stocks)) ? P.stocks : [];
     const tdRaw = (TD.top10 && Array.isArray(TD.top10)) ? TD.top10.slice() : [];
     tdRaw.sort(function(a,b){ return (Number(b.total_score)||0)-(Number(a.total_score)||0); });
-    const fr = tdRaw.slice(0,5).map(function(s){
+    const fr = tdRaw.slice(0,3).map(function(s){
       return {code:String(s.code||'').replace(/^\./,''), name:s.name, final_score:s.total_score};
     });
     const frSet = {}; fr.forEach(function(s){ frSet[String(s.code||'')]=true; });
@@ -14966,7 +14968,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     const bothCodes = Object.keys(pbSet).filter(function(c){return frSet[c];});
     const bothLine = bothCodes.length
       ? '<div style="margin-top:6px;font-size:10.5px;color:#fbbf24">🎯 双选重叠 '+bothCodes.length+' 只：'+bothCodes.map(function(c){var s=pb.filter(function(x){return String(x.code)===c;})[0]||{};return (s.name||c)+'('+c+')';}).join('、')+'</div>'
-      : '<div style="margin-top:6px;font-size:10.5px;color:var(--dim)">🎯 双选重叠 0 只 —— 两套算法今日选出完全不同的票（口径差异：终推=终选输出Top5，回调=企稳信号）</div>';
+      : '<div style="margin-top:6px;font-size:10.5px;color:var(--dim)">🎯 双选重叠 0 只 —— 两套算法今日选出完全不同的票（口径差异：终推=终选输出Top3，回调=企稳信号）</div>';
     let html = '<div style="background:var(--card);border:1px solid var(--border);border-left:3px solid #fbbf24;border-radius:8px;padding:10px 14px;margin-bottom:12px">'
       + '<div style="background:#fbbf2410;border:1px solid #fbbf2433;border-radius:6px;padding:9px 11px;margin-bottom:11px;font-size:12px;line-height:1.75;color:#e8eef5">'
       + '<b style="color:#ffffff">这张卡给你什么信息（人话）</b>：把两套选股法「回调企稳」和「最终推荐」今天选出的票摆在一起，看有没有重合（标<b style="color:#fbbf24">双选</b>）；下面的表用同一套真实回测口径，对比它们历史上买入后 T+1~T+250 天平均赚多少。<br>'
@@ -14978,7 +14980,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
       + '</div>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">'
       + '<div><div style="font-size:11px;font-weight:700;color:#38bdf8;margin-bottom:3px">🔄 回调企稳池（严格信号·质量分前10）</div>'+list(pb,'pb')+'</div>'
-      + '<div><div style="font-size:11px;font-weight:700;color:#f59e0b;margin-bottom:3px">🏆 最终推荐（终选输出 Top5 · 与上方卡同源同序）</div>'+list(fr,'fr')+'</div>'
+      + '<div><div style="font-size:11px;font-weight:700;color:#f59e0b;margin-bottom:3px">🏆 最终推荐（终选输出 Top3 · 与上方卡同源同序）</div>'+list(fr,'fr')+'</div>'
       + '</div>'
       + bothLine
       + '<div style="margin-top:9px;padding-top:6px;border-top:1px solid var(--border)">'
@@ -20355,8 +20357,8 @@ window.__renderV8CalToday();
     //   🔴 2026-11-07 主人令「最终推荐·宁缺毋滥」：TOP10_DAILY 即当日唯一"收益率最高"真源，缺失即"今日未算出"，绝不以陈旧 FINAL_RECOMMEND_DATA 兜底滥竽充数。
     var TD = window.TOP10_DAILY || null;
     var _tdList = (TD && TD.top10) ? TD.top10 : [];
-    /* 🔴 2026-11-26 主人令「max_score<10 不出 Top5，只出候选观察」：
-       榜单 validity≠ok 或无分辨度时，本页不摆 4.3/4.2 这种伪 Top5；
+    /* 🔴 2026-11-26 主人令「max_score<10 不出 Top5，只出候选观察」（原话留档；2026-11-30 口径已回调 Top3，阈值判定不变）：
+       榜单 validity≠ok 或无分辨度时，本页不摆 4.3/4.2 这种伪 Top3；
        数据与候选池照常渲染，只是不伪装成「未来收益率最高的 5 只」。
        🔴 2026-11-30 主人令「保证我的宗旨」· 口径修正（方案A）：
        max_score 是**已被择时闸门乘子砍过**的分数（大盘观望 open=0.65，gate≈0.52），
@@ -20367,17 +20369,17 @@ window.__renderV8CalToday();
     var _raMax = (_vld.raw_max_score != null ? Number(_vld.raw_max_score) : Number(_vld.max_score || 0));
     if (String(_vld.status || '') !== 'ok' || _raMax < 10) {
       el.innerHTML = '<div class="note" style="padding:16px 18px;line-height:1.8;color:var(--sub)">'
-        + '<b style="color:#ffd024">今日只出「候选观察」，不展示 Top5</b><br>'
+        + '<b style="color:#ffd024">今日只出「候选观察」，不展示 Top3</b><br>'
         + '榜单日期 ' + (TD && TD.update_time ? String(TD.update_time).slice(0,10) : '—')
         + ' · validity=' + String(_vld.status || '缺失')
         + ' · 乘子前最高分=' + String(_vld.raw_max_score == null ? (_vld.max_score == null ? '—' : _vld.max_score) : _vld.raw_max_score)
         + (_vld.gate_multiplier != null ? ' · 择时闸门×' + Number(_vld.gate_multiplier).toFixed(2) : '')
         + '（健康阈值 ≥10）<br>'
         + '原因：' + String(_vld.reason || '榜单分辨度不足或状态降级')
-        + '。候选池与因子榜照常可查，但分数接近并列不等于「未来收益率最高」，故不硬排前 5。</div>';
+        + '。候选池与因子榜照常可查，但分数接近并列不等于「未来收益率最高」，故不硬排前 3。</div>';
       return;
     }
-    /* 🆕 2026-11-30：质量过关但大盘观望 → 保留 Top5，顶部加一条风险提示（风险用金色） */
+    /* 🆕 2026-11-30：质量过关但大盘观望 → 保留 Top3，顶部加一条风险提示（风险用金色） */
     var _gateBar = '';
     if (_vld.gate_suppressed) {
       _gateBar = '<div class="note" style="padding:10px 14px;margin:0 0 10px;line-height:1.7;'
@@ -20406,9 +20408,9 @@ window.__renderV8CalToday();
       };
     }
     var _sorted = _tdList.slice().sort(function(a,b){ return (Number(b.total_score)||0)-(Number(a.total_score)||0); });
-    var mainStocks = _sorted.slice(0,5).map(_normTop10).filter(Boolean);
+    var mainStocks = _sorted.slice(0,3).map(_normTop10).filter(Boolean);
     var allStocks  = _sorted.map(_normTop10).filter(Boolean);
-    var consStocks = _sorted.slice().sort(function(a,b){ return (Number(b.sig_count)||0)-(Number(a.sig_count)||0); }).slice(0, Math.min(5,_sorted.length)).map(_normTop10).filter(Boolean);
+    var consStocks = _sorted.slice().sort(function(a,b){ return (Number(b.sig_count)||0)-(Number(a.sig_count)||0); }).slice(0, Math.min(3,_sorted.length)).map(_normTop10).filter(Boolean);
     var strongSec  = (TD && TD.regime_summary && TD.regime_summary.recommended_sectors) ? TD.regime_summary.recommended_sectors.slice(0,8) : [];
     var _frUt = (TD&&TD.update_time)||'';
     // 历史决策：2026-08-18 主人令「最终推荐=盘后定稿，盘前/盘中不出数据（避免早盘推荐被误用）」
@@ -20432,14 +20434,14 @@ window.__renderV8CalToday();
         +'<div style="font-size:11.5px;color:var(--dim);margin-top:10px">按主人令"宁缺毋滥"：无真收益率最高推荐时，不展示任何陈旧/替代数据。</div>'
         +'</div>';
       var _sbN=document.getElementById('finalStatusBadges'); if(_sbN) _sbN.innerHTML='<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:600;background:rgba(148,163,184,.14);color:#94a3b8;border:1px solid rgba(148,163,184,.3);white-space:nowrap">📭 今日未算出</span>';
-      var _ntN=document.getElementById('finalTopN'); if(_ntN) _ntN.textContent='5';  /* 🔴 2026-11-20 主人令: 空态不显示 Top 0，保持名义 Top5 */
+      var _ntN=document.getElementById('finalTopN'); if(_ntN) _ntN.textContent='3';  /* 🔴 2026-11-20 主人令: 空态不显示 Top 0，保持名义 TopN；🔴 2026-11-30 口径 Top3 */
       var _tgN=document.getElementById('finalHeaderTag'); if(_tgN) _tgN.textContent='今日未算出';
       return;
     }
     var n=document.getElementById('finalTopN'); if(n) n.textContent=(mainStocks.length||3);
     var tag=document.getElementById('finalHeaderTag');
     // 🔴 2026-10-20 主人令「要口径和评分都一致」：卡头标签回到唯一口径——
-    //   最终推荐 Top5 = 当日指标积分榜前 5 名（同序同分，一眼对得上）；
+    //   最终推荐 Top3 = 当日指标积分榜前 3 名（同序同分，一眼对得上）；2026-11-30 主人令口径 Top3
     //   强势跟踪当日新入选仍入候选池展示，但不凭强度分竞位（10-14 混排形态废止）。
     var _ig=D.ima_intake||{}, _rg=D.realflow_gate||{};
     var _lab='终选输出 Top'+mainStocks.length+'（金钻+缠论共振 · 指标榜镜像，与候选池同源同序）'
