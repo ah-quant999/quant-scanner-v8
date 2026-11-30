@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-01 02:02:40",
+ "update_time": "2026-12-01 03:01:56",
  "data_date": "2026-11-30",
  "head": {
   "label": "攻 · 6 成",
@@ -41,31 +41,31 @@
  "buy": {
   "sectors": [
    {
-    "name": "基金减仓",
+    "name": "电子",
     "type": "行业",
-    "net_5d": 745.4,
+    "net_5d": 526.6,
     "days": 3,
-    "net_today": 320.2,
+    "net_today": 27.8,
     "leaders": [],
     "lead_src": "",
     "etf": null
    },
    {
-    "name": "阿里巴巴概念",
-    "type": "概念",
-    "net_5d": 733.8,
-    "days": 10,
-    "net_today": 52.4,
+    "name": "5G",
+    "type": "行业",
+    "net_5d": 455.8,
+    "days": 17,
+    "net_today": 57.0,
     "leaders": [],
     "lead_src": "",
     "etf": null
    },
    {
-    "name": "比亚迪概念",
+    "name": "华为概念",
     "type": "概念",
-    "net_5d": 717.5,
-    "days": 14,
-    "net_today": 41.8,
+    "net_5d": 453.9,
+    "days": 3,
+    "net_today": 17.2,
     "leaders": [],
     "lead_src": "",
     "etf": null
@@ -160,9 +160,9 @@
       "chg": 20.01
      },
      {
-      "code": "301316",
-      "name": "慧博云通",
-      "price": 46.38,
+      "code": "300047",
+      "name": "天源迪科",
+      "price": 10.44,
       "chg": 20.0
      }
     ]
@@ -175,14 +175,15 @@
   "list_gate": {
    "name": "榜单有效",
    "gate": true,
-   "need": "update_time=2026-12-01 / validity=ok / max_score≥10 / 无缺失维度",
-   "now": "榜单2026-11-30 · validity=degraded · max=4.8 · 缺2维",
+   "need": "update_time=2026-12-01 / validity=ok（乘子前最高分≥10、头部有区分、缺失维度<3）",
+   "now": "榜单2026-11-30 · validity=degraded · 乘子前最高分=9.1（乘子0.52→4.8）",
    "met": false,
-   "why": "榜单陈旧11-30、validity=degraded、无分辨度max=4.8、缺维度inst_w52/inst_analyst",
+   "why": "榜单陈旧11-30、validity=degraded、分辩度不足（乘子前最高分=9.1，健康阈值≥10）",
    "date": "2026-11-30",
    "expect_date": "2026-12-01",
    "status": "degraded",
    "max_score": 4.8,
+   "raw_max_score": 9.1,
    "data_missing": [
     "inst_w52",
     "inst_analyst"
@@ -192,7 +193,7 @@
   "answer_short": "不买（榜单无效：榜单降级/低分辨/缺维度）"
  },
  "avoid": [],
- "avoid_note": "另有 2 只「缩量新高」票别追高（正帆科技、盛美上海 等）。这类票历史上信号后 20 日平均跑输基准 3.0 个百分点。",
+ "avoid_note": "另有 12 只「缩量新高」票别追高（光洋股份、正帆科技、松发股份 等）。这类票历史上信号后 20 日平均跑输基准 3.0 个百分点。",
  "sizing": {
   "per_stock_pct": 0.0,
   "first_batch_pct": 0.0,
@@ -235,7 +236,7 @@
     {
      "name": "资金有主线",
      "need": "至少 10 个板块连续净流入",
-     "now": "40 个板块流入",
+     "now": "36 个板块流入",
      "met": true
     },
     {
@@ -253,14 +254,15 @@
     {
      "name": "榜单有效",
      "gate": true,
-     "need": "update_time=2026-12-01 / validity=ok / max_score≥10 / 无缺失维度",
-     "now": "榜单2026-11-30 · validity=degraded · max=4.8 · 缺2维",
+     "need": "update_time=2026-12-01 / validity=ok（乘子前最高分≥10、头部有区分、缺失维度<3）",
+     "now": "榜单2026-11-30 · validity=degraded · 乘子前最高分=9.1（乘子0.52→4.8）",
      "met": false,
-     "why": "榜单陈旧11-30、validity=degraded、无分辨度max=4.8、缺维度inst_w52/inst_analyst",
+     "why": "榜单陈旧11-30、validity=degraded、分辩度不足（乘子前最高分=9.1，健康阈值≥10）",
      "date": "2026-11-30",
      "expect_date": "2026-12-01",
      "status": "degraded",
      "max_score": 4.8,
+     "raw_max_score": 9.1,
      "data_missing": [
       "inst_w52",
       "inst_analyst"
@@ -317,12 +319,12 @@
    "inst_analyst"
   ],
   "met": false,
-  "why": "榜单陈旧11-30、validity=degraded、无分辨度max=4.8、缺维度inst_w52/inst_analyst"
+  "why": "榜单陈旧11-30、validity=degraded、分辩度不足（乘子前最高分=9.1，健康阈值≥10）"
  },
  "alpha": {
   "verdict": "FAIL",
-  "ir_oos": -0.076,
-  "update_time": "2026-12-01 00:44:40"
+  "ir_oos": 0.186,
+  "update_time": "2026-11-30 22:04:36"
  },
  "evidence": [
   {
@@ -347,16 +349,16 @@
   },
   {
    "name": "资金主线",
-   "plain": "今日净流入 40 个板块、净流出 0 个；主线是 基金减仓",
-   "value": "基金减仓"
+   "plain": "今日净流入 36 个板块、净流出 0 个；主线是 电子",
+   "value": "电子"
   }
  ],
  "caveat": "本卡是「把已有 9 个信号收敛成一个动作」的纪律工具，**不是**预测模型。其中「情绪周期当仓位闸门」这条规则**还没有样本外验证**（涨停热力历史只有 30 天），从今天起每天留痕，攒够 3-6 个月再回测。在此之前它只约束你别乱来，不代表能提高收益。",
  "sources": {
-  "tactic": "2026-12-01 02:02:40",
-  "verdict": "2026-12-01 02:02:40",
-  "senti": "2026-12-01 02:01:12",
+  "tactic": "2026-12-01 03:01:56",
+  "verdict": "2026-12-01 03:01:56",
+  "senti": "2026-12-01 02:59:09",
   "flow": "2026-11-30 16:14:54",
-  "trend": "2026-12-01 01:15"
+  "trend": "2026-11-30 22:26"
  }
 }
