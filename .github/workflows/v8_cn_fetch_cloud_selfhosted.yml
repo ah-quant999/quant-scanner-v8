@@ -86,6 +86,13 @@ concurrency:
   #   使 cron 档与 dispatch 档按 category 严格互斥（排队不互杀），家族互斥语义不变。
   group: "v8-cn-fetch-cloud-v2-${{ github.event_name == 'schedule' && (startsWith(github.event.schedule, '*/30 1-7') && 'intraday' || startsWith(github.event.schedule, '20 9') && 'post_close' || startsWith(github.event.schedule, '25 0') && 'premarket') || github.event.inputs.category || 'scheduled' }}"  # v3 2026-11-26 schedule 感知分组(盘中顶杀根治)
   cancel-in-progress: false
+# 🔴 铁律⑤ 全站北京时间（UTC+8）· 2026-12-01 主人令「全部用北京时间，怎么改安全就怎么改」
+#   云端 ubuntu runner 默认 UTC，裸 datetime.now() 会少 8 小时
+#   （血证 2026-11-30：V8_VERDICT update_time 21:53 被写成 13:53，页面显示「13:53 盘中」）。
+#   workflow 级注入（原先 TZ 只挂在个别 job 上，其余 job 仍拿 UTC）；job 级同值 env 仍优先，不冲突。
+env:
+  TZ: Asia/Shanghai
+
 
 jobs:
   fetch:

@@ -44,6 +44,13 @@ permissions:
 concurrency:
   group: v8-lhb-fetch
   cancel-in-progress: false
+# 🔴 铁律⑤ 全站北京时间（UTC+8）· 2026-12-01 主人令「全部用北京时间，怎么改安全就怎么改」
+#   云端 ubuntu runner 默认 UTC，裸 datetime.now() 会少 8 小时
+#   （血证 2026-11-30：V8_VERDICT update_time 21:53 被写成 13:53，页面显示「13:53 盘中」）。
+#   workflow 级注入（原先 TZ 只挂在个别 job 上，其余 job 仍拿 UTC）；job 级同值 env 仍优先，不冲突。
+env:
+  TZ: Asia/Shanghai
+
 
 jobs:
   lhb-only:
