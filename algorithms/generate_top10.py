@@ -325,12 +325,29 @@ def factor_oos_gate():
     if _rk:
         _gmap = {"S": 3, "A": 2, "B": 1}
         _worst = None
+        # 🔴 2026-11-30 修复「一票否决」退化（主人令：按我宗旨科学靠谱真实执行）：
+        #   原实现对本家族逐个取**最严等级**，只要有一个成员 FAIL 就把整族判死。
+        #   实证 11-30 全量 OOS（6359 只）：动量族 mom12_1(IR_OOS=0.866,年率2/2,PASS)、
+        #   resid_mom(IR_OOS=0.800,年率2/2,PASS) 都真通过，却被 vamom(IR_OOS=-0.649,FAIL)
+        #   一个成员拖死 ⇒ RPS 动量项权重恒 0 ⇒ 榜单又退回「只剩质量/机构」的老路。
+        #   现改为：**FAIL 成员不参与评级**（它们不提供方向，但也不该否决已获证的同族成员），
+        #   只在「有证据的成员」里取最严；全族 FAIL 才保持关闭（不放宽任何阈值）。
+        _passed, _failed = [], []
         for _k in _rk:
             _g, _r = _oos_grade(_oos.get(_k))
+            if _g == "B":
+                _failed.append(_k)
+                continue
+            _passed.append((_k, _g, _r))
             if _worst is None or _gmap[_g] < _gmap[_worst[0]]:
                 _worst = (_g, "动量因子 %s: %s" % (_k, _r))
         if _worst:
             _grade, _reason = _worst
+            if _failed:
+                _reason += "（已剔除 OOS 未通过成员：%s）" % "、".join(_failed)
+            print("  [oos-gate] 动量族启用：%s；剔除未通过：%s"
+                  % (", ".join("%s=%s" % (k, g) for k, g, _ in _passed) or "-",
+                     "、".join(_failed) or "-"))
     _rps_w = {"S": RPS_TERM_MAX, "A": 15.0, "B": 0.0}[_grade]
     _rep["rps"] = (_grade, _rps_w, _reason)
     # exp_ret 项：铁律已定 A 级 ±15（不依赖 OOS gate，仅记录）

@@ -675,6 +675,18 @@ def main():
     # 🔴 2026-10-11 主人令「完全下架」：triple_consensus / crds_card_data 两输入已随策略下架摘除。
     # triple = load_json("triple_consensus.json")
     top10 = load_json("top10_daily.json")
+    # 🛡 2026-11-30 修复（主人令「一起修掉」）：实证 11-30 19:46 跑批——
+    #   raw_data/top10_daily.json 侧读空 ⇒ 因子榜建票 0 只 ⇒ pool 空 ⇒ total_candidates=0
+    #   ⇒ 最终推荐整卡空白；而同一时刻 data/TOP10_DAILY.js（18:54 产物）里明明有 20 只。
+    #   兜底：raw 缺失/无 top10 时回落读已上线的 data/TOP10_DAILY.js
+    #   （同一生成器同一口径，只换读取位置，不引入第二把标尺）。
+    if not (top10.get("top10") or []):
+        _t10_js = load_js("TOP10_DAILY.js", "TOP10_DAILY")
+        if (_t10_js.get("top10") or []):
+            print("[warn] raw_data/top10_daily.json 缺失或无 top10 ⇒ 回落读 data/TOP10_DAILY.js"
+                  "（update_time=%s，%d 只）"
+                  % (_t10_js.get("update_time"), len(_t10_js.get("top10") or [])))
+            top10 = _t10_js
     # crds = load_json("crds_card_data.json")
     sector_rs = load_json("sector_rs.json")
     profile = load_json("stock_profile.json")
@@ -1181,6 +1193,45 @@ def main():
     if ima and (ima.get("source_stale") is True):
         print(f"[warn] IMA_STRONG_STOCK 源侧停更（source_stale=True）→ 跳过高手共振融合")
         ima = {}
+    # 🔴🔴 2026-11-30 结构修复（主人令「一起修掉」）：本段原来整段嵌在 `if ima:` 里，
+    #   一旦 IMA 源停更(source_stale=True)→ `ima = {}` → 因子榜建票被**连带跳过**
+    #   ⇒ pool 空 ⇒ total_candidates=0 ⇒ 最终推荐整卡空白（11-30 19:46 实证）。
+    #   建票源必须与 IMA 解耦，故整段前移到 `if ima:` 之外、无条件执行。
+    # ═══════════════════════════════════════════════════════════════════════
+    # 🔴🔴 2026-11-15 主人令「让因子榜票进池」（覆盖 2026-09-18「因子只加减分不建票」）
+    # ───────────────────────────────────────────────────────────────────────
+    # 断流根因（2026-11-15 实证）：本脚本唯一建票源=IMA 当日新入选，而 Top3 唯一
+    #   口径=因子榜命中票 —— 两者零交集（因子榜 20 只 ∩ IMA 池 6 只 = 0），
+    #   导致 [唯一口径] 命中 0/6、Top3 恒空、最终推荐连续多日 0 只。
+    # 修法：把 top10_daily.top10 的票以独立源「因子榜」ensure() 建票进 pool，
+    #   使其进入 scored 后被 _aligned_topfactor 命中 → Top3 按因子榜原序同分产出。
+    # 守恒（不推翻历史铁令）：
+    #   · Top3 仍=因子榜前 N，口径/评分/顺序全不变（同序同分）；
+    #   · 因子榜票仅作建票源，final_score 仍=因子榜 total_score（无第二把标尺）；
+    #   · IMA 强势跟踪票保持候选/展示，因无因子榜分数不进 Top3（_aligned=False）；
+    #   · 不恢复四量终极，不改 Top3 唯一口径。
+    V8_FACTOR_INTO_POOL = os.environ.get("V8_FACTOR_INTO_POOL", "1").strip() != "0"
+    _factor_in = 0
+    _factor_dd = str((top10.get("update_time") or ""))[:10]
+    if V8_FACTOR_INTO_POOL:
+        for _s in (top10.get("top10") or []):
+            _c = _s.get("code")
+            if not _c:
+                continue
+            _k = norm_code(_c).lstrip('.')
+            _r = ensure(_k, _s.get("name"), _s.get("market"), _s.get("board"))
+            if "因子榜" not in _r["sources"]:
+                _r["sources"].append("因子榜")
+                _r["source_scores"]["因子榜"] = round(safe_float(_s.get("total_score")), 2)
+                _r["signals"].append("因子榜入选")
+                _r["reasons"].append("因子积分榜入选（第%s名）" % _s.get("rank", "?"))
+                _r["enter_dates"].append(_factor_dd)
+                _factor_in += 1
+        print(f"[factor-intake] 因子榜建票：入池 {_factor_in} 只"
+              f"（Top3 唯一口径源，同序同分；IMA 票保持候选展示）")
+    else:
+        print("  [info] V8_FACTOR_INTO_POOL=0：因子榜建票已关闭（回归断流态，仅排障用）")
+
     if ima:
         _ima_norm = {}
         _ima_new = []   # 🔴 2026-10-14 主人令「符合入选的」= 当日新入选（first_selected==data_date）
@@ -1231,40 +1282,6 @@ def main():
         else:
             print("  [info] V8_IMA_INTAKE=0：强势跟踪入池已手动关闭")
 
-        # ═══════════════════════════════════════════════════════════════════════
-        # 🔴🔴 2026-11-15 主人令「让因子榜票进池」（覆盖 2026-09-18「因子只加减分不建票」）
-        # ───────────────────────────────────────────────────────────────────────
-        # 断流根因（2026-11-15 实证）：本脚本唯一建票源=IMA 当日新入选，而 Top3 唯一
-        #   口径=因子榜命中票 —— 两者零交集（因子榜 20 只 ∩ IMA 池 6 只 = 0），
-        #   导致 [唯一口径] 命中 0/6、Top3 恒空、最终推荐连续多日 0 只。
-        # 修法：把 top10_daily.top10 的票以独立源「因子榜」ensure() 建票进 pool，
-        #   使其进入 scored 后被 _aligned_topfactor 命中 → Top3 按因子榜原序同分产出。
-        # 守恒（不推翻历史铁令）：
-        #   · Top3 仍=因子榜前 N，口径/评分/顺序全不变（同序同分）；
-        #   · 因子榜票仅作建票源，final_score 仍=因子榜 total_score（无第二把标尺）；
-        #   · IMA 强势跟踪票保持候选/展示，因无因子榜分数不进 Top3（_aligned=False）；
-        #   · 不恢复四量终极，不改 Top3 唯一口径。
-        V8_FACTOR_INTO_POOL = os.environ.get("V8_FACTOR_INTO_POOL", "1").strip() != "0"
-        _factor_in = 0
-        _factor_dd = str((top10.get("update_time") or ""))[:10]
-        if V8_FACTOR_INTO_POOL:
-            for _s in (top10.get("top10") or []):
-                _c = _s.get("code")
-                if not _c:
-                    continue
-                _k = norm_code(_c).lstrip('.')
-                _r = ensure(_k, _s.get("name"), _s.get("market"), _s.get("board"))
-                if "因子榜" not in _r["sources"]:
-                    _r["sources"].append("因子榜")
-                    _r["source_scores"]["因子榜"] = round(safe_float(_s.get("total_score")), 2)
-                    _r["signals"].append("因子榜入选")
-                    _r["reasons"].append("因子积分榜入选（第%s名）" % _s.get("rank", "?"))
-                    _r["enter_dates"].append(_factor_dd)
-                    _factor_in += 1
-            print(f"[factor-intake] 因子榜建票：入池 {_factor_in} 只"
-                  f"（Top3 唯一口径源，同序同分；IMA 票保持候选展示）")
-        else:
-            print("  [info] V8_FACTOR_INTO_POOL=0：因子榜建票已关闭（回归断流态，仅排障用）")
 
         _hit = 0
         for key, r in pool.items():
@@ -2039,10 +2056,19 @@ def main():
     _ima_pool = _ima.get("pool_total", 0) or 0
     _ima_stale = bool(_ima_dd) and (_ima_dd < (datetime.now() - timedelta(days=2)).strftime("%Y-%m-%d"))
     _vr = []
-    if _ima_pool == 0:
-        _vr.append("观澜台/IMA 候选池为空（zsxq token 可能过期，强势跟踪源不可用）")
-    elif _ima_stale:
-        _vr.append("观澜台/IMA 数据陈旧（data_date=%s）" % _ima_dd)
+    # 🔴 2026-11-30 修复（主人令「按我宗旨，科学靠谱」）：原判据把「池为空」一律归因成
+    #   「zsxq token 过期」，而实证 11-30 是 IMA 源本身已换代（ima/wiki 连接器，非 zsxq）、
+    #   且跑批读到的是 data_date=11-24 的旧快照 ⇒ 文案把人引向错误排查方向（又一次「答非所问」）。
+    #   现改为：先判**源陈旧**（这是可验证的事实），再判「fresh 但当日无入选」。
+    if _ima_stale:
+        try:
+            _ima_lag = (datetime.now().date() - datetime.strptime(_ima_dd, "%Y-%m-%d").date()).days
+        except Exception:
+            _ima_lag = -1
+        _vr.append("IMA 强势跟踪源陈旧（读到 data_date=%s，滞后 %s 天；本轮池内 %d 只）"
+                   % (_ima_dd, _ima_lag if _ima_lag >= 0 else "?", _ima_pool))
+    elif _ima_pool == 0:
+        _vr.append("观澜台/IMA 候选池为空（源当日新鲜但 0 只入选）")
     result["validity"] = {
         "status": "ok" if not _vr else "degraded",
         "reason": ("候选源正常" if not _vr else "；".join(_vr)),
@@ -2050,6 +2076,20 @@ def main():
         "ima_pool_total": _ima_pool,
         "assessed_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
+    # 🛡 建票源诊断（2026-11-30）：空榜时能一眼看出是哪一路建票源断了，
+    #   不再需要靠产物里的间接现象反推（raw 侧读空 / 因子榜 0 只 / IMA 陈旧）。
+    try:
+        result["intake_diag"] = {
+            "factor_top10_n": len((top10 or {}).get("top10") or []),
+            "factor_top10_update": str((top10 or {}).get("update_time") or "")[:19],
+            "factor_into_pool_n": int(_factor_in or 0),
+            "ima_pool_n": int(_ima_pool or 0),
+            "ima_data_date": _ima_dd,
+            "pool_total": int(len(pool)),
+            "price_snapshot_date": str((result.get("price_source") or {}).get("date") or ""),
+        }
+    except Exception as _ie:
+        result["intake_diag"] = {"error": str(_ie)}
 
     # 写 raw_data json
     out_path = os.path.join(RAW, "final_recommend.json")

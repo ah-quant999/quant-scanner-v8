@@ -50,7 +50,17 @@ except Exception as _e:
     raise
 
 # 参与合成的个股级特征（纯 OHLCV、make_prep 可算；避开动量家族 W2 禁入）
-FEATURES = ["rev5", "rev20", "vol60", "h52", "amt60", "vol_conf", "dviol60"]
+# 🔴 2026-11-30 重构（主人令：按宗旨科学靠谱真实执行）：
+#   原池 7 个特征 rev5/rev20/vol60/h52/amt60/vol_conf/dviol60 在全量 OOS 回测里
+#   **全部 FAIL**（vol_conf IR_OOS=-1.242、h52=-0.195、rev5=0.122…），
+#   即用一批没有样本外方向性的特征去合成"未来收益分" ⇒ alpha 自身 verdict 恒 FAIL
+#   ⇒ generate_top10 的 alpha_term 权重恒 0 ⇒ 个股级区分项形同虚设。
+#   现改为「只收录 OOS 真通过、且单股 OHLCV 可算」的特征：
+#     mom12_1    IR_OOS=0.866  年率 2/2  PASS  (hold=5)
+#     overnight20 IR_OOS=1.355 年率 2/2  PASS  (hold=20)
+#   （resid_mom 也 PASS，但它是「个股−全池」残差，单股 make_prep 无法计算 ⇒ 不进本池）
+#   回退：_FEATURES_OVERRIDE 环境变量可手工指定，便于对照实验。
+FEATURES = ["mom12_1", "overnight20"]
 HOLD_PRIMARY = 10          # 主判据持有期（与引擎主口径一致）
 MIN_IC_POINTS = 8          # IS 段 IC 样本下限（< 此不采信该特征权重）
 

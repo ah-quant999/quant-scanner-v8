@@ -569,7 +569,19 @@ def summarize(recs, regime_map=None):
                        for s in range(len(_yr_seq) - WIN_YEARS + 1))
     else:
         win_best = n_ok
-    pass_yr = (n_y > 0 and win_best >= WIN_PASS_N)
+    # 🔴 2026-11-30 修复「数学死锁」（主人令：算法必须真的挑未来收益最高的票）：
+    #   原实现 `win_best >= WIN_PASS_N` 在 n_y < WIN_YEARS 时是**永远不可达**的：
+    #   years 统计的是 OOS 段（60/40 切分 ⇒ 5 年数据只切出 2 年 OOS），
+    #   而门槛硬性要 4 年 ⇒ 2 >= 4 恒假 ⇒ 17/17 因子全判 FAIL
+    #   ⇒ generate_top10 的 RPS 动量(±55) / stock_forward_alpha 权重全被清零，
+    #   榜单只剩 in-sample 的质量/机构因子在打分（于是恒选低波银行股）。
+    #   现按「达标率」等价折算，不放宽实质标准：仍要求 ≥ WIN_PASS_N/WIN_YEARS (=80%) 的年份达标。
+    #     2 年 OOS → 需 2/2 达标（ceil(4*2/5)=2，最严）
+    #     3 年 → 3/3    4 年 → 4/4    5 年 → 4/5（原口径）
+    _need_yr = (WIN_PASS_N if n_y >= WIN_YEARS
+                else (WIN_PASS_N * n_y + WIN_YEARS - 1) // WIN_YEARS)
+    _need_yr = max(1, min(_need_yr, n_y))
+    pass_yr = (n_y > 0 and win_best >= _need_yr)
     # 🔴 单位统一：本函数内所有 *_avg / spread 均为**原始小数收益**（0.004 = 0.4%），
     #    输出到 JSON 时统一 ×100 成「百分数」，避免与 top_win / 回撤（本就是 %）混淆。
     return {
