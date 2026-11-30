@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-11-30 22:44",
- "generated": "2026-11-30 22:44",
+ "update_time": "2026-11-30 23:22",
+ "generated": "2026-11-30 23:22",
  "meta": {
-  "generated": "2026-11-30 22:44",
+  "generated": "2026-11-30 23:22",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 31,
   "days_with_consensus": 0,
@@ -13679,6 +13679,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "688498",
+      "name": "源杰科技",
+      "change_pct": 15.843,
+      "price": 816.0,
+      "category": "突破"
+     },
+     {
       "code": "603886",
       "name": "元祖股份",
       "change_pct": 3.94,
@@ -13693,17 +13700,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
-      "code": "301396",
-      "name": "宏景科技",
-      "change_pct": 11.139,
-      "price": 128.31,
-      "category": "突破"
-     },
-     {
-      "code": "300992",
-      "name": "泰福泵业",
-      "change_pct": 5.333,
-      "price": 20.74,
+      "code": "605599",
+      "name": "菜百股份",
+      "change_pct": 6.685,
+      "price": 15.8,
       "category": "突破"
      }
     ],
@@ -14705,6 +14705,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "688498",
+      "name": "源杰科技",
+      "change_pct": 15.843,
+      "price": 816.0,
+      "category": "短线选股"
+     },
+     {
       "code": "603886",
       "name": "元祖股份",
       "change_pct": 3.94,
@@ -14719,17 +14726,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
-      "code": "301396",
-      "name": "宏景科技",
-      "change_pct": 11.139,
-      "price": 128.31,
-      "category": "短线选股"
-     },
-     {
-      "code": "300992",
-      "name": "泰福泵业",
-      "change_pct": 5.333,
-      "price": 20.74,
+      "code": "605599",
+      "name": "菜百股份",
+      "change_pct": 6.685,
+      "price": 15.8,
       "category": "短线选股"
      }
     ],
@@ -14861,6 +14861,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
+      "code": "688498",
+      "name": "源杰科技",
+      "change_pct": 15.843,
+      "price": 816.0,
+      "category": "强势股"
+     },
+     {
       "code": "603886",
       "name": "元祖股份",
       "change_pct": 3.94,
@@ -14875,17 +14882,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
-      "code": "301396",
-      "name": "宏景科技",
-      "change_pct": 11.139,
-      "price": 128.31,
-      "category": "强势股"
-     },
-     {
-      "code": "300992",
-      "name": "泰福泵业",
-      "change_pct": 5.333,
-      "price": 20.74,
+      "code": "605599",
+      "name": "菜百股份",
+      "change_pct": 6.685,
+      "price": 15.8,
       "category": "强势股"
      }
     ]
