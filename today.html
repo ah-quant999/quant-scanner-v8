@@ -159,6 +159,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 .zscale span:nth-child(3){text-align:right}
 .tpRd{font-size:11px;color:var(--sub);line-height:1.6;border:1px dashed rgba(240,180,41,.26);
   border-radius:7px;padding:6px 8px}
+.tpDrift{margin-top:5px;font-size:10px;color:var(--dim);line-height:1.5}
 .spark{display:flex;align-items:flex-end;gap:2px;height:24px;margin-top:8px}
 .spark i{flex:1;background:var(--sub);opacity:.55;border-radius:1px 1px 0 0;min-height:2px}
 .spark i:last-child{background:var(--gold);opacity:.95}
@@ -694,7 +695,20 @@ function renderTemp(C){
     ? '（样本 ' + C.sample_size + ' 日，不足 252 日窗口，z 可信度偏低，仅作方向参考）' : '';
   h += '<div class="tpRd">' + rd + ' <span style="color:var(--dim)">' + warn + '</span></div>';
 
+  /* 近 20 日往哪走（一句话，替代主站那段长文案） */
   var tail = (C.history_tail || []).slice(-10);
+  var hist = (C.history_tail || []).slice(-21);
+  if(hist.length >= 5){
+    var n0 = hist[0].nlr, n1 = hist[hist.length - 1].nlr;
+    if(typeof n0 === 'number' && typeof n1 === 'number'){
+      var dd = n1 - n0;
+      var dir = dd > 0.002 ? '右移 · 机构加空/减多、避险升温'
+              : dd < -0.002 ? '左移 · 机构减空/加多、风险偏好回暖'
+              : '基本横盘';
+      h += '<div class="tpDrift">近 ' + (hist.length - 1) + ' 日 ' + (n0 * 100).toFixed(2) + '% → '
+        +  (n1 * 100).toFixed(2) + '%（' + (dd >= 0 ? '+' : '') + (dd * 100).toFixed(2) + 'pct）· ' + dir + '</div>';
+    }
+  }
   if(tail.length >= 3){
     var vals = tail.map(function(x){ return x.nlr || 0; });
     var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
