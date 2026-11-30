@@ -760,7 +760,7 @@ function _uBadge(slot, horizon, ts, sub, pageSlot, staleGuard){
   //   update_time 停在今早盘前批次 —— 数据本身是新鲜的，但按「实时」标准看像卡住了。
   //   此处按胶囊已有的 slot 如实标注（slot 由 pageSlot / _slotByTs 归一，与标签同源），
   //   让「本就不该盘中刷新」与「真的刷新失败」一眼可分。零数据语义改动。
-  /* 🗂 2026-11-27 夜间：季报档（现金流质量榜等）不是「盘中不刷新」，而是「随财报披露更新」，
+  /* 🗂 2026-11-27 夜间：季报档（如股东户数等）不是「盘中不刷新」，而是「随财报披露更新」，
      避免主人把季度快照误读成日频卡断更（图7）。 */
   var _cadText = (slot && slot.indexOf('季') >= 0)
     ? '季报档数据，随财报披露更新（非日频）'
@@ -1423,12 +1423,8 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
     <script src="data/COMMODITY_ELASTICITY.js?v=1bb2c66993" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
     <script src="data/KONDRATIEV.js?v=aa19026c80" defer></script>
-    <!-- 💰 2026-11-22 主人令：A股现金流质量榜数据源，gen_cashflow_quality.py 真实计算；放板块技术研判卡下方 -->
-    <script src="data/CASHFLOW_QUALITY.js?v=f29a28c433" defer></script>
-    <!-- 📊 2026-11-23 10:00 主人打包令·任务A：增持榜回测数据源，gen_shareholder_increase_backtest.py 上游全量增持公告真实回测；卡位「A股现金流质量榜」下方 -->
+    <!-- 📊 2026-11-23 10:00 主人打包令·任务A：增持榜回测数据源，gen_shareholder_increase_backtest.py 上游全量增持公告真实回测 -->
     <script src="data/SHAREHOLDER_INCREASE_BACKTEST.js?v=0576e25bbb" defer></script>
-    <!-- 📊 2026-11-23 10:00 主人打包令·任务B：现金流质量榜回测数据源，gen_cashflow_quality_backtest.py 点位重建 2023Q1~2026Q3 真实回测；卡位任务A下方 -->
-    <script src="data/CASHFLOW_QUALITY_BACKTEST.js?v=a50d25988f" defer></script>
         <!-- ⚠️ 2026-11-26 主人令：量价背离独立卡已删（信号并入「综合研判 → 别碰」行），
          前端不再注入 data/VOLUME_DIVERGENCE.js；raw_data/volume_divergence.json 仍由算法链产出，
          供 algorithms/gen_verdict.py 合成「别碰」提示。 -->
@@ -16154,89 +16150,6 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     }catch(e){ body.innerHTML = '<div class="note" style="color:'+RED+'">康波卡渲染异常：'+e.message+'</div>'; console.warn('[kondratiev]',e); }
   };
 
-  // 💰 A股现金流质量榜渲染（2026-11-22 主人令；数据源 window.CASHFLOW_QUALITY ← gen_cashflow_quality.py）
-  //   主排序=现金含量(每股经营现金流/每股收益)，辅助列=每股现金流规模/ROE/营收增速；红涨绿跌；纯观测不进选股。
-  window.__renderCashflow = function(){
-    var body = document.getElementById('cashflowBody');
-    if(!body) return;
-    var D = window.CASHFLOW_QUALITY;
-    if(!D){ body.innerHTML = '<div class="note" style="color:#fbbf24">现金流数据未注入（data/CASHFLOW_QUALITY.js 缺失），如实留空不编造。</div>'; return; }
-    // 💰 2026-11-22 二次令：统一卡头 +「🦊 更新于」胶囊（读数据真值 calc_date，不写死），保留「观测·不参与选股」标签。
-    var hd = document.getElementById('cashflowHeader');
-    if(hd && typeof window.v8CardHeader === 'function'){
-      hd.innerHTML = window.v8CardHeader('&#x1F4B0;', 'A股现金流质量榜',
-        (D.period_label||'—') + ' · 现金含量=每股经营现金流/每股收益 · 下次年报披露后刷新',
-        'update_time', {update_time:D.calc_date, slot:'季报', horizon:'中长线'})
-        + '<div style="padding:0 14px 9px;margin-top:-2px"><span style="font-size:11px;color:#fbbf24;border:1px solid #fbbf2455;border-radius:4px;padding:1px 6px">观测 &#183; 不参与选股</span></div>';
-    }
-    try{
-      var GRN='#34d399', RED='#ef5350', AMB='#fbbf24', DIM='var(--dim)', CY='#41c9ff';
-      var stocks = D.stocks||[], uni = D.universe||{}, crit = D.criteria||{};
-      if(!stocks.length){ body.innerHTML = '<div class="note">本期无票通过现金流质量闸，如实留空不凑数。</div>'; return; }
-      // 🛡 2026-11-22 三次令：行业字段缺失的股票无法执行「剔金融」闸 —— 如实标出，不让口径说明越过证据。
-      var _noInd = stocks.filter(function(s){ return !s.industry || s.industry==='—' || s.industry==='-'; });
-      var col = function(v){ return v>=0 ? RED : GRN; };
-      var sgn = function(v,d){ if(v===null||v===undefined) return '—'; return (v>=0?'+':'') + Number(v).toFixed(d===undefined?1:d); };
-
-      var h = '';
-      // 口径说明
-      h += '<div style="background:#34d39912;border:1px solid #34d39933;border-radius:6px;padding:8px 11px;margin-bottom:11px;font-size:11.5px;line-height:1.65;color:'+DIM+'">'
-         + '<b style="color:'+GRN+'">口径</b>：现金含量 = 每股经营现金流 ÷ 每股收益（每赚1元利润实收多少现金，衡量盈利质量，非绝对规模）。'
-         + '全市场 <b style="color:'+CY+'">'+(uni.all||'—')+'</b> 只 → 质量闸后 <b style="color:'+CY+'">'+(uni.after_filter||'—')+'</b> 只 → 取前 '+stocks.length+'。'
-         + '闸：'+(crit.gates||'—')+'。</div>'
-         + (_noInd.length ? '<div style="background:#fbbf2412;border:1px solid #fbbf2438;border-radius:6px;padding:7px 10px;margin-bottom:11px;font-size:11px;color:#fbbf24">'
-            + '⚠ 本期 '+_noInd.length+' 只行业字段缺失（'+_noInd.map(function(s){return s.name;}).join('、')+'）：「剔金融」闸对其<b>无法核验</b>，如实标注，不声称已剔除。</div>' : '');
-
-      // 表格（主人令：默认只显示前三名，其余折叠）
-      h += '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;min-width:640px">';
-      h += '<thead><tr style="border-bottom:1px solid var(--border);color:'+DIM+';font-weight:600;text-align:left">'
-         + '<th style="padding:6px 5px;width:26px">#</th>'
-         + '<th style="padding:6px 5px">股票</th>'
-         + '<th style="padding:6px 5px;text-align:right" title="每股经营现金流÷每股收益">现金含量</th>'
-         + '<th style="padding:6px 5px;text-align:right" title="每股经营现金流(元)">每股现金流</th>'
-         + '<th style="padding:6px 5px;text-align:right">ROE</th>'
-         + '<th style="padding:6px 5px;text-align:right">营收增速</th>'
-         + '<th style="padding:6px 5px">行业/市场</th>'
-         + '</tr></thead><tbody>';
-      // 🛡 2026-11-25 主人令「一劳永逸」：本函数必须 **return 字符串**，禁止在此写 h +=。
-      //   历史 bug：函数体内 h+= 后无 return ⇒ 外层 h += _rowHtml(...) 得到 undefined，
-      //   三行前排被拼成字面量「undefined」连写三次（11-25 主人截图实证）。
-      //   改为纯函数返回行 HTML，调用方 h += 拼接；两处调用共用，根绝再犯。
-      var _rowHtml = function(s,i){
-        var rankColor = i<3 ? AMB : DIM;
-        var mktColor = s.market==='北交所' ? AMB : (s.market==='科创板'?'#c084fc':(s.market==='创业板'?'#41c9ff':DIM));
-        return '<tr style="border-bottom:1px solid var(--border)">'
-           + '<td style="padding:6px 5px;color:'+rankColor+';font-weight:600">'+(i+1)+'</td>'
-           + '<td style="padding:6px 5px"><b>'+s.name+'</b> <span style="color:'+DIM+'">'+s.code+'</span></td>'
-           + '<td style="padding:6px 5px;text-align:right;color:'+GRN+';font-weight:600">'+Number(s.quality).toFixed(1)+'×</td>'
-           + '<td style="padding:6px 5px;text-align:right;color:'+CY+'">'+Number(s.cash_ps).toFixed(2)+'</td>'
-           + '<td style="padding:6px 5px;text-align:right;color:'+col(s.roe)+'">'+sgn(s.roe)+'%</td>'
-           + '<td style="padding:6px 5px;text-align:right;color:'+col(s.rev_growth)+'">'+sgn(s.rev_growth)+'%</td>'
-           + '<td style="padding:6px 5px;color:'+DIM+'">'+s.industry+' <span style="color:'+mktColor+'">['+s.market+']</span></td>'
-           + '</tr>';
-      };
-      stocks.slice(0,3).forEach(function(s,i){ h += _rowHtml(s,i); });
-      h += '</tbody></table></div>';
-      if(stocks.length>3){
-        h += '<details class="v8-fold" style="margin-top:8px;border:1px solid var(--border2,#2d3743);border-radius:6px">'
-           + '<summary style="cursor:pointer;padding:7px 10px;font-size:11.5px;color:var(--dim);list-style:none;user-select:none">▸ 展开其余 '+(stocks.length-3)+' 只（共 '+stocks.length+' 只）</summary>'
-           + '<div style="padding:0 10px 8px"><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;min-width:640px">'
-           + '<thead><tr style="border-bottom:1px solid var(--border);color:'+DIM+';font-weight:600;text-align:left">'
-           + '<th style="padding:6px 5px;width:26px">#</th><th style="padding:6px 5px">股票</th>'
-           + '<th style="padding:6px 5px;text-align:right">现金含量</th><th style="padding:6px 5px;text-align:right">每股现金流</th>'
-           + '<th style="padding:6px 5px;text-align:right">ROE</th><th style="padding:6px 5px;text-align:right">营收增速</th>'
-           + '<th style="padding:6px 5px">行业/市场</th></tr></thead><tbody>';
-        stocks.slice(3).forEach(function(s,i){ h += _rowHtml(s,i+3); });
-        h += '</tbody></table></div></div></details>';
-      }
-
-      // 诚实边界（置底）
-      h += '<div style="font-size:10.5px;color:'+DIM+';margin-top:9px;line-height:1.6">'
-         + '⚠ '+(D.boundary||'')+' 公告日期：'+stocks[0].ann_date+' 起。<br>'
-         + '📌 本榜<b>无收益回测</b>，不是长期持有组合；高现金含量可由低 EPS 放大（本期 EPS '+Math.min.apply(null,stocks.map(function(s){return s.eps;})).toFixed(2)+'~'+Math.max.apply(null,stocks.map(function(s){return s.eps;})).toFixed(2)+'），不等于未来收益更高。</div>';
-      body.innerHTML = h;
-    }catch(e){ body.innerHTML = '<div class="note" style="color:'+RED+'">现金流榜渲染异常：'+e.message+'</div>'; console.warn('[cashflow]',e); }
-  };
 
   // 📊 2026-11-23 10:00 主人打包令·任务A：增持榜回测渲染（window.SHAREHOLDER_INCREASE_BACKTEST ← gen_shareholder_increase_backtest.py）
   //   问题：股东增持是否在底部？增持后是否回暖拉升？红涨绿跌；未成熟样本 null 不冒充 0。
@@ -16316,73 +16229,6 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     }catch(e){ body.innerHTML = '<div class="note" style="color:'+RED+'">增持回测卡渲染异常：'+e.message+'</div>'; console.warn('[shIncBt]',e); }
   };
 
-  // 📊 2026-11-23 10:00 主人打包令·任务B：现金流质量榜回测渲染（window.CASHFLOW_QUALITY_BACKTEST ← gen_cashflow_quality_backtest.py）
-  //   点位重建 2023Q1~2026Q3 生产同闸门 Top15；真实披露日 NOTICE_DATE 作信号日；红涨绿跌。
-  window.__renderCashflowQualityBT = function(){
-    var body = document.getElementById('cfqBtBody');
-    if(!body) return;
-    var D = window.CASHFLOW_QUALITY_BACKTEST;
-    if(!D){ body.innerHTML = '<div class="note" style="color:#fbbf24">现金流回测数据未注入（data/CASHFLOW_QUALITY_BACKTEST.js 缺失），如实留空不编造。</div>'; return; }
-    var hd = document.getElementById('cfqBtHeader');
-    if(hd && typeof window.v8CardHeader === 'function'){
-      hd.innerHTML = window.v8CardHeader('&#x1F4C8;', '现金流质量榜回测 · 抗跌与收益检验',
-        '2023Q1~2026Q3 点位重建 Top15 · 真实披露日入场',
-        'update_time', {update_time:D.update_time, slot:'盘后', horizon:'中长线'});
-    }
-    try{
-      var RED='#ef5350', GRN='#26a69a', DIM='var(--dim)', CY='#41c9ff', AMB='#fbbf24';
-      var col = function(v){ return (v==null||isNaN(+v)) ? DIM : (+v>=0 ? RED : GRN); };
-      var sg = function(v,d){ if(v==null||isNaN(+v)) return '—'; return (v>0?'+':'')+Number(v).toFixed(d==null?1:d); };
-      var S=D.sample||{}, O=D.overall||{}, t20=O.T20||{};
-      var h = '';
-      var resist = (t20.avg_mdd!=null && t20.avg_index_mdd!=null)
-        ? (t20.avg_mdd < t20.avg_index_mdd ? '<b style="color:'+GRN+'">回撤浅于指数</b>'
-           : '<b style="color:'+AMB+'">未抗跌：回撤深于指数</b>') : '—';
-      h += '<div style="background:#41c9ff10;border:1px solid #41c9ff33;border-radius:6px;padding:9px 11px;margin-bottom:10px;font-size:12px;line-height:1.75;color:#e8eef5">'
-         + '<b style="color:#ffffff">这张卡给你什么信息</b>：检验「按现金流质量选出的好公司，买了之后到底抗不抗跌、能不能赚钱」。下面每行是一个持有期的历史真实结果，不是预测。<br>'
-         + '<b style="color:#ffffff">实测解析（人话）</b>：按同样闸门重建各期 Top15，'+(S.events||0)+' 条入榜事件 / '+(S.used||0)+' 条可用样本 / '+(S.unique_codes||0)+' 只股票；公告后首日开盘买、扣双边 0.30%，T+20 有 '+(((S.maturity||{}).T20||{}).mature||0)+' 条成熟。'
-         + '抗跌结论：<b style="color:#ffffff">'+resist+'</b>（个股 '+sg(t20.avg_mdd)+'% vs 指数 '+sg(t20.avg_index_mdd)+'%；回撤更浅样本 '+(t20.mdd_better_than_index_pct==null?'—':t20.mdd_better_than_index_pct+'%')+'）。<br>'
-         + '<span style="font-size:11px;color:#e8eef5">信号日取真实 NOTICE_DATE（不用 UPDATE_DATE 冒充）。红=赚钱/抗跌更好，绿=亏钱/更差；小样本 n&lt;8 别当收益率承诺。</span></div>';
-      h += '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11.5px;min-width:600px">'
-         + '<thead><tr style="border-bottom:1px solid var(--border);color:'+DIM+';font-weight:600;text-align:left">'
-         + '<th style="padding:5px 4px">周期</th><th style="padding:5px 4px;text-align:right">样本</th><th style="padding:5px 4px;text-align:right">胜率</th>'
-         + '<th style="padding:5px 4px;text-align:right">平均净收益</th><th style="padding:5px 4px;text-align:right">中位数</th>'
-         + '<th style="padding:5px 4px;text-align:right">平均超额</th><th style="padding:5px 4px;text-align:right">个股回撤</th><th style="padding:5px 4px;text-align:right">指数回撤</th></tr></thead><tbody>';
-      [5,10,20].forEach(function(n){
-        var t = O['T'+n]||{};
-        h += '<tr style="border-bottom:1px solid var(--border)"><td style="padding:5px 4px;color:'+CY+';font-weight:700">T+'+n+'</td>'
-           + '<td style="padding:5px 4px;text-align:right">'+(t.n==null?'—':t.n)+(t.small_sample?' <span style="color:'+AMB+'">小样本</span>':'')+'</td>'
-           + '<td style="padding:5px 4px;text-align:right;color:'+CY+'">'+(t.win_rate==null?'—':t.win_rate+'%')+'</td>'
-           + '<td style="padding:5px 4px;text-align:right;color:'+col(t.avg_net)+'">'+sg(t.avg_net)+'%</td>'
-           + '<td style="padding:5px 4px;text-align:right;color:'+col(t.med_net)+'">'+sg(t.med_net)+'%</td>'
-           + '<td style="padding:5px 4px;text-align:right;color:'+col(t.avg_excess)+'">'+sg(t.avg_excess)+'%</td>'
-           + '<td style="padding:5px 4px;text-align:right;color:'+GRN+'">'+sg(t.avg_mdd)+'%</td>'
-           + '<td style="padding:5px 4px;text-align:right;color:'+DIM+'">'+sg(t.avg_index_mdd)+'%</td></tr>';
-      });
-      h += '</tbody></table></div>';
-      // 分年份
-      h += '<div style="font-size:11px;color:'+DIM+';margin:10px 0 5px">分年份（T+20）：</div>'
-         + '<div style="display:flex;flex-wrap:wrap;gap:6px">';
-      Object.keys(D.by_year||{}).sort().forEach(function(y){
-        var t=(D.by_year[y]||{}).T20||{};
-        h += '<span style="font-size:11px;color:'+DIM+';border:1px solid var(--border);border-radius:5px;padding:3px 7px">'
-           + y+' · n='+(t.n==null?'—':t.n)+(t.small_sample?'*':'')+' · <b style="color:'+col(t.avg_net)+'">'+sg(t.avg_net)+'%</b> · 超额 <b style="color:'+col(t.avg_excess)+'">'+sg(t.avg_excess)+'%</b></span>';
-      });
-      h += '</div>';
-      // 分市场环境
-      h += '<div style="font-size:11px;color:'+DIM+';margin:9px 0 5px">分市场环境（T+20，公告日上证 vs MA20）：</div>'
-         + '<div style="display:flex;flex-wrap:wrap;gap:6px">';
-      [['牛市','bull'],['熊市','bear']].forEach(function(p){
-        var t=((D.by_regime||{})[p[1]]||{}).T20||{};
-        h += '<span style="font-size:11px;color:'+DIM+';border:1px solid var(--border);border-radius:5px;padding:3px 7px">'
-           + p[0]+' · n='+(t.n==null?'—':t.n)+(t.small_sample?'*':'')+' · <b style="color:'+col(t.avg_net)+'">'+sg(t.avg_net)+'%</b> · 回撤 <b style="color:'+GRN+'">'+sg(t.avg_mdd)+'%</b></span>';
-      });
-      h += '</div>';
-      var snap=D.current_snapshot_lookahead||{};
-      h += '<div style="font-size:10.5px;color:'+DIM+';margin-top:9px;line-height:1.6">⚠ 本期榜单追溯（'+(snap.used||0)+' 条可用）：'+(snap.warning||'')+'<br>⚠ '+(D.boundary||'')+' * = 小样本（n&lt;8），不据此下强结论。观测统计，不构成投资建议。</div>';
-      body.innerHTML = h;
-    }catch(e){ body.innerHTML = '<div class="note" style="color:'+RED+'">现金流回测卡渲染异常：'+e.message+'</div>'; console.warn('[cfqBt]',e); }
-  };
 
 
   function renderUnlisted(){
@@ -16409,7 +16255,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
       //   两函数原独立卡撤壳并入主卡，研判类名单移除二者。
       var lists = {
         research: ['__renderComprehensiveSynthesis', '__renderMarketState', 'renderSectorTech', '_fillEtfFlowObs'],
-        stock: ['__renderCashflow', '__renderCashflowQualityBT', '_fillLuLeaders', '_fillSectorLeaders', '_fillEtfMap', '_fillFrLeaders', '__renderThemeValue', '_fillUsHkMap']
+        stock: ['_fillLuLeaders', '_fillSectorLeaders', '_fillEtfMap', '_fillFrLeaders', '__renderThemeValue', '_fillUsHkMap']
       };
       var names = lists[tab] || lists.research;
 /* 🧭 2026-10-27 主人令：+L1/L2 市场状态机+仓位引擎；+投资避雷针·新闻舆情轻量（暂未上架观测类顶部评审） */   /* 🗑 2026-10-28 主人令：大基金增减持监控卡整卡退役（渲染函数/卡壳/派发同批删；与「投资避雷针·新闻舆情」个股避雷清单重复 —— 两卡都列大基金减持个股，投资避雷针已是合并「不要买」视图）。DAJIJIN_REDUCTION 数据源与 v8_dajijin_fetch 定时任务保留供投资避雷针消费。📋 2026-10-21：+盘前预案（暂未上架首卡）；🏛️ 2026-10-21：+国家队活跃度（暂未上架第二卡）；🗑 2026-10-23 主人令：算法记分卡整卡退役（渲染函数/卡壳同批删，派发名单同步移除）；📊 2026-10-19：+最终推荐·强势板块龙头股；三新算法已迁入选股策略子页（renderVcp/renderRotation/renderLhb），本观测区不再填充 */
@@ -16533,9 +16379,9 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     // 暂未上架页经 09-01/09-02 多轮重构，当前卡片清单以 renderUnlisted 实际渲染为准（观测类仅保留概念ETF龙头参考；指标/宏观类已迁出）。
 
     // ===== 子 tab 导航（🆕 2026-11-24 主人令：拆为「研判类 / 个股类」两子页）=====
-//   研判类(默认)：综合研判(综合解析/市场状态机/板块年度净流入) / 板块技术研判 / 量价背离（🚚 2026-11-24 主人令：增持榜回测→股东增减持卡下、现金流回测→现金流质量榜卡下）
+//   研判类(默认)：综合研判(综合解析/市场状态机/板块年度净流入) / 板块技术研判 / 量价背离（🚚 2026-11-24 主人令：增持榜回测→股东增减持卡下）
 //               / 量价背离预警 / 主升·启动板块龙头 / 股票型ETF申赎净流入
-//   个股类(5)：A股现金流质量榜 / 概念→ETF·龙头参考 / 最终推荐·强势板块龙头股 / 主题空间·概念资金热度 / 隔夜美股映射
+//   个股类(5)：涨停热力·板块龙头 / 概念→ETF·龙头参考 / 最终推荐·强势板块龙头股 / 主题空间·概念资金热度 / 隔夜美股映射
     var _ulTabBtn=function(id,txt){ return '<button id="'+id+'" class="ul-tab2" '
       + 'onclick="window.__ulSwitch(this,\''+(id==='ulTabResearch'?'research':'stock')+'\')" '
       + 'style="font-size:12.5px;font-weight:700;padding:5px 14px;border-radius:8px;cursor:pointer;'
@@ -16608,12 +16454,8 @@ h += '<div class="card" style="margin-bottom:16px">'
    + '<div class="note note-insight">📌 共振置信度分级 L4(四项全满足)＞L3(三项)＞L2(两项)＞L1。四项=资金(net＞0且涨＞0)+趋势(EMA多头≥2)+位置(近60日分位≥70%)+量价(5日量比≥1.1)。压力=近20/60日高点，支撑=EMA20/波段底50%。主源一级行业指数点位，日频盘后研判非盘中实时信号；红涨绿跌。仅观测，不改选股排序。</div>'
    + '</div>';
 
-// 🚚 2026-11-24 主人令：A股现金流质量榜卡移入「个股类」子页（见 ulPaneStock 首卡）。
-
 // 🚚 2026-11-24 主人令：增持榜回测卡撤壳并入「股东增减持·结构化监控」卡下方（盘后数据页，
 //   容器 shIncBtHeader/shIncBtBody 迁至该卡内部，见 sec-ph 静态骨架）。
-// 🚚 2026-11-24 主人令：现金流质量榜回测卡撤壳并入「A股现金流质量榜」卡下方（个股类首卡内部，
-//   容器 cfqBtHeader/cfqBtBody 迁至该卡内部，见 ulPaneStock cashflowCard）。
 
 
 // 🚚 2026-11-24 10:10 主人令：主升/启动 板块·龙头股卡移入「个股类」子页（置于「概念/行业→ETF·龙头参考」卡上方，见 ulPaneStock）。
@@ -16628,21 +16470,10 @@ h += '<div class="card" id="etfFlowObsCard" style="display:none;margin-bottom:16
 
 h += '</div>'; // /ulPaneResearch（研判类子页）
 
-// ═══ 🎯 2026-11-24 主人令：个股类子页（5 卡，主人逐卡拍板指定）═══
-//   顺序=主人贴图顺序：现金流质量榜 → ETF·龙头参考 → 最终推荐龙头 → 主题空间 → 隔夜美股映射
+// ═══ 🎯 2026-11-24 主人令：个股类子页（2026-11-30 删现金流榜一卡后 5 卡）═══
+//   顺序=主人贴图顺序：涨停热力·板块龙头 → ETF·龙头参考 → 最终推荐龙头 → 主题空间 → 隔夜美股映射
 h += '<div id="ulPaneStock" style="display:none">'
 
-// 💰 2026-11-22 主人令（原观测类；2026-11-24 移入个股类）：A股现金流质量榜卡。
-//   数据源 data/CASHFLOW_QUALITY.js（gen_cashflow_quality.py 真实计算）；卡头全站统一 v8CardHeader。
-h += '<div class="card" id="cashflowCard" style="margin-bottom:16px;border-left:4px solid #34d399">'
-   + '<div id="cashflowHeader"></div>'
-   + '<div id="cashflowBody"><div class="note">现金流数据加载中&#x2026;</div></div>'
-   // 🚚 2026-11-24 主人令：现金流质量榜回测并入本卡下方（原「暂未上架·研判类」独立卡撤壳；
-   //  容器 id cfqBtHeader/cfqBtBody 与渲染函数 __renderCashflowQualityBT 不变，派发迁入 stock pane）
-   + '<div style="border-top:1px dashed rgba(71,85,105,.35);margin-top:14px;padding-top:12px">'
-   + '<div id="cfqBtHeader"></div>'
-   + '<div id="cfqBtBody"><div class="note">现金流质量榜回测数据加载中&#x2026;</div></div></div>'
-   + '</div>';
 
 // 🌡️ 2026-11-26 主人令：涨停热力 · 板块龙头股（个股类，置于「主升/启动 板块·龙头股」上方）。
 //   数据 window.SECTOR_LEADERS.lu_sectors（scripts/fetch_sector_leaders.py 扩展节）；

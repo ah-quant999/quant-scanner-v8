@@ -1,8 +1,8 @@
 {
  "_readme": "主人功能锚点登记册（nolost_guard 每轮巡检远端 index.html）。主人明确要过的功能，其 DOM/JS 标记一旦从线上 index.html 消失，守卫立即写 high 级告警到 NOLOST_LOG.jsonl，杜绝『无命令静默回滚』。要合法删除某功能，必须先从本册移除该锚点并写明 owner 命令来源，否则守卫持续告警。",
  "_rule": "回滚只有两种合法来源：①主人明确下令（登记 owner+date+命令原文）②生成器/算法按设计重算（不登记锚点）。除此之外一切 index.html 功能标记消失 = 无命令回滚 = 必须告警。",
- "updated": "2026-11-30 09:20 CST",
- "updated_by": "小九（主人令 2026-11-30「排查整理清楚」：修 1 条失效锚点 + 补 2 条新功能锚点）",
+ "updated": "2026-11-30 15:36 CST",
+ "updated_by": "小九（主人令 2026-11-30「那这两卡有用不？没用就删了」：删 A股现金流质量榜 + 回测卡，同步移除 cashflow_bt 锚点 13→12）",
  "target": "index.html",
  "anchors": [
   {
@@ -52,12 +52,6 @@
    "label": "运维红叉·低频卡根治逻辑",
    "needle": "if(!ok && isPast && _isLowFreqCard && _healthAccepts)",
    "owner": "主人令 2026-11-25『一劳永逸修复』（commit 05d50ff/90baca1）"
-  },
-  {
-   "id": "cashflow_bt",
-   "label": "现金流质量榜回测卡",
-   "needle": "现金流质量榜",
-   "owner": "主人令 2026-11-25『实测解析白字人话』（commit 05d50ff）"
   },
   {
    "id": "final_recommend",
