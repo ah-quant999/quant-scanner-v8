@@ -1,14 +1,8 @@
 {
-  "check_time": "2026-11-30 15:58:58",
+  "check_time": "2026-11-30 16:49:13",
   "last_trade_close": "2026-11-30 15:30:00",
   "is_trading_day": true,
-  "core_stale": [
-    {
-      "var": "V8_CAL",
-      "reason": "更新于 11-30 09:13，落后 6.3 小时",
-      "category": "premarket,post_close"
-    }
-  ],
+  "core_stale": [],
   "warn_stale": [
     {
       "var": "HUIJIN_ETF_DRILL",
@@ -20,7 +14,7 @@
   "no_update_time": [],
   "summary": {
     "total_checked": 43,
-    "core_stale": 1,
+    "core_stale": 0,
     "warn_stale": 1,
     "frozen_stale": 0,
     "no_timestamp": 0
