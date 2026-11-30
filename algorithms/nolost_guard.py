@@ -34,6 +34,18 @@ nolost_guard.py — 双机「零丢失」常驻守卫（协议机件，非一次
   python3 algorithms/nolost_guard.py heal       # 自愈：补回远端缺失的受保护路径
   python3 algorithms/nolost_guard.py cycle      # 常驻循环单步（check→snapshot→heal）
   python3 algorithms/nolost_guard.py push --msg "..." --files a,b,c   # 零丢失推送
+  python3 algorithms/nolost_guard.py ignore <a,b> --reason "..."      # 登记「有意删除」（删除前必做）
+  python3 algorithms/nolost_guard.py unignore <a,b>                   # 撤销登记（误登记/文件复活）
+  python3 algorithms/nolost_guard.py audit      # 体检：登记册 × 禁删清单 冲突（只读）
+
+判据口径（2026-11-30 定稿，覆盖「改判据」提议）：
+  删除受保护文件 = 有意行为，**必须先 ignore 登记**，否则守卫按覆盖自动捞回。
+  这**不是漏洞，是设计目的**（见 DUAL_MACHINE_PROTOCOL §5.5：覆盖事故与「顺手删功能」
+  在机器看来同一件事；放宽判据 = 拆掉「无命令回滚」的唯一机器防线）。
+  真正要治的是「登记=永久免疫」的副作用：
+    · 远端仍存在的登记路径 ⇒ check/ save_baseline 自动清出豁免（误登记不产生盲区）；
+    · 撤销通道 = unignore；登记件带 deleted_at / owner / reason 逐条留痕；
+    · audit 交叉禁删清单，冲突当场报（如仍活的守卫脚本被误登记）。
 """
 import base64
 import gzip
@@ -331,7 +343,9 @@ def load_baseline():
 
 
 def save_baseline(man):
-    ign = load_ignore()
+    """🛡 2026-11-30：豁免只对「远端确实不存在」的路径生效。
+    远端仍在册的登记路径必须留在基线里，否则它一旦被真覆盖就永远查不出来（盲区）。"""
+    ign = effective_ignore(man)
     b = {p: s for p, s in man.items() if is_protected(p) and p not in ign}
     json.dump(b, open(BASELINE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return len(b)
@@ -344,22 +358,122 @@ def load_ignore():
         return set()
 
 
-def add_ignore(paths, reason=""):
+def effective_ignore(manifest):
+    """登记册里真正需要豁免的路径 = 登记过 且 远端当前不存在。
+
+    远端仍存在 ⇒ 豁免无意义（它没被删），自动失效并记日志，
+    避免「误登记一次、从此不再受守护」的永久盲区（实证：guard_index_js_tdz.py /
+    sync_westock_portfolio.py 被 2026-11-29 批量退役误登记，文件却仍在仓里）。
+    """
+    ign = load_ignore()
+    stale = sorted(p for p in ign if p in manifest)
+    if stale:
+        log_event({"kind": "ignore_auto_cleared", "severity": "low", "paths": stale,
+                   "note": "登记为已删除但远端仍存在 ⇒ 自动恢复守护（无需人工改 JSON）"})
+        return ign - set(stale)
+    return ign
+
+
+def add_ignore(paths, reason="", owner=""):
+    """登记「有意删除」。旧格式（paths 数组）保持兼容，另加 entries 逐条留痕。"""
     cur = load_ignore() | set(paths)
+    try:
+        old = json.load(open(IGNORE_PATH, encoding="utf-8"))
+    except Exception:
+        old = {}
+    entries = old.get("entries") or {}
+    for p in paths:
+        entries.setdefault(p, {"deleted_at": ts(), "owner": owner or os.environ.get("COMPUTERNAME", "unknown"),
+                               "reason": reason or "未写原因"})
     os.makedirs(os.path.dirname(IGNORE_PATH), exist_ok=True)
-    json.dump({"_readme": "有意删除、不参与自愈的受保护路径（NOLOST_IGNORE）",
-               "reason": reason, "updated": ts(), "paths": sorted(cur)},
+    json.dump({"_readme": "有意删除、不参与自愈的受保护路径（NOLOST_IGNORE）。删受保护文件前必须先登记，否则守卫会补回。"
+                          "远端若重新出现该路径，豁免自动失效并恢复守护。",
+               "reason": reason, "updated": ts(), "paths": sorted(cur), "entries": entries},
               open(IGNORE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     return cur
 
 
+def remove_ignore(paths, reason="撤销登记"):
+    """撤销登记（误登记 / 文件已复活）。撤销后该路径重新受零丢失守护。"""
+    cur = load_ignore() - set(paths)
+    try:
+        old = json.load(open(IGNORE_PATH, encoding="utf-8"))
+    except Exception:
+        old = {}
+    entries = old.get("entries") or {}
+    removed = []
+    for p in paths:
+        if p in cur:
+            continue
+        removed.append(p)
+        entries.pop(p, None)
+    os.makedirs(os.path.dirname(IGNORE_PATH), exist_ok=True)
+    json.dump({"_readme": old.get("_readme") or "有意删除、不参与自愈的受保护路径（NOLOST_IGNORE）。",
+               "reason": reason, "updated": ts(), "paths": sorted(cur), "entries": entries},
+              open(IGNORE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    if removed:
+        log_event({"kind": "ignore_revoked", "severity": "low", "paths": removed, "note": reason})
+    return cur, removed
+
+
+def audit_ignore():
+    """只读体检：登记册 × 实况 × 禁删清单。
+
+    输出三类：
+      · registered_but_present : 登记说「已删」，远端却还在 ⇒ 登记失真（豁免已自动失效，不漏防，但清单需收口）
+      · conflicts              : 既在禁删清单、又在登记册，且**远端确实已不存在** ⇒ 真冲突（被删了但清单说禁删）
+      · ok                     : 登记册与实况一致
+    """
+    ign = load_ignore()
+    try:
+        man = remote_manifest()
+    except Exception as e:
+        man = None
+        net_err = str(e)[:160]
+    dnd = os.path.join(ROOT, "DO_NOT_DELETE.md")
+    rules = set()
+    try:
+        text = open(dnd, encoding="utf-8", errors="replace").read()
+        for m in re.finditer(r"`([^`\n]+)`", text):
+            raw = m.group(1).strip()
+            if raw and ("/" in raw or raw.endswith((".py", ".html", ".js", ".yml", ".yaml", ".md"))):
+                rules.add(raw)
+    except Exception as e:
+        return {"error": f"读 DO_NOT_DELETE.md 失败: {e}", "ignore_count": len(ign)}
+
+    present = sorted(p for p in ign if man is not None and p in man) if man is not None else []
+    gone = [p for p in ign if man is None or p not in man]
+
+    def hit(p):
+        base = os.path.basename(p)
+        for q in rules:
+            if p == q or base == q or (q.endswith(base) and "/" not in q and len(q) > 4):
+                return q
+        return None
+
+    conflicts = []
+    for p in sorted(gone):
+        q = hit(p)
+        if q:
+            conflicts.append({"path": p, "rule": q, "remote_exists": False})
+    out = {"at": ts(), "ignore_count": len(ign), "protected_rules": len(rules),
+           "registered_but_present": present,
+           "conflicts": conflicts}
+    if man is None:
+        out["net_error"] = net_err
+    out["hint"] = ("registered_but_present 非空 ⇒ 清单失真（代码已自动恢复其守护；建议择期 unignore 收口）。"
+                   "conflicts 非空 ⇒ 文件确实已删但禁删清单仍保护它，需人判断是「删错了」还是「清单过期」。")
+    return out
+
+
+
 # ── 体检 ─────────────────────────────────────────────────────────────────────
 def check(update_baseline=False):
-    """判据：只认「基线里有过、现在远端没了」= 静默覆盖。
+    """判据：只认「基线里有过、现在远端没了、且未登记有意删除」= 静默覆盖。
     本地存在但远端没有 = 未发布改动（进 UNPUBLISHED 账本），不算丢失、不触发自愈。"""
     man = remote_manifest()
     base = load_baseline()
-    ign = load_ignore()
+    ign = effective_ignore(man)
     if not base:
         # 首次运行：以当前远端为基线播种
         save_baseline(man)
@@ -374,6 +488,9 @@ def check(update_baseline=False):
         "silently_clobbered": lost,
         "local_unpublished_count": len(local_only),
         "local_unpublished_sample": local_only[:8],
+        # 🛡 登记册诊断：registered=全册；active=真正生效的豁免（远端确实不存在）
+        "ignore_registered": len(load_ignore()),
+        "ignore_active": len(ign),
     }
     if update_baseline and not lost:
         save_baseline(man)
@@ -563,10 +680,20 @@ def main(argv):
             save_baseline(remote_manifest())
         print(json.dumps({"healed": healed, "ok": ok}, ensure_ascii=False))
     elif cmd == "ignore":
-        paths = (argv[2] if len(argv) > 2 else "").split(",")
-        paths = [p for p in paths if p]
-        cur = add_ignore(paths, reason="命令行登记")
-        print(json.dumps({"ok": True, "ignore_count": len(cur)}, ensure_ascii=False))
+        rest = [a for a in argv[2:] if not a.startswith("--")]
+        reason = ""
+        for i, a in enumerate(argv):
+            if a == "--reason" and i + 1 < len(argv):
+                reason = argv[i + 1]
+        paths = [p for p in ",".join(rest).split(",") if p]
+        cur = add_ignore(paths, reason=reason or "命令行登记")
+        print(json.dumps({"ok": True, "ignore_count": len(cur), "registered": paths}, ensure_ascii=False))
+    elif cmd == "unignore":
+        paths = [p for p in ",".join([a for a in argv[2:] if not a.startswith("--")]).split(",") if p]
+        cur, removed = remove_ignore(paths)
+        print(json.dumps({"ok": True, "ignore_count": len(cur), "revoked": removed}, ensure_ascii=False))
+    elif cmd == "audit":
+        print(json.dumps(audit_ignore(), ensure_ascii=False, indent=2))
     elif cmd == "push":
         msg, files = "chore(nolost): 推送", []
         for i, a in enumerate(argv):
@@ -579,7 +706,7 @@ def main(argv):
         print(json.dumps({"ok": ok, **det}, ensure_ascii=False, indent=2))
         return 0 if ok else 1
     else:
-        print("用法: check|snapshot|cycle|heal|push", file=sys.stderr)
+        print("用法: check|snapshot|cycle|heal|push|ignore|unignore|audit|seed|anchors", file=sys.stderr)
         return 2
     return 0
 

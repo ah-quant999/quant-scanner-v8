@@ -128,8 +128,18 @@
   ① 同一路径连续 3 轮自愈仍被覆盖（说明有未知写入者）；
   ② 双方改动对同一语义块冲突且无法自动取舍；
   ③ 需要主人方向性决策（改产品口径/删功能）。
-- 删受保护文件 = 有意行为，必须先 `python3 algorithms/nolost_guard.py ignore <path>` 登记，
+- 删受保护文件 = 有意行为，必须先 `python3 algorithms/nolost_guard.py ignore <path> --reason "..."` 登记，
   否则守卫会把它当覆盖补回来（**这是设计目的**：覆盖事故与「顺手删功能」在机器看来同一件事）。
+- **判据不改（2026-11-30 定稿，覆盖「改判据」提议）**：曾提议「放宽判据，让删除不必登记」，已否决——
+  那等于拆掉「无命令回滚」的唯一机器防线（2026-11-26 主人令「回滚没我的命令就是错误」）。
+  要治的是「登记=永久免疫」的副作用，已按下面三条落地：
+  - **自动失效**：登记路径若**远端仍存在**，`check`/`save_baseline` 一律不豁免（误登记不产生盲区），
+    `check` 输出 `ignore_registered`（全册）/ `ignore_active`（真生效）两个数，差值 = 失真条数。
+  - **可撤销**：`nolost_guard.py unignore <path>`（误登记、文件复活、清单收口）。
+  - **可审计**：`nolost_guard.py audit` 只读交叉核对禁删清单，输出
+    `registered_but_present`（登记说已删、实际还在）与 `conflicts`（确实已删但禁删清单仍保护它）。
+  - 登记件逐条留痕 `deleted_at / owner / reason`（`entries` 字段），不再共用一个全局 reason。
+
 
 ### 5.6 事故记账与自证
 
@@ -180,8 +190,20 @@
 ### 6.4 复核（双机通用）
 
 ```bash
-python3 tools/logic_page_sync.py status     # 段数（应 104 + head/tail）
+python3 tools/logic_page_sync.py status     # 段数（应 104 + head/tail）；三态自诊断
 python3 tools/logic_page_sync.py verify     # 缺失 0
 python3 tools/logic_page_sync.py conflicts  # 期望：未发现冲突副本
 python3 tools/logic_page_sync.py build      # 需重建时
+python3 tools/logic_page_sync.py repair     # 段在、清单缺（半同步）⇒ 反推清单，不重切
 ```
+
+### 6.5 启用判读（2026-11-30 补：区分「没同步到」与「没切分」）
+
+`status` 退出码即判据：`2` = 私享目录不在这台机（坚果云没同步到，**不是未切分**）；
+`1` = 目录在但无清单（首启跑 `split`；若有段文件则跑 `repair`）；`0` = 已启用。
+
+- 🔴 **禁止在「有段文件但无清单」时直接 `split`**：会以当前 `logic.full.html` 重排段号，
+  与对侧已同步的段名分叉、冲突副本爆炸。脚本已内置拦截（返回 3），确需重切才加 `--force`。
+- `repair` 的判据是「head + 各段 + tail 顺序拼接 == `logic.full.html` 逐字节一致」，
+  一致才写清单，不一致只打印首个差异位置、不写盘。
+

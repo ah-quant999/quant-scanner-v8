@@ -37,7 +37,8 @@
 
 用法：
   python3 tools/logic_page_sync.py split        # 首次切分（自动备份 + 可逆自证）
-  python3 tools/logic_page_sync.py status       # 段清单 / 段数 / 总字节
+  python3 tools/logic_page_sync.py repair [--apply]  # 段在、清单缺 ⇒ 反推清单（不重切，防双机段号分叉）
+  python3 tools/logic_page_sync.py status       # 三态自诊断（目录/sections/manifest）+ 段数 / 总字节
   python3 tools/logic_page_sync.py verify       # 段级完整性（缺段/改段/断链）
   python3 tools/logic_page_sync.py build        # 重建 logic.full.html（原子写）
   python3 tools/logic_page_sync.py watch        # 常驻：sections/ 有变 → 自动 build
@@ -106,6 +107,15 @@ def split(force=False):
     if os.path.isfile(MANIFEST) and not force:
         print("⚠️ 已有 sections/manifest.json；确认要重切请加 --force（会先备份现有 sections）")
         return 2
+    # 🛡 2026-11-30：半同步守卫。sections 已有段文件但无 manifest（坚果云只同步过来一半、
+    #   或清单被吞）时，直接重切会以当前 logic.full.html 重排段号 ⇒ 与对侧段名分叉、
+    #   冲突副本爆炸。这种情况必须走 repair（只补清单，不动任何段）。
+    if os.path.isdir(SECDIR) and not force:
+        n_exist = len([f for f in os.listdir(SECDIR) if f.endswith(".html")])
+        if n_exist:
+            print(f"⛔ sections/ 已有 {n_exist} 个段文件但没有 manifest.json（半同步/半切分）")
+            print("   ⇒ 先跑 repair（从现有段反推清单，段号不变）；确需重切再加 --force。")
+            return 3
     raw = _read_bin(PAGE)
     text = raw.decode("utf-8")
     starts = [m.start() for m in CARD_RE.finditer(text)]
@@ -166,19 +176,98 @@ def load_manifest():
 
 
 def status():
+    """三态自诊断：目录 / sections / manifest 分列判读，避免把「没同步到」误当「没切分」。"""
+    if not DIR:
+        print("❌ 找不到私享目录（V8_LOGIC_DIR 未设，且 E:\\Nutstore\\v8_logic_private 等默认路径都不存在）")
+        print("   ⇒ 这是「目录没到这台机」，不是「未切分」。先确认坚果云已同步该目录。")
+        return 2
+    print(f"目录: {DIR}")
+    if PAGE and os.path.isfile(PAGE):
+        print(f"  logic.full.html : 存在 {os.path.getsize(PAGE)} 字节")
+    else:
+        print("  logic.full.html : ❌ 缺失（坚果云未同步完？）")
+    sec_ok = os.path.isdir(SECDIR)
+    htmls = sorted(f for f in os.listdir(SECDIR)) if sec_ok else []
+    n_html = len([f for f in htmls if f.endswith(".html")])
+    print(f"  sections/       : {'存在 %d 个 html' % n_html if sec_ok else '❌ 缺失'}")
     man = load_manifest()
     if not man:
-        print("未切分（无 sections/manifest.json）")
+        if sec_ok and n_html:
+            print(f"⚠️ 有 {n_html} 个段文件但无 manifest.json ⇒ 疑似「半同步 / 半切分」。")
+            print("   ⇒ 先跑 repair（从现有段文件反推清单，不重切）；直接 split 会重排段号、与对侧分叉。")
+        else:
+            print("未切分（无 sections/manifest.json）⇒ 首次启用本机请跑 split。")
         return 1
     n = len(man["sections"])
     tot = man["head"]["bytes"] + man["tail"]["bytes"] + sum(s["bytes"] for s in man["sections"])
-    print(f"目录: {DIR}")
     print(f"段数: {n} | 合计 {tot} 字节 | 切分时刻 {man['generated']}")
-    if os.path.isfile(PAGE):
+    if PAGE and os.path.isfile(PAGE):
         cur = _read_bin(PAGE)
         print(f"当前 logic.full.html: {len(cur)} 字节 | 与切分时{'一致 ✅' if _sha(cur)==man['source_sha256'] else '已不同（正常：改过段后需 build）'}")
     print("前 5 段:", ", ".join(s["file"] for s in man["sections"][:5]))
     return 0
+
+
+def repair(apply_it=False):
+    """从现有段文件反推 manifest.json（不重切、不重排、不动任何 html）。
+
+    场景：sections/ 已同步（或半同步）到本机，但 manifest.json 缺/被吞 →
+    旧版 split 会整目录搬走再重切，段号与对侧分叉。repair 只补清单。
+    判定：head + 各段 + tail 顺序拼接后必须与 logic.full.html **逐字节一致**；
+    不一致 ⇒ 不写清单，打印首个差异位置供人判断（可能段缺、可能整页被直改）。
+    """
+    if not SECDIR or not os.path.isdir(SECDIR):
+        print("❌ 没有 sections/ 目录，无可修复；首次启用请跑 split")
+        return 1
+    files = sorted(f for f in os.listdir(SECDIR) if re.match(r"^\d{3}_.*\.html$", f))
+    if not files:
+        print("❌ sections/ 里没有 NNN_*.html 段文件")
+        return 2
+    if "000_head.html" not in files or "999_tail.html" not in files:
+        print(f"❌ 缺 head/tail（现有 {len(files)} 个段文件），无法反推清单")
+        return 2
+    mid = [f for f in files if f not in ("000_head.html", "999_tail.html")]
+    head = _read_bin(os.path.join(SECDIR, "000_head.html"))
+    tail = _read_bin(os.path.join(SECDIR, "999_tail.html"))
+    parts, items = [], []
+    for i, f in enumerate(mid, 1):
+        b = _read_bin(os.path.join(SECDIR, f))
+        parts.append(b)
+        try:
+            tm = TITLE_RE.search(b.decode("utf-8", "replace"))
+            title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", tm.group(1))).strip()[:40] if tm else f
+        except Exception:
+            title = f
+        items.append({"idx": i, "file": f, "bytes": len(b), "sha256": _sha(b), "title": title})
+    rebuilt = head + b"".join(parts) + tail
+    cur = _read_bin(PAGE) if PAGE and os.path.isfile(PAGE) else b""
+    ok = cur and _sha(rebuilt) == _sha(cur)
+    man = {"_readme": "逻辑详解页分段清单。段=一个 div.card。禁止删段/重排；新增走追加。",
+           "protocol": "docs/ops/DUAL_MACHINE_PROTOCOL.md §6",
+           "generated": _now(), "repaired": True,
+           "source_sha256": _sha(rebuilt), "source_bytes": len(rebuilt),
+           "head": {"file": "000_head.html", "bytes": len(head), "sha256": _sha(head)},
+           "tail": {"file": "999_tail.html", "bytes": len(tail), "sha256": _sha(tail)},
+           "sections": items}
+    if not ok:
+        n = min(len(rebuilt), len(cur))
+        i = next((k for k in range(n) if rebuilt[k] != cur[k]), n)
+        print(f"⚠️ 段拼接 {len(rebuilt)} 字节 ≠ logic.full.html {len(cur)} 字节（首个差异 @{i}）")
+        print("   重建片段:", rebuilt[max(0, i - 100):i + 100].decode("utf-8", "replace").replace("\n", " "))
+        print("   当前片段:", cur[max(0, i - 100):i + 100].decode("utf-8", "replace").replace("\n", " "))
+        print("   ⇒ 不写清单。段缺就先补齐；整页被直改就先从段 build（段才是真源）。")
+        return 1
+    if not apply_it:
+        print(f"✅ 可无损修复：{len(items)} 段 + head/tail = {len(rebuilt)} 字节，与整页逐字节一致")
+        print("   加 --apply 写入 manifest.json")
+        return 0
+    bak = MANIFEST + ".bak-" + datetime.now(CST).strftime("%Y%m%d-%H%M%S")
+    if os.path.isfile(MANIFEST):
+        shutil.copy2(MANIFEST, bak)
+    json.dump(man, open(MANIFEST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"✅ 已重建 manifest.json：{len(items)} 段（{len(rebuilt)} 字节，逐字节自证通过）")
+    return 0
+
 
 
 def verify():
@@ -348,8 +437,9 @@ def apply_section(sec=None, src=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", nargs="?",
-                    choices=["split", "status", "verify", "build", "watch", "conflicts", "merge", "apply"])
+                    choices=["split", "status", "verify", "build", "watch", "conflicts", "merge", "apply", "repair"])
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--apply", action="store_true")
     ap.add_argument("--section")
     ap.add_argument("--from", dest="src")
     ap.add_argument("--interval", type=int, default=5)
@@ -374,6 +464,8 @@ def main():
         return merge()
     if cmd == "apply":
         return apply_section(a.section, a.src)
+    if cmd == "repair":
+        return repair(a.apply)
 
 
 if __name__ == "__main__":
