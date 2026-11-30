@@ -147,7 +147,7 @@ window.__domReadyFns=[];
     <script src="data/SECTOR_FUND_FLOW_TREND.js?v=5de920855d" defer></script>
     <script src="data/SECTOR_FUND_FLOW_INTRADAY.js?v=b773ff6822" defer></script>
     <script src="data/DO_NOT_DELETE.js?v=e8a7d8d5e2" defer></script>
-    <script src="data/CRED_LEDGER.js?v=131bbac7fa" defer></script>
+    <script src="data/CRED_LEDGER.js?v=a3e3060470" defer></script>
     <!-- 2026-08-31 精简：data/ANALYST_RATINGS.js（3.5 KB）前端零引用，停止注入（省 3.5 KB） -->
     <script src="data/SUSPENSION_ALERT.js?v=99410e5a55" defer></script>
     <script src="data/GOLD_POOL.js?v=03f925e86c" defer></script>
@@ -170,7 +170,7 @@ window.__domReadyFns=[];
 <script src="data/AI_MARKET_BRIEF.js?v=39cb63f7c5" defer></script>
 <script src="data/MARGIN_DATA.js?v=55392ee7e3" defer></script>
 <script src="data/CFFEX_HOLDINGS.js?v=ee4f5032f9" defer></script>
-<script src="data/FUTURES_REALTIME.js?v=2c78f95568" defer></script>
+<script src="data/FUTURES_REALTIME.js?v=24076ace1f" defer></script>
 <script src="data/BOND_FUTURES.js?v=7c1dbffe51" defer></script>
 <script src="data/SECTOR_TECH_JUDG.js?v=a8cad1dfc8" defer></script>
 <script src="data/IPO_DATA.js?v=8bcb96b0a2" defer></script>
@@ -888,9 +888,6 @@ function __judgmentCandidatesHTML(){
   var raw = [];
   
 
-
-
-
   // 去重：同代码保留最高 buyScore
   var map = {};
   raw.forEach(function(s){
@@ -1432,9 +1429,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
     <script src="data/SHAREHOLDER_INCREASE_BACKTEST.js?v=0576e25bbb" defer></script>
     <!-- 📊 2026-11-23 10:00 主人打包令·任务B：现金流质量榜回测数据源，gen_cashflow_quality_backtest.py 点位重建 2023Q1~2026Q3 真实回测；卡位任务A下方 -->
     <script src="data/CASHFLOW_QUALITY_BACKTEST.js?v=a50d25988f" defer></script>
-    <!-- 🔬 2026-11-23 主人令：分型×共振回测观测卡数据源，gen_fractal_confluence.py 2005→今真实回测；放暂未上架·观测类（现金流质量榜卡下方） -->
-    <script src="data/FRACTAL_CONFLUENCE.js?v=e1885bd19a" defer></script>
-    <!-- ⚠️ 2026-11-26 主人令：量价背离独立卡已删（信号并入「综合研判 → 别碰」行），
+        <!-- ⚠️ 2026-11-26 主人令：量价背离独立卡已删（信号并入「综合研判 → 别碰」行），
          前端不再注入 data/VOLUME_DIVERGENCE.js；raw_data/volume_divergence.json 仍由算法链产出，
          供 algorithms/gen_verdict.py 合成「别碰」提示。 -->
     <!-- 2026-09-07 / 2026-09-13 主人令：中信 PE 极值温度计 + PE<10 历史回测 合并为「中信 PE 观测」卡（暂未上架·观测指标） -->
@@ -2143,8 +2138,7 @@ window.STRATEGY_WALKFORWARD = {
          映射见 update_v8.py DATA_SOURCES: factor_walkforward.json → FACTOR_WALKFORWARD。 -->
     <script src="data/FACTOR_WALKFORWARD.js?v=e4803752d4" defer></script>
     <script src="data/SENTIMENT_CYCLE.js?v=badab879c6" defer></script>
-    <!-- 2026-11-27 恢复注入：📐政策事件路径卡需上证日线长历史（1186根）；gzip 后约 20KB，非膨胀（原删因「前端零引用」） -->
-    <script src="data/INDEX_HISTORY.js?v=bf23c4e431" defer></script>
+    <!-- 🗑 2026-11-30 主人令：政策事件路径卡已删 ⇒ data/INDEX_HISTORY.js 注入一并摘除（原仅本卡消费）。 -->
     <script src="data/STOCK_MOMENTUM_STATE.js?v=f62d7bad48" defer></script>
     <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=49fa821971" defer></script>
     <script src="data/MOMENTUM_FILTER.js?v=c5d5b63a71" defer></script>
@@ -3255,13 +3249,11 @@ function fmtSigned(v){
   </section>
 
 
-
   <!-- ============ 盘后数据 ============ -->
   <section id="sec-ph">
     <div class="sec-head"><h2>🌙 盘后数据</h2><span class="tag">收盘后生成</span></div>
 
     <!-- 斐波那契窗口 → 已下沉「运维→已下架·盘后观测」(2026-08-29 主人令)；商品涨价弹性榜 → 2026-09-11 主人令迁回「📡 实时数据」页（主力净额分时卡下方） -->
-
 
 
     <!-- 板块资金趋势（v6 风格移植：收盘复盘 + 周期定位）
@@ -3289,7 +3281,6 @@ function fmtSigned(v){
       <!-- 2026-11-08 主人令：口径/数据来源披露已从前端移除，统一记入逻辑详解页（对应章节：主力净额·资金流类） -->
 
     </div>
-
 
 
     <!-- 🚚 日监控·主力净流入（2026-09-11 主人令：自「实时数据」页 ETF 三合一 Block3 迁来，置于市场宽度卡上方）
@@ -3326,7 +3317,6 @@ function fmtSigned(v){
 
     <!-- 🆕 2026-11-08 主人令：股东增减持·结构化监控（全市场法定披露，主源 RPT_SHARE_HOLDER_INCREASE；与重要公告速览互补，非公告标题级） -->
     
-
 
     <!-- 🆕 2026-11-27 主人令「把每日洞察和三通表合并，放盘后数据页；共振日历 TAB 页删除干净」：
          原「🧲 共振日历」页整页下架（机游共振月历 / 北向席位月历随页删除），
@@ -3397,9 +3387,6 @@ function fmtSigned(v){
       </div>
       </div>
     </div><!--/grpStockObs-->
-
-
-
 
 
     <!-- 🚚 2026-11-27 主人令「研判类不进决策」：政策事件路径卡已迁「暂未上架·研判类」（路径相似度长期不达阈值，零决策价值） -->
@@ -3486,9 +3473,7 @@ function fmtSigned(v){
     </div><!--/st-pool-->
 
 
-
     <!-- 🗑 2026-11-04 主人令：资金异动三指标（FF3）子页 pane 随算法整支下架删除 -->
-
 
 
     <!-- ===== TAB 页面：强势跟踪（原「选股生命周期」子页 · 2026-09-16 主人令改名精简） =====
@@ -3518,7 +3503,6 @@ function fmtSigned(v){
         <div class="note" style="padding:20px;text-align:center;color:var(--dim)">🔄 回调池 加载中…</div>
       </div>
     </div><!--/st-pullback-->
-
 
 
     <!-- 2026-08-31 一劳永逸：删除重复的「观测候选股池」TAB 旧副本（迁移时复制未删），
@@ -3729,7 +3713,6 @@ function fmtSigned(v){
      ts       — ISO 时间字符串或日期对象（空=显 —）
      sub      — 副标签（可选，胶囊外独立小标，如「数据时间」「已入仓连续 N 只」）
      ────────────────────────────────────────────────────────── */
-
 
 
   // 北向资金日历翻月按钮（2026-08-06 主人确立：前后月翻页）
@@ -4609,8 +4592,6 @@ c.innerHTML = h;
  
   
 <!-- 2026-09-13 修复：此处原为畸形残骸（注释未闭合 + 混入 </script>），已删除。正确注释见下方 <section id="sec-bt"> 前。 -->
-
-
 
 
 <script>
@@ -5587,8 +5568,6 @@ c.innerHTML = h;
        —— 既然选股已彻底删除，回测层不再保留其历史胜率卡。 */
         /* 2026-09-03 主人令：原「🗂 特殊口径算法回测」内的全站精选 IIFE 整段删除
        （「已下架策略历史胜率卡」不再展示）。 */
-
-
 
 
     /* ── v8 选股生命周期 已迁至「选股策略」子页面（2026-09-01 主人令：
@@ -7254,7 +7233,6 @@ window.__renderCiticPeObserve = function(){
 };
 
   
-
   // ===== 📈 A股指数观测 · 估值分位 + 价格中枢（2026-09-13 主人令：合并到暂未上架·大盘观测）=====
 window.__ivpRetry = 0;
 window.__renderIndexObserve = function(){
@@ -7398,7 +7376,6 @@ window.__renderIndexObserve = function(){
     <div style="font-size:12px;color:var(--dim);margin:0 0 14px;padding:8px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px">ℹ️ <b style="color:var(--gold)">逻辑详解（指标/策略/安全口径）</b> 已于 2026-10-04 下架，公开站点不再承载其全部交易参数内容；管理员本地查看见本机同步盘私有副本 <code>v8_logic_private/logic.full.html</code>。</div>
 
     
-
     <!-- 🩺 数据健康总览：Runner 追踪 + 文件新鲜度 + 上游诊断 合并为一劳永逸式展示 -->
     <div class="card" style="margin-bottom:16px;border-left:3px solid var(--teal)">
       <h3><span class="ic">🩺</span>数据健康总览 <span class="fresh" style="font-size:10px">[动态]</span></h3>
@@ -7763,29 +7740,7 @@ window.__renderIndexObserve = function(){
          容器 id="sectorTechBody"/"sectorTechTime" 与渲染函数 renderSectorTech 不变。 -->
 
     <div id="unlistedPanel"></div>
-    <!-- 🚚 2026-11-27 主人令「这卡真的有用吗？没用要么删要么放暂未上架研判类」：
-         迁入本页·研判类（不进首屏、不进决策、不进选股）。
-         📌 实测判据：本轮 T-60 至今 3913→3477（-12.5%），与历史三轮同类事件日收益相关性最高仅 r=0.11
-         （阈值 0.5）⇒ 卡面自判「无显著相似」，对当日动作零指导；历史 3 例 T+20 中位 +9.4% 属少数样本。
-         保留价值＝事件台账可查 + 下次真出现高相似路径时才可能有用，故不删、只降级。 -->
-    <!-- 🗂 2026-11-27 夜间主人令（图8「这卡在研判和个股页都有」）：静态卡挂在两子页之外，切到「个股类」也照样显示 ⇒ 现用 #ulPolicyPane 包住，跟随子页显隐。 -->
-    <div id="ulPolicyPane">
-    <div class="card" id="policyEventPathCard" style="margin-top:16px;border-left:4px solid #7e57c2">
-      <div id="evPathHead2"></div>
-      <div style="padding:2px 14px 12px">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-          <span style="font-size:11px;font-weight:700;color:#a78bfa;border:1px solid #7e57c24d;background:#7e57c21a;padding:1px 7px;border-radius:10px">研判类 · 不进决策</span>
-          <span style="font-size:11px;color:var(--dim)">情景参照，非信号、非预测</span>
-        </div>
-        <div id="evPathStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px"></div>
-        <div id="evPathChart" style="width:100%;height:330px"><div class="note" style="text-align:center">加载中…</div></div>
-        <div id="evPathVerdict" class="note note-insight" style="margin-top:12px;line-height:1.8"></div>
-        <div style="margin-top:8px;font-size:11px;color:var(--dim);line-height:1.6">📌 口径：上证指数以基准事件日 T=0 归一化为 100，横轴为相对交易日 T-60~T+60；历史路径取同类政策事件前后各 60 个交易日真实收盘（INDEX_HISTORY 上证日线，非拼凑）。⚠ 单事件类比、样本量小、非统计显著，只作情景参照，<b>不构成信号或预测，不参与选股与仓位</b>。</div>
-      </div>
-    </div>
-    </div>
   </section>
-
 
 
   <!-- ============ 已下架（2026-08-29 主人令：从运维子 Tab 提升为一级 nav） ============ -->
@@ -7891,7 +7846,6 @@ if(document.readyState==='loading'){
   _v8ForceUnlockAdminTabs();
 }
 setInterval(_v8ForceUnlockAdminTabs, 1500);
-
 
 
 /* ===== 板块切换 ===== */
@@ -8031,8 +7985,6 @@ function switchSec(sec,el){
   if(sec==='op' && typeof window.__renderOps==='function') setTimeout(window.__renderOps,60);
   // 暂未上架：进入时渲染实验区（renderUnlisted 内部有 rendered 防重；2026-08-07 一级 Tab）
   if(sec==='ul' && typeof window.renderUnlisted==='function') setTimeout(window.renderUnlisted,60);
-  // 🚚 2026-11-27 主人令：政策事件路径卡迁入暂未上架·研判类，进入本页时重绘（原在盘后数据页）
-  if(sec==='ul') setTimeout(function(){ try{ window.renderPolicyEventPath(); }catch(e){} }, 80);
   // 🚚 2026-11-17：板块技术研判卡迁入本页，进入时兜底重绘（defer 数据晚到保险）
   try{ setTimeout(function(){ try{ window.renderSectorTech(window.SECTOR_TECH_JUDG || {}); }catch(e){} },80); }catch(e){}
   // 2026-08-29 主人令：已下架 一级 nav，渲染到独立容器（不复用 opTab4 的 delistedPanel）
@@ -8276,8 +8228,6 @@ function switchSec(sec,el){
     h+='</div></div>';
     return h;
   }
-
-
 
 
   function renderSuspension(item, code){
@@ -11240,199 +11190,6 @@ function v8StatBlock(title,val,unit,sub,color){
     +'<div style="font-size:10.5px;color:'+(color||'var(--dim)')+';margin-top:3px">'+sub+'</div></div>';
 }
 
-/* ===== 📐 政策事件路径 · 锚定对比（2026-11-27 主人令）=====
-   把当前市场按「政策事件 T=0」归一化，与历史同类事件前后轨迹叠加。
-   事件表只收录有据可查的真实事件；非交易日自动顺延到其后第一个交易日。
-   ⚠ 单事件类比、样本 3、非统计显著 —— 只作情景参照。 */
-var V8_EV_PATH_BASE = '2026-11-27';        /* 本轮国常会（T=0） */
-var V8_EV_PATH_SPAN = 60;                  /* 前后各 60 个交易日 */
-var V8_EV_PATH_EVENTS = [
-  {date:'2024-01-22', label:'2024国常会（政策底）',      color:'#5b8ff9'},
-  {date:'2024-02-05', label:'二次探底·汇金扩围（市场底）', color:'#5ad8a6'},
-  {date:'2024-04-12', label:'新「国九条」落地（制度底）',  color:'#f6bd16'}
-];
-
-function _evFindIdx(kl, dateStr){
-  for(var i=0;i<kl.length;i++){ if(kl[i].d>=dateStr) return i; }
-  return -1;
-}
-function _evNorm(kl, idx){
-  var lo=Math.max(0, idx-V8_EV_PATH_SPAN), hi=Math.min(kl.length-1, idx+V8_EV_PATH_SPAN);
-  var base=kl[idx].c, out=[];
-  for(var i=lo;i<=hi;i++){ out.push({t:i-idx, v:kl[i].c/base*100, c:kl[i].c, d:kl[i].d}); }
-  return out;
-}
-function _evRets(path){
-  var r=[];
-  for(var i=1;i<path.length;i++){ r.push(path[i].v/path[i-1].v-1); }
-  return r;
-}
-function _evCorr(a,b){
-  var n=Math.min(a.length,b.length); if(n<5) return NaN;
-  var ma=0,mb=0,i;
-  for(i=0;i<n;i++){ ma+=a[i]; mb+=b[i]; }
-  ma/=n; mb/=n;
-  var sa=0,sb=0,sab=0;
-  for(i=0;i<n;i++){ var da=a[i]-ma, db=b[i]-mb; sa+=da*da; sb+=db*db; sab+=da*db; }
-  if(sa<=0||sb<=0) return NaN;
-  return sab/Math.sqrt(sa*sb);
-}
-function _evPoly(path,color,width,opacity,X,Y){
-  var d='';
-  for(var i=0;i<path.length;i++){ d+=(i?' L':'M')+X(path[i].t).toFixed(1)+' '+Y(path[i].v).toFixed(1); }
-  return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" opacity="'+opacity+'" stroke-linejoin="round" stroke-linecap="round"/>';
-}
-
-function renderPolicyEventPath(){
-  var box=document.getElementById('evPathChart');
-  if(!box) return;
-  var IH=window.INDEX_HISTORY||{}, kl=IH.klines||[];
-  var stEl=document.getElementById('evPathStats'), vdEl=document.getElementById('evPathVerdict');
-  /* 卡头归本函数渲染：保证「更新于」始终同源 INDEX_HISTORY，不会陈旧 */
-  var hdEl=document.getElementById('evPathHead2');
-  if(hdEl && window.v8CardHeader){
-    try{ hdEl.innerHTML=window.v8CardHeader('📐','政策事件路径 · 锚定对比','研判类·不进决策','update_time',{update_time:IH.update_time,slot:'研判',horizon:'中长线'},!kl.length); }catch(e){}
-  }
-  if(!kl.length){
-    box.innerHTML='<div class="note" style="text-align:center">指数历史数据暂不可用</div>';
-    if(stEl) stEl.innerHTML=''; if(vdEl) vdEl.innerHTML='';
-    return;
-  }
-
-  /* 基准事件：事件日或其后第一个交易日；当日未入库则退回最后一根 */
-  var baseIdx=_evFindIdx(kl, V8_EV_PATH_BASE), baseLag=false;
-  if(baseIdx<0){ baseIdx=kl.length-1; baseLag=true; }
-  var cur=_evNorm(kl, baseIdx);
-  if(cur.length<10){ box.innerHTML='<div class="note" style="text-align:center">基准事件附近历史不足以计算路径</div>'; return; }
-
-  /* 历史参照路径 */
-  var hists=[];
-  for(var e=0;e<V8_EV_PATH_EVENTS.length;e++){
-    var ev=V8_EV_PATH_EVENTS[e], hi2=_evFindIdx(kl, ev.date);
-    if(hi2<0) continue;
-    var hp=_evNorm(kl, hi2);
-    if(hp.length<20) continue;
-    hists.push({label:ev.label, color:ev.color, t0date:kl[hi2].d, path:hp});
-  }
-
-  /* 指标1：事件前 60 日涨跌 */
-  var t0v=cur[cur.length-1].v, preChg=t0v-cur[0].v;
-  /* 指标2：日收益相关性最高的历史路径 */
-  var curR=_evRets(cur), best=null;
-  for(var b2=0;b2<hists.length;b2++){
-    var preOnly=hists[b2].path.filter(function(p){return p.t<=0;});
-    var c=_evCorr(curR, _evRets(preOnly));
-    if(!isNaN(c) && (!best || c>best.r)) best={label:hists[b2].label, r:c, t0:hists[b2].t0date};
-  }
-  /* 指标3：历史路径 T+20 收益分布 */
-  var p20=[];
-  for(var h3=0;h3<hists.length;h3++){
-    var pth=hists[h3].path;
-    for(var j=0;j<pth.length;j++){ if(pth[j].t===20){ p20.push(pth[j].v-100); break; } }
-  }
-  var med=NaN, lo20=NaN, hi20=NaN, posCnt=0;
-  if(p20.length){
-    var s20=p20.slice().sort(function(a,b){return a-b;});
-    med=s20[Math.floor((s20.length-1)/2)];
-    lo20=s20[0]; hi20=s20[s20.length-1];
-    posCnt=p20.filter(function(x){return x>0;}).length;
-  }
-  var _cUp='#ef5350', _cDn='#26a69a';
-  function _pct(x){ return (x>=0?'+':'')+x.toFixed(1)+'%'; }
-
-  /* 统计块 */
-  if(stEl){
-    var h='';
-    h+=v8StatBlock('事件前 60 日', _pct(preChg), '', 'T-60 '+cur[0].c.toFixed(0)+' → '+kl[baseIdx].c.toFixed(0)+' 点', preChg>=0?_cUp:_cDn);
-    var _simTxt=best?((best.r>=0.5)?best.label.replace(/（.*/,''):((best.r>=0.3)?'弱相似 '+best.label.replace(/（.*/,''):'无显著相似')):'—';
-    h+=v8StatBlock('路径相似度', _simTxt, '', best?('最高 r='+best.r.toFixed(2)+' · 阈值 0.5'):'样本不足', (best&&best.r>=0.3)?'var(--gold)':'var(--dim)');
-    h+=v8StatBlock('历史 T+20 参照', isNaN(med)?'—':_pct(med), '', p20.length?(('区间 '+_pct(lo20)+'~'+_pct(hi20)+' · '+p20.length+'例中'+posCnt+'正')):'样本不足', isNaN(med)?'var(--dim)':(med>=0?_cUp:_cDn));
-    stEl.innerHTML=h;
-  }
-
-  /* 绘图 */
-  var W=box.clientWidth||0;
-  if(!W){
-    /* 不在暂未上架页（隐藏状态宽度=0）直接退出，由切页事件再次触发；避免无限轮询 */
-    var _sec=document.getElementById('sec-ul');
-    if(_sec && !_sec.classList.contains('active')) return;
-    if((window.__evRetry=(window.__evRetry||0)+1)>25){ window.__evRetry=0; return; }
-    setTimeout(renderPolicyEventPath,200); return;
-  }
-  window.__evRetry=0;
-  var H=330, PL=44, PR=54, PT=26, PB=30;
-  var gw=W-PL-PR, gh=H-PT-PB;
-  var all=[];
-  for(var a1=0;a1<cur.length;a1++) all.push(cur[a1].v);
-  for(var a2=0;a2<hists.length;a2++) for(var a3=0;a3<hists[a2].path.length;a3++) all.push(hists[a2].path[a3].v);
-  var mn=Math.min.apply(null,all), mx=Math.max.apply(null,all);
-  var pad=(mx-mn)*0.10 || 2;
-  mn=Math.floor(mn-pad); mx=Math.ceil(mx+pad);
-  if(mx-mn<4){ mx=mn+4; }
-  var X=function(t){ return PL+(t+V8_EV_PATH_SPAN)/(V8_EV_PATH_SPAN*2)*gw; };
-  var Y=function(v){ return PT+gh*(1-(v-mn)/(mx-mn)); };
-
-  var s='<svg width="'+W+'" height="'+H+'" style="display:block">';
-  /* 横向网格 */
-  for(var gy=0;gy<=4;gy++){
-    var vv=mn+(mx-mn)*gy/4, yy=Y(vv);
-    s+='<line x1="'+PL+'" y1="'+yy.toFixed(1)+'" x2="'+(W-PR)+'" y2="'+yy.toFixed(1)+'" stroke="#2a3242" stroke-width="1"/>';
-    s+='<text x="'+(PL-6)+'" y="'+(yy+3.5).toFixed(1)+'" fill="#8b93a7" font-size="9.5" text-anchor="end">'+vv.toFixed(0)+'</text>';
-  }
-  /* 100 基准线 + T=0 竖线 */
-  s+='<line x1="'+PL+'" y1="'+Y(100).toFixed(1)+'" x2="'+(W-PR)+'" y2="'+Y(100).toFixed(1)+'" stroke="#6b7280" stroke-dasharray="4 4" stroke-width="1" opacity="0.8"/>';
-  s+='<line x1="'+X(0).toFixed(1)+'" y1="'+PT+'" x2="'+X(0).toFixed(1)+'" y2="'+(PT+gh)+'" stroke="#f6bd16" stroke-dasharray="5 3" stroke-width="1.2" opacity="0.85"/>';
-  s+='<text x="'+(X(0)+4).toFixed(1)+'" y="'+(PT-8)+'" fill="#f6bd16" font-size="10">T=0</text>';
-  /* 历史路径（淡） */
-  for(var p1=0;p1<hists.length;p1++){
-    s+=_evPoly(hists[p1].path, hists[p1].color, 1.6, 0.6, X, Y);
-  }
-  /* 当前路径（粗） */
-  s+=_evPoly(cur, '#ef5350', 2.6, 1, X, Y);
-  /* 当前末端标记 */
-  var last=cur[cur.length-1];
-  s+='<circle cx="'+X(last.t).toFixed(1)+'" cy="'+Y(last.v).toFixed(1)+'" r="3.6" fill="#ef5350"/>';
-  s+='<text x="'+(X(last.t)+7).toFixed(1)+'" y="'+(Y(last.v)+3.5).toFixed(1)+'" fill="#ef5350" font-size="10.5" font-weight="700">'+last.v.toFixed(1)+'</text>';
-  /* x 轴刻度 */
-  var xt=[-60,-40,-20,0,20,40,60];
-  for(var x1=0;x1<xt.length;x1++){
-    var lab=(xt[x1]===0?'T=0':(xt[x1]>0?'T+'+xt[x1]:'T'+xt[x1]));
-    s+='<text x="'+X(xt[x1]).toFixed(1)+'" y="'+(PT+gh+16)+'" fill="#8b93a7" font-size="9.5" text-anchor="middle">'+lab+'</text>';
-  }
-  /* 右侧图例 */
-  var lgY=PT+4;
-  s+='<rect x="'+(W-PR+2)+'" y="'+(lgY-4)+'" width="8" height="3" fill="#ef5350"/>';
-  s+='<text x="'+(W-PR+13)+'" y="'+(lgY+1)+'" fill="#c9d1e2" font-size="9.5">本轮</text>';
-  lgY+=13;
-  for(var l1=0;l1<hists.length;l1++){
-    s+='<rect x="'+(W-PR+2)+'" y="'+(lgY-4)+'" width="8" height="3" fill="'+hists[l1].color+'" opacity="0.75"/>';
-    s+='<text x="'+(W-PR+13)+'" y="'+(lgY+1)+'" fill="#8b93a7" font-size="9">'+hists[l1].t0date.slice(5)+'</text>';
-    lgY+=12;
-  }
-  s+='</svg>';
-  box.innerHTML=s;
-
-  /* 解读框 */
-  if(vdEl){
-    var t0Date=kl[baseIdx].d;
-    var vs='';
-    vs+='<b>基准事件</b> 2026-11-27 国常会 · 数据截至 '+t0Date+(baseLag?'（当日收盘待入库）':'');
-    if(best){
-      if(best.r>=0.5){
-        vs+=' ｜ <b>路径相似</b> '+best.label+'（'+best.t0+' 起，日收益相关性 '+best.r.toFixed(2)+'）';
-      }else{
-        vs+=' ｜ <b>路径相似度低</b> 最高仅 r='+best.r.toFixed(2)+'（'+best.label+'）——本轮节奏与历史三轮均不同，<b>不宜直接套用历史路径</b>（相似度低本身就是有效信息）';
-      }
-    }
-    if(p20.length){
-      vs+='<br><b>历史 T+20 参照</b> 中位 '+_pct(med)+'（区间 '+_pct(lo20)+'~'+_pct(hi20)+'，'+p20.length+' 例中 '+posCnt+' 例正收益）——仅为少数样本的路径参照，不作概率估计。';
-    }
-    vs+='<br><span style="color:var(--gold)">⚠ 单事件类比 · 样本 '+hists.length+' · 非统计显著 · 历史不预示未来</span>';
-    vdEl.innerHTML=vs;
-  }
-}
-
-window.renderPolicyEventPath = renderPolicyEventPath;
 
 function drawAmountChart(){
   const data = window.SH_SZ_HISTORY || {};
@@ -12159,7 +11916,6 @@ function drawUpDownChart(){
   (window.__domReadyFns = window.__domReadyFns || []).push(renderLgDnd);
 
 
-
   function renderRunnerTrack(rs){
     const el = document.getElementById('runnerTrackBody');
     if(!el) return;
@@ -12565,24 +12321,12 @@ function drawUpDownChart(){
           {name:'强势跟踪', source:'IMA_STRONG_STOCK', freq:'工作日15:45', slots:['15:45'], note:'ima 短线情绪选股'},
 
 
-
-
                     /* 🗑 2026-10-21 主人令「一劳永逸」：原「持仓盈亏跟踪 source:'H_AUTO_BUY'」僵尸条目删除——
              H反推短线买点策略已下线，H_AUTO_BUY.js 注入 2026-10-06 移除（全文件审计零读取），
              本条目指向永不存在的 window 变量 → 每天恒红叉误报。 */
 
 
-
-
-
-
-
-
           /* 🔴 2026-10-11：三重入选历史行随三重共识下架移除 */
-
-
-
-
 
 
         ]
@@ -12613,7 +12357,6 @@ function drawUpDownChart(){
           {name:'市场利率环境', source:'MARKET_REGIME', freq:'收盘后1次', slots:['19:15'], note:'宏观利率环境'},
           {name:'国家队活跃度', source:'NATIONAL_TEAM', freq:'工作日20:50', slots:['20:50'], note:'托盘代理信号'},
           {name:'股票型ETF申赎净流入·观测', source:'ETF_FLOW_OBS', freq:'每交易日盘后(随v8_cn_fetch_cloud post_close)', slots:['17:20'], note:'观测类·Wind主源+上交所备源'},
-
 
 
           {name:'大基金增减持监控', source:'DAJIJIN_REDUCTION', freq:'工作日20:30', slots:['20:30'], note:'观测类'}
@@ -14457,9 +14200,6 @@ window.showRestrictedItems = showRestrictedItems;
   }
 
   
-
-  
-
 function lifeRenderBacktest(bodyId, noteId, periods, meta){
     var body = document.getElementById(bodyId);
     var note = document.getElementById(noteId);
@@ -14548,8 +14288,6 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
   /* 🔴 2026-10-04 主人令：fvRenderSelf（前向累积跟踪渲染）整函数删除——卡已删重 */
 
   
-
-
   // ════════════════════════════════════════════════════════════════════
   // 2026-09-01 主人令：🆕 多 algo 共识 · 独立子页渲染
   //   复用 window.V8_POOL_TRACKER.pt.items 数据源，与卡片内「🤝 共识」段共用筛选逻辑
@@ -15581,8 +15319,6 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
   }
 
 
-
-
   // 🛡 2026-09-02 主人令：ETF·龙头参考 独立函数 + 自愈重试（独立函数+轮询补填范式）
   //   根因：原内联在 renderUnlisted，data/*.js 为 defer 脚本，首渲时未注入即永久空卡。现抽独立函数并轮询补填。
   // 🗑 2026-11-27 主人令：ETF·龙头参考卡已下线（证据：CONCEPT_ETF_MAP 仅 59 个冷门概念键、
@@ -16172,7 +15908,6 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
 // 🗑 2026-10-23 主人令：三新算法（缩量回踩 VCP/板块共振/龙虎机构 LHB）经真实信号流回测确认不达标，整支下架删除（子页/渲染函数/后端脚本/数据全部清除）；其原迁入选股策略子页的内容与「暂未上架」观测卡一并移除。
 
 
-
     // ═══ 🏛️ 2026-10-21 主人令：「国家队活跃度」复合信号卡（暂未上架·盘前预案之后）═══
     //   数据 window.NATIONAL_TEAM（data/NATIONAL_TEAM.js ← v8/gen_national_team.py，工作日 20:50 盘后派发）。
     //   口径：4 子信号加权代理推算（宽基ETF净申购40% + 大金融相对强度30% + 大金融资金净流入15% + 宽基ETF放量异动15%），
@@ -16649,122 +16384,6 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     }catch(e){ body.innerHTML = '<div class="note" style="color:'+RED+'">现金流回测卡渲染异常：'+e.message+'</div>'; console.warn('[cfqBt]',e); }
   };
 
-  // 🔬 分型×共振·回测观测渲染（2026-11-23 主人令「做」；数据源 window.FRACTAL_CONFLUENCE ← gen_fractal_confluence.py）
-  //   回测问题：裸顶底分型（36年实测弱于随机）叠加 位置/超卖/量能/冰点 过滤后能否拉正期望。
-  //   可验证层：L2位置(MA60)/L3量能/L4冰点；L1主力资金(历史仅120天)/L5regime(无历史)【MISSING】如实标注。
-  window.__renderFractalConfluence = function(){
-    var body = document.getElementById('fractalBody');
-    if(!body) return;
-    var D = window.FRACTAL_CONFLUENCE;
-    if(!D){ body.innerHTML = '<div class="note" style="color:#fbbf24">分型共振回测数据未注入（data/FRACTAL_CONFLUENCE.js 缺失），如实留空不编造。</div>'; return; }
-    var hd = document.getElementById('fractalHeader');
-    if(hd && typeof window.v8CardHeader === 'function'){
-      // 2026-11-23 主人令「周度？不能实时？」→ 实时化：当下判读盘中每轮随实时价重算
-      // 🔴 2026-11-30 主人令（截图「更新于 今日 11:57 · 盘中实时 11:57档数据，盘中不刷新」自相矛盾）：
-      //   根因：slot 被塞成自由文本 '盘中实时 11:57' ⇒ _uBadge 既认不出「盘中」→ 挂了「盘中不刷新」，
-      //   又把整串原文印出来 ⇒ 同一行「实时」与「不刷新」打架。
-      //   修法：slot 只传**枚举值**（盘中/盘后），档位时刻移到副标题 —— 胶囊归位统一版式。
-      var _fSlot = (D.today&&D.today.live)?'盘中':'盘后';
-      hd.innerHTML = window.v8CardHeader('&#x1F52C;', '分型×共振 · 回测观测',
-        '上证指数日线 ' + D.sample.start + ' → ' + D.sample.end + '（' + D.sample.days + ' 交易日）· 裸分型 vs 过滤组合'
-          + ((D.today&&D.today.live)?(' · 盘中重算 '+(D.today.as_of||'')):''),
-        'update_time', {update_time:D.update_time, slot:_fSlot, horizon:'观测'})
-        + '<div style="padding:0 14px 9px;margin-top:-2px"><span style="font-size:11px;color:#fbbf24;border:1px solid #fbbf2455;border-radius:4px;padding:1px 6px">回测 &#183; 不参与选股</span></div>';
-    }
-    try{
-      var GRN='#34d399', RED='#ef5350', AMB='#fbbf24', DIM='var(--dim)', CY='#41c9ff';
-      var rb = D.random_baseline||{};
-      var h = '';
-      // 主人令：当下判读移到卡名下方第一屏（先看当下状态/结论，再看口径与明细表）
-      var T = D.today||{};
-      var _volTxt = (T.vol_shrink===null||T.vol_shrink===undefined)?'量能—(盘中未满日不判)':(T.vol_shrink?'当日缩量':'当日非缩量');
-      var _liveTag = T.live?('<span style="color:'+RED+';font-weight:600">● 盘中实时 '+ (T.as_of||'') +'</span>'):'<span style="color:'+DIM+'">收盘定稿口径</span>';
-      h += '<div style="background:#fbbf2410;border:1px solid #fbbf2433;border-radius:6px;padding:8px 11px;margin-bottom:11px;font-size:11.5px;line-height:1.7;color:'+DIM+'">'
-         + '<b style="color:'+AMB+'">当下判读（'+T.date+'）</b>'+_liveTag+'：'+(T.above_ma60?'多头区(>MA60)':'空头区(<MA60)——裸底分型负期望区，触发只可观察')
-         + ' · KDJ J='+T.kdj_j+' · 距250日高点 '+T.dev250+'% · '+_volTxt
-         + ' · 最近底分型 '+T.last_bottom+' / 顶分型 '+T.last_top+'（均未叠加过滤，仅供定位）</div>';
-      // 🧭 2026-11-26 主人令：把静态结论改成「四步行动框架」——现在在哪区/要做什么/能做什么/怎么做最好
-      //   胜率数字全部从 D.bottom / D.top 真实回测行动态 lookup，不写死不编造；状态取自 D.today 实时字段。
-      var _findB = function(kw){ var a=(D.bottom||[]); for(var q=0;q<a.length;q++){ if(a[q].name.indexOf(kw)>=0) return a[q]; } return null; };
-      var _fmtR = function(r){ return r? (r.wr5+'% / '+(r.m5>=0?'+':'')+r.m5+'%（n='+r.n+'）') : '—'; };
-      var _bear = !T.above_ma60;
-      var _os = (T.kdj_j!=null && T.kdj_j<10);
-      var _zone = _bear?'空头区（指数在 MA60 下方）':'多头区（指数站上 MA60）';
-      var _zoneC = _bear?AMB:GRN;
-      // ① 现在在哪区（含当下三个可验证条件）
-      var _conds = 'KDJ J='+T.kdj_j+(_os?'（超卖<10）':'（未达超卖）')+' · '+_volTxt+' · 距250日高点 '+T.dev250+'%';
-      // ② 要做什么（当下唯一动作指令，按区域+条件分支）
-      var _todo;
-      if(_bear && _os) _todo='只可<b style="color:'+AMB+'">观察</b>，不主动抄底：空头区超卖底分型是本卡空头侧唯一正期望组合，但样本仅 '+(_findB('KDJ_J')?_findB('KDJ_J').n:'—')+' 例，且需等一根 K 线确认分型成立。';
-      else if(_bear) _todo='<b style="color:'+GRN+'">不动手</b>：空头区未超卖时底分型≈抛硬币，等 KDJ J&lt;10 或站回 MA60 再看。';
-      else _todo='<b style="color:'+GRN+'">可留意缩量回踩</b>：多头区里只有「缩量回踩」是稳定正期望（'+_fmtR(_findB('缩量回踩'))+'），放量冲高反而是逃顶信号。';
-      // ③ 能做什么（列本卡验证过的可用/无效组合，数字动态）
-      var _can = _bear
-        ? '空头侧可用：超卖底分型 '+_fmtR(_findB('KDJ_J'))
-          +'；四重共振 '+_fmtR(_findB('四重共振'))
-          +'。无效：裸分型 '+_fmtR(_findB('裸底分型'))
-          +'、单独缩量 '+_fmtR(_findB('缩量('))+'。'
-        : '多头侧可用：缩量回踩 '+_fmtR(_findB('缩量回踩'))
-          +'。高危：放量冲高顶分型 '+_fmtR(_findB('近10日冲高'))+'（胜率=下跌确认概率，越低越危险）；顶分型四重共振 '+_fmtR(_findB('四重共振：多头'))+' 仅 n=17，别重仓。';
-      // ④ 怎么做最好（跨区通用纪律）
-      var _best='分型只当<b style="color:'+CY+'">扳机+止损锚</b>——触发后买入，跌破分型低点即认错离场；方向交给资金/超卖/位置共振，不靠单根 K 线；历史胜率是统计不是承诺，小样本（n&lt;30）一律轻仓。';
-      h += '<div style="background:linear-gradient(135deg,#41c9ff0d,#34d3990d);border:1px solid #41c9ff33;border-radius:6px;padding:9px 11px;margin-bottom:11px;font-size:12px;line-height:1.8;color:#e8eef5">'
-         + '<b style="color:'+CY+';font-size:12.5px">🧭 现在怎么做（四步）</b><br>'
-         + '<b style="color:'+_zoneC+'">① 现在在哪区</b>：'+_zone+' · '+_conds+'<br>'
-         + '<b style="color:'+AMB+'">② 要做什么</b>：'+_todo+'<br>'
-         + '<b style="color:'+CY+'">③ 能做什么</b>：'+_can+'<br>'
-         + '<b style="color:'+GRN+'">④ 怎么做最好</b>：'+_best+'</div>';
-      // 口径 + 随机基线（主人令：白话化——先看卡能给你什么，再看术语）
-      h += '<div style="background:#41c9ff12;border:1px solid #41c9ff33;border-radius:6px;padding:9px 11px;margin-bottom:11px;font-size:12px;line-height:1.75;color:#e8eef5">'
-         + '<b style="color:#ffffff;font-size:12.5px">这张卡干嘛用</b>：它<b style="color:#ffffff">不荐股</b>，只回答一个问题——"看到抄底信号时，什么条件下才靠谱"。下面每行是一种条件组合的<b style="color:#ffffff">历史胜率</b>，绿色=别碰，红色=可留意。仅作观测，不进选股。<br>'
-         + '<span style="font-size:11px;color:#e8eef5">基础线：光看K线信号≈抛硬币（约 '+(rb.wr5||'—')+'%，这是随机及格线，低于它=无效）。术语 → 底/顶分型=三根K线的高低点转折（确认晚1根）；T+5胜率=信号后5天上涨概率。完整回测口径见逻辑详解页。</span></div>';
-      var tbl = function(rows, kind, baseline){
-        var col = function(r){
-          if(r.wr5===null) return AMB;
-          var m = r.m5||0;
-          if(r.wr5>=55 && (kind==='bottom'? m>0.1 : true)) return RED;
-          if(r.wr5<50 || (kind==='bottom'? m<0 : false)) return GRN;
-          return DIM;
-        };
-        var t = '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;min-width:560px">'
-           + '<thead><tr style="border-bottom:1px solid var(--border);color:'+DIM+';font-weight:600;text-align:left">'
-           + '<th style="padding:6px 5px">过滤组合</th><th style="padding:6px 5px;text-align:right">样本</th>'
-           + '<th style="padding:6px 5px;text-align:right" title="T+5 胜率">T+5 胜率</th>'
-           + '<th style="padding:6px 5px;text-align:right">T+5 均值</th><th style="padding:6px 5px;text-align:right">T+10</th><th style="padding:6px 5px;text-align:right">T+20</th>'
-           + '<th style="padding:6px 5px">叠加层</th></tr></thead><tbody>';
-        rows.forEach(function(r){
-          var c = col(r);
-          var m5 = r.m5===null?'—':(r.m5>=0?'+':'')+r.m5+'%';
-          var m10 = r.m10===null?'—':(r.m10>=0?'+':'')+r.m10+'%';
-          var m20 = r.m20===null?'—':(r.m20>=0?'+':'')+r.m20+'%';
-          var wr = r.wr5===null?'—':r.wr5+'%';
-          t += '<tr style="border-bottom:1px solid var(--border)">'
-             + '<td style="padding:6px 5px;color:'+c+';font-weight:'+(r.name.indexOf('共振')>=0||r.name.indexOf('基线')>=0?'600':'400')+'">'+r.name+'</td>'
-             + '<td style="padding:6px 5px;text-align:right;color:'+DIM+'">'+r.n+'</td>'
-             + '<td style="padding:6px 5px;text-align:right;color:'+c+';font-weight:600">'+wr+'</td>'
-             + '<td style="padding:6px 5px;text-align:right;color:'+(r.m5!=null&&r.m5<0?GRN:(r.m5!=null&&r.m5>0.3?RED:DIM))+'">'+m5+'</td>'
-             + '<td style="padding:6px 5px;text-align:right;color:'+DIM+'">'+m10+'</td>'
-             + '<td style="padding:6px 5px;text-align:right;color:'+DIM+'">'+m20+'</td>'
-             + '<td style="padding:6px 5px;color:'+DIM+'">'+(r.note||'—')+'</td></tr>';
-        });
-        t += '</tbody></table></div>';
-        return t;
-      };
-      // 底分型
-      // 🔽 2026-11-26 主人令：底/顶分型回测明细表默认折叠（结论已在四步框架，明细按需展开）
-      h += '<details style="border:1px solid var(--border2);border-radius:8px;padding:7px 10px;margin-top:10px;background:var(--card2)">'
-         + '<summary style="cursor:pointer;font-size:12px;font-weight:600;color:'+CY+';list-style:none">🔽 展开回测明细表（底分型 / 顶分型各组合 T+5/10/20 胜率） <span style="color:var(--dim);font-weight:400;font-size:11px">点开看全部 '+((D.bottom||[]).length+(D.top||[]).length)+' 行</span></summary>'
-         + '<div style="margin-top:10px">';
-      h += '<div style="font-size:12.5px;font-weight:700;color:'+GRN+';margin:4px 0 6px">▼ 底分型（抄底触发器）</div>';
-      h += tbl(D.bottom||[], 'bottom');
-      h += '<div style="font-size:12.5px;font-weight:700;color:'+RED+';margin:12px 0 6px">▲ 顶分型（逃顶触发器·胜率=下跌确认概率）</div>';
-      h += tbl(D.top||[], 'top');
-      h += '</div></details>';
-      // 诚实边界
-      h += '<div style="font-size:10.5px;color:'+DIM+';margin-top:9px;line-height:1.6">⚠ '+(D.missing_layers||'')+'。<br>📌 '+(D.boundary||'')+'。数据源与口径登记见逻辑详解页。</div>';
-      body.innerHTML = h;
-    }catch(e){ body.innerHTML = '<div class="note" style="color:'+RED+'">分型共振卡渲染异常：'+e.message+'</div>'; console.warn('[fractalConfluence]',e); }
-  };
 
   function renderUnlisted(){
     // 🛡 2026-08-20 一劳永逸加固（主人「新建 AI 预测空白 + v6 备忘录空白」）：
@@ -16789,7 +16408,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
       // 🚚 2026-11-24 主人令：增持榜回测→盘后数据页（switchSec('ph')）、现金流回测→个股类（stock 名单），
       //   两函数原独立卡撤壳并入主卡，研判类名单移除二者。
       var lists = {
-        research: ['__renderComprehensiveSynthesis', '__renderMarketState', 'renderSectorTech', '__renderFractalConfluence', '_fillEtfFlowObs'],
+        research: ['__renderComprehensiveSynthesis', '__renderMarketState', 'renderSectorTech', '_fillEtfFlowObs'],
         stock: ['__renderCashflow', '__renderCashflowQualityBT', '_fillLuLeaders', '_fillSectorLeaders', '_fillEtfMap', '_fillFrLeaders', '__renderThemeValue', '_fillUsHkMap']
       };
       var names = lists[tab] || lists.research;
@@ -16817,8 +16436,6 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
       var pS=document.getElementById('ulPaneStock');
       if(pR) pR.style.display=(t==='research')?'block':'none';
       if(pS) pS.style.display=(t==='stock')?'block':'none';
-      var pP=document.getElementById('ulPolicyPane');
-      if(pP) pP.style.display=(t==='research')?'block':'none';   /* 2026-11-27：政策卡只在研判类 */
       var tabs=document.querySelectorAll('#sec-ul .ul-tab2');
       for(var j=0;j<tabs.length;j++){
         var on = tabs[j].id === ('ulTab'+(t==='research'?'Research':'Stock'));
@@ -16916,8 +16533,8 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     // 暂未上架页经 09-01/09-02 多轮重构，当前卡片清单以 renderUnlisted 实际渲染为准（观测类仅保留概念ETF龙头参考；指标/宏观类已迁出）。
 
     // ===== 子 tab 导航（🆕 2026-11-24 主人令：拆为「研判类 / 个股类」两子页）=====
-//   研判类(默认)：综合研判(综合解析/市场状态机/板块年度净流入) / 板块技术研判 / 分型共振回测 / 量价背离（🚚 2026-11-24 主人令：增持榜回测→股东增减持卡下、现金流回测→现金流质量榜卡下）
-//               / 分型×共振回测 / 量价背离预警 / 主升·启动板块龙头 / 股票型ETF申赎净流入
+//   研判类(默认)：综合研判(综合解析/市场状态机/板块年度净流入) / 板块技术研判 / 量价背离（🚚 2026-11-24 主人令：增持榜回测→股东增减持卡下、现金流回测→现金流质量榜卡下）
+//               / 量价背离预警 / 主升·启动板块龙头 / 股票型ETF申赎净流入
 //   个股类(5)：A股现金流质量榜 / 概念→ETF·龙头参考 / 最终推荐·强势板块龙头股 / 主题空间·概念资金热度 / 隔夜美股映射
     var _ulTabBtn=function(id,txt){ return '<button id="'+id+'" class="ul-tab2" '
       + 'onclick="window.__ulSwitch(this,\''+(id==='ulTabResearch'?'research':'stock')+'\')" '
@@ -16998,10 +16615,6 @@ h += '<div class="card" style="margin-bottom:16px">'
 // 🚚 2026-11-24 主人令：现金流质量榜回测卡撤壳并入「A股现金流质量榜」卡下方（个股类首卡内部，
 //   容器 cfqBtHeader/cfqBtBody 迁至该卡内部，见 ulPaneStock cashflowCard）。
 
-// 🔬 2026-11-23 主人令：分型×共振回测观测卡，置于「A股现金流质量榜」卡下方。数据源 data/FRACTAL_CONFLUENCE.js（gen_fractal_confluence.py 2005→今真实回测：裸分型 vs 位置/超卖/量能/冰点过滤组合 T+5/10/20）。
-h += '<div class="card" id="fractalCard" style="margin-bottom:16px;border-left:4px solid #41c9ff">'
-   + '<div id="fractalHeader"></div>'
-   + '<div id="fractalBody"><div class="note">分型共振回测数据加载中&#x2026;</div></div></div>';
 
 // 🚚 2026-11-24 10:10 主人令：主升/启动 板块·龙头股卡移入「个股类」子页（置于「概念/行业→ETF·龙头参考」卡上方，见 ulPaneStock）。
 
@@ -19814,8 +19427,6 @@ h+=`</div>`;
     if(n===2){ setTimeout(renderHealthCheck,60); setTimeout(renderTaskSchedule,80); }
   };
 })();
-
-
 
 
 // v6 备忘录加载完成回调（iframe onload + 子页 postMessage ready 双保险）
