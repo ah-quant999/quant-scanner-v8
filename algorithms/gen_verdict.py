@@ -29,7 +29,7 @@ gen_verdict.py — 今日作战指令（唯一裁决卡）· 2026-11-26 主人�
   raw_data/history/verdict_YYYYMMDD.json → 每日留痕（不注入前端）
 """
 import os, re, json, sys
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("V8_ROOT") or os.path.dirname(BASE)
@@ -38,12 +38,16 @@ RAW = os.path.join(ROOT, "raw_data")
 HIST = os.path.join(RAW, "history")
 OUT = os.path.join(RAW, "verdict.json")
 
-NOW = datetime.now()
+# 🔴 2026-11-30 主人令（截图「更新于 今日 13:53 盘中 短线」，问「这不是盘中高频更新么？」）：
+#   根因：原来是 datetime.now()（无时区）⇒ 云端 ubuntu runner 是 UTC，写进 update_time 的时间
+#   比北京时间少 8 小时，页面再把 21:53 读成「13:53 盘中」。
+#   血证：commit 6cce6354d0 于 13:53:41Z 落地，file 里 update_time=13:53:38 —— 精确是 UTC。
+#   修法：NOW 统一取北京时间（UTC+8），与全站时间口径同源。
+TZ_CN = timezone(timedelta(hours=8))
+NOW = datetime.now(TZ_CN)
 TODAY = NOW.strftime("%Y-%m-%d")
 # 🔴 2026-11-26 主人令「全站北京时间」：第 8 条榜单闸门显式 UTC+8，
 #    期望日走仓内权威交易日历（休市日回退上一交易日），失败才回落当天。
-from datetime import timezone, timedelta
-TZ_CN = timezone(timedelta(hours=8))
 TODAY_CN = datetime.now(TZ_CN).strftime("%Y-%m-%d")
 try:
     from v8_date import today_data_date as _today_data_date
