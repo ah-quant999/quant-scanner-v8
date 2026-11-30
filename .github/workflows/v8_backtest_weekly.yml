@@ -1,14 +1,17 @@
 # 🔁 v8 回测产物周度再生（cn runner·中国IP硬依赖）
 # ============================================================================
 # 背景（2026-11-25 三天停更事故根治之一，主人令「一劳永逸」）：
-#   index.html 的「现金流质量榜回测表」「股东增持回测表」引用
-#   data/CASHFLOW_QUALITY_BACKTEST.js 与 data/SHAREHOLDER_INCREASE_BACKTEST.js，
-#   但两个生成器（algorithms/gen_cashflow_quality_backtest.py /
-#   algorithms/gen_shareholder_increase_backtest.py）**从未接入任何自动化链**
+#   index.html 的「股东增持回测表」引用 data/SHAREHOLDER_INCREASE_BACKTEST.js，
+#   但生成器（algorithms/gen_shareholder_increase_backtest.py）**从未接入任何自动化链**
 #   ⇒ 产物仅 11-23 一次手工运行 → 线上 404 → pre_deploy_audit [6/8] 门禁
 #   从 11-24 12:53 起连败 58 笔、全站部署冻结约 20 小时（含 11-25 全部早盘）。
 #   11-25 10:09 已手工补推产物解阻断；本 workflow 把生成器正式接入自动化链，
 #   保证产物**每周再生、永不 404、内容常新**。
+#
+# 🛑 2026-11-30 主人令「删除干净」：原第 2 条链「现金流质量榜回测」
+#   （data/CASHFLOW_QUALITY_BACKTEST.js ← algorithms/gen_cashflow_quality_backtest.py）
+#   已整链退役 —— 前端卡已删、生成器已删、产物已删、健康检查 9 天红线已摘。
+#   本 workflow 此后**只产 SHAREHOLDER_INCREASE_BACKTEST 一件**，勿再补回现金流那段。
 #
 # 为什么 runs-on: [self-hosted, cn]：
 #   生成器经 requests 调 datacenter-web.eastmoney.com（东财数据中心），
@@ -25,9 +28,8 @@
 #   （E:/v8data/backtest_ws/repo），与真身仓 E:/qs_workspaces/quant-scanner-v8
 #   完全隔离，绝不触碰真身工作树。
 #
-# 产物与推送：raw_data/*backtest.json + data/CASHFLOW_QUALITY_BACKTEST.js +
-#   data/SHAREHOLDER_INCREASE_BACKTEST.js，推送 main 后显式唤起
-#   deploy-v8-site.yml（同 v8_build_deploy 的 Pages 发布路径）。
+# 产物与推送：raw_data/shareholder_increase_backtest.json + data/SHAREHOLDER_INCREASE_BACKTEST.js，
+#   推送 main 后显式唤起 deploy-v8-site.yml（同 v8_build_deploy 的 Pages 发布路径）。
 #
 # 无变更即静默退出（零输出零动作，积分节流纪律）。
 # ============================================================================
@@ -95,12 +97,12 @@ jobs:
           if [ "$OK" != "1" ]; then
             echo "⚠️ git 两通道均失败，启用通道③ API 最小拉取"
             mkdir -p "$REPO/algorithms" "$REPO/data" "$REPO/raw_data/kline_cache"
-            for f in algorithms/gen_cashflow_quality_backtest.py algorithms/gen_shareholder_increase_backtest.py \
+            for f in algorithms/gen_shareholder_increase_backtest.py \
                      algorithms/common_kline.py; do
               curl -fsSL -m 60 -H "Authorization: Bearer $GITHUB_TOKEN" \
                 "https://raw.githubusercontent.com/ah-quant999/quant-scanner-v8/main/$f" -o "$REPO/$f" || true
             done
-            test -s "$REPO/algorithms/gen_cashflow_quality_backtest.py" || { echo "❌ 三通道全失败"; exit 1; }
+            test -s "$REPO/algorithms/gen_shareholder_increase_backtest.py" || { echo "❌ 三通道全失败"; exit 1; }
             echo "✅ 通道③ API 最小拉取（仅生成器，产物推送步骤需相应跳过 git）"
             echo "API_ONLY=1" >> "$GITHUB_ENV"
           fi
@@ -108,7 +110,7 @@ jobs:
           if [ -d .git ]; then echo "基线: $(git rev-parse --short HEAD)"; fi
           echo "kline_cache 文件数: $(ls raw_data/kline_cache 2>/dev/null | wc -l)"
 
-      - name: "🧪 跑两个回测生成器"
+      - name: "🧪 跑回测生成器"
         id: gen
         timeout-minutes: 12
         run: |
@@ -118,11 +120,10 @@ jobs:
           [ -x "$PY" ] || PY=/c/Users/HH20210606/.workbuddy/binaries/python/envs/default/Scripts/python.exe
           [ -x "$PY" ] || PY=$(command -v python || command -v python3)
           echo "Python: $PY"
-          echo "== gen_cashflow_quality_backtest =="
-          "$PY" algorithms/gen_cashflow_quality_backtest.py 2>&1 | tail -8
+          # 🛑 2026-11-30：现金流质量榜回测生成器已随全链退役删除，此处只跑股东增持一件。
           echo "== gen_shareholder_increase_backtest =="
           "$PY" algorithms/gen_shareholder_increase_backtest.py 2>&1 | tail -8
-          for f in data/CASHFLOW_QUALITY_BACKTEST.js data/SHAREHOLDER_INCREASE_BACKTEST.js; do
+          for f in data/SHAREHOLDER_INCREASE_BACKTEST.js; do
             test -s "$f" || { echo "❌ 产物缺失: $f"; exit 1; }
             echo "✅ $f ($(wc -c < "$f") B)"
           done
@@ -140,8 +141,8 @@ jobs:
           fi
           git config user.email "bot@ah-quant999.local"
           git config user.name "v8-backtest-bot"
-          git add data/CASHFLOW_QUALITY_BACKTEST.js data/SHAREHOLDER_INCREASE_BACKTEST.js \
-                  raw_data/cashflow_quality_backtest.json raw_data/shareholder_increase_backtest.json 2>/dev/null || true
+          git add data/SHAREHOLDER_INCREASE_BACKTEST.js \
+                  raw_data/shareholder_increase_backtest.json 2>/dev/null || true
           if [ -z "$(git diff --cached --name-only)" ] && [ "$FORCE" != "true" ]; then
             echo "产物无变化，静默退出"
             exit 0

@@ -386,9 +386,19 @@ def add_ignore(paths, reason="", owner=""):
         entries.setdefault(p, {"deleted_at": ts(), "owner": owner or os.environ.get("COMPUTERNAME", "unknown"),
                                "reason": reason or "未写原因"})
     os.makedirs(os.path.dirname(IGNORE_PATH), exist_ok=True)
+    # 🔴 2026-11-30 修 bug：原实现第 391 行 `"reason": reason` **直接覆盖**顶层原因说明，
+    #   于是每次新登记的 reason 都会把历年退役理由（FF3 / SECTOR_YEAR_FLOW / v6_memo / 274py
+    #   审计）整段冲掉，只留最新一条 —— 已实测把 11-05~11-29 的完整退役史洗成一句话。
+    #   修法：改为**只追加不覆盖**（带日期前缀），同一句不重复追加。
+    _prev = str(old.get("reason") or "").strip()
+    _new = (reason or "").strip()
+    if _new and _new not in _prev:
+        _reason_final = (_prev + "\n" + f"[{ts()}] {_new}").strip() if _prev else f"[{ts()}] {_new}"
+    else:
+        _reason_final = _prev or _new
     json.dump({"_readme": "有意删除、不参与自愈的受保护路径（NOLOST_IGNORE）。删受保护文件前必须先登记，否则守卫会补回。"
                           "远端若重新出现该路径，豁免自动失效并恢复守护。",
-               "reason": reason, "updated": ts(), "paths": sorted(cur), "entries": entries},
+               "reason": _reason_final, "updated": ts(), "paths": sorted(cur), "entries": entries},
               open(IGNORE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     return cur
 
@@ -680,12 +690,32 @@ def main(argv):
             save_baseline(remote_manifest())
         print(json.dumps({"healed": healed, "ok": ok}, ensure_ascii=False))
     elif cmd == "ignore":
-        rest = [a for a in argv[2:] if not a.startswith("--")]
+        # 🔴 2026-11-30 修 CLI bug：原实现只过滤以 `--` 开头的参数，`--reason` 的**值**
+        #   （普通文本，不以 -- 开头）会被并进 rest ⇒ 当场被登记成一条「路径」。
+        #   实证：登记 6 个现金流路径时，reason 全文成了第 7 条路径（含中文与标点），
+        #   既污染 paths 又污染 entries，`audit`/`check` 会一直报一条不存在的路径。
+        #   修法：先把 `--reason <v>` 成对摘除，再做路径切分。
+        _args = argv[2:]
         reason = ""
-        for i, a in enumerate(argv):
-            if a == "--reason" and i + 1 < len(argv):
-                reason = argv[i + 1]
-        paths = [p for p in ",".join(rest).split(",") if p]
+        _clean = []
+        _i = 0
+        while _i < len(_args):
+            _a = _args[_i]
+            if _a == "--reason":
+                if _i + 1 < len(_args):
+                    reason = _args[_i + 1]
+                    _i += 2
+                    continue
+                _i += 1
+                continue
+            if _a.startswith("--reason="):
+                reason = _a.split("=", 1)[1]
+                _i += 1
+                continue
+            if not _a.startswith("--"):
+                _clean.append(_a)
+            _i += 1
+        paths = [p for p in ",".join(_clean).split(",") if p]
         cur = add_ignore(paths, reason=reason or "命令行登记")
         print(json.dumps({"ok": True, "ignore_count": len(cur), "registered": paths}, ensure_ascii=False))
     elif cmd == "unignore":

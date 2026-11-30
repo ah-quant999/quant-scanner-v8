@@ -1,15 +1,19 @@
 {
-  "_readme": "有意删除、不参与自愈的受保护路径（NOLOST_IGNORE）。删受保护文件前必须先登记，否则守卫会补回。",
-  "reason": "2026-11-05 FF3 退役 8 件 + 2026-11-26 SECTOR_YEAR_FLOW 整链退役 3 件：均无生产方、前端零引用、产物陈旧，永久退出自愈守卫保护（防从基线复活）。 2026-11-28 主人令（主站上线前脱敏）：三个内部备忘页 v6_memo / v6_memory / v6_memo.golden 含算法、阈值、数据源与决策记录，已从公开站点下线，永久退出自愈保护（防止守卫补回）。 2026-11-29 阿狸咪（主人令「v8 要轻量版，不用的代码清干净」）：全仓 274 个 .py 做引用图分析（语料=52 workflow + 274 py + 3 html），47 个脚本零引用；交叉排除本机 42 个自动化任务后仍为零。同批退役 1 个 90 天未运行的 workflow（fill_kcbj_concepts，无 cron、无派发方）。legacy_v6/ 下 2 个按主人令「v6 不要动」保留。",
-  "updated": "2026-11-29 08:10",
+  "_readme": "有意删除、不参与自愈的受保护路径（NOLOST_IGNORE）。删受保护文件前必须先登记，否则守卫会补回。远端若重新出现该路径，豁免自动失效并恢复守护。",
+  "reason": "2026-11-05 FF3 退役 8 件 + 2026-11-26 SECTOR_YEAR_FLOW 整链退役 3 件：均无生产方、前端零引用、产物陈旧，永久退出自愈守卫保护（防从基线复活）。 2026-11-28 主人令（主站上线前脱敏）：三个内部备忘页 v6_memo / v6_memory / v6_memo.golden 含算法、阈值、数据源与决策记录，已从公开站点下线，永久退出自愈保护（防止守卫补回）。 2026-11-29 阿狸咪（主人令「v8 要轻量版，不用的代码清干净」）：全仓 274 个 .py 做引用图分析（语料=52 workflow + 274 py + 3 html），47 个脚本零引用；交叉排除本机 42 个自动化任务后仍为零。同批退役 1 个 90 天未运行的 workflow（fill_kcbj_concepts，无 cron、无派发方）。legacy_v6/ 下 2 个按主人令「v6 不要动」保留。\n2026-11-30 主人令「删除干净」：现金流质量榜全链退役（前端卡已删/零注入、生成器删除、workflow 步删除、健康检查白名单与100天+9天红线摘除、产物删除）。永久退出自愈守卫保护，防从基线复活。",
+  "updated": "2026-11-30 17:07:03",
   "paths": [
     ".github/workflows/fill_kcbj_concepts.yml",
     ".github/workflows/v8_sector_year_flow.yml",
     "algorithms/ensemble_fusion_prelim.py",
     "algorithms/factor_validate.py",
     "algorithms/ff3_upgrade_backtest.py",
+    "algorithms/gen_cashflow_quality.py",
+    "algorithms/gen_cashflow_quality_backtest.py",
     "algorithms/gen_ff3_ranksum.py",
     "algorithms/gen_jinzuan_track_backtest.py",
+    "data/CASHFLOW_QUALITY.js",
+    "data/CASHFLOW_QUALITY_BACKTEST.js",
     "data/FF3_RANKSUM_BACKTEST.js",
     "data/FF3_RANKSUM_TRACK.js",
     "data/SECTOR_YEAR_FLOW.js",
@@ -24,6 +28,8 @@
     "docs/ops/scripts/verify_cn_runner.py",
     "guard_index_js_tdz.py",
     "guard_v8.py",
+    "raw_data/cashflow_quality.json",
+    "raw_data/cashflow_quality_backtest.json",
     "raw_data/ff3_ranksum_backtest.json",
     "raw_data/ff3_ranksum_history.json",
     "raw_data/ff3_ranksum_track.json",
@@ -65,5 +71,37 @@
     "v8_data_rollback_veto.py",
     "v8_ops_watch_ali.py",
     "verify_ima_sync.py"
-  ]
+  ],
+  "entries": {
+    "data/CASHFLOW_QUALITY.js": {
+      "deleted_at": "2026-11-30 17:07:03",
+      "owner": "LEMONCAT",
+      "reason": "2026-11-30 主人令「删除干净」：现金流质量榜全链退役（前端卡已删/零注入、生成器删除、workflow 步删除、健康检查白名单与100天+9天红线摘除、产物删除）。永久退出自愈守卫保护，防从基线复活。"
+    },
+    "data/CASHFLOW_QUALITY_BACKTEST.js": {
+      "deleted_at": "2026-11-30 17:07:03",
+      "owner": "LEMONCAT",
+      "reason": "2026-11-30 主人令「删除干净」：现金流质量榜全链退役（前端卡已删/零注入、生成器删除、workflow 步删除、健康检查白名单与100天+9天红线摘除、产物删除）。永久退出自愈守卫保护，防从基线复活。"
+    },
+    "raw_data/cashflow_quality.json": {
+      "deleted_at": "2026-11-30 17:07:03",
+      "owner": "LEMONCAT",
+      "reason": "2026-11-30 主人令「删除干净」：现金流质量榜全链退役（前端卡已删/零注入、生成器删除、workflow 步删除、健康检查白名单与100天+9天红线摘除、产物删除）。永久退出自愈守卫保护，防从基线复活。"
+    },
+    "raw_data/cashflow_quality_backtest.json": {
+      "deleted_at": "2026-11-30 17:07:03",
+      "owner": "LEMONCAT",
+      "reason": "2026-11-30 主人令「删除干净」：现金流质量榜全链退役（前端卡已删/零注入、生成器删除、workflow 步删除、健康检查白名单与100天+9天红线摘除、产物删除）。永久退出自愈守卫保护，防从基线复活。"
+    },
+    "algorithms/gen_cashflow_quality.py": {
+      "deleted_at": "2026-11-30 17:07:03",
+      "owner": "LEMONCAT",
+      "reason": "2026-11-30 主人令「删除干净」：现金流质量榜全链退役（前端卡已删/零注入、生成器删除、workflow 步删除、健康检查白名单与100天+9天红线摘除、产物删除）。永久退出自愈守卫保护，防从基线复活。"
+    },
+    "algorithms/gen_cashflow_quality_backtest.py": {
+      "deleted_at": "2026-11-30 17:07:03",
+      "owner": "LEMONCAT",
+      "reason": "2026-11-30 主人令「删除干净」：现金流质量榜全链退役（前端卡已删/零注入、生成器删除、workflow 步删除、健康检查白名单与100天+9天红线摘除、产物删除）。永久退出自愈守卫保护，防从基线复活。"
+    }
+  }
 }

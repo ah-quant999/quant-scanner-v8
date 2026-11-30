@@ -2749,17 +2749,20 @@ _LOW_FREQ_FILES = {
     #   口径：周五 20:30 盘后产出 → 周末不跑 → 周一 20:30 下次产出，间隔正好 72h=3 天；
     #   故 3 天红线恰好覆盖「周五→周一」一个完整周末空窗，超 3 天仍未更即真故障，不再宽给 4 天。
     "SHAREHOLDER_CHANGE",
-    # 🛡 2026-11-24 主人令「全部一劳永逸修复」：CASHFLOW_QUALITY（现金流质量榜·三季报累计值，
-    #   底层随季报披露刷新，非日更）+ KONDRATIEV（康波长波·每月10日18:00专链 v8_kondratiev_monthly.yml）。
-    #   二者此前无 CARD_DEFS 登记 ⇒ 落入 all_ 通用 27h 红线，季报/月更节拍必然超期误报 fail。
-    #   进白名单 + 专属低频红线（见 _LOW_FREQ_MAX_AGE），按真实节拍给足，超期仍报真故障。
-    "CASHFLOW_QUALITY", "KONDRATIEV",
-    # 🛡 2026-11-25 主人令「一劳永逸」：CASHFLOW_QUALITY_BACKTEST / SHAREHOLDER_INCREASE_BACKTEST
+    # 🛡 2026-11-24 主人令「全部一劳永逸修复」：KONDRATIEV（康波长波·每月10日18:00专链
+    #   v8_kondratiev_monthly.yml）。此前无 CARD_DEFS 登记 ⇒ 落入 all_ 通用 27h 红线，
+    #   月更节拍必然超期误报 fail。进白名单 + 专属低频红线（见 _LOW_FREQ_MAX_AGE）。
+    #   ⚠️ 2026-11-30 同条里的 CASHFLOW_QUALITY 已按主人令「删除干净」全链退役
+    #   （产物/生成器/workflow 步/红线/本白名单同时摘除，并进 _RETIRED_FILES 说真话），
+    #   此处仅保留 KONDRATIEV，勿再补回。
+    "KONDRATIEV",
+    # 🛡 2026-11-25 主人令「一劳永逸」：SHAREHOLDER_INCREASE_BACKTEST
     #   由 v8_backtest_weekly.yml 每周六 09:00 CST 产出（cn runner 中国IP，依赖东财数据中心+kline_cache）。
-    #   此前未登记 ⇒ 落入 all_ 通用 1440min 红线，周更产物每个交易日被误报 fail
-    #   （11-25 诊断面板 3 项失败中 2 项即此根因）。进白名单 + 专属 9 天红线（见 _LOW_FREQ_MAX_AGE），
-    #   按真实节拍判龄，超 9 天仍 fail 保留真故障可见性（周更链真停摆时照报）。
-    "CASHFLOW_QUALITY_BACKTEST", "SHAREHOLDER_INCREASE_BACKTEST",
+    #   此前未登记 ⇒ 落入 all_ 通用 1440min 红线，周更产物每个交易日被误报 fail。
+    #   进白名单 + 专属 9 天红线（见 _LOW_FREQ_MAX_AGE），按真实节拍判龄。
+    #   ⚠️ 2026-11-30 同条里的 CASHFLOW_QUALITY_BACKTEST 已按主人令「删除干净」全链退役，
+    #   此处仅保留 SHAREHOLDER_INCREASE_BACKTEST。
+    "SHAREHOLDER_INCREASE_BACKTEST",
     # 🔴 2026-11-30 主人令「一劳永逸」（截图「PULLBACK_TRACK · 超过通用红线 4500 分钟」）：
     #   11-27 那次只给 _LOW_FREQ_MAX_AGE 加了 48h 红线，却**漏登记本白名单**。
     #   而「按生产者节拍判龄」那段（下限 `if vid in _LOW_FREQ_FILES:`）以本白名单为**前置**，
@@ -2848,6 +2851,11 @@ _RETIRED_FILES = {
     "maharo_macro",              # 机构研究·maharo 聚合旧文件（2026-10-03 阿狸咪：前端 09-13 起零引用，window.MAHORO_MACRO 恒{}；家机 maharo 自动化仍每日产出属孤儿死数据；登记退役护栏→若被放回即当场说真话「已退役但仍存在」）
     "SECTOR_YEAR_FLOW",          # 🛑 2026-11-26 主人令整链退役：唯一生产 workflow 已删、产物停在 11-23 01:39、
                                  #    前端零引用、NOLOST_IGNORE 已登记防复活 ⇒ 不再参与通用 24h 红线巡检。
+    "CASHFLOW_QUALITY",          # 🛑 2026-11-30 主人令「删除干净」：现金流质量榜整链退役 ——
+    "CASHFLOW_QUALITY_BACKTEST",  #    前端卡已删（零注入）、生成器 gen_cashflow_quality*.py 删除、
+                                 #    v8_algo_run.yml 步与 v8_backtest_weekly.yml 现金流段删除、
+                                 #    产物 data/*.js 与 raw_data/*.json 删除、白名单与红线同步摘除、
+                                 #    NOLOST_IGNORE 已登记防复活 ⇒ 若被放回即当场说真话「已退役但仍存在」。
 }
 
 # 🗂 2026-10-16 一劳永逸（小九）：**静态归档产物**子集 —— 与 _RETIRED_FILES（已退役·产物该删）、
@@ -2914,10 +2922,11 @@ _LOW_FREQ_MAX_AGE = {
     "maharo_insights": 7 * 24 * 60,    # 同上；all_ 通用扫描以文件名小写 vid 命中，补小写键使白名单+红线对 all_maharo_insights 生效（原大小写不匹配→白名单失效→落通用 24h 红线 fail）
     "maharo_wm": 7 * 24 * 60,          # 机构研究·周/月解析种子库（本机 cookie 低频拉取，与 maharo_insights 同族）→ 7天容忍，超7天仍 fail（2026-11-16 一劳永逸）
     "SHAREHOLDER_CHANGE": 3 * 24 * 60, # 股东增减持监控（工作日20:30批，周末不跑）→ 3天红线：周五盘后→周一盘后正好72h，超3天报真故障（2026-11-24 主人令收紧，原4天多宽给1天）
-    "CASHFLOW_QUALITY": 100 * 24 * 60,  # 现金流质量榜：底层随季报刷新（period=20260930三季报），季报间隔最长约90天+披露缓冲→100天红线（2026-11-24 一劳永逸）
+    # ⚠️ 2026-11-30 主人令「删除干净」：CASHFLOW_QUALITY（100 天红线）与
+    #   CASHFLOW_QUALITY_BACKTEST（9 天红线）已随全链退役一并摘除 —— 生成器、workflow 步、
+    #   产物、白名单登记同时清掉，红线留着只会成为「无生产者的假红线」。
     "KONDRATIEV": 35 * 24 * 60,         # 康波长波：每月10日18:00专链月更（v8_kondratiev_monthly.yml），+5天缓冲跨节假日→35天红线（2026-11-24 一劳永逸）
-    "CASHFLOW_QUALITY_BACKTEST": 9 * 24 * 60,     # 现金流质量榜回测：v8_backtest_weekly.yml 每周六09:00产出，7天节拍+2天缓冲=9天红线（2026-11-25 一劳永逸，超期仍 fail）
-    "SHAREHOLDER_INCREASE_BACKTEST": 9 * 24 * 60,  # 股东增持榜回测：同周更链，9天红线（2026-11-25 一劳永逸，超期仍 fail）
+    "SHAREHOLDER_INCREASE_BACKTEST": 9 * 24 * 60,  # 股东增持榜回测：v8_backtest_weekly.yml 每周六09:00产出，9天红线（2026-11-25 一劳永逸，超期仍 fail）
     # 🔴 2026-11-27 主人令「一劳永逸修复」：PULLBACK_TRACK（回调池前瞻跟踪台账）此前未登记，
     #   掉进 check_all_data_files 的**通用 1620min（27h）红线** ⇒ 每个交易日都报假红。
     #   实证（11-27 线上告警原文）：「文件 all_PULLBACK_TRACK 失败：最后更新 昨日 01:07 ·
@@ -3180,7 +3189,7 @@ def check_all_data_files():
                         "message": (f"{p.name} 更新于 {rel}；超过低频红线 {int(_lfa)} 分钟"
                                     f"（{_lfa // 1440} 天，按生产者节拍）"
                                     + (f" —— 请检查回测周更链是否执行（v8_backtest_weekly.yml·每周六09:00）"
-                                       if vid in ("CASHFLOW_QUALITY_BACKTEST", "SHAREHOLDER_INCREASE_BACKTEST")
+                                       if vid == "SHAREHOLDER_INCREASE_BACKTEST"
                                        else f" —— 请检查周末批是否执行（run_algorithms.py weekend stage / v8_weekend_light.yml）")),
                     })
                     continue
