@@ -1,27 +1,13 @@
 {
-"update_time": "2026-12-01 00:42:02",
+"update_time": "2026-12-01 01:46:50",
 "total": 9695,
-"new_listings_count": 5,
-"delisted_count": 7,
-"new_listings": [
-"00381 权识国际（新）",
-"02966 亚证地产",
-"02970 中国铸晨８１",
-"02975 大洋集团股权",
-"08297 海纳星空科技－新"
-],
-"delisted": [
-"00271 亚证地产",
-"00810 中国铸晨８１",
-"02948 天瑞汽车内饰－旧",
-"02960 谊和股份股权",
-"02962 飞天云动股权",
-"02998 金力集团（四千）",
-"08575 浙江联合投资股权"
-],
-"meta_enriched": 5,
+"new_listings_count": 0,
+"delisted_count": 0,
+"new_listings": [],
+"delisted": [],
+"meta_enriched": 0,
 "guard_tripped": false,
 "guard_reasons": [],
-"old_universe": 9697,
+"old_universe": 9695,
 "fresh_universe": 9695
 }

@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-01 00:42:13",
+  "update_time": "2026-12-01 01:47:01",
   "crisis_score": 34.5,
   "crisis_high": false,
   "crisis_note": "逆势龙头已于 2026-10-11 下架，不再并入最终推荐",
@@ -7,13 +7,13 @@
   "top_n": 2,
   "data_degraded": false,
   "signal_edge": {
-    "source": "backtest_expectancy@2026-11-30 23:41:50",
+    "source": "backtest_expectancy@2026-12-01 00:42:07",
     "degraded": false,
     "effective": {
-      "jinzuan": -0.451,
-      "chan": 0.291,
-      "trend": 0.484,
-      "jigou": 0.561
+      "jinzuan": -0.549,
+      "chan": 0.242,
+      "trend": 0.386,
+      "jigou": 0.534
     },
     "hardcoded_default": {
       "jinzuan": -0.522,
@@ -23,9 +23,9 @@
     },
     "n_on10": {
       "jinzuan": 589,
-      "chan": 824,
+      "chan": 828,
       "trend": 279,
-      "jigou": 550
+      "jigou": 554
     },
     "consistent": {
       "jinzuan": false,
@@ -34,12 +34,12 @@
       "jigou": false
     },
     "loaded": {
-      "generated": "2026-11-30 23:41:50",
+      "generated": "2026-12-01 00:42:07",
       "hit": 4,
-      "n_snapshots": 119,
+      "n_snapshots": 120,
       "date_range": [
         "2026-06-06",
-        "2026-11-27"
+        "2026-11-30"
       ]
     },
     "alpha_select": {
@@ -58,8 +58,8 @@
   },
   "index_trend_gate": {
     "triggered": false,
-    "close": 3674.49,
-    "ma20": 3606.84,
+    "close": 12.22,
+    "ma20": 12.06,
     "note": "指数趋势正常"
   },
   "ima_intake": {
@@ -133,14 +133,14 @@
       "reason": "因子积分榜入选（第1名）",
       "industry": "货币金融服务",
       "concepts": [
-        "大盘价值",
-        "上证50",
-        "茅指数",
-        "大盘股",
-        "标准普尔",
-        "AH股",
+        "互联网金融",
         "HS300",
-        "上证180"
+        "金融地产风格",
+        "MSCI中国",
+        "深圳特区",
+        "价值股",
+        "破净股",
+        "大盘价值"
       ],
       "tracking": {
         "entry_date": "2026-11-30",
@@ -178,10 +178,10 @@
         "因子榜"
       ],
       "source_scores": {
-        "因子榜": 4.5
+        "因子榜": 4.7
       },
       "resonance": 1,
-      "strength": 4.5,
+      "strength": 4.7,
       "sector_score": 1.0,
       "sector_hits": [
         {
@@ -199,9 +199,9 @@
           "strong": true
         }
       ],
-      "final_score": 4.5,
-      "mix_pct": 86.4,
-      "buy_score": 4.5,
+      "final_score": 4.7,
+      "mix_pct": 95.8,
+      "buy_score": 4.7,
       "enter_date": "2026-11-30",
       "signals": [
         "因子榜入选"
@@ -210,14 +210,14 @@
       "reason": "因子积分榜入选（第2名）",
       "industry": "有色金属冶炼和压延加工业",
       "concepts": [
-        "新能源车",
-        "QFII重仓",
-        "锂矿概念",
-        "融资融券",
-        "动力电池回收",
         "MSCI中国",
-        "固态电池",
-        "富时罗素"
+        "锂电池概念",
+        "上证180",
+        "小金属概念",
+        "锂矿概念",
+        "新能源车",
+        "沪股通",
+        "动力电池回收"
       ],
       "tracking": {
         "entry_date": "2026-11-30",
@@ -261,7 +261,7 @@
       },
       "resonance": 2,
       "strength": 80.3,
-      "final_score": 3.04,
+      "final_score": 2.88,
       "sector_score": 0.0,
       "sector_hits": [],
       "enter_date": "2026-11-30",
@@ -274,14 +274,14 @@
       "reason": "强势跟踪（短线情绪选股）当日新入选·强度分 80；高手强势股跟踪池共振（IMA 状态有效）；动量共识筛选共振（无未来函数版）",
       "industry": "软件和信息技术服务业",
       "concepts": [
-        "电网概念",
-        "物联网",
-        "创投",
-        "边缘计算",
-        "AI智能体",
-        "深股通",
         "华为欧拉",
-        "阿里概念"
+        "中盘成长",
+        "华为海思",
+        "互联网金融",
+        "物联网",
+        "华为汽车",
+        "电网概念",
+        "人工智能"
       ],
       "tracking": {
         "entry_date": "2026-11-30",
@@ -333,14 +333,14 @@
       "reason": "强势跟踪（短线情绪选股）当日新入选·强度分 88；高手强势股跟踪池共振（IMA 状态有效）；高手短线新入选·纳入Top3竞位（2026-11-21 主人令，映射分与因子榜同量纲）",
       "industry": "软件和信息技术服务业",
       "concepts": [
-        "影视概念",
-        "数字孪生",
-        "全息技术",
-        "苹果概念",
+        "雄安新区",
         "虚拟数字人",
+        "机构重仓",
+        "数字孪生",
         "深圳特区",
-        "QFII重仓",
-        "转债标的"
+        "创业板综",
+        "虚拟现实",
+        "2026中报扭亏"
       ],
       "tracking": {
         "entry_date": "2026-11-30",
@@ -378,14 +378,14 @@
       ],
       "industry": "软件和信息技术服务业",
       "concepts": [
-        "影视概念",
-        "数字孪生",
-        "全息技术",
-        "苹果概念",
+        "雄安新区",
         "虚拟数字人",
+        "机构重仓",
+        "数字孪生",
         "深圳特区",
-        "QFII重仓",
-        "转债标的"
+        "创业板综",
+        "虚拟现实",
+        "2026中报扭亏"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": null,
@@ -416,14 +416,14 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "大盘价值",
-        "上证50",
-        "茅指数",
-        "大盘股",
-        "标准普尔",
-        "AH股",
+        "互联网金融",
         "HS300",
-        "上证180"
+        "金融地产风格",
+        "MSCI中国",
+        "深圳特区",
+        "价值股",
+        "破净股",
+        "大盘价值"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 37.79,
@@ -443,8 +443,8 @@
       "close_date": "2026-11-30",
       "close_verified": true,
       "pct_chg": 1.41,
-      "final_score": 4.5,
-      "mix_pct": 86.4,
+      "final_score": 4.7,
+      "mix_pct": 95.8,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -454,14 +454,14 @@
       ],
       "industry": "有色金属冶炼和压延加工业",
       "concepts": [
-        "新能源车",
-        "QFII重仓",
-        "锂矿概念",
-        "融资融券",
-        "动力电池回收",
         "MSCI中国",
-        "固态电池",
-        "富时罗素"
+        "锂电池概念",
+        "上证180",
+        "小金属概念",
+        "锂矿概念",
+        "新能源车",
+        "沪股通",
+        "动力电池回收"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 29.83,
@@ -481,7 +481,7 @@
       "close_date": "2026-11-30",
       "close_verified": true,
       "pct_chg": 20.03,
-      "final_score": 4.36,
+      "final_score": 4.32,
       "mix_pct": 80.0,
       "resonance": 1,
       "sources": [
@@ -493,14 +493,14 @@
       ],
       "industry": "软件和信息技术服务业",
       "concepts": [
+        "数字水印",
         "化债(AMC)概念",
-        "创投",
-        "昨日高换手",
-        "边缘计算",
-        "深股通",
-        "移动支付",
-        "百度概念",
-        "阿里概念"
+        "互联网金融",
+        "乡村振兴",
+        "人工智能",
+        "网络安全",
+        "超跌股",
+        "数据要素"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": null,
@@ -521,7 +521,7 @@
       "close_verified": true,
       "pct_chg": -1.1,
       "final_score": 4.1,
-      "mix_pct": 68.2,
+      "mix_pct": 70.8,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -531,14 +531,14 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "参股银行",
-        "大盘价值",
-        "上证50",
-        "大盘股",
-        "参股保险",
-        "标准普尔",
+        "互联网金融",
         "行业龙头",
-        "AH股"
+        "红利破净股",
+        "HS300",
+        "中特估",
+        "机构重仓",
+        "金融地产风格",
+        "MSCI中国"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 8.1,
@@ -558,8 +558,8 @@
       "close_date": "2026-11-30",
       "close_verified": true,
       "pct_chg": 2.01,
-      "final_score": 3.9,
-      "mix_pct": 59.1,
+      "final_score": 4.1,
+      "mix_pct": 70.8,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -569,14 +569,14 @@
       ],
       "industry": "软件和信息技术服务业",
       "concepts": [
-        "电子后视镜",
         "超清视频",
-        "转债标的",
+        "鸿蒙概念",
+        "安防概念",
         "创业板综",
-        "融资融券",
+        "电子后视镜",
         "智慧城市",
         "小盘股",
-        "鸿蒙概念"
+        "融资融券"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 77.13,
@@ -596,8 +596,8 @@
       "close_date": "2026-11-30",
       "close_verified": true,
       "pct_chg": -2.31,
-      "final_score": 3.8,
-      "mix_pct": 54.5,
+      "final_score": 4.0,
+      "mix_pct": 66.7,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -607,14 +607,14 @@
       ],
       "industry": "计算机、通信和其他电子设备制造业",
       "concepts": [
-        "参股银行",
-        "裸眼3D",
-        "数据中心",
-        "贬值受益",
-        "证金持股",
+        "无人机",
         "PCB",
-        "融资融券",
-        "富时罗素"
+        "光通信模块",
+        "贬值受益",
+        "5G概念",
+        "参股银行",
+        "传感器",
+        "融资融券"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 19.84,
@@ -634,8 +634,8 @@
       "close_date": "2026-11-30",
       "close_verified": true,
       "pct_chg": 1.44,
-      "final_score": 3.6,
-      "mix_pct": 45.5,
+      "final_score": 3.7,
+      "mix_pct": 54.2,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -645,14 +645,14 @@
       ],
       "industry": "保险业",
       "concepts": [
-        "参股银行",
-        "大盘价值",
-        "上证50",
-        "互联医疗",
-        "大盘股",
-        "独角兽",
-        "标准普尔",
-        "AH股"
+        "养老概念",
+        "IPO受益",
+        "互联网金融",
+        "红利破净股",
+        "HS300",
+        "金融地产风格",
+        "MSCI中国",
+        "红利股"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 50.22,
@@ -673,7 +673,7 @@
       "close_verified": true,
       "pct_chg": -0.47,
       "final_score": 3.6,
-      "mix_pct": 45.5,
+      "mix_pct": 50.0,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -683,14 +683,14 @@
       ],
       "industry": "酒、饮料和精制茶制造业",
       "concepts": [
-        "白酒",
-        "上证50",
-        "茅指数",
-        "大盘股",
         "百元股",
-        "标准普尔",
         "行业龙头",
-        "消费风格"
+        "HS300",
+        "机构重仓",
+        "消费风格",
+        "MSCI中国",
+        "西部大开发",
+        "超级品牌"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 1318.95,
@@ -698,6 +698,44 @@
       "risk_reward": 0.17,
       "support": 1388.11,
       "resistance": 1490.0,
+      "factor_actions": []
+    },
+    {
+      "code": "300825",
+      "name": "阿尔特",
+      "market": "深市",
+      "board": "创业板",
+      "horizon": "中长线",
+      "close": 13.17,
+      "close_date": "2026-11-30",
+      "close_verified": true,
+      "pct_chg": 4.44,
+      "final_score": 3.4,
+      "mix_pct": 41.7,
+      "resonance": 1,
+      "sources": [
+        "因子榜"
+      ],
+      "signals": [
+        "因子榜入选"
+      ],
+      "industry": "专业技术服务业",
+      "concepts": [
+        "新能源车",
+        "华为汽车",
+        "乡村振兴",
+        "人工智能",
+        "数据要素",
+        "算力概念",
+        "换电概念",
+        "数字孪生"
+      ],
+      "enter_date": "2026-11-30",
+      "stop_loss": 11.85,
+      "target_price": 15.91,
+      "risk_reward": 2.08,
+      "support": 9.62,
+      "resistance": 15.91,
       "factor_actions": []
     },
     {
@@ -710,7 +748,7 @@
       "close_date": "2026-11-30",
       "close_verified": true,
       "pct_chg": 20.0,
-      "final_score": 3.48,
+      "final_score": 3.36,
       "mix_pct": 40.0,
       "resonance": 1,
       "sources": [
@@ -722,14 +760,14 @@
       ],
       "industry": "通用设备制造业",
       "concepts": [
-        "华为概念",
+        "飞行汽车(eVTOL)",
+        "人形机器人",
+        "创业板综",
         "低空经济",
         "机器视觉",
-        "创业板综",
-        "融资融券",
-        "工业母机",
-        "物联网",
-        "飞行汽车(eVTOL)"
+        "2026中报预增",
+        "华为概念",
+        "小盘股"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 29.86,
@@ -750,7 +788,7 @@
       "close_verified": true,
       "pct_chg": -0.55,
       "final_score": 3.3,
-      "mix_pct": 31.8,
+      "mix_pct": 37.5,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -760,14 +798,14 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "上证50",
-        "大盘股",
-        "标准普尔",
-        "AH股",
-        "中特估",
+        "互联网金融",
+        "红利破净股",
         "HS300",
-        "上证180",
-        "央国企改革"
+        "中特估",
+        "中字头",
+        "机构重仓",
+        "金融地产风格",
+        "MSCI中国"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 6.56,
@@ -788,7 +826,7 @@
       "close_verified": true,
       "pct_chg": -2.77,
       "final_score": 3.3,
-      "mix_pct": 31.8,
+      "mix_pct": 37.5,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -798,14 +836,14 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "大盘价值",
-        "上证50",
-        "大盘股",
-        "破增发价股",
-        "标准普尔",
-        "AH股",
+        "互联网金融",
+        "红利破净股",
+        "HS300",
         "中特估",
-        "HS300"
+        "机构重仓",
+        "金融地产风格",
+        "MSCI中国",
+        "红利股"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 7.89,
@@ -826,7 +864,7 @@
       "close_verified": true,
       "pct_chg": -2.16,
       "final_score": 3.3,
-      "mix_pct": 31.8,
+      "mix_pct": 37.5,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -836,14 +874,14 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "大盘价值",
-        "上证50",
-        "大盘股",
-        "标准普尔",
-        "AH股",
-        "中特估",
+        "互联网金融",
+        "红利破净股",
         "HS300",
-        "上证180"
+        "中特估",
+        "机构重仓",
+        "金融地产风格",
+        "MSCI中国",
+        "红利股"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 6.92,
@@ -864,7 +902,7 @@
       "close_verified": true,
       "pct_chg": -0.65,
       "final_score": 3.3,
-      "mix_pct": 31.8,
+      "mix_pct": 37.5,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -874,14 +912,14 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "大盘价值",
-        "大盘股",
-        "标准普尔",
-        "AH股",
-        "中特估",
+        "互联网金融",
+        "红利破净股",
         "HS300",
-        "上证180",
-        "央国企改革"
+        "中特估",
+        "机构重仓",
+        "金融地产风格",
+        "MSCI中国",
+        "红利股"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 11.1,
@@ -902,7 +940,7 @@
       "close_verified": true,
       "pct_chg": -1.92,
       "final_score": 3.3,
-      "mix_pct": 31.8,
+      "mix_pct": 37.5,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -912,14 +950,14 @@
       ],
       "industry": "电力、热力生产和供应业",
       "concepts": [
+        "风能",
         "储能概念",
-        "大盘股",
-        "绿色电力",
-        "标准普尔",
-        "中特估",
         "HS300",
-        "上证180",
-        "央国企改革"
+        "中特估",
+        "中字头",
+        "机构重仓",
+        "MSCI中国",
+        "绿色电力"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 8.72,
@@ -927,44 +965,6 @@
       "risk_reward": 0.38,
       "support": 9.41,
       "resistance": 10.06,
-      "factor_actions": []
-    },
-    {
-      "code": "000001",
-      "name": "平安银行",
-      "market": "深市",
-      "board": "主板",
-      "horizon": "中长线",
-      "close": 12.22,
-      "close_date": "2026-11-30",
-      "close_verified": true,
-      "pct_chg": -0.08,
-      "final_score": 3.3,
-      "mix_pct": 31.8,
-      "resonance": 1,
-      "sources": [
-        "因子榜"
-      ],
-      "signals": [
-        "因子榜入选"
-      ],
-      "industry": "货币金融服务",
-      "concepts": [
-        "大盘价值",
-        "深股通",
-        "大盘股",
-        "标准普尔",
-        "深证100R",
-        "HS300",
-        "深圳特区",
-        "深成500"
-      ],
-      "enter_date": "2026-11-30",
-      "stop_loss": 11.0,
-      "target_price": 12.51,
-      "risk_reward": 0.24,
-      "support": 11.42,
-      "resistance": 12.51,
       "factor_actions": []
     },
     {
@@ -978,7 +978,7 @@
       "close_verified": true,
       "pct_chg": -1.61,
       "final_score": 3.3,
-      "mix_pct": 31.8,
+      "mix_pct": 37.5,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -988,14 +988,14 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "小米概念",
         "金融地产风格",
-        "融资融券",
-        "参股保险",
-        "破净股",
         "MSCI中国",
-        "互联网金融",
-        "富时罗素"
+        "红利股",
+        "上证180",
+        "小米概念",
+        "破净股",
+        "参股保险",
+        "互联网金融"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 5.49,
@@ -1003,85 +1003,6 @@
       "risk_reward": 0.39,
       "support": 5.7,
       "resistance": 6.34,
-      "factor_actions": []
-    },
-    {
-      "code": "300825",
-      "name": "阿尔特",
-      "market": "深市",
-      "board": "创业板",
-      "horizon": "中长线",
-      "close": 13.17,
-      "close_date": "2026-11-30",
-      "close_verified": true,
-      "pct_chg": 4.44,
-      "final_score": 3.2,
-      "mix_pct": 27.3,
-      "resonance": 1,
-      "sources": [
-        "因子榜"
-      ],
-      "signals": [
-        "因子榜入选"
-      ],
-      "industry": "专业技术服务业",
-      "concepts": [
-        "飞行汽车(eVTOL)",
-        "新型工业化",
-        "深股通",
-        "数字孪生",
-        "充电桩",
-        "减速器",
-        "算力概念",
-        "新能源车"
-      ],
-      "enter_date": "2026-11-30",
-      "stop_loss": 11.85,
-      "target_price": 15.91,
-      "risk_reward": 2.08,
-      "support": 9.62,
-      "resistance": 15.91,
-      "factor_actions": []
-    },
-    {
-      "code": "300339",
-      "name": "润和软件",
-      "market": "深市",
-      "board": "创业板",
-      "horizon": "短线",
-      "close": 41.63,
-      "close_date": "2026-11-30",
-      "close_verified": true,
-      "pct_chg": 20.01,
-      "final_score": 3.04,
-      "mix_pct": 20.0,
-      "resonance": 2,
-      "sources": [
-        "动量共识",
-        "强势跟踪"
-      ],
-      "signals": [
-        "动量共识",
-        "强势跟踪·当日新入选",
-        "高手共振"
-      ],
-      "industry": "软件和信息技术服务业",
-      "concepts": [
-        "电网概念",
-        "物联网",
-        "创投",
-        "边缘计算",
-        "AI智能体",
-        "深股通",
-        "华为欧拉",
-        "阿里概念"
-      ],
-      "enter_date": "2026-11-30",
-      "stop_loss": null,
-      "target_price": null,
-      "risk_reward": null,
-      "support": null,
-      "resistance": null,
       "factor_actions": []
     },
     {
@@ -1094,8 +1015,8 @@
       "close_date": "2026-11-30",
       "close_verified": true,
       "pct_chg": 3.2,
-      "final_score": 3.0,
-      "mix_pct": 18.2,
+      "final_score": 3.1,
+      "mix_pct": 29.2,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -1105,14 +1026,14 @@
       ],
       "industry": "造纸和纸制品业",
       "concepts": [
-        "低价股",
         "中药概念",
-        "通信技术",
-        "5G概念",
-        "节能环保",
-        "央国企改革",
+        "光通信模块",
         "造纸印刷",
-        "沪股通"
+        "5G概念",
+        "沪股通",
+        "节能环保",
+        "低价股",
+        "通信技术"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 3.77,
@@ -1120,6 +1041,44 @@
       "risk_reward": 0.43,
       "support": 2.78,
       "resistance": 4.37,
+      "factor_actions": []
+    },
+    {
+      "code": "603236",
+      "name": "移远通信",
+      "market": "沪市",
+      "board": "主板",
+      "horizon": "中长线",
+      "close": 94.22,
+      "close_date": "2026-11-30",
+      "close_verified": true,
+      "pct_chg": 10.01,
+      "final_score": 2.9,
+      "mix_pct": 20.8,
+      "resonance": 1,
+      "sources": [
+        "因子榜"
+      ],
+      "signals": [
+        "因子榜入选"
+      ],
+      "industry": "计算机、通信和其他电子设备制造业",
+      "concepts": [
+        "机器视觉",
+        "小盘股",
+        "物联网",
+        "电网概念",
+        "毫米波概念",
+        "通信技术",
+        "卫星互联网",
+        "5G概念"
+      ],
+      "enter_date": "2026-11-30",
+      "stop_loss": 84.8,
+      "target_price": 113.06,
+      "risk_reward": 2.0,
+      "support": 64.1,
+      "resistance": 94.22,
       "factor_actions": []
     },
     {
@@ -1133,7 +1092,7 @@
       "close_verified": true,
       "pct_chg": 0.08,
       "final_score": 2.9,
-      "mix_pct": 13.6,
+      "mix_pct": 20.8,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -1143,14 +1102,14 @@
       ],
       "industry": "电气机械和器材制造业",
       "concepts": [
-        "参股银行",
-        "空气能热泵",
-        "物联网",
-        "医疗器械概念",
-        "深股通",
-        "茅指数",
         "趋势股",
-        "大盘股"
+        "深证100R",
+        "人形机器人",
+        "新能源车",
+        "物联网",
+        "行业龙头",
+        "工业互联",
+        "HS300"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 83.32,
@@ -1161,17 +1120,58 @@
       "factor_actions": []
     },
     {
-      "code": "603236",
-      "name": "移远通信",
-      "market": "沪市",
-      "board": "主板",
-      "horizon": "中长线",
-      "close": 94.22,
+      "code": "300339",
+      "name": "润和软件",
+      "market": "深市",
+      "board": "创业板",
+      "horizon": "短线",
+      "close": 41.63,
       "close_date": "2026-11-30",
       "close_verified": true,
-      "pct_chg": 10.01,
-      "final_score": 2.7,
-      "mix_pct": 4.5,
+      "pct_chg": 20.01,
+      "final_score": 2.88,
+      "mix_pct": 20.0,
+      "resonance": 2,
+      "sources": [
+        "动量共识",
+        "强势跟踪"
+      ],
+      "signals": [
+        "动量共识",
+        "强势跟踪·当日新入选",
+        "高手共振"
+      ],
+      "industry": "软件和信息技术服务业",
+      "concepts": [
+        "华为欧拉",
+        "中盘成长",
+        "华为海思",
+        "互联网金融",
+        "物联网",
+        "华为汽车",
+        "电网概念",
+        "人工智能"
+      ],
+      "enter_date": "2026-11-30",
+      "stop_loss": null,
+      "target_price": null,
+      "risk_reward": null,
+      "support": null,
+      "resistance": null,
+      "factor_actions": []
+    },
+    {
+      "code": "301132",
+      "name": "满坤科技",
+      "market": "深市",
+      "board": "创业板",
+      "horizon": "中长线",
+      "close": 61.3,
+      "close_date": "2026-11-30",
+      "close_verified": true,
+      "pct_chg": 4.29,
+      "final_score": 2.8,
+      "mix_pct": 16.7,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -1181,21 +1181,59 @@
       ],
       "industry": "计算机、通信和其他电子设备制造业",
       "concepts": [
-        "电网概念",
-        "物联网",
-        "边缘计算",
-        "小盘股",
-        "卫星互联网",
-        "移动支付",
-        "破增发价股",
-        "机器视觉"
+        "PCB",
+        "光通信模块",
+        "创业板综",
+        "新能源车",
+        "融资融券",
+        "车联网(车路云)",
+        "无人驾驶",
+        "机器人概念"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 84.8,
-      "target_price": 113.06,
-      "risk_reward": 2.0,
-      "support": 64.1,
-      "resistance": 94.22,
+      "stop_loss": 55.17,
+      "target_price": 79.38,
+      "risk_reward": 2.95,
+      "support": 41.16,
+      "resistance": 62.9,
+      "factor_actions": []
+    },
+    {
+      "code": "000657",
+      "name": "中钨高新",
+      "market": "深市",
+      "board": "主板",
+      "horizon": "中长线",
+      "close": 39.04,
+      "close_date": "2026-11-30",
+      "close_verified": true,
+      "pct_chg": 7.31,
+      "final_score": 2.6,
+      "mix_pct": 8.3,
+      "resonance": 1,
+      "sources": [
+        "因子榜"
+      ],
+      "signals": [
+        "因子榜入选"
+      ],
+      "industry": "金属制品业",
+      "concepts": [
+        "深证100R",
+        "2026一季报预增",
+        "2026中报预增",
+        "HS300",
+        "深成500",
+        "MSCI中国",
+        "创投",
+        "海南自贸"
+      ],
+      "enter_date": "2026-11-30",
+      "stop_loss": 35.14,
+      "target_price": 65.98,
+      "risk_reward": 6.9,
+      "support": 32.06,
+      "resistance": 43.16,
       "factor_actions": []
     },
     {
@@ -1208,7 +1246,7 @@
       "close_date": "2026-11-30",
       "close_verified": true,
       "pct_chg": 10.01,
-      "final_score": 2.6,
+      "final_score": 2.4,
       "mix_pct": 0.0,
       "resonance": 1,
       "sources": [
@@ -1220,14 +1258,14 @@
       ],
       "industry": "通用设备制造业",
       "concepts": [
+        "机器人执行器",
+        "风能",
+        "减速器",
+        "长江三角",
         "2026中报预增",
         "融资融券",
-        "机器人执行器",
         "机器人概念",
-        "深股通",
-        "长江三角",
-        "风能",
-        "减速器"
+        "深股通"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": 22.94,
@@ -1247,7 +1285,7 @@
       "close_date": "2026-11-30",
       "close_verified": true,
       "pct_chg": 10.03,
-      "final_score": 2.6,
+      "final_score": 2.4,
       "mix_pct": 0.0,
       "resonance": 1,
       "sources": [
@@ -1259,14 +1297,14 @@
       ],
       "industry": "造纸和纸制品业",
       "concepts": [
-        "算力概念",
+        "生态农业",
+        "电子烟",
+        "工业大麻",
         "小盘成长",
         "包装材料",
-        "融资融券",
-        "生态农业",
-        "土壤修复",
+        "商业航天",
         "小盘股",
-        "商业航天"
+        "融资融券"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": null,
@@ -1286,7 +1324,7 @@
       "close_date": "2026-11-30",
       "close_verified": true,
       "pct_chg": 20.01,
-      "final_score": 2.6,
+      "final_score": 2.4,
       "mix_pct": 0.0,
       "resonance": 1,
       "sources": [
@@ -1298,13 +1336,13 @@
       ],
       "industry": "汽车制造业",
       "concepts": [
-        "新能源车",
-        "创业板综",
-        "人脑工程",
-        "超跌股",
-        "深股通",
         "人形机器人",
-        "专精特新"
+        "创业板综",
+        "新能源车",
+        "超跌股",
+        "专精特新",
+        "深股通",
+        "人脑工程"
       ],
       "enter_date": "2026-11-30",
       "stop_loss": null,
@@ -1315,16 +1353,16 @@
       "factor_actions": []
     },
     {
-      "code": "000657",
-      "name": "中钨高新",
-      "market": "深市",
+      "code": "603466",
+      "name": "风语筑",
+      "market": "沪市",
       "board": "主板",
       "horizon": "中长线",
-      "close": 39.04,
+      "close": 17.54,
       "close_date": "2026-11-30",
       "close_verified": true,
-      "pct_chg": 7.31,
-      "final_score": 2.6,
+      "pct_chg": 6.63,
+      "final_score": 2.4,
       "mix_pct": 0.0,
       "resonance": 1,
       "sources": [
@@ -1333,66 +1371,28 @@
       "signals": [
         "因子榜入选"
       ],
-      "industry": "金属制品业",
+      "industry": "文化艺术业",
       "concepts": [
-        "PCB",
-        "医疗器械概念",
-        "创投",
-        "深股通",
-        "大盘股",
-        "深证100R",
-        "新材料",
-        "HS300"
+        "人形机器人",
+        "新型城镇化",
+        "2026中报预增",
+        "旅游概念",
+        "数据要素",
+        "虚拟数字人",
+        "裸眼3D",
+        "数字孪生"
       ],
       "enter_date": "2026-11-30",
-      "stop_loss": 35.14,
-      "target_price": 65.98,
-      "risk_reward": 6.9,
-      "support": 32.06,
-      "resistance": 43.16,
-      "factor_actions": []
-    },
-    {
-      "code": "301132",
-      "name": "满坤科技",
-      "market": "深市",
-      "board": "创业板",
-      "horizon": "中长线",
-      "close": 61.3,
-      "close_date": "2026-11-30",
-      "close_verified": true,
-      "pct_chg": 4.29,
-      "final_score": 2.6,
-      "mix_pct": 0.0,
-      "resonance": 1,
-      "sources": [
-        "因子榜"
-      ],
-      "signals": [
-        "因子榜入选"
-      ],
-      "industry": "计算机、通信和其他电子设备制造业",
-      "concepts": [
-        "新能源车",
-        "创业板综",
-        "融资融券",
-        "PCB",
-        "车联网(车路云)",
-        "机器人概念",
-        "无人驾驶",
-        "深股通"
-      ],
-      "enter_date": "2026-11-30",
-      "stop_loss": 55.17,
-      "target_price": 79.38,
-      "risk_reward": 2.95,
-      "support": 41.16,
-      "resistance": 62.9,
+      "stop_loss": 15.79,
+      "target_price": 18.35,
+      "risk_reward": 0.46,
+      "support": 12.21,
+      "resistance": 18.35,
       "factor_actions": []
     }
   ],
   "factor_chain": {
-    "update_time": "2026-12-01 00:42:13",
+    "update_time": "2026-12-01 01:47:01",
     "score_formula": "final_score = 因子榜 TOP10_DAILY.total_score（2026-09-20 唯一口径：第二套 final_score 公式已整段清除）",
     "where": "algorithms/final_recommend.py :: 方案B 因子融合 + scored 计分",
     "gate": {
@@ -1444,15 +1444,6 @@
     "reason": "候选源正常",
     "ima_data_date": "2026-11-30",
     "ima_pool_total": 8,
-    "assessed_at": "2026-12-01 00:42:13"
-  },
-  "intake_diag": {
-    "factor_top10_n": 20,
-    "factor_top10_update": "2026-11-30 23:45:26",
-    "factor_into_pool_n": 20,
-    "ima_pool_n": 8,
-    "ima_data_date": "2026-11-30",
-    "pool_total": 27,
-    "price_snapshot_date": "2026-11-30"
+    "assessed_at": "2026-12-01 01:47:01"
   }
 }
