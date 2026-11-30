@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-01 03:57:06",
+  "update_time": "2026-12-01 04:36:52",
   "data_date": "2026-12-01",
   "source": "三通道: MACRO_DATA(gold/silver/copper/oil) + Sina免费外盘期货(LME/NYMEX/CBOT共15个，westock-mcp不可用/缓存陈旧时兜底) + eastmoney-push2国内期货(GFEX碳酸锂+ZCE纯碱)",
   "hot_count": 0,
@@ -442,38 +442,38 @@
       "unit": "$/oz",
       "exchange": "NYMEX",
       "available": true,
-      "current_price": 884.32,
-      "price_date": "2026-12-01 03:57:00",
+      "current_price": 882.91,
+      "price_date": "2026-12-01 04:36:43",
       "source": "sina-futures(纽约钯金)",
-      "baseline_30d": 895.509,
+      "baseline_30d": 895.637,
       "baseline_label": "30日z-score",
-      "dev_pct": -1.25,
+      "dev_pct": -1.42,
       "is_hot": false,
-      "hot_basis": "z-score=-0.837(σ=13.368, μ=895.509)",
-      "z_score": -0.837,
-      "ma30": 895.509,
-      "std30": 13.368,
+      "hot_basis": "z-score=-0.961(σ=13.238, μ=895.637)",
+      "z_score": -0.961,
+      "ma30": 895.637,
+      "std30": 13.238,
       "use_zscore": true,
       "stocks": [
         {
           "code": "002340",
           "name": "格林美",
           "business_pct": 0.1,
-          "elasticity_pct": -12.56,
+          "elasticity_pct": -14.41,
           "note": "贵金属回收含钯"
         },
         {
           "code": "601168",
           "name": "西部矿业",
           "business_pct": 0.1,
-          "elasticity_pct": -12.56,
+          "elasticity_pct": -14.41,
           "note": "铂钯族伴生"
         },
         {
           "code": "600459",
           "name": "贵研铂业",
           "business_pct": 0.5,
-          "elasticity_pct": -62.78,
+          "elasticity_pct": -72.07,
           "note": "钯系材料龙头"
         }
       ]
@@ -484,38 +484,38 @@
       "unit": "$/oz",
       "exchange": "NYMEX",
       "available": true,
-      "current_price": 1294.539,
-      "price_date": "2026-12-01 03:57:00",
+      "current_price": 1293.413,
+      "price_date": "2026-12-01 04:36:36",
       "source": "sina-futures(纽约铂金)",
-      "baseline_30d": 1319.19,
+      "baseline_30d": 1319.55,
       "baseline_label": "30日z-score",
-      "dev_pct": -1.87,
+      "dev_pct": -1.98,
       "is_hot": false,
-      "hot_basis": "z-score=-1.299(σ=18.975, μ=1319.19)",
-      "z_score": -1.299,
-      "ma30": 1319.19,
-      "std30": 18.975,
+      "hot_basis": "z-score=-1.423(σ=18.372, μ=1319.55)",
+      "z_score": -1.423,
+      "ma30": 1319.55,
+      "std30": 18.372,
       "use_zscore": true,
       "stocks": [
         {
           "code": "002340",
           "name": "格林美",
           "business_pct": 0.1,
-          "elasticity_pct": -19.49,
+          "elasticity_pct": -21.35,
           "note": "贵金属回收含铂"
         },
         {
           "code": "601168",
           "name": "西部矿业",
           "business_pct": 0.15,
-          "elasticity_pct": -29.23,
+          "elasticity_pct": -32.02,
           "note": "铂族金属伴生"
         },
         {
           "code": "600459",
           "name": "贵研铂业",
           "business_pct": 0.7,
-          "elasticity_pct": -136.39,
+          "elasticity_pct": -149.41,
           "note": "铂系材料龙头"
         }
       ]
@@ -582,45 +582,45 @@
       "unit": "$/MMBtu",
       "exchange": "NYMEX",
       "available": true,
-      "current_price": 3.38,
-      "price_date": "2026-12-01 03:56:17",
+      "current_price": 3.386,
+      "price_date": "2026-12-01 04:36:47",
       "source": "sina-futures(美国天然气)",
-      "baseline_30d": 3.523,
+      "baseline_30d": 3.515,
       "baseline_label": "30日z-score",
-      "dev_pct": -4.06,
+      "dev_pct": -3.67,
       "is_hot": false,
-      "hot_basis": "z-score=-1.818(σ=0.079, μ=3.523)",
-      "z_score": -1.818,
-      "ma30": 3.523,
-      "std30": 0.079,
+      "hot_basis": "z-score=-1.599(σ=0.081, μ=3.515)",
+      "z_score": -1.599,
+      "ma30": 3.515,
+      "std30": 0.081,
       "use_zscore": true,
       "stocks": [
         {
           "code": "601857",
           "name": "中国石油",
           "business_pct": 0.2,
-          "elasticity_pct": -54.54,
+          "elasticity_pct": -47.97,
           "note": "油气一体化"
         },
         {
           "code": "000985",
           "name": "大庆华科",
           "business_pct": 0.3,
-          "elasticity_pct": -81.81,
+          "elasticity_pct": -71.95,
           "note": "石化原料+CNG"
         },
         {
           "code": "600256",
           "name": "广汇能源",
           "business_pct": 0.5,
-          "elasticity_pct": -136.35,
+          "elasticity_pct": -119.93,
           "note": "LNG 接收站+煤制气"
         },
         {
           "code": "603393",
           "name": "新天然气",
           "business_pct": 0.8,
-          "elasticity_pct": -218.16,
+          "elasticity_pct": -191.88,
           "note": "城燃分销"
         }
       ]
