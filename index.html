@@ -16268,8 +16268,10 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     if(host.getAttribute('data-ready')==='1') return;
     var V=window.V8_VERDICT||{};
     var stamp=String(V.update_time||'').replace(/[^0-9]/g,'').slice(0,12);
-    // today.html 不在 ?v 戳体系内（独立文件），用 verdict 时间戳破一次缓存，防 CDN 喂旧页
-    var src='today.html?embed=1'+(stamp?('&t='+stamp):'');
+    // today.html 不在 ?v 戳体系内（独立文件）：verdict 时间戳 + 构建号双保险。
+    // 构建号每次改 today.html 必须 +1，否则浏览器会一直吃旧页（「改了没生效」多半是这个）。
+    var build='b2311302130';
+    var src='today.html?embed=1&b='+build+(stamp?('&t='+stamp):'');
     host.setAttribute('data-ready','1');
     host.innerHTML='<iframe id="todayGuideFrame" src="'+src+'" title="今日操作指南" scrolling="no" '
       + 'style="width:100%;height:780px;border:0;display:block;background:transparent"></iframe>';

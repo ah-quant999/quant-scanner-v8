@@ -9,6 +9,9 @@
   --bg:#0a0e14; --card:#11161f; --card2:#151b26; --line:#232a36;
   --txt:#e6edf6; --sub:#94a3b8; --dim:#64748b;
   --up:#ef5350; --down:#26a69a; --gold:#f0b429; --blue:#60a5fa;
+  /* 2026-11-30 主人令：「不买」不要这么吓人，和「情绪阶段」那个阶段名一样大就行。
+     ⇒ 两处共用同一个字号，改一处同时生效，免得以后又跑偏。 */
+  --fs-act:19px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -37,12 +40,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 /* ── 主标题区 ── */
 #hero{display:grid;grid-template-columns:1fr 322px;gap:11px;margin-bottom:11px}
 .heroL{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center}
-.act{font-size:36px;font-weight:800;line-height:1.06;letter-spacing:.5px}
+.act{font-size:var(--fs-act);font-weight:800;line-height:1.06;letter-spacing:.5px}
 .actsay{margin-top:8px;font-size:13px;color:var(--txt);line-height:1.6}
 .actsay b{color:var(--gold);font-weight:700}
-.pills{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+.pills{margin-top:9px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;
+  gap:6px;width:max-content;max-width:100%}
+@media(max-width:420px){.pills{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
 .pill{font-size:11px;padding:2px 9px;border-radius:20px;background:var(--card2);
-  border:1px solid var(--line);color:var(--sub);white-space:nowrap}
+  border:1px solid var(--line);color:var(--sub);white-space:nowrap;text-align:center}
 .pill.gold{color:var(--gold);border-color:rgba(240,180,41,.35);background:rgba(240,180,41,.08)}
 .pill.up{color:var(--up);border-color:rgba(239,83,80,.35);background:rgba(239,83,80,.08)}
 .pill.down{color:var(--down);border-color:rgba(38,166,154,.35);background:rgba(38,166,154,.08)}
@@ -189,7 +194,6 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
   .wrap{padding:10px 11px 14px}
   #hero,.cols2,.cols3{grid-template-columns:1fr}
   .cols3 > .card:last-child{grid-column:auto}
-  .act{font-size:29px}
   .srt{min-width:104px}
 }
 @media(max-height:960px){
@@ -197,7 +201,6 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
   header{padding-bottom:6px}
   #hero,.cols2,.cols3{margin-bottom:9px}
   .heroL{padding:9px 15px}
-  .act{font-size:29px}
   .actsay{margin-top:5px;font-size:12px;line-height:1.5}
   .pills{margin-top:6px}
   .capbox{padding:9px 12px}
@@ -219,7 +222,6 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
   footer{margin-top:6px;padding-top:5px;font-size:9.5px}
 }
 @media(max-height:820px){
-  .act{font-size:23px}
   .actsay{font-size:11.5px}
   .capbig{font-size:21px}
   .para .tx{font-size:11.5px;line-height:1.5}
@@ -763,8 +765,20 @@ function markFresh(D, isSnap){
 var EMBED = /[?&]embed=1(&|$)/.test(location.search);
 if(EMBED){
   document.documentElement.className += ' embed';
+  /* 🔴 2026-11-30 主人令（截图：别碰下面空一大片）。
+     根因：原来报的是 documentElement.scrollHeight —— 这个值永远 ≥ iframe 自己的可视高度，
+     一旦父页把 iframe 拉到 780px，内容再变短也**缩不回去**，底下就永远挂着一截空白。
+     正确做法：量「最后一个可见块的下边缘」＝真实内容高度，父页据此加高/收矮。 */
   var _sendH = function(){
-    try{ parent.postMessage({ t:'v8today-h', h: Math.ceil(document.documentElement.scrollHeight) }, '*'); }catch(e){}
+    var wrapEl = document.querySelector('.wrap') || document.body, maxB = 0;
+    for(var i = 0; i < wrapEl.children.length; i++){
+      var c = wrapEl.children[i];
+      if(getComputedStyle(c).display === 'none') continue;   // 嵌入态 header/footer 已隐藏，不计
+      var r = c.getBoundingClientRect();
+      if(r.height > 0 && r.bottom > maxB) maxB = r.bottom;
+    }
+    var h = Math.ceil(maxB + 2);
+    try{ parent.postMessage({ t:'v8today-h', h: h }, '*'); }catch(e){}
   };
   if(window.ResizeObserver){ try{ new ResizeObserver(_sendH).observe(document.body); }catch(e){} }
   window.addEventListener('load', _sendH);
