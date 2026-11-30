@@ -914,14 +914,30 @@ def freshness_warn(name, obj, max_age_days=1.0):
     return True
 
 
-def _assess_validity(top10, max_score, missing):
+def _assess_validity(top10, max_score, missing, gate_multiplier=1.0):
     """🆕 2026-11-14 主人令「一劳永逸」：榜单有效性闸门。
     根因：~11-05 起因子榜 total_score 从 max 43 塌缩到 12、Top5 分差 <1，
     因上游因子输入（kline/基本面/IMA）停更 → 榜首被噪声霸占、同一对票连天霸屏，
     却无任何提示仍装作权威榜单。现落盘前计算分辩度 + 缺失维度，写入 validity，
-    前端据此在「最终推荐/终选输出/因子榜」顶部红色「榜单有效性预警·暂不可全信」。"""
+    前端据此在「最终推荐/终选输出/因子榜」顶部红色「榜单有效性预警·暂不可全信」。
+
+    🔴 2026-11-30 主人令「保证我的宗旨」· 口径修正（方案A）：
+    根因血证：11-27 榜单被判 degraded，理由写「分辩度不足 max_score=6.5」，
+    但 6.5 是**已被择时闸门乘子砍过**的分数——
+        open_multiplier 0.65（大盘观望不开仓）× ic 0.85（IC fail 被 floor 抬回）× regime 0.95
+        = gate_multiplier 0.5249，原始最高分 12.4 → 砍成 6.5 → 低于固定阈值 10 → 判降级。
+    于是形成**必然假降级**：只要大盘不开仓，gate≈0.52，任何榜单都会被打成 degraded，
+    与选股质量无关，且理由还写成「股票分辩度不足」，误导主人以为算法失效。
+    修正：分辩度用**乘子前**分数（max_score / gate_multiplier）判；大盘压制单列
+    gate_suppressed 提示，前端据此显示「大盘观望，分数已按风险打折」，
+    而**不再**把「大盘差」误报成「股票差」。
+    """
     _ts = [s.get("total_score", 0) or 0 for s in (top10 or [])[:5]]
     _spread = (_ts[0] - _ts[-1]) if len(_ts) >= 5 else None
+    # 乘子前口径：还原被择时闸门砍掉的分数，用于判「股票本身够不够好」
+    _gm = float(gate_multiplier or 1.0)
+    _raw_max = (max_score / _gm) if _gm > 0 else max_score
+    _gate_suppressed = _gm < 0.7
     _r = []
     # 🔴 2026-11-18 阈值再校准（主人令「测算未来收益最好的股」范式切换）：
     #   原 ≥25/≥3 按旧因子和(full≈43)时代校准。10-25 五维清账 + 动量家族 OOS 全 FAIL
@@ -929,8 +945,9 @@ def _assess_validity(top10, max_score, missing):
     #   证据定级可达上限 ≈ exp_ret(±15)+fusion(±5)+base(≤1) ≈ 21 raw → 夜间 gate 0.81
     #   下 max≈13。阈值 25 会让健康榜永久挂「降级」假预警 → 按新范式量纲再校准。
     #   旧塌缩事故(11-05 max=12 但 spread<1)由 spread 判据兜住。
-    if max_score < 10:
-        _r.append(f"分辩度不足（max_score={max_score:.1f}，健康阈值≥10）")
+    #   2026-11-30：判定口径由 max_score 改为乘子前 _raw_max（见函数头说明）。
+    if _raw_max < 10:
+        _r.append(f"分辩度不足（乘子前最高分={_raw_max:.1f}，健康阈值≥10）")
     #   头部判据改「Top5 非全同分」：组合级前瞻主导下头部同组合小分差并列属正常
     #   （信号组合每日随行情轮动，11-05「同一对票连天霸屏」已结构性消除）；
     #   真塌缩签名 = Top5 全同分（噪声霸屏），distinct<2 才报。
@@ -943,6 +960,16 @@ def _assess_validity(top10, max_score, missing):
         "status": "ok" if not _r else "degraded",
         "reason": ("榜单有效" if not _r else "；".join(_r)),
         "max_score": round(max_score, 1),
+        # 🆕 2026-11-30：乘子前最高分（判股票质量的真实口径）
+        "raw_max_score": round(_raw_max, 1),
+        "gate_multiplier": round(_gm, 4),
+        # 大盘压制：仅作风险提示，不构成 degraded（前端据此显示「大盘观望」条）
+        "gate_suppressed": bool(_gate_suppressed),
+        "gate_note": (
+            f"大盘观望（择时闸门×{_gm:.2f}），分数已按风险打折；"
+            f"还原后最高分 {_raw_max:.1f}，榜单质量本身"
+            + ("正常" if _raw_max >= 10 else "偏弱")
+        ) if _gate_suppressed else "",
         "top_spread": (round(_spread, 1) if _spread is not None else None),
         "data_missing_count": len(missing or []),
         "data_missing": list(missing or []),
@@ -1797,6 +1824,72 @@ def main():
         print(f"\n  结果: 跳过 (金股池为空)")
         return
     print(f"  📊 金股池: {len(gp_stocks)} 只")
+
+    # 🔴 2026-11-30 主人令「保证我的宗旨」（宗旨 ⓪：大盘走势 + 未来收益率最高股）· 原料洁净双闸
+    # ── 闸① K 线时效闸 ────────────────────────────────────────────────────
+    #   血证（11-30 排查 11-27 榜单）：125 只票 history 最后一根 K 线停在 10-27/10-28
+    #   （其中 119 只 history 只有 1 条），却全量参与评分：
+    #     · 第 1 名 09626 哔哩哔哩-W → K 线 2026-10-27（34 天前）
+    #     · 第 2 名 300083 创世纪     → K 线 2026-10-28（1 条 K 线）
+    #   等于拿 34 天前的缠论买信号给今天排名 —— 选出来的不是「未来收益率最高」，
+    #   而是「旧信号残留霸榜」，直接违反宗旨。故按「最后一根 K 线距数据日 >
+    #   V8_KLINE_MAX_STALE_DAYS 自然日」剔除出评分（默认 7 天，覆盖周末+短停牌）。
+    #   兜底：若剔除后剩余不足 V8_KLINE_MIN_KEEP 只 ⇒ 判 K 线源整体异常，
+    #   放弃本闸只告警（防某天数据源全挂导致空榜）。
+    # ── 闸② 港股评分口径闸 ────────────────────────────────────────────────
+    #   港股 quality 恒为中性 0 分（"港股暂无基本面数据源"），且 exp_ret_term/
+    #   by_signal 用的是 A 股信号组合统计 —— 拿 A 股回测期望给港股排名无依据。
+    #   默认不参与 A 股排名（V8_INCLUDE_HK=1 可恢复，届时须先补港股独立基本面源）。
+    _kline_max_stale = int(os.environ.get("V8_KLINE_MAX_STALE_DAYS", "7") or 7)
+    _kline_min_keep = int(os.environ.get("V8_KLINE_MIN_KEEP", "100") or 100)
+    _include_hk = os.environ.get("V8_INCLUDE_HK", "0").strip() == "1"
+    _base_dt = None
+    try:
+        _base_dt = datetime.strptime(str(gold_pool.get("update_time") or "")[:10], "%Y-%m-%d").date()
+    except Exception:
+        _base_dt = datetime.now().date()
+    _gate_kept, _gate_drop_stale, _gate_drop_hk, _gate_nodate = {}, [], [], []
+    for _gk, _gv in gp_stocks.items():
+        _gh = (_gv or {}).get("history") or []
+        _gl = _gh[-1] if _gh else {}
+        _gmkt = str((_gv or {}).get("market") or "").lower()
+        _gk_is_hk = _gmkt == "hk" or str(_gk).startswith("hk_") or "港" in str((_gv or {}).get("board_label") or "")
+        if _gk_is_hk and not _include_hk:
+            _gate_drop_hk.append(_gk)
+            continue
+        _gd = str((_gl or {}).get("date") or "")[:10]
+        if not _gd:
+            _gate_nodate.append(_gk)
+            continue
+        try:
+            _gage = (_base_dt - datetime.strptime(_gd, "%Y-%m-%d").date()).days
+        except Exception:
+            _gate_nodate.append(_gk)
+            continue
+        if _gage > _kline_max_stale:
+            _gate_drop_stale.append((_gk, _gd, _gage))
+            continue
+        _gate_kept[_gk] = _gv
+    if len(_gate_kept) >= _kline_min_keep:
+        print(f"  🧹 K线时效闸: 数据日={_base_dt} 红线={_kline_max_stale}天 → "
+              f"保留 {len(_gate_kept)} 只 | 剔除陈旧K线 {len(_gate_drop_stale)} 只 | "
+              f"剔除港股 {len(_gate_drop_hk)} 只 | 无K线 {len(_gate_nodate)} 只")
+        if _gate_drop_stale:
+            _sp = sorted(_gate_drop_stale, key=lambda x: -x[2])[:5]
+            print("     陈旧样例: " + "、".join(f"{k}({d},{g}天)" for k, d, g in _sp))
+        gp_stocks = _gate_kept
+    else:
+        print(f"  ⚠️ K线时效闸已跳过：剔除后仅剩 {len(_gate_kept)} 只 < 兜底阈值 "
+              f"{_kline_min_keep} ⇒ 判 K 线源整体异常，本轮不闸只告警")
+    _KLINE_GATE_INFO = {
+        "base_date": str(_base_dt),
+        "max_stale_days": _kline_max_stale,
+        "kept": len(gp_stocks),
+        "dropped_stale": len(_gate_drop_stale),
+        "dropped_hk": len(_gate_drop_hk),
+        "dropped_nodate": len(_gate_nodate),
+        "include_hk": _include_hk,
+    }
 
     # 🔴 2026-10-23 主人令·嵌入因子榜：加载个股历史胜率榜（gen_stock_winrate 产出），
     # 供下方聚合把"高胜率高期望"做实进 total_score。
@@ -2807,7 +2900,10 @@ def main():
         "data_missing": [k for k, v in _dim_src_empty.items() if v],
         # 🆕 2026-11-14 主人令「一劳永逸」：榜单有效性闸门（分辩度/缺失维度），
         # 前端「最终推荐/终选输出/因子榜」据此显示红色「榜单有效性预警·暂不可全信」。
-        "validity": _assess_validity(top10, max_score, [k for k, v in _dim_src_empty.items() if v]),
+        # 🔴 2026-11-30：传入 gate_multiplier，分辩度改用乘子前口径判（避免大盘观望时必然假降级）。
+        "validity": _assess_validity(top10, max_score, [k for k, v in _dim_src_empty.items() if v], gate_multiplier),
+        # 🆕 2026-11-30 原料洁净双闸透明化（K线时效 / 港股口径），供运维页与自愈链核对
+        "kline_gate": _KLINE_GATE_INFO,
     }
 
     # 保存当日文件

@@ -704,6 +704,36 @@ def _update_time_to_dt(ts):
     return None
 
 
+_TS_CANDIDATE_KEYS = ("update_time", "date", "generated", "generated_time", "generated_at",
+                      "lastUpdated", "updated", "updated_at", "last_update",
+                      "calc_date", "data_date")
+
+
+def _pick_newest_ts(d):
+    """取一个 data dict 里所有「数据语义」时间字段中的**最新**值。
+
+    口径与 check_all_data_files 的判龄逻辑**逐字对齐**（2026-11-24 主人令：不再固定优先级
+    取第一个，因为 PULLBACK_TRACK 的 update_time=11-22 陈旧、真值在 last_update；若比对时按
+    固定顺序取第一个，就会出现「判龄按最新、比对按最旧」的两套口径 ⇒ 同一个文件两种结论）。
+    刻意**不含** republish_time（构建/重部署时刻，非数据时间）。
+
+    返回 (原字符串, datetime)；无可解析值 → (None, None)。
+    """
+    if not isinstance(d, dict):
+        return None, None
+    meta = d.get("meta") if isinstance(d.get("meta"), dict) else {}
+    cands = [d.get(k) for k in _TS_CANDIDATE_KEYS]
+    cands += [meta.get("generated"), meta.get("update_time"), meta.get("updated")]
+    best_s, best_dt = None, None
+    for c in cands:
+        if not isinstance(c, str) or c in ("--", "N/A", ""):
+            continue
+        cdt = _update_time_to_dt(c)
+        if cdt is not None and (best_dt is None or cdt > best_dt):
+            best_s, best_dt = c, cdt
+    return best_s, best_dt
+
+
 def _local_runner_age_min(run_time):
     """本地 runner 最近上报距现在的分钟数（UTC+8）；无法解析返回 None。"""
     dt = _update_time_to_dt(run_time)
@@ -713,7 +743,7 @@ def _local_runner_age_min(run_time):
     return (now - dt).total_seconds() / 60.0
 
 
-def load_window_var_newest(source_id, var_name, local_path, raw_file=None):
+def load_window_var_newest(source_id, var_name, local_path, raw_file=None, verify_age_min=None):
     """取「线上站点」与「本地文件」两者中时间戳较新的一个。
 
     这是 2026-08-28 一劳永逸修复 HEALTH_CHECK 竞态误报的核心：
@@ -741,16 +771,32 @@ def load_window_var_newest(source_id, var_name, local_path, raw_file=None):
             #   (实测 STOCK_QUOTE 13:29 轮: 已部署 13:24 但健康卡判 11:24)。
             #   仅对 raw_file 卡生效（这些卡有独立刷新链路，可能领先/滞后于构建），不波及普通卡，
             #   代价≤~17 次站点回源（远小于 2026-08-31 移除前的 108 次全量）。
-            if raw_file:
+            def _ts_of(d):
+                # 统一走 _pick_newest_ts：与判龄口径一致（取所有语义字段里的最新值），
+                # 不再按固定顺序取第一个（否则 PULLBACK_TRACK 这类 update_time 陈旧、
+                # 真值在 last_update 的文件会「判龄按新、比对按旧」，两套口径打架）。
+                return _pick_newest_ts(d)[0]
+
+            # 🔴 2026-11-30 主人令「一劳永逸修复」（截图为证：看板判「期指实时 11-27 14:42 /
+            #   国债期货 11-28 15:15 超过阈值 45 分钟」，而线上真身实为当日 10:00:08，数据根本没停）
+            #   —— **CI 旧快照假红根治**：
+            #   Actions run 的 checkout 是「本次 run 启动那一刻」的 main 快照。run 启动后由专链
+            #   （v8_futures_realtime / v8_bond_futures 等，cron 每 30 分）推进的新数据**不在**
+            #   这个工作树里。原实现只对声明了 raw_file 的卡做「回源比对」，FUTURES_REALTIME /
+            #   BOND_FUTURES 这类无 raw_file 的卡直接 return 本地旧快照 ⇒ 数据早已刷新、看板常驻
+            #   红灯，而且每次 run 都换一批不同的假红，主人无法判断哪条是真的。
+            #   现改为：本地数据**已超出本卡自身 max_age**（= 下一步本来就要判红）时，才回源线上
+            #   复核一次并取较新者。健康的卡零额外请求（保住 08-31「108 次往返拖慢 15~20 分钟」
+            #   那次的性能优化），只有濒临判红的少量卡回源；线上同样陈旧则由调用方按原逻辑判
+            #   fail，真断更的可见性一点不丢。
+            _need_site = bool(raw_file)
+            if not _need_site and verify_age_min is not None:
+                _ld0 = _update_time_to_dt(_ts_of(local_data))
+                if _ld0 is not None and (now_cst() - _ld0).total_seconds() / 60 > verify_age_min:
+                    _need_site = True
+            if _need_site:
                 site_data = load_window_var_from_site(source_id, var_name)
                 if site_data is not None:
-                    _ts_keys = ("update_time", "date", "generated", "generated_time",
-                                "generated_at", "lastUpdated", "updated", "updated_at", "last_update")
-                    def _ts_of(d):
-                        for k in _ts_keys:
-                            if d.get(k) is not None:
-                                return d.get(k)
-                        return None
                     ld = _update_time_to_dt(_ts_of(local_data))
                     sd = _update_time_to_dt(_ts_of(site_data))
                     if sd is not None and (ld is None or sd > ld):
@@ -765,21 +811,11 @@ def load_window_var_newest(source_id, var_name, local_path, raw_file=None):
     if site_data is None:
         return local_data
 
-    # 比较 update_time/date/lastUpdated 等常见时间戳
-    ts_keys = ("update_time", "date", "generated", "generated_time", "generated_at",
-               "lastUpdated", "updated", "updated_at", "last_update")
-    local_ts = None
-    site_ts = None
-    for k in ts_keys:
-        if local_ts is None:
-            local_ts = local_data.get(k)
-        if site_ts is None:
-            site_ts = site_data.get(k)
-        if local_ts is not None and site_ts is not None:
-            break
-
-    local_dt = _update_time_to_dt(local_ts)
-    site_dt = _update_time_to_dt(site_ts)
+    # 比较时间戳：两侧都取「所有语义字段里的最新值」，与判龄口径逐字一致。
+    # 2026-11-30 统一：原实现按固定顺序取第一个（update_time 优先），遇到
+    # PULLBACK_TRACK 这类 update_time 陈旧、真值在 last_update 的文件会误判新旧。
+    local_ts, local_dt = _pick_newest_ts(local_data)
+    site_ts, site_dt = _pick_newest_ts(site_data)
 
     if local_dt is None and site_dt is None:
         # 无法比较，优先本地（离线开发环境）
@@ -1305,9 +1341,22 @@ def _dispatch_us_hk_map():
         return False, f"派发失败 HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:150]}", False
 
 
-def _dispatch_futures_realtime():
+_FUTURES_CHAINS = {
+    "FUTURES_REALTIME": ("v8_futures_realtime.yml", "futures(期指实时·cn)"),
+    "BOND_FUTURES": ("v8_bond_futures.yml", "bond(国债期货·cn)"),
+}
+
+
+def _dispatch_futures_realtime(items=None):
     """🆕 2026-11-16 主人拍板「统一自愈决策器·按此落地」：经 GitHub API 派发 v8_futures_realtime
     （期指实时·cn 自托管专链），刷新 FUTURES_REALTIME。
+
+    🔴 2026-11-30 补 BOND_FUTURES（主人令「一劳永逸」·截图「国债期货利率罗盘 11-28 15:15 超过阈值
+       45 分钟」）：本函数原先**只派发期指一条**，BOND_FUTURES 虽在 CARD_DEFS 里标了
+       heal_cat="futures"（注释写「同型」），实际从未进入任何派发分支。实测近 40 次运行中
+       37 次是我/自愈 API 派发、仅 3 次 schedule —— 本仓 GitHub cron 已大面积失效，
+       没有派发者的卡整天 0 次运行（11-30 期指 3 次、国债 0 次即是铁证）。
+       现按 items 里实际 stale 的卡决定派哪条链，两条链各自查 pending 去重后派发。
 
     返回三元组 (ok, msg, dispatched)，语义同 _dispatch_us_hk_map。
     背景：FUTURES_REALTIME 此前 CARD_DEFS 漏登记 ⇒ 监控盲区（11-13 断更主人肉眼发现）。
@@ -1325,20 +1374,31 @@ def _dispatch_futures_realtime():
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
     }
-    pending, since = _has_pending_run(FUTURES_WORKFLOW, headers)
-    if pending:
-        return True, (f"已有排队中的 futures 实时链运行(created {since})，"
-                      f"跳过派发（避免顶掉该 pending run）"), False
-    url = f"https://api.github.com/repos/{REPO}/actions/workflows/{FUTURES_WORKFLOW}/dispatches"
-    data = json.dumps({"ref": "main"}).encode("utf-8")
-    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return True, f"已派发 futures(期指实时·cn) (HTTP {r.status})", True
-    except urllib.error.HTTPError as e:
-        return False, f"派发失败 HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:150]}", False
-    except Exception as e:
-        return False, f"派发异常: {e}", False
+    ids = {it.get("id") for it in (items or [])}
+    targets = [(wf, label) for cid, (wf, label) in _FUTURES_CHAINS.items() if cid in ids]
+    if not targets:
+        # 兼容旧调用（未传 items）：维持原行为，只派期指
+        targets = [("v8_futures_realtime.yml", "futures(期指实时·cn)")]
+    ok_all, dispatched_any, msgs = True, False, []
+    for wf, label in targets:
+        pending, since = _has_pending_run(wf, headers)
+        if pending:
+            msgs.append(f"已有排队中的 {label} 运行(created {since})，跳过派发（避免顶掉该 pending run）")
+            continue
+        url = f"https://api.github.com/repos/{REPO}/actions/workflows/{wf}/dispatches"
+        data = json.dumps({"ref": "main"}).encode("utf-8")
+        req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                msgs.append(f"已派发 {label} (HTTP {r.status})")
+                dispatched_any = True
+        except urllib.error.HTTPError as e:
+            ok_all = False
+            msgs.append(f"{label} 派发失败 HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:120]}")
+        except Exception as e:
+            ok_all = False
+            msgs.append(f"{label} 派发异常: {e}")
+    return ok_all, "；".join(msgs), dispatched_any
 
 
 def _file_ut(path):
@@ -1690,7 +1750,8 @@ def self_heal(report):
             ok, dmsg, dispatched = _dispatch_us_hk_map()
         elif cat == "futures":
             # 🆕 2026-11-16 主人拍板「统一自愈决策器·按此落地」：期指实时专链(cn 自托管)独立派发
-            ok, dmsg, dispatched = _dispatch_futures_realtime()
+            # 🔴 2026-11-30 传 items：按实际 stale 的卡派对应专链（期指 / 国债），见 _FUTURES_CHAINS
+            ok, dmsg, dispatched = _dispatch_futures_realtime(items)
         else:
             ok, dmsg, dispatched = _dispatch_cn_fetch(cat)
         if ok:
@@ -2258,7 +2319,10 @@ def check_data_cards():
         path = DATA_DIR / f"{source_id}.js"  # 本地兜底路径（云端 runner 本地即最新 checkout）
         # 2026-08-28 一劳永逸修复：取线上站点与本地文件中时间戳较新的一个，彻底消除
         # 算法链刚部署新数据但 CDN 缓存未刷新 → HEALTH_CHECK 读到旧值 → 误报 fail 的竞态。
-        data = load_window_var_newest(source_id, var_name, path, d.get("raw_file"))
+        # verify_age_min=d["max_age"]：CI 里本地快照一旦超过本卡自身红线即回源复核
+        # （见 load_window_var_newest 内 2026-11-30 注释），消除「数据已刷新、看板仍红」。
+        data = load_window_var_newest(source_id, var_name, path, d.get("raw_file"),
+                                      verify_age_min=d.get("max_age"))
         if data is None:
             _emit(d, {
                 "id": d["id"], "name": d["name"], "page": d["page"], "freq": d["freq"],
@@ -2696,6 +2760,14 @@ _LOW_FREQ_FILES = {
     #   （11-25 诊断面板 3 项失败中 2 项即此根因）。进白名单 + 专属 9 天红线（见 _LOW_FREQ_MAX_AGE），
     #   按真实节拍判龄，超 9 天仍 fail 保留真故障可见性（周更链真停摆时照报）。
     "CASHFLOW_QUALITY_BACKTEST", "SHAREHOLDER_INCREASE_BACKTEST",
+    # 🔴 2026-11-30 主人令「一劳永逸」（截图「PULLBACK_TRACK · 超过通用红线 4500 分钟」）：
+    #   11-27 那次只给 _LOW_FREQ_MAX_AGE 加了 48h 红线，却**漏登记本白名单**。
+    #   而「按生产者节拍判龄」那段（下限 `if vid in _LOW_FREQ_FILES:`）以本白名单为**前置**，
+    #   于是 48h 红线永远读不到，径直落到 check_all_data_files 的通用红线（非交易日口径
+    #   cap 会抬到 4500min）⇒ 每个周一盘前必然报「超过通用红线 4500 分钟」。
+    #   两条必须成对登记：白名单决定「不进 24h 通用线」，红线表决定「按 48h 节拍判龄」。
+    #   只加其中任一 = 半截工程，等于没修（这正是本次复发的唯一原因）。
+    "PULLBACK_TRACK",
     # 2026-09-13：STOCK_PROFILE 已随 data/STOCK_PROFILE.js 停产移除
     "WEEKEND_META_REPORT", "PORTFOLIO", "PORTFOLIO_COST",
     "CONCEPT_ETF_MAP", "OPTIMIZED_STRATEGY",
