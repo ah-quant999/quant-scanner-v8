@@ -16260,6 +16260,34 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
 
 
 
+  /* 📘 2026-11-30 主人令：「暂未上架 › 今日操作指南」= 内嵌 today.html?embed=1（同源同目录）。
+     一份渲染逻辑、两个入口（独立页 + 主站卡），不做第二套渲染。 */
+  window.__renderTodayGuide = function(){
+    var host=document.getElementById('todayGuideHost');
+    if(!host) return;
+    if(host.getAttribute('data-ready')==='1') return;
+    var V=window.V8_VERDICT||{};
+    var stamp=String(V.update_time||'').replace(/[^0-9]/g,'').slice(0,12);
+    // today.html 不在 ?v 戳体系内（独立文件），用 verdict 时间戳破一次缓存，防 CDN 喂旧页
+    var src='today.html?embed=1'+(stamp?('&t='+stamp):'');
+    host.setAttribute('data-ready','1');
+    host.innerHTML='<iframe id="todayGuideFrame" src="'+src+'" title="今日操作指南" scrolling="no" '
+      + 'style="width:100%;height:780px;border:0;display:block;background:transparent"></iframe>';
+    // 卡头「更新于」统一版式：原由 renderVerdict 顺带填，卡身换成内嵌后需自己补（幂等可重入）
+    var _fill=function(){ try{ window.__fillComprehensiveFresh && window.__fillComprehensiveFresh(); }catch(e){} };
+    _fill(); setTimeout(_fill, 1200); setTimeout(_fill, 3000);
+  };
+  // 高度同步：只认 today.html 自报的实高（t=v8today-h）
+  if(!window.__todayGuideMsgBound){
+    window.__todayGuideMsgBound = true;
+    window.addEventListener('message', function(e){
+      if(!e || !e.data || e.data.t!=='v8today-h') return;
+      var f=document.getElementById('todayGuideFrame'); if(!f) return;
+      var hh=Number(e.data.h);
+      if(isFinite(hh) && hh>200) f.style.height=(hh+2)+'px';
+    });
+  }
+
   function renderUnlisted(){
     // 🛡 2026-08-20 一劳永逸加固（主人「新建 AI 预测空白 + v6 备忘录空白」）：
     //   1) $ 兜底：$ 是 IIFE 闭包变量，若因加载时序未就绪会 TypeError → 整页空白。
@@ -16433,9 +16461,9 @@ h += ''
 //   数据源 data/KONDRATIEV.js 仍由 index.html 头部注入；__renderKondratiev 改由 __obsRenderPane('future') 调用。
 h += '<div class="card" id="comprehensiveCard" style="margin-bottom:16px;border-left:4px solid #c084fc">'
    + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">'
-   + '<span style="font-size:15px;font-weight:700;color:#c084fc">&#x1F9ED; 综合研判</span>'
+   + '<span style="font-size:15px;font-weight:700;color:#c084fc">&#x1F4D8; 今日操作指南</span>'
    + '<span id="comprehensiveFresh" style="display:inline-flex;align-items:center"></span>'
-   + '<span style="font-size:12px;color:var(--dim)">大盘档位 / 今天做什么 / 买什么 / 别碰什么 / 什么信号变</span>'
+   + '<span style="margin-left:auto;font-size:11.5px;color:var(--dim)">一屏看完 &#183; 含支撑明细折叠</span>'
    + '</div>';
 // ── 🧭 2026-11-26 主人令（第三轮）：「综合研判」与「今日作战指令」合并成**一张卡**。
 //   主人原话：「我要的是这两张卡合并成一张，不是像现在这样写一大堆！简洁明了但要覆盖全部，
@@ -16450,7 +16478,12 @@ var _foldCmp = function(title, inner){
     + '<summary style="cursor:pointer;font-size:11.5px;color:#94a3b8;list-style:none;outline:none">&#9654; ' + title + '</summary>'
     + '<div style="margin-top:8px">' + inner + '</div></details>';
 };
-h += '<div id="verdictBody"><div class="note">汇总中&#x2026;</div></div>';
+// 🔴 2026-11-30 主人令（截图「🧭 综合研判 / 更新于 今日 12:44 盘中短线」）：
+//   原话「整页还是放暂未上架，把这张卡替换成今日操作指南，别再到处点来点去了」。
+//   ⇒ 卡身内嵌 today.html?embed=1（同源同目录）：一份渲染逻辑、两个入口，
+//      today.html 改一次两处同时生效，绝不出现「主站一套、独立页另一套」的口径漂移。
+h += '<div id="todayGuideHost"><div class="note">加载中&#x2026;</div></div>';
+h += '<div style="margin-top:10px;font-size:11px;color:var(--dim)">&#x1F4CE; 支撑明细（默认收起，不影响上面结论）</div>';
 h += _foldCmp('档位怎么算 · 三档取小',
       '<div id="stanceBody"><div class="note">档位读取中&#x2026;</div></div>');
 h += _foldCmp('多源交叉验证 · 15 源加权 / 六源快判',
@@ -16622,6 +16655,8 @@ h += '</div>'; // /ulPaneStock（个股类子页）
     // ═══ 2026-09-02 主人令：暂未上架 = 调试专区原 3 张卡平铺（AI预测/潜力挖掘/ETF龙头参考）══
     // 🛡 2026-09-02 主人令：ETF·龙头参考 抽为独立函数 + 自愈重试（原内联，defer 未就绪即永久空卡）
     window._fillEtfMap();
+    /* 📘 2026-11-30：今日操作指南卡内嵌（today.html?embed=1），首渲即挂载、幂等不重载 */
+    try{ window.__renderTodayGuide && window.__renderTodayGuide(); }catch(e){ console.warn('[todayGuide]',e); }
     /* 🌙 2026-09-19：隔夜美股强势 → A股/港股 映射卡派发（与 _fillEtfMap 同在 renderUnlisted
        尾部，覆盖首渲即可触发；defer 数据未到时由 _fillUsHkMap 内部 600ms×30 自愈轮询补渲）。 */
     window._fillUsHkMap();
@@ -17010,7 +17045,8 @@ window.__renderComprehensiveSynthesis = function(){
     votes.push({n:'盘前共识', s: _c.indexOf('偏多')>=0?'up': _c.indexOf('偏空')>=0?'dn':'nt', d: esc(_c)});
   }
   if(MS){
-    votes.push({n:'情绪状态机', s: MS.score>=60?'up': MS.score<45?'dn':'nt', d: '情绪分 '+MS.score+'（'+esc(MS.verdict)+'）'});
+    // 🔴 2026-11-30 主人令：「高潮要写进去，别只剩 60 分」⇒ 阶段名放前、分数退后
+    votes.push({n:'情绪状态机', s: MS.score>=60?'up': MS.score<45?'dn':'nt', d: '情绪 '+esc(MS.verdict)+' &#183; '+MS.score+' 分'});
     votes.push({n:'仓位引擎', s: MS.pos>=65?'up': MS.pos<40?'dn':'nt', d: '中枢 '+MS.pos+'% · '+esc(MS.posLabel)});
   }
   votes.push({n:'环境风险', s: RG_ov==='green'?'up': RG_ov==='red'?'dn':'nt', d: (RG_ov==='red'?'高风险':RG_ov==='yellow'?'中风险':'低风险')+(crisis!=null?(' · 危机分'+crisis):'')});

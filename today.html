@@ -73,6 +73,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px;align-items:stretch}
 .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:11px;align-items:stretch}
 
+/* 情绪阶段带（2026-11-30 主人令：「高潮要写进去，别只剩 60 分」） */
+.segbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid;border-radius:9px;padding:7px 11px;margin-bottom:9px}
+.sg-lb{font-size:11px;color:var(--dim)}
+.sg-stage{font-size:19px;font-weight:800;letter-spacing:.6px;line-height:1.2}
+.sg-tag{font-size:10.5px;padding:1px 7px;border-radius:20px;border:1px solid;white-space:nowrap}
+.sg-sc{font-size:13px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.sg-note{font-size:10.5px;color:var(--dim);margin-left:auto;white-space:nowrap}
+
 /* 段落 */
 .para{display:flex;gap:8px;padding:6px 0;align-items:flex-start}
 .para + .para{border-top:1px dashed rgba(255,255,255,.05)}
@@ -149,11 +157,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 .zscale span:nth-child(3){text-align:right}
 .tpRd{font-size:11px;color:var(--sub);line-height:1.6;border:1px dashed rgba(240,180,41,.26);
   border-radius:7px;padding:6px 8px}
-.tpDrift{margin-top:5px;font-size:10px;color:var(--dim);line-height:1.5}
-.spark{display:flex;align-items:flex-end;gap:2px;height:24px;margin-top:8px}
-.spark i{flex:1;background:var(--sub);opacity:.55;border-radius:1px 1px 0 0;min-height:2px}
-.spark i:last-child{background:var(--gold);opacity:.95}
-.sparkx{display:flex;justify-content:space-between;font-size:9px;color:var(--dim);margin-top:2px}
+/* ── 嵌入模式（?embed=1）：主站「今日操作指南」卡 iframe 引用时，隐藏外壳、透明底 ── */
+html.embed body{background:transparent}
+html.embed .wrap{padding:0;max-width:none}
+html.embed header,html.embed footer{display:none}
+html.embed #hero{margin-bottom:11px}
 
 /* 别碰 */
 .avoidline{font-size:12px;color:var(--sub);line-height:1.65}
@@ -497,6 +505,31 @@ function renderWhy(D){
   if(!D){ $('whyBox').innerHTML = missBox('大盘定性'); return; }
   var plain = D.plain || {};
   var h = '';
+
+  /* 🔴 2026-11-30 主人令：「这种高潮要写进去，要不我还以为只是及格呢」。
+     ⇒ 阶段名（高潮/退潮/冰点）是**周期位置**，60 分只是打分；两者必须同排且阶段字最大，
+        否则单看「60 分」会被读成「及格线」。阶段取自 V8_VERDICT.evidence 的情绪条目，
+        配色沿用红涨绿跌：过热=红、偏暖=金、转冷=绿。 */
+  var seg = null;
+  (D.evidence || []).forEach(function(e){
+    if(!seg && String(e.name || '').indexOf('情绪') >= 0) seg = e;
+  });
+  if(seg){
+    var stage = String(seg.value || '').trim();
+    var sc = (String(seg.plain || '').match(/(\d+)\s*分/) || [])[1];
+    var SMAP = {'狂热':['#ef5350','过热'], '高潮':['#ef5350','过热'],
+                '温和':['#f0b429','偏暖'], '修复':['#60a5fa','筑底'],
+                '退潮':['#26a69a','转冷'], '冰点':['#26a69a','冰点'], '降温':['#26a69a','降温']};
+    var sk = SMAP[stage] || ['#94a3b8', '—'];
+    h += '<div class="segbar" style="border-color:' + sk[0] + '55;background:' + sk[0] + '10">'
+      +  '<span class="sg-lb">情绪阶段</span>'
+      +  '<b class="sg-stage" style="color:' + sk[0] + '">' + esc(stage) + '</b>'
+      +  '<span class="sg-tag" style="color:' + sk[0] + ';border-color:' + sk[0] + '66">' + sk[1] + '</span>'
+      +  (sc ? '<span class="sg-sc">' + sc + ' 分</span>' : '')
+      +  '<span class="sg-note">阶段名＝周期位置（' + sk[1] + '），不是分数评级</span>'
+      +  '</div>';
+  }
+
   ['读今天','所以','怎么做'].forEach(function(k){
     if(!plain[k]) return;
     h += '<div class="para"><span class="lb">' + esc(k) + '</span>'
@@ -672,33 +705,6 @@ function renderTemp(C){
   var warn = (typeof C.sample_size === 'number' && C.sample_size > 0 && C.sample_size < 60)
     ? '（样本 ' + C.sample_size + ' 日，不足 252 日窗口，z 可信度偏低，仅作方向参考）' : '';
   h += '<div class="tpRd">' + rd + ' <span style="color:var(--dim)">' + warn + '</span></div>';
-
-  /* 近 20 日往哪走（一句话，替代主站那段长文案） */
-  var tail = (C.history_tail || []).slice(-10);
-  var hist = (C.history_tail || []).slice(-21);
-  if(hist.length >= 5){
-    var n0 = hist[0].nlr, n1 = hist[hist.length - 1].nlr;
-    if(typeof n0 === 'number' && typeof n1 === 'number'){
-      var dd = n1 - n0;
-      var dir = dd > 0.002 ? '右移 · 机构加空/减多、避险升温'
-              : dd < -0.002 ? '左移 · 机构减空/加多、风险偏好回暖'
-              : '基本横盘';
-      h += '<div class="tpDrift">近 ' + (hist.length - 1) + ' 日 ' + (n0 * 100).toFixed(2) + '% → '
-        +  (n1 * 100).toFixed(2) + '%（' + (dd >= 0 ? '+' : '') + (dd * 100).toFixed(2) + 'pct）· ' + dir + '</div>';
-    }
-  }
-  if(tail.length >= 3){
-    var vals = tail.map(function(x){ return x.nlr || 0; });
-    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
-    var rg = Math.max(mx - mn, 1e-6);
-    h += '<div class="spark">';
-    tail.forEach(function(x){
-      var hh = 18 + ((x.nlr || 0) - mn) / rg * 82;
-      h += '<i style="height:' + hh.toFixed(0) + '%" title="' + esc(x.date) + ' ' + ((x.nlr || 0) * 100).toFixed(2) + '%"></i>';
-    });
-    h += '</div><div class="sparkx"><span>' + esc(String(tail[0].date).slice(5)) + '</span>'
-      +  '<span>近 10 日净空占比</span><span>' + esc(String(tail[tail.length - 1].date).slice(5)) + '</span></div>';
-  }
   box.innerHTML = h;
   rt.innerHTML = '<span class="pill">逆向择时</span>';
 }
@@ -750,6 +756,19 @@ function markFresh(D, isSnap){
     dot.className = 'dot bad';
     txt.textContent = '时间异常 · ' + (up || '—');
   }
+}
+
+/* ══════════ 嵌入模式（被主站「今日操作指南」卡 iframe 引用：?embed=1）══════════
+   唯一目的：主站与独立页共用同一份渲染逻辑（零双份漂移），嵌入时隐藏外壳并按内容实高回报父页。 */
+var EMBED = /[?&]embed=1(&|$)/.test(location.search);
+if(EMBED){
+  document.documentElement.className += ' embed';
+  var _sendH = function(){
+    try{ parent.postMessage({ t:'v8today-h', h: Math.ceil(document.documentElement.scrollHeight) }, '*'); }catch(e){}
+  };
+  if(window.ResizeObserver){ try{ new ResizeObserver(_sendH).observe(document.body); }catch(e){} }
+  window.addEventListener('load', _sendH);
+  [0, 200, 600, 1200, 2400, 4000].forEach(function(ms){ setTimeout(_sendH, ms); });
 }
 
 /* ══════════ 启动 ══════════ */
