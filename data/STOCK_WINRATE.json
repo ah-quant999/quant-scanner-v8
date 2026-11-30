@@ -1,5 +1,5 @@
 {
- "update_time": "2026-11-30 23:43:07",
+ "update_time": "2026-11-30 22:04:24",
  "meta": {
   "method": "信号日次一交易日开盘买入，持有N日收盘卖出；扣双边0.30%；真实日K",
   "cost_pct_roundtrip": 0.3,
@@ -17427,14 +17427,14 @@
      "avg_shrunk": 0.28
     },
     "20": {
-     "n": 5,
-     "win": 60.0,
-     "avg": 14.51,
-     "med": 20.7,
+     "n": 6,
+     "win": 50.0,
+     "avg": 9.01,
+     "med": 8.66,
      "best": 35.43,
-     "worst": -4.82,
-     "win_shrunk": 53.3,
-     "avg_shrunk": 4.84
+     "worst": -18.52,
+     "win_shrunk": 50.0,
+     "avg_shrunk": 3.38
     }
    },
    "winrate_score": -5.79,
@@ -21109,14 +21109,14 @@
      "avg_shrunk": -2.22
     },
     "20": {
-     "n": 9,
-     "win": 44.4,
-     "avg": -6.51,
-     "med": -13.77,
+     "n": 12,
+     "win": 33.3,
+     "avg": -5.86,
+     "med": -3.89,
      "best": 14.0,
      "worst": -30.03,
-     "win_shrunk": 47.4,
-     "avg_shrunk": -3.09
+     "win_shrunk": 40.9,
+     "avg_shrunk": -3.19
     }
    },
    "winrate_score": -18.22,
