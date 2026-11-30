@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-11-30 13:32:50",
+  "update_time": "2026-11-30 13:43:38",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -12,7 +12,7 @@
     "11/30"
   ],
   "columns": 30,
-  "cycle_count": 17,
+  "cycle_count": 18,
   "cycles": [
     {
       "sector": "AI算力",
@@ -22,9 +22,9 @@
       "end_idx": 29,
       "days": 30,
       "hot_days": 24,
-      "peak": 32,
+      "peak": 33,
       "peak_date": "11/30",
-      "total": 215,
+      "total": 216,
       "ongoing": true
     },
     {
@@ -37,7 +37,7 @@
       "hot_days": 30,
       "peak": 83,
       "peak_date": "11/04",
-      "total": 1452,
+      "total": 1453,
       "ongoing": true
     },
     {
@@ -50,7 +50,7 @@
       "hot_days": 27,
       "peak": 30,
       "peak_date": "10/28",
-      "total": 315,
+      "total": 316,
       "ongoing": true
     },
     {
@@ -74,9 +74,9 @@
       "end_idx": 29,
       "days": 30,
       "hot_days": 29,
-      "peak": 20,
+      "peak": 21,
       "peak_date": "11/30",
-      "total": 294,
+      "total": 295,
       "ongoing": true
     },
     {
@@ -220,6 +220,19 @@
       "peak": 11,
       "peak_date": "11/30",
       "total": 17,
+      "ongoing": true
+    },
+    {
+      "sector": "军工",
+      "start": "11/30",
+      "end": "11/30",
+      "start_idx": 29,
+      "end_idx": 29,
+      "days": 1,
+      "hot_days": 1,
+      "peak": 3,
+      "peak_date": "11/30",
+      "total": 3,
       "ongoing": true
     },
     {
