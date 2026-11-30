@@ -80,17 +80,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 .para .tx{color:var(--sub);font-size:12.5px;line-height:1.68}
 .para .tx b{color:var(--txt);font-weight:700}
 
-/* 闸门 */
-.gate{margin-top:9px;padding:8px 10px;border-radius:8px;font-size:11.5px}
-.gate.bad{background:rgba(239,83,80,.05);border:1px solid rgba(239,83,80,.22)}
-.gate.ok{background:rgba(38,166,154,.05);border:1px solid rgba(38,166,154,.22)}
-.gate .gt{font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:5px}
-.gate.bad .gt{color:var(--up)}
-.gate.ok .gt{color:var(--down)}
-.gate .gr{display:flex;justify-content:space-between;gap:12px;color:var(--dim);padding:1px 0}
-.gate .gr b{color:var(--sub);font-weight:600;font-variant-numeric:tabular-nums}
-.gate .gw{margin-top:5px;padding-top:5px;border-top:1px dashed rgba(255,255,255,.08);color:var(--sub);line-height:1.6}
-
 /* 个股 / 板块 */
 .srow{display:flex;gap:9px;padding:7px 0;align-items:flex-start}
 .srow + .srow{border-top:1px dashed rgba(255,255,255,.06)}
@@ -118,7 +107,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 .nobuy .nt{font-size:13px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:7px}
 .nobuy .nd{font-size:11.5px;color:var(--sub);line-height:1.65;margin-top:5px}
 .nobuy .nd b{color:var(--txt)}
-.slotph{margin-top:11px;min-height:104px;border:1px dashed rgba(255,255,255,.07);border-radius:9px;
+.slotph{margin-top:9px;min-height:46px;border:1px dashed rgba(255,255,255,.07);border-radius:9px;
   display:flex;align-items:center;justify-content:center;text-align:center;
   color:var(--dim);font-size:11px;line-height:1.7;padding:12px}
 
@@ -138,8 +127,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 .etfTot{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .etfTot .big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 .etfTot .lb{font-size:10.5px;color:var(--dim)}
-.etfPace{margin-top:6px;font-size:11px;color:var(--sub);line-height:1.6}
-.etfL{margin-top:6px;padding-top:5px;border-top:1px dashed rgba(255,255,255,.07)}
+.etfCal{margin-top:1px;font-size:9px;color:var(--dim);line-height:1.4}
+.etfPace{margin-top:4px;font-size:11px;color:var(--sub);line-height:1.55}
+.etfL{margin-top:4px;padding-top:4px;border-top:1px dashed rgba(255,255,255,.07)}
 
 /* 温度计 */
 .tpTop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--sub)}
@@ -199,7 +189,7 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
   header{padding-bottom:6px}
   #hero,.cols2,.cols3{margin-bottom:9px}
   .heroL{padding:9px 15px}
-  .act{font-size:26px}
+  .act{font-size:29px}
   .actsay{margin-top:5px;font-size:12px;line-height:1.5}
   .pills{margin-top:6px}
   .capbox{padding:9px 12px}
@@ -211,11 +201,9 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
   .card > h2{padding:6px 11px;font-size:12px}
   .card .body{padding:8px 11px}
   .para{padding:4px 0}
-  .para .tx{font-size:12px;line-height:1.55}
-  .gate{margin-top:6px;padding:6px 8px}
-  .gate .gw{display:none}
+  .para .tx{font-size:12.5px;line-height:1.62}
   .srow{padding:5px 0}
-  .slotph{min-height:78px}
+  .slotph{min-height:44px}
   .subhd{margin:8px 0 3px;padding-top:6px}
   .tmsub{padding:2px 0}
   .tmline{margin-top:5px;padding-top:5px}
@@ -230,7 +218,7 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
   .para{padding:3px 0}
   .srow{padding:4px 0}
   .card .body{padding:7px 10px}
-  .slotph{min-height:64px;font-size:10.5px}
+  .slotph{min-height:40px;font-size:10.5px}
 }
 </style>
 </head>
@@ -287,7 +275,7 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
       <div class="body" id="teamBox"></div>
     </div>
     <div class="card" id="etfCard">
-      <h2>🔥 近期 ETF 热点<span class="rt" id="etfR"></span></h2>
+      <h2>🔥 ETF 资金与量能<span class="rt" id="etfR"></span></h2>
       <div class="body" id="etfBox"></div>
     </div>
     <div class="card" id="tempCard">
@@ -515,21 +503,6 @@ function renderWhy(D){
       +  '<span class="tx">' + md(plain[k]) + '</span></div>';
   });
 
-  var lc = D.list_check || {};
-  if(lc.met === false || lc.met === true){
-    var bad = (lc.met === false);
-    var dm = lc.data_missing || [];
-    h += '<div class="gate ' + (bad ? 'bad' : 'ok') + '">'
-      +  '<div class="gt"><span class="pill ' + (bad ? 'down' : 'up') + '" style="font-size:10px;padding:0 7px">'
-      +  (bad ? '一票否决' : '已通过') + '</span>第 8 条 · 榜单有效</div>'
-      +  '<div class="gr"><span>榜单日期</span><b>' + esc(lc.date || '—')
-      +  (lc.expect_date && lc.expect_date !== lc.date ? ' → 应为 ' + esc(lc.expect_date) : '') + '</b></div>'
-      +  '<div class="gr"><span>状态 / 最高分</span><b>' + esc(lc.status || '—')
-      +  ' · ' + (lc.max_score == null ? '—' : fmt(lc.max_score, 1)) + '</b></div>'
-      +  (dm.length ? '<div class="gr"><span>缺维度</span><b>' + esc(dm.join(' / ')) + '</b></div>' : '')
-      +  (lc.why ? '<div class="gw">' + md(lc.why) + '</div>' : '')
-      +  '</div>';
-  }
   $('whyBox').innerHTML = h || '<div class="empty">定性文案未到位</div>';
   $('whyR').innerHTML = '<span class="pill">' + esc((D.head || {}).label || '') + '</span>';
 }
@@ -559,7 +532,7 @@ function renderBuy(D){
       +  '<div class="nd">可买额度 <b>0%</b>（仓位上限 ' + esc(capTxt) + ' × 因子 ' + esc(facTxt) + '）。'
       +  '<b>这一栏今天不列个股</b> —— 没有指令还挂票，容易被当成买点。</div>'
       +  '</div>';
-    h += '<div class="slotph">位置保留，不折叠<br>额度恢复当日，这里会直接列出候选票（含止损 / 目标 / 盈亏比）</div>';
+    h += '<div class="slotph">位置保留 · 额度恢复当日，这里会直接列出候选票（含止损 / 目标 / 盈亏比）</div>';
   } else {
     h += '<div style="font-size:11px;color:var(--dim);margin-bottom:2px">'
       + esc(buy.mode_txt || '') + (first != null ? ' · 首批 ' + fmt(first, 1) + '%' : '') + '</div>';
@@ -635,6 +608,11 @@ function renderEtf(P, M){
       +  '<span class="lb">全市场主力净流入 · ' + esc(M.total_etf == null ? '—' : M.total_etf) + ' 只</span>'
       +  '</div>';
   }
+
+  /* 2026-11-30 主人问「『近期』到底是多久」——写在卡上，不靠记忆：
+     净流入=今日全市场合计；放量/缩量=今日量能 ÷ 近 20 个交易日同槽位均值（≈1 个月）；
+     异动灯=最近 3 根 5 分钟 bar（≈15 分钟）在近 20 日同窗口分布中的分位。 */
+  h += '<div class="etfCal">净流入＝今日全市场合计 ｜ 放量/缩量＝今日量能 ÷ 近 20 个交易日同槽位均值（≈1 个月）</div>';
 
   var sum = (P && P.summary) ? P.summary.text : '';
   if(sum) h += '<div class="etfPace">' + esc(sum) + '</div>';
