@@ -2750,24 +2750,17 @@ def main():
     # 🔴 2026-10-30 根因修复：HC 重赋值前捕获真实金股池规模（非双共振子集），
     #   避免 total_scored 被误报为 54（双共振子集）而掩盖真实 800 池 → 主人误判「池子掉到45/冻住」。
     _pool_total = len(scored)
-    # 🔴 2026-10-30 透明度：ima「缠论买点每日推荐」源(本机侧连接器拉取)可能停更，
-    #   其信号账本若陈旧，对应展示卡会显示过期信号。仅做透明度透出，不用于 HC 过滤
-    #   （HC 的 chan 来自日K线实时计算 has_chan，与此 ima 报告无关）。
-    _chan_src = {"stale": None, "last_update": None, "signal_dates": [], "stale_days": None}
-    try:
-        _cj = load_json(os.path.join(DATA_DIR, "chan_buy_point_signals.json"), {})
-        _chan_src["last_update"] = _cj.get("update_time")
-        _chan_src["signal_dates"] = _cj.get("signal_dates", [])
-        _cul = _cj.get("update_time")
-        if _cul:
-            try:
-                _cd = datetime.strptime(_cul[:19], "%Y-%m-%d %H:%M:%S")
-                _chan_src["stale_days"] = (datetime.now() - _cd).days
-                _chan_src["stale"] = _chan_src["stale_days"] > 3
-            except Exception:
-                pass
-    except Exception:
-        pass
+    # 🔴 2026-11-30 主人令「这种会误导的都删除干净」：原此处有一段 chan_src 透明度透出，
+    #   读取 data/chan_buy_point_signals.json（ima「缠论买点每日推荐」的旧信号账本）并写入
+    #   产物 chan_source 字段（stale / stale_days / signal_dates）。
+    #   删除根因（三重重罪）：
+    #     ① 源已迁走：该 ima 目录 2026-09-30 已被高手改名「短线情绪选股」并换 folder_id，
+    #        旧账本自 09-28 后再无更新，账面永远停在 9 月；
+    #     ② 无人消费：前端 index.html 全站零处读取 chan_source（grep 实证），纯死负载；
+    #     ③ 严重误导：产物里 stale_days=68 的字段让每次审计都判「缠论信号停更 68 天」，
+    #        而真正参与评分的 has_chan 来自日 K 线每日实时计算（gp_stocks[key].history[-1]），
+    #        完全新鲜 —— 曾导致我误判要「停用过期缠论信号」，差点杀掉真实信号。
+    #   结论：整段删除，不再生成 chan_source，也不保留「假透明度」字段。
     _hc = os.environ.get("V8_HIGH_CONVICTION", "0").strip() == "1"
     _hc_cap = int(os.environ.get("V8_HC_CAP", "0"))
     _hc_limit = _hc_cap if _hc_cap > 0 else None  # None=全量
@@ -2866,7 +2859,6 @@ def main():
         "hc_count": len(scored) if _hc else None,
         "total_scored": _pool_total,
         "pool_total": _pool_total,
-        "chan_source": _chan_src,
         "count_80plus": count_80plus,
         "max_score": max_score,
         "norm_version": NORM_VERSION,
