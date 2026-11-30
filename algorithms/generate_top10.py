@@ -2071,12 +2071,19 @@ def main():
     #   判定可用性；缺失时明细显式写「无数据」、产物顶层落 data_missing 清单。
     #   ⚠️ 刻意**不改打分数学**：缺数据暂按 0 计是既有保守口径（宁少给分、不凭空给分），
     #   改成「维度不参与分母」会全站变分，属未验证行为变更，留待真实流样本验证后再议。
+    # 🔴 2026-11-30 修复（主人问「缺是算不出来还是真的缺失」）：按令下架的维度不算「上游缺失」。
+    #   原实现只判集合是否为空 ⇒ 10-25 因子清账（DELIST_DIMS）**主动置空**的 inst_w52/analyst
+    #   被误报成 data_missing，连带 validity 理由与 verdict 文案谎报「缺维度」。
+    #   实测反证：raw_data/w52_high.json 当日 01:10 刚更新（156 只新高 / top_gainers 15 条），
+    #   数据齐全，只是按令不参与打分 —— 「下线」与「缺数据」必须区分，否则假预警会持续误导。
+    #   判据：维度已下架（不消费）⇒ 空集是设计结果，不构成缺失。
+    _dim_consumed = lambda _k: not DELIST_DIMS.get(_k)
     _dim_src_empty = {
-        "fund_main": not main_map,
-        "fund_lhb": not lhb_map,
-        "sector": not ind_map,
-        "inst_w52": not w52_codes and not w52_names,
-        "inst_analyst": not analyst_codes and not analyst_names,
+        "fund_main": _dim_consumed("fund") and not main_map,
+        "fund_lhb": _dim_consumed("fund") and not lhb_map,
+        "sector": _dim_consumed("sector") and not ind_map,
+        "inst_w52": _dim_consumed("inst") and not w52_codes and not w52_names,
+        "inst_analyst": _dim_consumed("inst") and not analyst_codes and not analyst_names,
     }
     if any(_dim_src_empty.values()):
         print("  ⚠️ 维度上游缺失（该维度各股记 0 分并显式标注无数据）: "

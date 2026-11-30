@@ -106,32 +106,47 @@ def _datestr(x):
 
 def check_list_validity(top10, expect_date=None):
     """第 8 条开仓检查「榜单有效」：一票否决，不进 7 条加仓条件的命中计数。
-    字段缺失/格式异常一律 fail-closed（只允许「不买」）；零新预测。"""
+    字段缺失/格式异常一律 fail-closed（只允许「不买」）；零新预测。
+
+    🔴 2026-11-30 修复（主人令「科学靠谱」）：本函数改为**消费** validity 单一真源，不再自行复判。
+       原缺陷有三处，叠加后把一句真话写成三句假话：
+         ① 用**乘子后** max_score 判 <10 —— 大盘观望时 gate≈0.52，必然假降级
+            （generate_top10 已于同日改用乘子前 raw_max_score，本处漏同步）；
+         ② data_missing 非空即报，而 _assess_validity 的门槛是 ≥3，口径不一致；
+         ③ 与 validity 重复判定，同一事实出现两次且措辞不同。
+       现口径：日期/陈旧独立校验（安全底线保留）+ validity.status 一票否决 +
+       理由直接引用 validity.reason（权威原文，含乘子前分数）。缺维度不再单列——
+       它若真构成问题，validity 已把它写进 reason；未构成问题就不该报。
+    """
     td = top10 if isinstance(top10, dict) else {}
     v = td.get("validity") if isinstance(td.get("validity"), dict) else {}
     ut = _datestr(td.get("update_time"))
     exp = expect_date or EXPECT_DATE
     ms = _f(td.get("max_score"), _f(v.get("max_score")))
+    # 乘子前分数：优先取产物显式字段，缺失时用 gate_multiplier 还原（与 generate_top10 同式）
+    _gm = _f(v.get("gate_multiplier"), 1.0) or 1.0
+    raw = _f(v.get("raw_max_score"), None)
+    if raw is None:
+        raw = (ms / _gm) if _gm > 0 else ms
     missing = v.get("data_missing") if isinstance(v.get("data_missing"), list) else []
     reasons = []
     if not ut:
         reasons.append("榜单日期缺失")
     elif ut != exp:
         reasons.append("榜单陈旧%s" % ut[5:])
-    if str(v.get("status") or "").strip().lower() != "ok":
+    _st = str(v.get("status") or "").strip().lower()
+    if _st != "ok":
         reasons.append("validity=%s" % (v.get("status") or "缺失"))
-    if ms < 10:
-        reasons.append("无分辨度max=%.1f" % ms)
-    if missing or _i(v.get("data_missing_count"), len(missing)) > 0:
-        reasons.append("缺维度%s" % "/".join(str(x) for x in missing[:2]))
+        if v.get("reason"):
+            reasons.append(str(v.get("reason")))
     return (not reasons), {
         "name": "榜单有效", "gate": True,
-        "need": "update_time=%s / validity=ok / max_score≥10 / 无缺失维度" % exp,
-        "now": "榜单%s · validity=%s · max=%.1f · 缺%d维"
-               % (ut or "缺失", v.get("status") or "缺失", ms, len(missing)),
+        "need": "update_time=%s / validity=ok（乘子前最高分≥10、头部有区分、缺失维度<3）" % exp,
+        "now": "榜单%s · validity=%s · 乘子前最高分=%.1f（乘子%.2f→%.1f）"
+               % (ut or "缺失", v.get("status") or "缺失", raw, _gm, ms),
         "met": not reasons, "why": "、".join(reasons) or "榜单有效",
         "date": ut, "expect_date": exp, "status": str(v.get("status") or ""),
-        "max_score": ms, "data_missing": missing,
+        "max_score": ms, "raw_max_score": round(raw, 1), "data_missing": missing,
     }
 
 
