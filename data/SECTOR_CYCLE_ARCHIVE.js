@@ -10,11 +10,11 @@
 //    已登记于 PROTECTED_FILES.json，由 guard_protected_files.py 守卫。
 //
 // 生成器：build_sector_cycle_archive.py
-// 最后更新：2026-11-30 16:09:05
+// 最后更新：2026-11-30 16:17:46
 // ═══════════════════════════════════════════════════════════════════════
 
 window.SECTOR_CYCLE_ARCHIVE = {
-  "update_time": "2026-11-30 16:09:05",
+  "update_time": "2026-11-30 16:17:46",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -37,9 +37,9 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "end_idx": 29,
       "days": 30,
       "hot_days": 24,
-      "peak": 35,
+      "peak": 56,
       "peak_date": "11/30",
-      "total": 218,
+      "total": 239,
       "ongoing": true
     },
     {
@@ -52,7 +52,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 30,
       "peak": 83,
       "peak_date": "11/04",
-      "total": 1464,
+      "total": 1477,
       "ongoing": true
     },
     {
@@ -63,9 +63,9 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "end_idx": 29,
       "days": 30,
       "hot_days": 27,
-      "peak": 30,
-      "peak_date": "10/28",
-      "total": 318,
+      "peak": 32,
+      "peak_date": "11/30",
+      "total": 326,
       "ongoing": true
     },
     {
@@ -76,9 +76,9 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "end_idx": 29,
       "days": 30,
       "hot_days": 28,
-      "peak": 40,
+      "peak": 74,
       "peak_date": "11/30",
-      "total": 500,
+      "total": 534,
       "ongoing": true
     },
     {
@@ -89,9 +89,9 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "end_idx": 29,
       "days": 30,
       "hot_days": 29,
-      "peak": 28,
+      "peak": 32,
       "peak_date": "11/30",
-      "total": 302,
+      "total": 306,
       "ongoing": true
     },
     {
@@ -180,9 +180,9 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "end_idx": 29,
       "days": 4,
       "hot_days": 3,
-      "peak": 6,
+      "peak": 9,
       "peak_date": "11/30",
-      "total": 15,
+      "total": 18,
       "ongoing": true
     },
     {
@@ -195,7 +195,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 3,
       "peak": 6,
       "peak_date": "11/25",
-      "total": 18,
+      "total": 17,
       "ongoing": true
     },
     {
@@ -206,9 +206,9 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "end_idx": 29,
       "days": 3,
       "hot_days": 3,
-      "peak": 32,
+      "peak": 51,
       "peak_date": "11/30",
-      "total": 42,
+      "total": 61,
       "ongoing": true
     },
     {
@@ -219,9 +219,9 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "end_idx": 29,
       "days": 2,
       "hot_days": 2,
-      "peak": 6,
+      "peak": 13,
       "peak_date": "11/30",
-      "total": 9,
+      "total": 16,
       "ongoing": true
     },
     {
@@ -232,9 +232,9 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "end_idx": 29,
       "days": 2,
       "hot_days": 2,
-      "peak": 16,
+      "peak": 27,
       "peak_date": "11/30",
-      "total": 22,
+      "total": 33,
       "ongoing": true
     },
     {
@@ -245,9 +245,9 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "end_idx": 29,
       "days": 1,
       "hot_days": 1,
-      "peak": 6,
+      "peak": 8,
       "peak_date": "11/30",
-      "total": 6,
+      "total": 8,
       "ongoing": true
     },
     {
@@ -258,9 +258,9 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "end_idx": 29,
       "days": 1,
       "hot_days": 1,
-      "peak": 6,
+      "peak": 9,
       "peak_date": "11/30",
-      "total": 6,
+      "total": 9,
       "ongoing": true
     }
   ]
