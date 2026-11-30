@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-11-30 08:52",
- "generated": "2026-11-30 08:52",
+ "update_time": "2026-11-30 16:01",
+ "generated": "2026-11-30 16:01",
  "meta": {
-  "generated": "2026-11-30 08:52",
+  "generated": "2026-11-30 16:01",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 31,
   "days_with_consensus": 0,
@@ -14195,55 +14195,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "change_pct": 8.142,
       "price": 13.68,
       "category": "突破"
-     },
-     {
-      "code": "002962",
-      "name": "五方光电",
-      "change_pct": 7.958,
-      "price": 11.26,
-      "category": "突破"
-     },
-     {
-      "code": "301446",
-      "name": "福事特",
-      "change_pct": 7.972,
-      "price": 42.8,
-      "category": "突破"
-     },
-     {
-      "code": "300611",
-      "name": "美力科技",
-      "change_pct": 8.864,
-      "price": 17.44,
-      "category": "突破"
-     },
-     {
-      "code": "000920",
-      "name": "沃顿科技",
-      "change_pct": 6.142,
-      "price": 9.85,
-      "category": "突破"
-     },
-     {
-      "code": "600885",
-      "name": "宏发股份",
-      "change_pct": 5.276,
-      "price": 35.52,
-      "category": "突破"
-     },
-     {
-      "code": "603600",
-      "name": "永艺股份",
-      "change_pct": 5.349,
-      "price": 11.03,
-      "category": "突破"
-     },
-     {
-      "code": "688196",
-      "name": "卓越新能",
-      "change_pct": 5.811,
-      "price": 28.04,
-      "category": "突破"
      }
     ],
     "加速": [
@@ -15732,55 +15683,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "change_pct": 8.142,
       "price": 13.68,
       "category": "短线选股"
-     },
-     {
-      "code": "002962",
-      "name": "五方光电",
-      "change_pct": 7.958,
-      "price": 11.26,
-      "category": "短线选股"
-     },
-     {
-      "code": "301446",
-      "name": "福事特",
-      "change_pct": 7.972,
-      "price": 42.8,
-      "category": "短线选股"
-     },
-     {
-      "code": "300611",
-      "name": "美力科技",
-      "change_pct": 8.864,
-      "price": 17.44,
-      "category": "短线选股"
-     },
-     {
-      "code": "000920",
-      "name": "沃顿科技",
-      "change_pct": 6.142,
-      "price": 9.85,
-      "category": "短线选股"
-     },
-     {
-      "code": "600885",
-      "name": "宏发股份",
-      "change_pct": 5.276,
-      "price": 35.52,
-      "category": "短线选股"
-     },
-     {
-      "code": "603600",
-      "name": "永艺股份",
-      "change_pct": 5.349,
-      "price": 11.03,
-      "category": "短线选股"
-     },
-     {
-      "code": "688196",
-      "name": "卓越新能",
-      "change_pct": 5.811,
-      "price": 28.04,
-      "category": "短线选股"
      }
     ],
     "强势股": [
@@ -16454,55 +16356,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "南方精工",
       "change_pct": 8.142,
       "price": 13.68,
-      "category": "强势股"
-     },
-     {
-      "code": "002962",
-      "name": "五方光电",
-      "change_pct": 7.958,
-      "price": 11.26,
-      "category": "强势股"
-     },
-     {
-      "code": "301446",
-      "name": "福事特",
-      "change_pct": 7.972,
-      "price": 42.8,
-      "category": "强势股"
-     },
-     {
-      "code": "300611",
-      "name": "美力科技",
-      "change_pct": 8.864,
-      "price": 17.44,
-      "category": "强势股"
-     },
-     {
-      "code": "000920",
-      "name": "沃顿科技",
-      "change_pct": 6.142,
-      "price": 9.85,
-      "category": "强势股"
-     },
-     {
-      "code": "600885",
-      "name": "宏发股份",
-      "change_pct": 5.276,
-      "price": 35.52,
-      "category": "强势股"
-     },
-     {
-      "code": "603600",
-      "name": "永艺股份",
-      "change_pct": 5.349,
-      "price": 11.03,
-      "category": "强势股"
-     },
-     {
-      "code": "688196",
-      "name": "卓越新能",
-      "change_pct": 5.811,
-      "price": 28.04,
       "category": "强势股"
      }
     ]
