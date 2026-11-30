@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-11-30 17:35",
- "generated": "2026-11-30 17:35",
+ "update_time": "2026-11-30 17:54",
+ "generated": "2026-11-30 17:54",
  "meta": {
-  "generated": "2026-11-30 17:35",
+  "generated": "2026-11-30 17:54",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 31,
   "days_with_consensus": 0,
@@ -14237,6 +14237,20 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "change_pct": 5.349,
       "price": 11.03,
       "category": "突破"
+     },
+     {
+      "code": "688196",
+      "name": "卓越新能",
+      "change_pct": 5.811,
+      "price": 28.04,
+      "category": "突破"
+     },
+     {
+      "code": "688010",
+      "name": "福光股份",
+      "change_pct": 13.755,
+      "price": 20.51,
+      "category": "突破"
      }
     ],
     "加速": [
@@ -15767,6 +15781,20 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "change_pct": 5.349,
       "price": 11.03,
       "category": "短线选股"
+     },
+     {
+      "code": "688196",
+      "name": "卓越新能",
+      "change_pct": 5.811,
+      "price": 28.04,
+      "category": "短线选股"
+     },
+     {
+      "code": "688010",
+      "name": "福光股份",
+      "change_pct": 13.755,
+      "price": 20.51,
+      "category": "短线选股"
      }
     ],
     "强势股": [
@@ -16482,6 +16510,20 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "永艺股份",
       "change_pct": 5.349,
       "price": 11.03,
+      "category": "强势股"
+     },
+     {
+      "code": "688196",
+      "name": "卓越新能",
+      "change_pct": 5.811,
+      "price": 28.04,
+      "category": "强势股"
+     },
+     {
+      "code": "688010",
+      "name": "福光股份",
+      "change_pct": 13.755,
+      "price": 20.51,
       "category": "强势股"
      }
     ]
