@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-11-30 15:15",
-  "republish_time": "2026-11-30 20:13:21",
+  "update_time": "2026-11-30 16:42",
+  "republish_time": "2026-11-30 23:04:06",
   "data_date": "2026-11-27",
   "rule_ver": 2,
   "top_n": 5,
@@ -21,35 +21,35 @@
           "name": "四川长虹",
           "price": 7.29,
           "chg": 9.95,
-          "main_net": 344229552.0
+          "main_net": null
         },
         {
           "code": "000810",
           "name": "创维数字",
           "price": 10.45,
           "chg": 7.29,
-          "main_net": 36816304.0
+          "main_net": null
         },
         {
           "code": "688609",
           "name": "九联科技",
           "price": 7.82,
           "chg": 5.96,
-          "main_net": -12885569.0
+          "main_net": null
         },
         {
           "code": "000801",
           "name": "四川九洲",
           "price": 9.72,
           "chg": 3.85,
-          "main_net": 10728307.0
+          "main_net": null
         },
         {
           "code": "002429",
           "name": "兆驰股份",
           "price": 6.47,
           "chg": 3.69,
-          "main_net": 7025611.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -336,42 +336,42 @@
       "phase": "启动",
       "pct_5d": 9.57,
       "pct_20d": 4.45,
-      "cons_count": 100,
+      "cons_count": 96,
       "leaders": [
         {
           "code": "688535",
           "name": "华海诚科",
           "price": 94.02,
           "chg": 20.0,
-          "main_net": 156088672.0
+          "main_net": null
         },
         {
           "code": "688820",
           "name": "盛合晶微",
           "price": 145.58,
           "chg": 20.0,
-          "main_net": 193362848.0
+          "main_net": null
         },
         {
           "code": "688048",
           "name": "长光华芯",
           "price": 150.76,
           "chg": 19.99,
-          "main_net": 193162704.0
+          "main_net": null
         },
         {
           "code": "688141",
           "name": "杰华特",
           "price": 79.22,
           "chg": 19.09,
-          "main_net": 126224864.0
+          "main_net": null
         },
         {
           "code": "300604",
           "name": "长川科技",
           "price": 238.56,
           "chg": 18.91,
-          "main_net": 374591280.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -2682,42 +2682,42 @@
       "phase": "启动",
       "pct_5d": 3.17,
       "pct_20d": -4.38,
-      "cons_count": 100,
+      "cons_count": 90,
       "leaders": [
-        {
-          "code": "920306",
-          "name": "天元重工",
-          "price": 6.57,
-          "chg": 14.26,
-          "main_net": 2583877.0
-        },
         {
           "code": "300986",
           "name": "志特新材",
           "price": 10.56,
           "chg": 12.46,
-          "main_net": 34474296.0
+          "main_net": null
         },
         {
           "code": "603030",
           "name": "全筑股份",
           "price": 3.48,
           "chg": 10.13,
-          "main_net": 37968982.0
-        },
-        {
-          "code": "605287",
-          "name": "德才股份",
-          "price": 39.34,
-          "chg": 10.01,
-          "main_net": 82592543.0
+          "main_net": null
         },
         {
           "code": "603163",
           "name": "圣晖集成",
           "price": 59.14,
           "chg": 10.01,
-          "main_net": 14353074.0
+          "main_net": null
+        },
+        {
+          "code": "603955",
+          "name": "灵动股份",
+          "price": 31.0,
+          "chg": 10.01,
+          "main_net": null
+        },
+        {
+          "code": "605287",
+          "name": "德才股份",
+          "price": 39.34,
+          "chg": 10.01,
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -3456,6 +3456,49 @@
       "match": "exact"
     },
     {
+      "name": "IT服务",
+      "bk": "BK1238",
+      "cons_count": 88,
+      "leaders": [
+        {
+          "code": "300339",
+          "name": "润和软件",
+          "price": 41.63,
+          "chg": 20.01,
+          "main_net": null
+        },
+        {
+          "code": "301316",
+          "name": "慧博云通",
+          "price": 46.38,
+          "chg": 20.0,
+          "main_net": null
+        },
+        {
+          "code": "301178",
+          "name": "天亿马",
+          "price": 39.89,
+          "chg": 14.36,
+          "main_net": null
+        },
+        {
+          "code": "688258",
+          "name": "卓易信息",
+          "price": 74.4,
+          "chg": 12.98,
+          "main_net": null
+        },
+        {
+          "code": "301236",
+          "name": "软通动力",
+          "price": 40.48,
+          "chg": 12.88,
+          "main_net": null
+        }
+      ],
+      "match": "norm"
+    },
+    {
       "name": "自动化设备",
       "bk": "BK1237",
       "cons_count": 82,
@@ -3587,7 +3630,7 @@
     {
       "name": "半导体",
       "bk": "BK1036",
-      "cons_count": 100,
+      "cons_count": 96,
       "leaders": [
         {
           "code": "688535",
@@ -3628,49 +3671,6 @@
       "match": "exact"
     },
     {
-      "name": "IT服务",
-      "bk": "BK1238",
-      "cons_count": 88,
-      "leaders": [
-        {
-          "code": "300339",
-          "name": "润和软件",
-          "price": 41.63,
-          "chg": 20.01,
-          "main_net": null
-        },
-        {
-          "code": "301316",
-          "name": "慧博云通",
-          "price": 46.38,
-          "chg": 20.0,
-          "main_net": null
-        },
-        {
-          "code": "301178",
-          "name": "天亿马",
-          "price": 39.89,
-          "chg": 14.36,
-          "main_net": null
-        },
-        {
-          "code": "688258",
-          "name": "卓易信息",
-          "price": 74.4,
-          "chg": 12.98,
-          "main_net": null
-        },
-        {
-          "code": "301236",
-          "name": "软通动力",
-          "price": 40.48,
-          "chg": 12.88,
-          "main_net": null
-        }
-      ],
-      "match": "norm"
-    },
-    {
       "name": "通用设备",
       "bk": "BK0545",
       "cons_count": 88,
@@ -3708,6 +3708,49 @@
           "name": "恒而达",
           "price": 34.74,
           "chg": 20.0,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "计算机设备",
+      "bk": "BK0735",
+      "cons_count": 83,
+      "leaders": [
+        {
+          "code": "301391",
+          "name": "卡莱特",
+          "price": 82.56,
+          "chg": 20.0,
+          "main_net": null
+        },
+        {
+          "code": "688489",
+          "name": "三未信安",
+          "price": 26.96,
+          "chg": 19.98,
+          "main_net": null
+        },
+        {
+          "code": "300042",
+          "name": "朗科科技",
+          "price": 31.97,
+          "chg": 15.33,
+          "main_net": null
+        },
+        {
+          "code": "300531",
+          "name": "优博讯",
+          "price": 16.38,
+          "chg": 11.13,
+          "main_net": null
+        },
+        {
+          "code": "300324",
+          "name": "旋极信息",
+          "price": 6.7,
+          "chg": 10.74,
           "main_net": null
         }
       ],
@@ -3755,49 +3798,6 @@
         }
       ],
       "match": "norm"
-    },
-    {
-      "name": "通信服务",
-      "bk": "BK0736",
-      "cons_count": 37,
-      "leaders": [
-        {
-          "code": "603220",
-          "name": "中贝通信",
-          "price": 16.78,
-          "chg": 10.03,
-          "main_net": null
-        },
-        {
-          "code": "000889",
-          "name": "中嘉博创",
-          "price": 4.73,
-          "chg": 10.0,
-          "main_net": null
-        },
-        {
-          "code": "002929",
-          "name": "润建股份",
-          "price": 55.36,
-          "chg": 9.99,
-          "main_net": null
-        },
-        {
-          "code": "301428",
-          "name": "世纪恒通",
-          "price": 29.87,
-          "chg": 7.91,
-          "main_net": null
-        },
-        {
-          "code": "002123",
-          "name": "梦网科技",
-          "price": 7.21,
-          "chg": 6.19,
-          "main_net": null
-        }
-      ],
-      "match": "exact"
     },
     {
       "name": "贵金属",
@@ -3954,6 +3954,13 @@
           "main_net": null
         },
         {
+          "code": "300047",
+          "name": "天源迪科",
+          "price": 10.44,
+          "chg": 20.0,
+          "main_net": null
+        },
+        {
           "code": "301316",
           "name": "慧博云通",
           "price": 46.38,
@@ -3966,23 +3973,16 @@
           "price": 82.56,
           "chg": 20.0,
           "main_net": null
-        },
-        {
-          "code": "300047",
-          "name": "天源迪科",
-          "price": 10.44,
-          "chg": 20.0,
-          "main_net": null
         }
       ],
       "board_count": 4,
-      "bk": "BK1238"
+      "bk": "BK0737"
     },
     {
       "name": "半导体",
       "today": 51,
       "sum5": 65,
-      "cons_count": 230,
+      "cons_count": 226,
       "leaders": [
         {
           "code": "688535",
@@ -4075,6 +4075,13 @@
       "cons_count": 282,
       "leaders": [
         {
+          "code": "688195",
+          "name": "腾景科技",
+          "price": 122.81,
+          "chg": 20.0,
+          "main_net": null
+        },
+        {
           "code": "300843",
           "name": "胜蓝股份",
           "price": 109.87,
@@ -4085,13 +4092,6 @@
           "code": "300115",
           "name": "长盈精密",
           "price": 29.22,
-          "chg": 20.0,
-          "main_net": null
-        },
-        {
-          "code": "688195",
-          "name": "腾景科技",
-          "price": 122.81,
           "chg": 20.0,
           "main_net": null
         },
@@ -4111,7 +4111,7 @@
         }
       ],
       "board_count": 8,
-      "bk": "BK1037"
+      "bk": "BK1038"
     },
     {
       "name": "通信设备",
@@ -4163,6 +4163,6 @@
   "leaders_fail_count": 0,
   "neo_fallback_count": 0,
   "retained_count": 0,
-  "em_boards_source": "live",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-11-30 19:48:53 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-11-30 20:13:21 跟随 FINAL 重算(一劳永逸)"
+  "em_boards_source": "cache",
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-11-30 23:04:06 跟随 FINAL 重算(一劳永逸)"
 }

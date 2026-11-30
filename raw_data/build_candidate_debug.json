@@ -3,12 +3,12 @@
   "V8_OUT_DIR": "",
   "guanlan_watchlist": {
     "exists": true,
-    "stocks": 46
+    "stocks": 44
   },
   "guanlan_reports": {
     "exists": true,
     "reports": 20,
-    "stocks_in_reports": 58
+    "stocks_in_reports": 57
   },
   "source_dist": {
     "主板成交前100": 129,
@@ -17,6 +17,6 @@
     "全市场流动性溢出": 428,
     "科创板成交前100": 100,
     "港股成交前50": 117,
-    "因子优选": 163
+    "因子优选": 162
   }
 }

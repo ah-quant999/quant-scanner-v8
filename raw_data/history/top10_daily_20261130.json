@@ -1,10 +1,10 @@
 {
-  "update_time": "2026-11-30 18:54:44",
+  "update_time": "2026-11-30 22:11:26",
   "selection_mode": "top_by_expected_return",
   "hc_cap": null,
   "hc_count": null,
-  "total_scored": 600,
-  "pool_total": 600,
+  "total_scored": 630,
+  "pool_total": 630,
   "count_80plus": 0,
   "max_score": 4.8,
   "norm_version": 130,
@@ -15,28 +15,28 @@
     "confidence": "低",
     "market_trend": "unknown",
     "recommended_sectors": [
-      "贵金属",
+      "银行",
+      "保险",
+      "计算机设备",
       "煤炭",
       "中药",
-      "化学制药",
-      "保险",
-      "通信运营",
-      "银行",
+      "贵金属",
+      "半导体",
       "通信设备",
-      "医疗服务",
-      "油气",
-      "计算机设备",
       "公用事业",
-      "半导体"
+      "医疗服务",
+      "化学制药",
+      "通信运营",
+      "油气"
     ],
     "avoid_sectors": [
-      "通信设备",
-      "电子元件",
       "食品饮料",
-      "计算机",
-      "白酒",
+      "电子元件",
+      "家用电器",
+      "通信设备",
       "半导体",
-      "家用电器"
+      "计算机",
+      "白酒"
     ],
     "strategy_weights": {
       "triple_consensus": 1.0,
@@ -143,8 +143,8 @@
       "close": 33.14,
       "pct_chg": 1.408,
       "close_source": "STOCK_QUOTE",
-      "pct_chg_20d": 8.607510800930541,
-      "breakout_5d": false,
+      "pct_chg_20d": 9.336852523919505,
+      "breakout_5d": true,
       "total_score": 4.5,
       "current_regime": "rebound_diverge",
       "regime_open": false,
@@ -174,7 +174,7 @@
       "score_inst": 0.0,
       "score_quality": 0.0,
       "score_backtest": -2,
-      "score_breakout": 0,
+      "score_breakout": 5,
       "score_research": 0,
       "score_p4": -4,
       "score_p5": 0,
@@ -203,7 +203,7 @@
       "inst_detail": "",
       "quality_detail": "ROE偏低(7.1%) | 营收高增(32.2%) | 消息:回购",
       "research_detail": "",
-      "p4_detail": "残差动量+8.2%-4",
+      "p4_detail": "残差动量+7.4%-4",
       "p5_detail": ""
     },
     {
@@ -1587,12 +1587,12 @@
       "inst_w52",
       "inst_analyst"
     ],
-    "assessed_at": "2026-11-30 18:54:44"
+    "assessed_at": "2026-11-30 22:11:26"
   },
   "kline_gate": {
     "base_date": "2026-11-30",
     "max_stale_days": 7,
-    "kept": 710,
+    "kept": 740,
     "dropped_stale": 348,
     "dropped_hk": 112,
     "dropped_nodate": 0,
