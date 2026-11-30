@@ -18452,6 +18452,9 @@ window.__renderComprehensiveSynthesis = function(){
        原「🌅 盘前（开盘前观测）」分组内仅此一卡 ⇒ 分组横幅随之删除，避免出现空分组。 */
     // 🚚 2026-08-30 置顶说明已作废：斐波那契卡已迁出，本页盘前分组清空。
 
+    /* ===== 🌅 盘前（开盘前决策 · 隔夜/T-1 信息） =====
+       2026-11-30 主人令「按盘前盘中盘后清楚分类」：恢复盘前分组横幅，收纳「隔夜信息 + 次日选股」类卡。 */
+h+='<div style="padding:8px 14px;font-size:13px;font-weight:700;color:#f59e0b;border-radius:8px;margin:16px 0 10px 0">🌅 盘前（开盘前决策 · 隔夜信息）</div>';
     /* 🚚 2026-11-18 主人令：商品涨价弹性榜 自「📡 实时数据」迁回「🔒 已下架」顶部（本卡即本页第一卡）。
        容器 id="ceBody" / 时间戳 id="prCEFresh" 不变；渲染仍走 _fillCommodityElasticity
        （下方 innerHTML 后即时调用一次 + 既有 1s 永久自愈轮询双保险），数据 COMMODITY_ELASTICITY（盘后·短线）。 */
@@ -18459,6 +18462,24 @@ h+='<div class="card" style="margin-bottom:16px;border-left:4px solid #f59e0b">'
 h+='  <h3><span class="ic">💹</span>商品涨价弹性榜 <span class="fresh" id="prCEFresh">—</span></h3>';
 h+='  <div id="ceBody"><div class="note">加载中…</div></div>';
 h+='</div>';
+
+    /* 5. 两融动向（2026-11-30 主人令：按三时段分类，由「🌙 盘后」移入「🌅 盘前」（T-1 日频，次日盘前判杠杆资金态度））
+       原「两融余额走势」单线图升级为：区间切换 + 4统计块 + 余额/指数双轴 + 净买入柱 + 大盘解读。 */
+    var margin=window.MARGIN_DATA||{}, marginT=margin.update_time||'';
+    var _mArr=(margin.total_market&&margin.total_market.length)?margin.total_market:(margin.sh||[]);
+    h+='<div class="card" style="margin-bottom:14px;border-left:4px solid #1976d2">';
+    h+=v8CardHeader('📊','两融动向（杠杆资金 · 对大盘判断）','','update_time',{update_time:marginT,slot:'盘前',horizon:'中长线'},!_mArr.length);
+    h+='<div style="padding:12px 14px">';
+    if(_mArr.length){
+      h+='<div id="v8MarginRangeBar" style="display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap"></div>';
+      h+='<div id="v8MarginStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px"></div>';
+      h+='<div id="v8MarginChart" style="width:100%;height:340px"></div>';
+      h+='<div id="v8MarginVerdict" class="note note-insight" style="margin-top:12px;line-height:1.8"></div>';
+      h+='<div style="margin-top:8px;font-size:11px;color:var(--dim);line-height:1.6">📌 口径：融资净买入 = 融资余额一阶差分（交易所两融汇总表无「融资偿还额」项，余额差分为交易所/券商通行口径）；沪深合计口径，与 2015 全市场峰值(≈2.27万亿)可比。日频数据，交易日 16:15 后更新。</div>';
+    } else {
+      h+='<div class="note" style="text-align:center">两融数据暂不可用</div>';
+    }
+    h+='</div></div>';
 
     /* ===== 📊 盘中 ===== */
 h+='<div style="padding:8px 14px;font-size:13px;font-weight:700;color:#41c9ff;border-radius:8px;margin:16px 0 10px 0">📊 盘中（实时页指标）</div>';
@@ -18529,23 +18550,8 @@ h+='</div>';
       +'<div style="margin-top:6px;font-size:11px;color:var(--dim);line-height:1.5">📌 口径说明：累计净流入 = 上证指数（000001）单日主力资金净流入的滚动累加；数据覆盖沪市全市场成分股，非仅宽基ETF。红涨绿跌。</div>'
       +'</div></div>';
 
-    /* 5. 两融动向（2026-11-26 主人令：只要「近1/3月增减动向 + 对大盘判断帮助」，原位留在「🔒 已下架」）
-       原「两融余额走势」单线图升级为：区间切换 + 4统计块 + 余额/指数双轴 + 净买入柱 + 大盘解读。 */
-    var margin=window.MARGIN_DATA||{}, marginT=margin.update_time||'';
-    var _mArr=(margin.total_market&&margin.total_market.length)?margin.total_market:(margin.sh||[]);
-    h+='<div class="card" style="margin-bottom:14px;border-left:4px solid #1976d2">';
-    h+=v8CardHeader('📊','两融动向（杠杆资金 · 对大盘判断）','','update_time',{update_time:marginT,slot:'盘后',horizon:'中长线'},!_mArr.length);
-    h+='<div style="padding:12px 14px">';
-    if(_mArr.length){
-      h+='<div id="v8MarginRangeBar" style="display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap"></div>';
-      h+='<div id="v8MarginStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px"></div>';
-      h+='<div id="v8MarginChart" style="width:100%;height:340px"></div>';
-      h+='<div id="v8MarginVerdict" class="note note-insight" style="margin-top:12px;line-height:1.8"></div>';
-      h+='<div style="margin-top:8px;font-size:11px;color:var(--dim);line-height:1.6">📌 口径：融资净买入 = 融资余额一阶差分（交易所两融汇总表无「融资偿还额」项，余额差分为交易所/券商通行口径）；沪深合计口径，与 2015 全市场峰值(≈2.27万亿)可比。日频数据，交易日 16:15 后更新。</div>';
-    } else {
-      h+='<div class="note" style="text-align:center">两融数据暂不可用</div>';
-    }
-    h+='</div></div>';
+    /* 2026-11-30 主人令「按盘前盘中盘后清楚分类」：原此处「两融动向」卡已上移至「🌅 盘前」组
+       （两融为 T-1 数据，价值在次日开盘前判断杠杆资金态度），盘后组不再重复渲染。 */
 
     /* 2026-09-02 主人令：已下架选股模块整体删除（大牛股猎手/全站精选与选股策略高度重复；
        四量终极迁回「选股策略」子页面）。星级表 __MODULE_STARS 已提前到全局作用域。 */
