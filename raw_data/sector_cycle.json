@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-11-30 12:55:49",
+  "update_time": "2026-11-30 13:13:05",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -22,9 +22,9 @@
       "end_idx": 29,
       "days": 30,
       "hot_days": 24,
-      "peak": 31,
+      "peak": 33,
       "peak_date": "11/30",
-      "total": 214,
+      "total": 216,
       "ongoing": true
     },
     {
@@ -37,7 +37,7 @@
       "hot_days": 30,
       "peak": 83,
       "peak_date": "11/04",
-      "total": 1454,
+      "total": 1455,
       "ongoing": true
     },
     {
@@ -50,7 +50,7 @@
       "hot_days": 27,
       "peak": 30,
       "peak_date": "10/28",
-      "total": 314,
+      "total": 316,
       "ongoing": true
     },
     {
@@ -63,7 +63,7 @@
       "hot_days": 28,
       "peak": 37,
       "peak_date": "10/23",
-      "total": 488,
+      "total": 492,
       "ongoing": true
     },
     {
@@ -74,9 +74,9 @@
       "end_idx": 29,
       "days": 30,
       "hot_days": 29,
-      "peak": 21,
+      "peak": 23,
       "peak_date": "11/30",
-      "total": 295,
+      "total": 297,
       "ongoing": true
     },
     {
@@ -165,9 +165,9 @@
       "end_idx": 29,
       "days": 4,
       "hot_days": 3,
-      "peak": 5,
+      "peak": 6,
       "peak_date": "11/30",
-      "total": 14,
+      "total": 15,
       "ongoing": true
     },
     {
@@ -191,9 +191,9 @@
       "end_idx": 29,
       "days": 3,
       "hot_days": 3,
-      "peak": 22,
+      "peak": 20,
       "peak_date": "11/30",
-      "total": 32,
+      "total": 30,
       "ongoing": true
     },
     {
