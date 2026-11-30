@@ -147,7 +147,7 @@ window.__domReadyFns=[];
     <script src="data/SECTOR_FUND_FLOW_TREND.js?v=5de920855d" defer></script>
     <script src="data/SECTOR_FUND_FLOW_INTRADAY.js?v=671413c7a8" defer></script>
     <script src="data/DO_NOT_DELETE.js?v=e8a7d8d5e2" defer></script>
-    <script src="data/CRED_LEDGER.js?v=d1a58f6ae7" defer></script>
+    <script src="data/CRED_LEDGER.js?v=131bbac7fa" defer></script>
     <!-- 2026-08-31 精简：data/ANALYST_RATINGS.js（3.5 KB）前端零引用，停止注入（省 3.5 KB） -->
     <script src="data/SUSPENSION_ALERT.js?v=99410e5a55" defer></script>
     <script src="data/GOLD_POOL.js?v=03f925e86c" defer></script>
@@ -160,7 +160,7 @@ window.__domReadyFns=[];
     <script src="data/MACRO_BRIEF.js?v=4846d36e1d" defer></script>
     <!-- 🗑 2026-09-30 主人令：「宏观景气背景 · K 型分层」整卡退役（巡检自动化已消亡、09-23 后死数据；生产者/渲染/派发/时窗一并清理，见 git 历史） -->
     <script src="data/NT_DATA.js?v=b469183bca" defer></script>
-<script src="data/LHB_DATA.js?v=c4eff8a8e4" defer></script>
+<script src="data/LHB_DATA.js?v=d6d65811c9" defer></script>
 <!-- 🛡 2026-08-31 重要事件日历归档索引（回看旧月用） -->
 <script src="data/archive/V8_CAL_INDEX.js" defer></script>
 <!-- A2 懒加载：LHB_HISTORY 移至文末 loader 按需注入 -->
@@ -186,7 +186,7 @@ window.__domReadyFns=[];
      国家集成电路产业投资基金一期/二期/三期）。此处漏注入 = 死块（恒 undefined）+ 卡面永久加载中。 -->
 <script src="data/DAJIJIN_REDUCTION.js?v=9016fa9ef0" defer></script>
 <script src="data/SHAREHOLDER_CHANGE.js?v=fb7d8aabce" defer></script>
-<script src="data/INVEST_AVOID.js?v=fc00365fd8" defer></script><!-- 投资避雷针 consolidate 单一源（盘前链 v8_morning_plan.yml 07:50 刷新） -->
+<script src="data/INVEST_AVOID.js?v=3aa0562a47" defer></script><!-- 投资避雷针 consolidate 单一源（盘前链 v8_morning_plan.yml 07:50 刷新） -->
 <!-- 🆕 2026-10-30 主人令：严重异动雷达 + 重要公告速览（孤儿模块，全站零重复）；🆕 2026-11-05 主人令：重要公告速览卡迁「今日事件」页；🆕 2026-11-08 主人令：严重异动雷达卡迁「盘后数据」页（股东增减持·结构化监控卡下方）。 -->
     <script src="data/SEVERE_SWING.js?v=831e35352e" defer></script>
     <script src="data/KEY_NOTICES.js?v=6611fb5e9c" defer></script>
@@ -1356,7 +1356,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/SH_FIB.js?v=512345c0c1" defer></script>
 <!-- 🗑 2026-09-15 主人令：统计链路整链下线——本卡已改读 window.MAHORO_INSIGHTS 直供实情解析，
      故不再注入 AI_INSIGHTS_COMPARE 数据文件（文件本身连同 fetcher 一并从仓库删除）。 -->
-<script src="data/WAVE_ELLIOTT.js?v=fe316270e5" defer></script>
+<script src="data/WAVE_ELLIOTT.js?v=b7e26eae3d" defer></script>
 <script src="data/SZ_FIB.js?v=ceff2d7999" defer></script>
 <script src="data/SECTOR_RS.js?v=8852d34ad9" defer></script>
 <!-- 🆕 2026-11-27 主人令 P1：板块共振度 absorb ratio（PC1 解释占比），数据端 v8/gen_sector_resonance.py 产出 -->
@@ -1383,7 +1383,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/FINAL_RECOMMEND_DATA.js?v=f36c35ddce" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=05d93a3df3" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=d70b8114f9" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
 <script src="data/V8_POOL_TRACKER.js?v=10bc31a7ae" defer></script>
     <script src="data/IMA_STRONG_STOCK.js?v=319246c0ba" defer></script>
-    <script src="data/NATIONAL_TEAM.js?v=5b76cccf66" defer></script>
+    <script src="data/NATIONAL_TEAM.js?v=86ec5faf43" defer></script>
 <!-- 📋 2026-10-21 主人令「这个新卡啊，我让你放暂未上架顶部」：盘前预案卡（v8/gen_morning_plan.py 工作日07:50派发；10-21 19:16 首跑真实数据） -->
 <!-- 🗑 2026-11-08 主人令：盘前预案卡整卡下线，对应数据注入一并移除 -->
     <script src="data/FACTOR_LAB_BACKTEST.js?v=fdb2aac485" defer></script>
