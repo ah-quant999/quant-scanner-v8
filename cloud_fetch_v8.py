@@ -90,6 +90,8 @@ VAR_TO_RAW = {
     "INDEX_QUOTES": "index_quotes.json",
     "EXPERIMENT": "experiment.json",
     "V8_CAL": "v8_cal.json",
+    # 🆕 2026-12-01 主人令「提前1周做好上线」：下月日历产物（三重接线：本表+CATEGORY_MAP+tasks）
+    "V8_CAL_NEXT": "v8_cal_next.json",
     "CANDIDATE_QUOTES": "candidate_quotes.json",
     "SH_SZ_HISTORY": "sh_sz_history.json",
     "MARKET_ALERTS": "market_alerts.json",
@@ -113,6 +115,7 @@ VAR_TO_RAW = {
 CATEGORY_MAP = {
     # 盘前
     "V8_CAL": "premarket,post_close",
+    "V8_CAL_NEXT": "premarket,post_close",   # 🆕 下月日历预生成（月末前备好，不等月初）
     "IPO_DATA": "premarket,post_close",
     "MARGIN_DATA": "premarket,post_close",
     # 2026-08-31：期指主力合约为盘中实时，放回实时数据页，改为 intraday 抓取
@@ -4879,17 +4882,22 @@ def _audit_holiday_authority(y, m):
           f"（核验 {auth['verified']} · SG{len(auth['SG'])}/HK{len(auth['HK'])}/US{len(auth['US'])} 条）")
 
 
-def f_v8_cal(today=None):
+def f_v8_cal(today=None, ym=None):
     """重要事件日历：自动生成【当前月】日历。
     - 频率控制：仅在每月 1~3 号执行完整生成；其余日期直接返回已有缓存（v8_cal.json），
       避免每日无意义重跑。每月初跑一次即可（规则事件按公式算，财报日期预估季度更新）。
     - 自动切月：永远渲染「今天所在月」，8/1 起自然显示 8 月。
     - 自动标今天：today 高亮每天动态算。
     - 规则事件自动算：股指期货/ETF期权交割(第3周五/第4周三)、LPR(20日)、A50交割(倒数第2工作日)、
-      FOMC(2026年度表)、中国宏观数据日(PMI/CPI/工业增加值，约)、港股/美股休市(2026假期表)。
+      FOMC(2026年度表)、中国宏观数据日(PMI/CPI/工业增加值，约)、港股/美股休市(假期权威表)。
     - 公司财报：内嵌七姐妹+NVDA+半导体链+亚太+欧股+华为（从 v6 fetch_nt_data.py 移植，
       季度预估日期，每年初校准一次）。
     today 参数仅用于测试（默认取系统当天）。
+
+    🔴 2026-12-01 主人令「以后提前1周做好上线」：
+      ym=(y, m) 可指定目标月（用于预生成【下月】日历，见 f_v8_cal_next）。
+      指定 ym 时**跳过当月缓存的读与写**，避免预生成的下月数据覆盖当月缓存；
+      today 仍作为「今天」基准（下月视图里今天不在其中，故不会误标 today）。
     """
     import calendar as _cal
     from datetime import date, datetime as _dt
@@ -4907,7 +4915,8 @@ def f_v8_cal(today=None):
     # 修前 bug：「day>3 且非周六读缓存」漏掉周日-周六之间隔一整天的边角，
     #  导致 8/2（周日）显示 8/1（周六）数据，today 永远停在 1 号。
     cache_file = RAW_DIR / "v8_cal.json"
-    if cache_file.exists():
+    # 🔴 2026-12-01：指定 ym（预生成下月）时不读当月缓存 —— 否则会误判"月份切换"并回填当月内容
+    if ym is None and cache_file.exists():
         try:
             cached = json.loads(cache_file.read_text(encoding="utf-8"))
             cache_month = cached.get("month", "")
@@ -4938,7 +4947,8 @@ def f_v8_cal(today=None):
         except Exception as e:
             print(f"    日历: 缓存解析失败 {e}，重建")
 
-    y, m = today.year, today.month
+    # 🔴 2026-12-01：ym 指定时生成目标月（预生成下月用）；否则生成今天所在月
+    y, m = (int(ym[0]), int(ym[1])) if ym else (today.year, today.month)
     last_day = _cal.monthrange(y, m)[1]
 
     # 🛡 2026-11-09 主人令「没有就补上」：生成前强制假日权威审计（当前月+下月覆盖，
@@ -5344,6 +5354,23 @@ def f_v8_cal(today=None):
     except Exception as e:
         print(f"    ⚠️ 前端归档发布失败（不影响主数据）: {e}")
     return _payload
+
+
+def f_v8_cal_next(today=None):
+    """【下月】日历 —— 主人令 2026-12-01「以后提前1周做好上线」。
+
+    为什么单独一个函数：f_v8_cal 永远渲染「今天所在月」，必须等到 1 号才切月，
+    于是每个月开头都是"空的/旧的"，只能等人提醒。本函数把下月视图提前产出，
+    前端 calendar.html 顶部「本月 / 下月」直接可切，月末就能看到下月安排。
+
+    产物：raw_data/v8_cal_next.json（与 v8_cal.json 同结构，month 为下月）
+          → update_v8.py 转成 data/V8_CAL_NEXT.js（window.V8_CAL_NEXT）。
+    """
+    from datetime import date as _date
+    today = today or _date.today()
+    ny, nm = (today.year + 1, 1) if today.month == 12 else (today.year, today.month + 1)
+    print(f"  📅 预生成下月日历：{ny}年{nm}月（当月末前即可上线，不必等到月初）")
+    return f_v8_cal(today, ym=(ny, nm))
 
 
 def _clear_intraday_for_premarket(category, only=None):
@@ -6724,6 +6751,7 @@ def main(category=None, only=None):
         #   analyst_ratings 全链最后消费者消失 ⇒ 本抓取链正式退役（与 09-18 同判，这次是终态：
         #   评分与前端两侧均无消费）。历史 raw 档保留在 raw_data/ 不删。
         ("V8_CAL", f_v8_cal),
+        ("V8_CAL_NEXT", f_v8_cal_next),   # 🆕 2026-12-01 下月日历预生成（主人令「提前1周做好上线」）
         ("CANDIDATE_QUOTES", f_candidate_quotes),
         ("SH_SZ_HISTORY", f_sh_sz_history),
         ("JUDGMENT_DATA", f_judgment),

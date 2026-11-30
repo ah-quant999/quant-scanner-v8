@@ -143,6 +143,8 @@ DATA_SOURCES = {
     #   但 update_v8 转换层漏挂，data/*.js 永远停在 8/14 旧版本。
     "overseas_markets.json":       "OVERSEAS_MARKETS",
     "v8_cal.json":                 "V8_CAL",
+    # 🆕 2026-12-01 主人令「提前1周做好上线」：下月日历 → data/V8_CAL_NEXT.js（window.V8_CAL_NEXT）
+    "v8_cal_next.json":            "V8_CAL_NEXT",
     # 🔴 2026-09-11 阿狸咪的股票专家（A 类修复·撤回误判）：恢复 CANDIDATE_QUOTES 映射。
     #   原注释「前端零引用」不成立 —— algorithms/final_recommend.py 是 **Python 侧**消费方
     #   （`load_js("CANDIDATE_QUOTES.js", ...)`，用作候选池行情兜底），只 grep 前端自然查不到。
@@ -259,6 +261,7 @@ ALL_MODULE_NAMES = sorted(n for n in DATA_SOURCES.values() if n not in _AUDIT_TR
 CATEGORY_MAP = {
     # 盘前（08:25 cn / 08:35 deploy）
     "V8_CAL": "premarket,post_close",
+    "V8_CAL_NEXT": "premarket,post_close",   # 🆕 下月日历预生成
     "IPO_DATA": "premarket,post_close",
     "NT_DATA": "premarket",
     "MARGIN_DATA": "premarket,post_close",

@@ -56,12 +56,22 @@ h1{font-size:22px;font-weight:800;color:var(--txt);margin-bottom:8px;display:fle
 .legend-item .ld{color:var(--sub);line-height:1.6;font-size:11px}
 .legend-item .swatch{width:14px;height:14px;border-radius:3px;flex-shrink:0}
 .empty{padding:8px 0;color:var(--dim);font-size:11px}
+/* 2026-12-01 主人令「以后提前1周做好上线」：本月/下月切换（下月数据缺失则整条隐藏） */
+.calTabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.ctab{font-size:13px;padding:6px 14px;border-radius:8px;border:1px solid var(--bd2);
+  background:var(--card);color:var(--sub);cursor:pointer;font-family:inherit;transition:.15s}
+.ctab:hover{border-color:var(--cb);color:var(--txt)}
+.ctab.on{background:var(--cb);border-color:var(--cb);color:#fff;font-weight:700}
+.nexthint{font-size:11px;color:var(--dim);margin-left:auto;align-self:center}
 </style>
 </head>
 <body>
 <div class="back">📅 <a href="index.html">返回九宝数据 V8.0</a></div>
 <h1>📅 重要日历</h1>
 <div class="meta">重要日历 · 动态自动更新（cloud_fetch 每日生成）· 全18类事件覆盖<br>仅供参考，不构成投资建议 | 更新日期：<span id="v8caltime"></span></div>
+
+<!-- 2026-12-01：本月/下月切换（下月由 f_v8_cal_next 预生成，月末前就有，不必等月初） -->
+<div class="calTabs" id="calTabs" style="display:none"></div>
 
 <!-- 重要日历由 V8_CAL 数据注入 -->
 <div id="v8calcontent"></div>
@@ -74,6 +84,8 @@ h1{font-size:22px;font-weight:800;color:var(--txt);margin-bottom:8px;display:fle
 <!-- 占位：window.V8_CAL 由下方 data/V8_CAL.js 注入，避免内联硬编码数据与自动化不同步 -->
 <!-- 重要日历由 data/V8_CAL.js 自动注入（cloud_fetch_v8.py 的 f_v8_cal 每日生成，自动切月） -->
 <script src="data/V8_CAL.js"></script>
+<!-- 2026-12-01：下月日历（预生成）。文件不存在时 window.V8_CAL_NEXT 为 undefined，切换条自动隐藏 -->
+<script src="data/V8_CAL_NEXT.js"></script>
 <script>
 // 2026-08-09 修复：V8_CAL.js 里的 today 是数据生成时刻写死的，calendar.html 单独页面也按实际北京时间重新计算。
 function _v8CalTodayKeys(cal){
@@ -114,9 +126,10 @@ function _v8CalTodayKeys(cal){
   return keys;
 }
 
-// 渲染日历
-(function(){
-  var D = window.V8_CAL || {weeks:[],legend:[]};
+// 渲染日历（2026-12-01 抽成函数：支持「本月 / 下月」切换，原为一次性 IIFE）
+function renderCal(D){
+  D = D || {};
+  if(!D.weeks) D.weeks = [];
   var days = ['周一','周二','周三','周四','周五','周六','周日'];
   function fmtEvents(events){
     if(!events || !events.length) return '';
@@ -156,7 +169,37 @@ function _v8CalTodayKeys(cal){
   }
   var tm = document.getElementById('v8caltime');
   if(tm && D.update_time) tm.textContent = D.update_time;
-})();
+}
+
+/* ══ 2026-12-01 主人令「以后提前1周做好上线」 ══
+   下月日历由 f_v8_cal_next 预生成（月末前就在线上），这里只做切换；
+   V8_CAL_NEXT.js 不存在时 CAL_NEXT 为 null ⇒ 切换条整条隐藏，退化为单月视图。 */
+var CAL_CUR = window.V8_CAL || {weeks:[],legend:[]};
+var CAL_NEXT = (window.V8_CAL_NEXT && window.V8_CAL_NEXT.month) ? window.V8_CAL_NEXT : null;
+
+function buildCalTabs(){
+  var box = document.getElementById('calTabs');
+  if(!box) return;
+  if(!CAL_NEXT || CAL_NEXT.month === CAL_CUR.month) return;
+  box.style.display = 'flex';
+  function btn(k, label, on){
+    return '<button class="ctab' + (on ? ' on' : '') + '" data-k="' + k + '">' + label + '</button>';
+  }
+  box.innerHTML = btn('cur', CAL_CUR.month + '（本月）', true)
+    + btn('next', CAL_NEXT.month, false)
+    + '<span class="nexthint">下月已提前备好，不必等到月初</span>';
+  Array.prototype.forEach.call(box.querySelectorAll('.ctab'), function(b){
+    b.onclick = function(){
+      Array.prototype.forEach.call(box.querySelectorAll('.ctab'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      renderCal(b.getAttribute('data-k') === 'next' ? CAL_NEXT : CAL_CUR);
+      window.scrollTo({top:0, behavior:'smooth'});
+    };
+  });
+}
+
+renderCal(CAL_CUR);
+buildCalTabs();
 </script>
 </body>
 </html>
