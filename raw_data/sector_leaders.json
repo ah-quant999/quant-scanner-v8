@@ -1,6 +1,6 @@
 {
   "update_time": "2026-11-30 17:08",
-  "republish_time": "2026-12-01 06:26:49",
+  "republish_time": "2026-12-01 00:43:51",
   "data_date": "2026-11-27",
   "rule_ver": 2,
   "top_n": 5,
@@ -3372,42 +3372,42 @@
     {
       "name": "元件",
       "bk": "BK0459",
-      "cons_count": 67,
+      "cons_count": 62,
       "leaders": [
         {
           "code": "300814",
           "name": "中富电路",
           "price": 103.5,
           "chg": 15.76,
-          "main_net": 95363618.0
+          "main_net": null
         },
         {
           "code": "300964",
           "name": "本川智能",
           "price": 65.4,
           "chg": 12.82,
-          "main_net": 37848936.0
+          "main_net": null
         },
         {
           "code": "301458",
           "name": "钧崴电子",
           "price": 30.77,
           "chg": 11.65,
-          "main_net": 60986309.0
+          "main_net": null
         },
         {
           "code": "300657",
           "name": "弘信电子",
           "price": 32.5,
           "chg": 10.73,
-          "main_net": 27898286.0
+          "main_net": null
         },
         {
           "code": "603386",
           "name": "骏亚科技",
           "price": 17.57,
           "chg": 10.02,
-          "main_net": -2372214.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -3458,7 +3458,7 @@
     {
       "name": "半导体",
       "bk": "BK1036",
-      "cons_count": 100,
+      "cons_count": 96,
       "leaders": [
         {
           "code": "688535",
@@ -3544,7 +3544,7 @@
     {
       "name": "IT服务",
       "bk": "BK1238",
-      "cons_count": 90,
+      "cons_count": 88,
       "leaders": [
         {
           "code": "300339",
@@ -3633,16 +3633,16 @@
       "cons_count": 90,
       "leaders": [
         {
-          "code": "300115",
-          "name": "长盈精密",
-          "price": 29.22,
+          "code": "300843",
+          "name": "胜蓝股份",
+          "price": 109.87,
           "chg": 20.0,
           "main_net": null
         },
         {
-          "code": "300843",
-          "name": "胜蓝股份",
-          "price": 109.87,
+          "code": "300115",
+          "name": "长盈精密",
+          "price": 29.22,
           "chg": 20.0,
           "main_net": null
         },
@@ -3673,26 +3673,12 @@
     {
       "name": "通用设备",
       "bk": "BK0545",
-      "cons_count": 85,
+      "cons_count": 88,
       "leaders": [
-        {
-          "code": "688827",
-          "name": "钶锐锶",
-          "price": 104.21,
-          "chg": 20.0,
-          "main_net": null
-        },
         {
           "code": "300567",
           "name": "精测电子",
           "price": 120.53,
-          "chg": 20.0,
-          "main_net": null
-        },
-        {
-          "code": "300946",
-          "name": "恒而达",
-          "price": 34.74,
           "chg": 20.0,
           "main_net": null
         },
@@ -3704,9 +3690,23 @@
           "main_net": null
         },
         {
+          "code": "688827",
+          "name": "钶锐锶",
+          "price": 104.21,
+          "chg": 20.0,
+          "main_net": null
+        },
+        {
           "code": "300720",
           "name": "海川智能",
           "price": 48.67,
+          "chg": 20.0,
+          "main_net": null
+        },
+        {
+          "code": "300946",
+          "name": "恒而达",
+          "price": 34.74,
           "chg": 20.0,
           "main_net": null
         }
@@ -4164,5 +4164,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-01 00:43:51 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-01 04:01:54 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-01 05:32:00 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-01 06:26:49 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-01 00:43:51 跟随 FINAL 重算(一劳永逸)"
 }
