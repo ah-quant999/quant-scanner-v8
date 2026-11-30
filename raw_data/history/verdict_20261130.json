@@ -1,42 +1,42 @@
 {
  "date": "2026-11-30",
- "generated": "2026-11-30 14:00:25",
+ "generated": "2026-11-30 10:33:25",
  "verdict": {
   "cap_pct": 30,
   "label": "攻"
  },
  "inputs": {
-  "tactic_score": 4,
+  "tactic_score": 3,
   "tactic_exposure": 0.95,
   "senti_phase": "退潮",
   "senti_score": 85.0,
-  "zt": 221,
+  "zt": 148,
   "max_ladder": 5,
-  "up": 1861,
-  "down": 440,
-  "breadth": 0.8087787918296393,
-  "crisis": 34.7,
-  "sh_close": 3645.89,
-  "sh_chg": 1.09,
-  "zz1000_close": 5982.91,
-  "flow_in_cnt": 40,
+  "up": 1348,
+  "down": 941,
+  "breadth": 0.5889034512887724,
+  "crisis": 34.9,
+  "sh_close": 3610.99,
+  "sh_chg": 0.12,
+  "zz1000_close": 5531.84,
+  "flow_in_cnt": 14,
   "top_sectors": [
-   "比亚迪概念",
-   "阿里巴巴概念",
-   "5G"
+   "同花顺漂亮100",
+   "高股息精选",
+   "液冷概念"
   ],
   "top_stocks": [
-   "创世纪",
-   "上海九百",
-   "星源材质"
+   "广联航空",
+   "优刻得",
+   "上海九百"
   ]
  },
  "checks_hit": 6,
  "checks_total": 8,
  "list_gate_ok": false,
- "list_gate_why": "榜单陈旧11-27、validity=degraded、无分辨度max=6.5、缺维度inst_w52/inst_analyst",
+ "list_gate_why": "榜单陈旧11-26、validity=degraded、无分辨度max=4.1、缺维度inst_w52/inst_analyst",
  "forward_ref": {
-  "sh_close": 3645.89,
+  "sh_close": 3610.99,
   "date": "2026-11-30"
  }
 }
