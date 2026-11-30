@@ -22,6 +22,16 @@ FETCH_TRIO = (
     "v8_cn_fetch_intraday_lemoncat.yml",
 )
 RECENT_SEC = 40 * 60   # 活跃 run 新鲜窗
+# 🔴🔴 2026-11-30 主人令「假活跃」根治（当天血证）：
+#   15:00 起 4 条 run 在 GitHub 侧恒显示 in_progress，但两台真 runner 全 busy=False、
+#   本机 worker 日志停在 15:02:40、job 挂在幽灵名 `GitHub Actions 1000xxxxxx` 下 ——
+#   run 实际已死，GitHub 仍当活的。本模块原先只按 run_started_at 判 40 分钟窗，
+#   于是一条「启动 20 分钟、已 20 分钟无任何推进」的僵尸被当成 busy ⇒ 所有派发源
+#   集体让位 ⇒ 群里以为什么都在跑，实际零产出，数据停在 14:48。
+#   修法：in_progress 的活性以 **updated_at（最后一次推进）** 为准，超过 IDLE_SEC
+#   无推进即判僵尸，**不再计入 busy**（queued 仍按 created_at + RECENT_SEC 判）。
+#   僵尸的取消由调用方（需要 actions:write 的一方）负责，本模块保持只读。
+IDLE_SEC = 15 * 60     # in_progress 无推进超 15 分钟 ⇒ 判僵尸
 
 
 def local_tick_fresh(token, repo, fresh_min=20, timeout=20):
@@ -55,8 +65,35 @@ def local_tick_fresh(token, repo, fresh_min=20, timeout=20):
     return False
 
 
+def _parse_utc(s):
+    """GitHub 时间串 → naive UTC datetime。失败返回 None。"""
+    import datetime as _d
+    try:
+        return _d.datetime.strptime(str(s or "").replace("Z", "")[:19], "%Y-%m-%dT%H:%M:%S")
+    except Exception:
+        return None
+
+
+def run_is_zombie(r, now=None, idle_sec=IDLE_SEC):
+    """in_progress 但已 idle_sec 无推进 ⇒ 僵尸（GitHub 当活的、实际已死）。
+
+    2026-11-30 血证：4 条 run 卡在 in_progress、两台 runner 全空闲、本机 worker 日志
+    停更 —— 全部派发源据此集体让位，数据空窗。判据换成 updated_at 即能识破。
+    返回 (is_zombie, idle_minutes)。
+    """
+    import datetime as _d
+    if r.get("status") != "in_progress":
+        return False, 0.0
+    now = now or _d.datetime.utcnow()
+    upd = _parse_utc(r.get("updated_at"))
+    if upd is None:
+        return False, 0.0          # 拿不到时间就不判僵尸（保守）
+    idle = (now - upd).total_seconds()
+    return (idle > idle_sec), idle / 60.0
+
+
 def fetch_trio_busy(token, repo, per_page=12, timeout=20, log=print):
-    """True = fetch 三链任一有近期在跑/排队 run ⇒ 派发源让位。"""
+    """True = fetch 三链任一有近期「真在推进」的 run ⇒ 派发源让位。"""
     api = "https://api.github.com/repos/" + repo + "/actions/workflows/"
     now = __import__("datetime").datetime.utcnow()
     detail = []
@@ -75,6 +112,12 @@ def fetch_trio_busy(token, repo, per_page=12, timeout=20, log=print):
             continue
         for r in runs:
             if r.get("status") not in ("in_progress", "queued"):
+                continue
+            # 🔴 2026-11-30：in_progress 先验僵尸，僵尸不算 busy（否则全组集体让位 = 空窗）
+            _z, _idle_min = run_is_zombie(r, now)
+            if _z:
+                log("  ⚠️ dispatch-guard: %s#%s in_progress 但已 %.0f 分钟无推进 ⇒ 判僵尸，不计入忙碌"
+                    % (wf[:26], r.get("id"), _idle_min))
                 continue
             started = r.get("run_started_at") or r.get("created_at") or ""
             try:

@@ -47,8 +47,55 @@ def _cst(r):
     except Exception:
         return None
 
-if any(r.get('status') == 'in_progress' or r.get('status') == 'queued' for r in runs):
-    raise SystemExit(0)  # 已有班在跑/排队，不重复派发
+# 🔴🔴 2026-11-30 主人令「假活跃」根治（当天血证：收盘将近半小时数据仍停 14:48）：
+#   原判据 = 只要有 status in_progress/queued 就 exit(0) 让位。
+#   而 15:00 起 4 条 run 恒为 in_progress、实际已死（两台 runner 全 busy=False、
+#   本机 worker 日志停在 15:02:40、job 挂在幽灵名 `GitHub Actions 1000xxxxxx` 下）
+#   ⇒ 本探针每 15 分钟看一次，每次都以为「有班在跑」直接退出 ⇒ 永不补派 ⇒ 数据空窗。
+#   修法：活性以 **updated_at（最后一次推进）** 为准；in_progress 但 >15 分钟无推进
+#   判僵尸 —— 不计入「在跑」，并顺手取消它（把队列腾出来，否则新派发也抢不到槽）。
+ZOMBIE_IDLE_SEC = 18 * 60
+
+def _utc(s):
+    try:
+        return datetime.datetime.strptime(str(s or '').replace('Z', '')[:19], '%Y-%m-%dT%H:%M:%S')
+    except Exception:
+        return None
+
+_now_utc = datetime.datetime.utcnow()
+_live, _zombies = [], []
+for r in runs:
+    st = r.get('status')
+    if st not in ('in_progress', 'queued'):
+        continue
+    if st == 'in_progress':
+        upd = _utc(r.get('updated_at'))
+        idle = (_now_utc - upd).total_seconds() if upd else 0.0
+        if upd and idle > ZOMBIE_IDLE_SEC:
+            _zombies.append((r.get('id'), idle / 60.0))
+            continue
+        _live.append(r)
+        continue
+    # queued：按 created_at 40 分钟失效（远古 queued = 幽灵，顶掉反而是清理）
+    crt = _utc(r.get('created_at'))
+    if crt and (_now_utc - crt).total_seconds() > 40 * 60:
+        _zombies.append((r.get('id'), (_now_utc - crt).total_seconds() / 60.0))
+        continue
+    _live.append(r)
+
+if _zombies:
+    for _rid, _idle_min in _zombies:
+        print(f"[intraday-sched-fallback] ⚠️ 判僵尸 run {_rid}（{_idle_min:.0f} 分钟无推进）⇒ 取消并腾槽")
+        try:
+            _rq = urllib.request.Request(
+                f'https://api.github.com/repos/{REPO}/actions/runs/{_rid}/cancel',
+                method='POST', headers=hdr)
+            urllib.request.urlopen(_rq, timeout=20).read()
+        except Exception as _e:
+            print(f"[intraday-sched-fallback]   取消失败（继续补派即可）：{type(_e).__name__}")
+
+if _live:
+    raise SystemExit(0)  # 确有班在真推进/排队，不重复派发
 latest = _cst(runs[0])
 if latest is None:
     raise SystemExit(0)
