@@ -774,7 +774,7 @@ def _build_ipo_shadows(obj):
     return obj
 
 
-def _write_js(var_name, obj):
+def _write_js(var_name, obj, force=False):
     """把 obj 写入 data/<var>.js，同时强制注入顶层 update_time。
 
     强制规则（2026-08-02 收紧）：
@@ -897,7 +897,7 @@ def _write_js(var_name, obj):
             old_text = out_path.read_text(encoding='utf-8')
             new_text = f"window.{var_name} = " + json.dumps(lite_obj, ensure_ascii=False, separators=(',', ':')) + ";\n"
             _neut = lambda t: re.sub(r'"republish_time"\s*:\s*"[^"]*"', '"republish_time":""', t)
-            if _neut(old_text) == _neut(new_text):
+            if _neut(old_text) == _neut(new_text) and not force:
                 print(f"  ⏭️  {var_name} 数据未变，跳过重写（幂等）")
                 return out_path
     except Exception:
@@ -1629,6 +1629,39 @@ def build(category=None, detect_changes=False):
             _tb.print_exc()
             failed += 1
             continue
+
+    # 🔴 2026-11-30 一劳永逸（主人令「怎么又卡了」· 11:24 主站仍显示 10:20 实拍）：
+    #   症状：raw_data/ai_market_brief.json 已更新为 11:41:54（gen_market_brief 本轮新生成并已提交），
+    #         而 data/AI_MARKET_BRIEF.js 的 update_time 仍冻在 10:59:14 ⇒ 卡面「更新于」停住 = 用户看到「卡了」。
+    #         该风险对全部 raw→data 转换通用。
+    #   修法：本轮目标文件重建完毕后做一次收尾一致性校验 —— data/*.js 的 update_time 若落后于
+    #         源 raw 的 update_time，绕过幂等闸门强制重写一次。
+    #   为何幂等会误判：它只比较「工作树里现有的 data/*.js」，一旦该文件在本轮更早步骤或并行 build
+    #         的旧 checkout 里被写成旧值，比较即判「未变」，raw 的新时间就此丢失。幂等只能服务
+    #         「防 build 死循环」，绝不能凌驾于「raw 已更新则 data 必须跟上」这一真实语义。
+    _ts_fixed = 0
+    for _sp in sorted(target_files):
+        _vn = DATA_SOURCES.get(_sp.name)
+        if not _vn or _vn == "STOCK_LIST":
+            continue
+        _dp = DATA_DIR / f"{_vn}.js"
+        if not _dp.exists():
+            continue
+        try:
+            _raw_obj = _load_json(_sp)
+            if not isinstance(_raw_obj, dict):
+                continue
+            _raw_ts = str(_raw_obj.get("update_time") or _raw_obj.get("calc_time") or "")
+            _m = re.search(r'"update_time"\s*:\s*"([^"]+)"', _dp.read_text(encoding="utf-8"))
+            _d_ts = _m.group(1) if _m else ""
+            if _raw_ts and _d_ts and _raw_ts > _d_ts:
+                print(f"  🔧 {_vn}: data({_d_ts}) 落后 raw({_raw_ts}) → 绕幂等强制重写")
+                _write_js(_vn, _raw_obj, force=True)
+                _ts_fixed += 1
+        except Exception as _e:
+            print(f"  ⚠️ 一致性守卫 {_vn} 异常(不阻断)：{_e}")
+    if _ts_fixed:
+        print(f"  🔧 收尾一致性守卫补写 {_ts_fixed} 个（防「raw 已刷新、卡面时间冻结」）")
 
     print(f"\n完成：更新 {updated} 个，跳过 {skipped} 个，失败(已隔离) {failed} 个。输出目录：{DATA_DIR}")
     # 🛡 2026-10-28 九宝量化（一劳永逸根治「单文件崩→整档位 blank」）：
