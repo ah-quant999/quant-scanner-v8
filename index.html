@@ -3692,7 +3692,7 @@ function fmtSigned(v){
       <h3 style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;row-gap:4px"><span class="ic">🎯</span>指标榜 Top10 <span id="stFinalSelTime">—</span> <span id="stFinalSelSlot" style="font-size:11px;color:var(--sub);font-weight:400">收益率优先 · 盘前</span></h3>
       <div id="stFinalSelSummary" class="tp-stocklist"></div>
       <div id="stFinalSelList" class="tp-stocklist"></div>
-      <div class="note">口径：金股池按「指标综合分」降序的精选子集（selection_mode=top_by_expected_return 为历史字段名沿用；实为 11 维指标加总：前瞻期望项 ±15（分值权重，非收益百分比）+ 证据门控指标 + winrate 置信微调 ±5，历史实绩不再定排序）。⚠️ 2026-11-27 主人令：样本外 T+10 胜率 24.7%/均益 −8.22%（n=1029）未过门槛，故本榜不再以「收益预测」命名。本卡 = <b>指标榜 Top10（本榜前 10 名）</b>；🏷 Top5 = 本榜前 5 名。⚠️ 本榜 = 金股池内收益率排序榜，非独立另建池，非「最终推荐」（最终推荐为独立管线）。</div>
+      <div class="note">口径：金股池按「指标综合分」降序的精选子集（selection_mode=top_by_expected_return 为历史字段名沿用；实为 11 维指标加总：前瞻期望项 ±15（分值权重，非收益百分比）+ 证据门控指标 + winrate 置信微调 ±5，历史实绩不再定排序）。⚠️ 2026-11-27 主人令：样本外 T+10 胜率 24.7%/均益 −8.22%（n=1029）未过门槛，故本榜不再以「收益预测」命名。本卡 = <b>指标榜 Top10（本榜前 10 名）</b>；🏷 Top3 = 本榜前 3 名。⚠️ 本榜 = 金股池内收益率排序榜，非独立另建池，非「最终推荐」（最终推荐为独立管线）。</div>
     </div>
     </div>
     </div><!--/st-fa-->
@@ -3896,8 +3896,8 @@ function fmtSigned(v){
     }).filter(function(x){ return x._net > 0; })  // 2026-09-02 净流向去重：整体净买才进关注，避免与风险卡同列
       .sort(function(a,b){ return b._strength - a._strength; })
       .slice(0,5);
-    // 🔴 2026-11-27 主人令「别又来一张重复的」：此处原「机游+北向净买 TOP5」名单与
-    //   「盘后数据 → 龙虎榜三通道」卡的「▲ 三通道净买 TOP5」**同源同口径同样取前 5**
+    // 🔴 2026-11-27 主人令「别又来一张重复的」：此处原「机游+北向净买 TOP」名单与
+    //   「盘后数据 → 龙虎榜三通道」卡的「▲ 三通道净买 TOP3」**同源同口径**（2026-11-30 主人令统一 TOP3）
     //   （均读 LHB.stocks、净和 = 机构+游资+北向、按金额降序），属纯重复渲染，故删除名单明细。
     //   唯一汇总保留在三通道卡（它多给近7日/本月累计），本处只留数量 + 指引，不再重复列。
     if(_focusList.length > 0){
@@ -3930,8 +3930,8 @@ function fmtSigned(v){
       riskItems.forEach(function(r){ h += '<div class="insight-li"><span style="color:var(--down)">●</span><span>' + r + '</span></div>'; });
       h += '</div>';
     }
-    // 🔴 2026-11-27 同上：「机游+北向净卖 TOP5」与三通道卡「▼ 三通道净卖 TOP5」
-    //   同源同口径同样取前 5，属纯重复渲染 —— 删名单明细，只留数量 + 指引。
+    // 🔴 2026-11-27 同上：「机游+北向净卖 TOP」与三通道卡「▼ 三通道净卖 TOP3」
+    //   同源同口径（2026-11-30 统一 TOP3），属纯重复渲染 —— 删名单明细，只留数量 + 指引。
     if(_riskList.length > 0) {
       h += '<div style="font-size:12px;color:var(--down);font-weight:600;margin:6px 0 4px">机游+北向净卖 '+_riskList.length+' 只</div>';
       h += '<div style="font-size:12px;color:var(--sub);line-height:1.7">名单与金额见 <b>盘后数据 → 龙虎榜三通道</b>（含近7日/本月累计），此处不重复列。</div>';
@@ -10547,7 +10547,7 @@ window.__renderLimitUpHeatmap = renderLimitUpHeatmap;
 
   /* ---- 主力净额分时累计曲线  /* ---- 主力净额分时累计曲线（盘中分时 + 盘后定基合并成一条线，2026-08-18 加） ---- */
   // 解析 SECTOR_FUND_FLOW_INTRADAY.snapshots 为 ECharts 多板块折线
-  // 每个快照存 Top15 流入 + Top5 流出；同一板块在不同快照里的 net 累积成连续折线
+  // 每个快照存各板块流入/流出排名（原 Top15/Top5 分档，2026-11-30 统一按 TOP3 展示）；同一板块在不同快照里的 net 累积成连续折线
   // 板块级（数据源已有）；个股级需另加源（实时接口detail 主力净额分时），后续单独做
   var _SF_INTRADAY_CHART = null;
   var _SF_RESIZE_BOUND = false;  // 防 window.resize / ResizeObserver 重复注册
@@ -10873,7 +10873,7 @@ window.__renderLimitUpHeatmap = renderLimitUpHeatmap;
     }
   }
 
-  /* ---- ETF 资金热度（分类 TOP5流入+TOP5流出，横向 bar） ---- */
+  /* ---- ETF 资金热度（分类净流入/净流出 TOP3，横向 bar；2026-11-30 主人令统一 TOP3） ---- */
   /* 2026-09-11 主人 P1：ETF「资金热度·净申赎」块改为**真实数据**口径。
      数据源 window.ETF_NET_SUBSCRIPTION = 上交所 ETF 基金份额日环比
        （净申赎 = 当日份额 − 上一交易日份额，真实的申购/赎回引致的份额变动）。
@@ -11168,9 +11168,9 @@ window.__renderLimitUpHeatmap = renderLimitUpHeatmap;
       if(domCat && domVal>0) syn+='，'+domCat+'类净流入居首（'+domVal.toFixed(2)+'亿）';
     }
     if(heat&&heat.industry_flow&&heat.industry_flow.length){
-      var top5=heat.industry_flow.slice(0,5);
+      var top5=heat.industry_flow.slice(0,3);
       var indText=top5.map(function(x){ return x.name+' '+((x.net_inflow_yi>=0?'+':'')+x.net_inflow_yi.toFixed(1))+'亿'; }).join(' / ');
-      analysis.push('🏭 <b>ETF 真实行业资金 TOP5：</b>'+indText);
+      analysis.push('🏭 <b>ETF 真实行业资金 TOP3：</b>'+indText);
     }
     if(heatItems.length){
       var up=heatItems.filter(function(x){ return (x.chg||0)>=0; }).length;
@@ -14081,8 +14081,8 @@ window.showRestrictedItems = showRestrictedItems;
           +'<span class="'+cls+'" style="font-weight:700;min-width:62px;text-align:right">'+yi(net3(s))+'</span></div>';
       }).join('');
     }
-    var buy=stocks.filter(function(s){return net3(s)>0;}).sort(function(a,b){return net3(b)-net3(a);}).slice(0,5);
-    var sell=stocks.filter(function(s){return net3(s)<0;}).sort(function(a,b){return net3(a)-net3(b);}).slice(0,5);
+    var buy=stocks.filter(function(s){return net3(s)>0;}).sort(function(a,b){return net3(b)-net3(a);}).slice(0,3);
+    var sell=stocks.filter(function(s){return net3(s)<0;}).sort(function(a,b){return net3(a)-net3(b);}).slice(0,3);
     var sJy=stocks.filter(function(s){return (s.category||'')==='机游共振';}).length;
     var sNb=stocks.filter(function(s){return nb(s)!==0;}).length;
     function agg(list){
@@ -14112,8 +14112,8 @@ window.showRestrictedItems = showRestrictedItems;
       +'<span>近7日 '+badge(wk)+'</span><span>本月 '+badge(mt)+'</span></div>'
       +'<div style="font-size:12px;color:var(--gold);margin-bottom:10px">'+esc(tone)+'</div>'
       +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'
-      +'<div><div style="font-size:12px;font-weight:700;color:var(--up);margin-bottom:4px">▲ 三通道净买 TOP5</div>'+rows(buy,'c-up')+'</div>'
-      +'<div><div style="font-size:12px;font-weight:700;color:var(--down);margin-bottom:4px">▼ 三通道净卖 TOP5</div>'+rows(sell,'c-down')+'</div></div>';
+      +'<div><div style="font-size:12px;font-weight:700;color:var(--up);margin-bottom:4px">▲ 三通道净买 TOP3</div>'+rows(buy,'c-up')+'</div>'
+      +'<div><div style="font-size:12px;font-weight:700;color:var(--down);margin-bottom:4px">▼ 三通道净卖 TOP3</div>'+rows(sell,'c-down')+'</div></div>';
     box.innerHTML=h;
     if(tag) tag.innerHTML=(window._rcDataDateBadge?window._rcDataDateBadge():'—');
   };
@@ -14846,21 +14846,21 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
         window.v8Concl('stFinalSelList', _fsTxt, _fsTone, 'before');
       }
     }catch(e){}
-    // 列表（Top5 标 🏷）— 2026-11-22 主人令：只展示 Top10
+    // 列表（Top3 标 🏷）— 2026-11-22 主人令：只展示 Top10
     const limit = Math.min(arr.length, 10);
-    const top5 = arr.slice(0,5).map(s=>String(s.code));
+    const topN = arr.slice(0,3).map(s=>String(s.code));
     let h = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px">';
     arr.slice(0, limit).forEach(function(s){
       const code = String(s.code||''), name = s.name||'', board = s.board_label || s.board || '';
       const sc = (typeof s.total_score === 'number') ? s.total_score : 0;
-      const isTop5 = top5.indexOf(code) >= 0;
+      const isTopN = topN.indexOf(code) >= 0;
       const ind = s.industry || '';
-      h += '<div style="background:var(--card);border:1px solid '+(isTop5?'#26d9c2':'var(--border)')+';border-radius:6px;padding:6px 10px;font-size:12px">';
+      h += '<div style="background:var(--card);border:1px solid '+(isTopN?'#26d9c2':'var(--border)')+';border-radius:6px;padding:6px 10px;font-size:12px">';
       h += '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;row-gap:3px">';
       h += '<span style="font-weight:700;color:var(--txt)">'+name+'</span>';
       h += '<span style="color:var(--dim);font-size:10px;font-family:monospace">'+code+'</span>';
       if(board) h += '<span style="font-size:10px;padding:1px 5px;border-radius:3px;color:#a5b4fc">'+board+'</span>';
-      if(isTop5) h += '<span style="font-size:10px;padding:1px 5px;border-radius:3px;color:#26d9c2;font-weight:700">🏷 Top5</span>';
+      if(isTopN) h += '<span style="font-size:10px;padding:1px 5px;border-radius:3px;color:#26d9c2;font-weight:700">🏷 Top3</span>';
       h += '<span style="margin-left:auto;font-weight:700;color:#26d9c2">'+sc.toFixed(1)+'</span>';
       h += '</div>';
       if(ind) h += '<div style="margin-top:3px;font-size:10.5px;color:var(--dim)">'+ind+'</div>';
@@ -20495,7 +20495,7 @@ window.__renderV8CalToday();
 
     // 🔴 2026-11-06 主人令·一劳永逸：删除「双轨排名·共振最强」紫色堆叠容器。
     //   共振信息已随每只个股卡的 chip（🔗 共振 N 源 / 金钻+缠论共振）展示，无需再叠一层；
-    //   最终推荐·rec 面板现仅保留单一「分数最强 Top5」列表，杜绝两层堆叠视觉。
+    //   最终推荐·rec 面板现仅保留单一「分数最强 Top3」列表，杜绝两层堆叠视觉。
     //   （原逻辑：cons=共振最强集，仅当与 mainStocks 不同才叠显示 → 今日两集相异故出现两层；现已整体移除）
 
 
@@ -20915,7 +20915,7 @@ window.__renderV8CalToday();
     // 🔴 2026-08-13 修复: renderFinalRec/renderFinalCand 内部已有 try/catch,
     //   这里只做调用(错误显示也由内部函数负责),不再 console.warn 吞错
     renderFinalRec();
-    // 🆕 2026-10-13 主人令：最终推荐 Top5 回测卡（复用 lifeRenderBacktest，与强势跟踪卡同口径）
+    // 🆕 2026-10-13 主人令：最终推荐 Top3 回测卡（复用 lifeRenderBacktest，与强势跟踪卡同口径）
     // 🆕 2026-10-14 主人令：优先读新方法混排回放（FINAL_RECOMMEND_REPLAY，双池同场 34 信号日）；
     //   replay 文件缺失时自动回落链上真实流 FINAL_RECOMMEND_BACKTEST —— 11 月中切回=删 replay 引用即可。
     try{
