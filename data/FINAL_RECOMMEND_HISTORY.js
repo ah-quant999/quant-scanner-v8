@@ -1,7 +1,7 @@
 /* 最终推荐 · 每日 Top3 历史 — gen_final_recommend_history.py 产出 */
 window.FINAL_RECOMMEND_HISTORY = {
-  "generated": "2026-11-29 21:40:33",
-  "update_time": "2026-11-29 21:40:33",
+  "generated": "2026-11-30 19:48:53",
+  "update_time": "2026-11-30 19:48:53",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
