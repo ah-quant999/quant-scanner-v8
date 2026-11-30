@@ -43,8 +43,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 .act{font-size:var(--fs-act);font-weight:800;line-height:1.06;letter-spacing:.5px}
 .actsay{margin-top:8px;font-size:13px;color:var(--txt);line-height:1.6}
 .actsay b{color:var(--gold);font-weight:700}
+/* 2026-12-01 主人令「这行两个胶囊平分整行宽度」：由 max-content 改 100%，四颗等分整行 */
 .pills{margin-top:9px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;
-  gap:6px;width:max-content;max-width:100%}
+  gap:6px;width:100%}
 @media(max-width:420px){.pills{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
 .pill{font-size:11px;padding:2px 9px;border-radius:20px;background:var(--card2);
   border:1px solid var(--line);color:var(--sub);white-space:nowrap;text-align:center}
