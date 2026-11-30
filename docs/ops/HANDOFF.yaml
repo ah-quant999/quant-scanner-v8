@@ -26,7 +26,7 @@
 # ============================================================================
 
 meta:
-  updated: "2026-11-27 21:52"
+  updated: "2026-11-30 13:05"
   updated_by: 阿狸咪的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
@@ -34,7 +34,7 @@ meta:
   #   D 🔴 API 路径（本仓主用）：推单文件前重取该文件 blob sha；与读取时不一致
   #     ⇒ 不是 abort，而是**基于新内容重放**（追加语义天然可重放）
   #   E 推本文件时同一提交同步刷新 docs/ops/HANDOFF.ledger.json（[13/13] 门禁的外部锚）
-  next_id_seq: 194
+  next_id_seq: 195
   # 🔴 2026-11-06 瘦身：done/dropped 共 192 项归档至 docs/ops/HANDOFF.archive.yaml；活跃项仅留 68 项。同提交刷新 ledger.ids。
 items:
   - id: cred-ledger-js-build-race-deleted-1115
@@ -4551,4 +4551,42 @@ items:
       ④ 任一试点删：`grep -rl FACTOR_PROGRESS --include=*.py .` 非空 ⇒ 不可删（9 个同理）。
       ⑤ `grep -c 'src="data/[^"]*" defer' index.html` = 112（总 113）。
     updated: "2026-11-29 16:08"
+    updated_by: 小九的工程师
+  - id: v8-klinetime-gate-rawscore-1130-xiaojiu
+    owner: 小九的工程师
+    priority: P1
+    status: pending-verify
+    created: 2026-11-30
+    title: 最终推荐「大盘观望必假降级」根治（分辩度改乘子前口径）+ K线时效闸 + 缠论误导源清零（代码已上线，产物待 16:40 算法链验证）
+    note: >-
+      登记方：小九的工程师。主人令「都按你建议修改修复，但要保证我的宗旨」＋
+      「这种会误导的都删除干净，ima 那个换过文件夹了，别再出错！」。
+      ① 假降级根治：_assess_validity 原用乘子后 max_score 判分辩度，而大盘观望时
+      gate=0.65x0.85x0.95≈0.525 ⇒ 10 分门槛必然够不着 ⇒ 全天恒判 degraded（假降级）。
+      改用乘子前口径 raw_max_score 判定，新增 gate_suppressed / gate_note 透明字段；
+      前端最终推荐卡改判 raw_max_score，命中时显示金色风险条（大盘观望·分数已打折），
+      不再把「观望」误报成「没票」。
+      ② 原料洁净双闸：K 线时效闸（history[-1].date 判龄，V8_KLINE_MAX_STALE_DAYS=7，
+      剔除陈旧与港股；兜底 <100 只时只告警不闸），闸况写入 top10 产物 kline_gate，
+      供运维页与自愈链核对。实测本轮保留 664 只、剔除陈旧 334 + 港股 112。
+      ③ 误导源清零：删 ima 缠论旧信号账本全链路（fetch_chan_buy_point.py、
+      raw_data/chan_buy_point_*），generate_top10 的 chan_source 生成段与产物字段一并摘除，
+      仅留 3 行注释；旧账本 09-28 起永久停更（ima 已改名 folder_7507701210837524）。
+      ④ 术语统一：前端「指标优选」改「因子优选」，全站 0 处旧称残留。
+      ⑤ AI 速览卡「卡住」根治：AI_MARKET_BRIEF 纳入盘中 40 分钟红线与哨兵，
+      并修幂等闸门吞新时间戳（update_v8._write_js 数据落后则绕幂等强制重写）。
+      ⑥ 新增 scripts/guard_maharo_freshness.py 入库（宏观观测卡 V1-V5 守卫，
+      此前仅在单机本地，阿狸咪夜间档无法执行）。
+    verify_how: >-
+      ① 远端源码断言（API 取 main 真身，2026-11-30 13:00）：generate_top10.py 含
+      _KLINE_GATE_INFO / kline_gate / raw_max_score / gate_suppressed，_assess_validity 收
+      gate_multiplier；index.html 含 raw_max_score 6 处、_gateBar 3 处、「指标优选」=0 处、
+      「因子优选」10 处。
+      ② 线上 Pages 硬抓：AI_MARKET_BRIEF update_time=2026-11-30 11:57:09、
+      INDEX_QUOTES=2026-11-30 11:51:59（均为当日盘中）。
+      ③ 产物级尚未达成（故本项 pending-verify）：data/TOP10_DAILY.js 仍为
+      2026-11-27 23:53:17，raw_max_score / kline_gate 均未出现 ⇒ 须待 2026-11-30 16:40
+      盘后算法链跑完，核对 raw_max_score ≥1 处、kline_gate 存在、validity=degraded 时附 gate_note，
+      方可改 done。
+    updated: "2026-11-30 13:05"
     updated_by: 小九的工程师
