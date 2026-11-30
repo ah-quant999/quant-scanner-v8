@@ -1,11 +1,11 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-11-27",
-  "update_time": "2026-11-30 15:50:09",
-  "source_time": "2026-11-30 15:15",
-  "score": 66.8,
+  "update_time": "2026-11-30 16:14:03",
+  "source_time": "2026-11-30 16:13:59",
+  "score": 69.8,
   "verdict": "偏活跃",
   "verdict_color": "#f59e0b",
-  "ready_count": 4,
+  "ready_count": 3,
   "subs": [
     {
       "key": "A",
@@ -33,12 +33,12 @@ window.NATIONAL_TEAM = {
       "key": "C",
       "name": "大金融资金净流入",
       "weight": 15,
-      "ready": true,
+      "ready": false,
       "freq": "盘后",
-      "value": -1.1,
+      "value": null,
       "unit": "亿",
-      "detail": "大金融净流入 -1.1 亿（银行 -1.1）",
-      "status": "❌流出"
+      "detail": "SECTOR_FUND_FLOW.js 未就绪",
+      "status": "—未就绪"
     },
     {
       "key": "D",
@@ -46,9 +46,9 @@ window.NATIONAL_TEAM = {
       "weight": 25,
       "ready": true,
       "freq": "盘中",
-      "value": 1.59,
+      "value": 1.71,
       "unit": "×",
-      "detail": "沪深300ETF华泰柏瑞(510300) 当日成交 132.2 亿 = 20日均 1.59×（非下跌日·放量不判护盘），覆盖 4/6 只",
+      "detail": "易方达创业板ETF 当日成交 225.6 亿 = 20日均 1.71×（非下跌日·放量不判护盘），覆盖 6/6 只",
       "status": "🟡中性"
     }
   ],
@@ -61,5 +61,5 @@ window.NATIONAL_TEAM = {
     "D": "盘中（成交额实时，当日盘后亦可复核）"
   },
   "lag_summary": "盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）",
-  "oneline": "综合 66.8（偏活跃）：宽基ETF净申购 117.1 亿＝国资托盘指纹明确，大金融强势，大金融资金净流出 1.1 亿，非下跌日·放量信号中性 1.59×——托盘与市场共振，风险偏好可适度放宽。"
+  "oneline": "综合 69.8（偏活跃）：宽基ETF净申购 117.1 亿＝国资托盘指纹明确，大金融强势，非下跌日·放量信号中性 1.71×——托盘与市场共振，风险偏好可适度放宽。"
 };
