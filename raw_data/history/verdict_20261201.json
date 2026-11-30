@@ -1,17 +1,17 @@
 {
  "date": "2026-12-01",
- "generated": "2026-12-01 04:01:30",
+ "generated": "2026-12-01 05:29:09",
  "verdict": {
-  "cap_pct": 60,
+  "cap_pct": 50,
   "label": "攻"
  },
  "inputs": {
   "tactic_score": 3,
   "tactic_exposure": 0.95,
-  "senti_phase": "高潮",
-  "senti_score": 60.0,
-  "zt": 389,
-  "max_ladder": 0,
+  "senti_phase": "狂热",
+  "senti_score": 85.0,
+  "zt": 265,
+  "max_ladder": 5,
   "up": 1987,
   "down": 322,
   "breadth": 0.8605456907752274,
