@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-11-30 20:20",
- "generated": "2026-11-30 20:20",
+ "update_time": "2026-11-30 20:30",
+ "generated": "2026-11-30 20:30",
  "meta": {
-  "generated": "2026-11-30 20:20",
+  "generated": "2026-11-30 20:30",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 31,
   "days_with_consensus": 0,
@@ -13698,6 +13698,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "change_pct": 11.139,
       "price": 128.31,
       "category": "突破"
+     },
+     {
+      "code": "300992",
+      "name": "泰福泵业",
+      "change_pct": 5.333,
+      "price": 20.74,
+      "category": "突破"
      }
     ],
     "加速": [
@@ -14717,6 +14724,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "change_pct": 11.139,
       "price": 128.31,
       "category": "短线选股"
+     },
+     {
+      "code": "300992",
+      "name": "泰福泵业",
+      "change_pct": 5.333,
+      "price": 20.74,
+      "category": "短线选股"
      }
     ],
     "强势股": [
@@ -14865,6 +14879,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "宏景科技",
       "change_pct": 11.139,
       "price": 128.31,
+      "category": "强势股"
+     },
+     {
+      "code": "300992",
+      "name": "泰福泵业",
+      "change_pct": 5.333,
+      "price": 20.74,
       "category": "强势股"
      }
     ]
