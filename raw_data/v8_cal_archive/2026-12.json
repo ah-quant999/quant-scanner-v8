@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-01 06:48",
+ "update_time": "2026-12-01 07:54",
  "legend": [
   {
    "title": "重要政策",
@@ -119,6 +119,11 @@
        "text": "🇨🇳 财新制造业PMI",
        "cls": "caixin",
        "released": false
+      },
+      {
+       "text": "读懂中国国际会议（广州·12/1-3）",
+       "cls": "imp",
+       "released": false
       }
      ]
     },
@@ -180,7 +185,13 @@
      "num": 8,
      "dim": false,
      "today": false,
-     "events": []
+     "events": [
+      {
+       "text": "🇨🇳 中央政治局会议（预计·定调次年经济）",
+       "cls": "imp",
+       "released": false
+      }
+     ]
     },
     {
      "num": 9,
@@ -208,6 +219,11 @@
        "text": "🇨🇳 CPI/PPI数据",
        "cls": "data2",
        "released": false
+      },
+      {
+       "text": "🇨🇳 中央经济工作会议（预计·第1天）",
+       "cls": "imp",
+       "released": false
       }
      ]
     },
@@ -219,6 +235,11 @@
       {
        "text": "🇺🇸 密歇根消费者信心预公布",
        "cls": "us",
+       "released": false
+      },
+      {
+       "text": "🇨🇳 中央经济工作会议（预计·第2天·定调「十五五」开局）",
+       "cls": "imp",
        "released": false
       }
      ]
@@ -359,7 +380,13 @@
      "num": 22,
      "dim": false,
      "today": false,
-     "events": []
+     "events": [
+      {
+       "text": "🇨🇳 中央农村工作会议（预计）",
+       "cls": "imp",
+       "released": false
+      }
+     ]
     },
     {
      "num": 23,
@@ -407,6 +434,11 @@
       {
        "text": "🇸🇬 SG公假（圣诞节）",
        "cls": "sg",
+       "released": false
+      },
+      {
+       "text": "🇨🇳 全国财政工作会议（预计）",
+       "cls": "cb",
        "released": false
       }
      ]
@@ -473,6 +505,11 @@
       {
        "text": "🇨🇳 官方制造业PMI",
        "cls": "data",
+       "released": false
+      },
+      {
+       "text": "🇨🇳 年末收官 · 跨年资金面考核",
+       "cls": "data2",
        "released": false
       }
      ]
