@@ -70,11 +70,11 @@
    "stance": "attack",
    "score_norm": 0.573,
    "crisis": 34.7,
-   "zt": 216,
-   "zt_ratio": 2.33,
+   "zt": 206,
+   "zt_ratio": 2.22,
    "sh_net5": 827.0,
    "tactic_score": 4,
-   "pace_hot": 20,
+   "pace_hot": 19,
    "pace_cool": 1,
    "res_win": 41.3
   }
