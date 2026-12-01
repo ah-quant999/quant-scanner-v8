@@ -1,19 +1,19 @@
 window.STOCK_MOMENTUM_ENHANCED = {
  "meta": {
-  "generated": "2026-12-01 23:50:40",
+  "generated": "2026-12-02 00:04:16",
   "description": "个股动量状态增强分析 V2：基于「H反推升级算法」(涨幅≥3%+量比≥1.2+突破前高+RS前25%) 每日自选强势突破 + 真实日K线(前复权)计算 T+1~T+10 回测",
   "data_source": "腾讯ifzq K线(日,前复权) + akshare东财日线兜底 + STOCK_QUOTE(涨幅/量比)",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "method": "涨幅≥3.0% + 量比≥1.2(4日均量) + 突破98%20日高 + RS前25%",
   "total_unique_stocks": 235,
-  "total_appearances": 748,
+  "total_appearances": 758,
   "kline_available": 235,
   "kline_unavailable": 0,
   "kline_ratio": 1.0
  },
  "periods": {
   "2026-10": {
-   "count": 528,
+   "count": 533,
    "leaders": [
     {
      "code": "600838",
@@ -740,7 +740,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002514",
      "name": "*ST宝馨",
      "date": "2026-10-19",
-     "count": 6,
+     "count": 7,
      "categories": [
       "加速",
       "短线选股",
@@ -822,7 +822,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002514",
      "name": "*ST宝馨",
      "date": "2026-10-19",
-     "count": 6,
+     "count": 7,
      "categories": [
       "加速",
       "短线选股",
@@ -3942,7 +3942,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000993",
      "name": "闽东电力",
      "date": "2026-10-21",
-     "count": 8,
+     "count": 9,
      "categories": [
       "加速",
       "短线选股",
@@ -5302,7 +5302,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000056",
      "name": "*ST皇庭",
      "date": "2026-10-23",
-     "count": 8,
+     "count": 9,
      "categories": [
       "加速",
       "短线选股",
@@ -7463,7 +7463,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh605003",
      "name": "众望布艺",
      "date": "2026-10-26",
-     "count": 7,
+     "count": 8,
      "categories": [
       "强势股",
       "短线选股",
@@ -9063,7 +9063,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002620",
      "name": "*ST瑞和",
      "date": "2026-10-28",
-     "count": 7,
+     "count": 8,
      "categories": [
       "强势股",
       "短线选股",
@@ -10021,7 +10021,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
    ]
   },
   "2026-11": {
-   "count": 216,
+   "count": 217,
    "leaders": [
     {
      "code": "600410",
@@ -16270,7 +16270,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz301316",
      "name": "慧博云通",
      "date": "2026-11-30",
-     "count": 2,
+     "count": 3,
      "categories": [
       "加速",
       "短线选股",
@@ -20108,14 +20108,14 @@ window.STOCK_MOMENTUM_ENHANCED = {
    ]
   },
   "2026-12": {
-   "count": 4,
+   "count": 8,
    "leaders": [
     {
      "code": "688502",
      "symbol": "sh688502",
      "name": "茂莱光学",
      "date": "2026-12-01",
-     "count": 1,
+     "count": 2,
      "categories": [
       "加速",
       "短线选股",
@@ -20195,7 +20195,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh688535",
      "name": "华海诚科",
      "date": "2026-12-01",
-     "count": 1,
+     "count": 2,
      "categories": [
       "加速",
       "短线选股",
@@ -20275,7 +20275,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300925",
      "name": "法本信息",
      "date": "2026-12-01",
-     "count": 1,
+     "count": 2,
      "categories": [
       "加速",
       "短线选股",
@@ -20355,7 +20355,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh600186",
      "name": "莲花控股",
      "date": "2026-12-01",
-     "count": 1,
+     "count": 2,
      "categories": [
       "强势股",
       "短线选股",
@@ -20437,7 +20437,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh688502",
      "name": "茂莱光学",
      "date": "2026-12-01",
-     "count": 1,
+     "count": 2,
      "categories": [
       "加速",
       "短线选股",
@@ -20517,7 +20517,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh688535",
      "name": "华海诚科",
      "date": "2026-12-01",
-     "count": 1,
+     "count": 2,
      "categories": [
       "加速",
       "短线选股",
@@ -20597,7 +20597,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300925",
      "name": "法本信息",
      "date": "2026-12-01",
-     "count": 1,
+     "count": 2,
      "categories": [
       "加速",
       "短线选股",
@@ -20677,7 +20677,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh600186",
      "name": "莲花控股",
      "date": "2026-12-01",
-     "count": 1,
+     "count": 2,
      "categories": [
       "强势股",
       "短线选股",

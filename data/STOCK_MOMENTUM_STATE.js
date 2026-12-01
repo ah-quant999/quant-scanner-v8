@@ -1,11 +1,11 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-01 23:50",
- "generated": "2026-12-01 23:50",
+ "update_time": "2026-12-02 00:04",
+ "generated": "2026-12-02 00:04",
  "meta": {
-  "generated": "2026-12-01 23:50",
+  "generated": "2026-12-02 00:04",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
-  "total_days": 31,
+  "total_days": 32,
   "days_with_consensus": 0,
   "total_consensus_stocks": 0
  },
@@ -15930,6 +15930,230 @@ window.STOCK_MOMENTUM_STATE = (function() {
   },
   {
    "date": "2026-12-01",
+   "categories": {
+    "突破": [
+     {
+      "code": "688502",
+      "name": "茂莱光学",
+      "change_pct": 4.676,
+      "price": 520.0,
+      "category": "突破"
+     },
+     {
+      "code": "002514",
+      "name": "*ST宝馨",
+      "change_pct": 5.911,
+      "price": 2.15,
+      "category": "突破"
+     },
+     {
+      "code": "301316",
+      "name": "慧博云通",
+      "change_pct": 10.63,
+      "price": 51.31,
+      "category": "突破"
+     },
+     {
+      "code": "000993",
+      "name": "闽东电力",
+      "change_pct": 9.983,
+      "price": 12.67,
+      "category": "突破"
+     },
+     {
+      "code": "688535",
+      "name": "华海诚科",
+      "change_pct": 4.871,
+      "price": 98.6,
+      "category": "突破"
+     },
+     {
+      "code": "000056",
+      "name": "*ST皇庭",
+      "change_pct": 9.045,
+      "price": 2.17,
+      "category": "突破"
+     },
+     {
+      "code": "300925",
+      "name": "法本信息",
+      "change_pct": 5.009,
+      "price": 16.77,
+      "category": "突破"
+     },
+     {
+      "code": "600186",
+      "name": "莲花控股",
+      "change_pct": 6.244,
+      "price": 11.23,
+      "category": "突破"
+     },
+     {
+      "code": "605003",
+      "name": "众望布艺",
+      "change_pct": 9.98,
+      "price": 22.48,
+      "category": "突破"
+     },
+     {
+      "code": "002620",
+      "name": "*ST瑞和",
+      "change_pct": 4.497,
+      "price": 4.88,
+      "category": "突破"
+     }
+    ],
+    "加速": [
+     {
+      "code": "688502",
+      "name": "茂莱光学",
+      "change_pct": 4.676,
+      "price": 520.0,
+      "category": "加速"
+     },
+     {
+      "code": "002514",
+      "name": "*ST宝馨",
+      "change_pct": 5.911,
+      "price": 2.15,
+      "category": "加速"
+     },
+     {
+      "code": "301316",
+      "name": "慧博云通",
+      "change_pct": 10.63,
+      "price": 51.31,
+      "category": "加速"
+     },
+     {
+      "code": "000993",
+      "name": "闽东电力",
+      "change_pct": 9.983,
+      "price": 12.67,
+      "category": "加速"
+     },
+     {
+      "code": "688535",
+      "name": "华海诚科",
+      "change_pct": 4.871,
+      "price": 98.6,
+      "category": "加速"
+     },
+     {
+      "code": "000056",
+      "name": "*ST皇庭",
+      "change_pct": 9.045,
+      "price": 2.17,
+      "category": "加速"
+     },
+     {
+      "code": "300925",
+      "name": "法本信息",
+      "change_pct": 5.009,
+      "price": 16.77,
+      "category": "加速"
+     }
+    ],
+    "短线选股": [
+     {
+      "code": "688502",
+      "name": "茂莱光学",
+      "change_pct": 4.676,
+      "price": 520.0,
+      "category": "短线选股"
+     },
+     {
+      "code": "002514",
+      "name": "*ST宝馨",
+      "change_pct": 5.911,
+      "price": 2.15,
+      "category": "短线选股"
+     },
+     {
+      "code": "301316",
+      "name": "慧博云通",
+      "change_pct": 10.63,
+      "price": 51.31,
+      "category": "短线选股"
+     },
+     {
+      "code": "000993",
+      "name": "闽东电力",
+      "change_pct": 9.983,
+      "price": 12.67,
+      "category": "短线选股"
+     },
+     {
+      "code": "688535",
+      "name": "华海诚科",
+      "change_pct": 4.871,
+      "price": 98.6,
+      "category": "短线选股"
+     },
+     {
+      "code": "000056",
+      "name": "*ST皇庭",
+      "change_pct": 9.045,
+      "price": 2.17,
+      "category": "短线选股"
+     },
+     {
+      "code": "300925",
+      "name": "法本信息",
+      "change_pct": 5.009,
+      "price": 16.77,
+      "category": "短线选股"
+     },
+     {
+      "code": "600186",
+      "name": "莲花控股",
+      "change_pct": 6.244,
+      "price": 11.23,
+      "category": "短线选股"
+     },
+     {
+      "code": "605003",
+      "name": "众望布艺",
+      "change_pct": 9.98,
+      "price": 22.48,
+      "category": "短线选股"
+     },
+     {
+      "code": "002620",
+      "name": "*ST瑞和",
+      "change_pct": 4.497,
+      "price": 4.88,
+      "category": "短线选股"
+     }
+    ],
+    "强势股": [
+     {
+      "code": "600186",
+      "name": "莲花控股",
+      "change_pct": 6.244,
+      "price": 11.23,
+      "category": "强势股"
+     },
+     {
+      "code": "605003",
+      "name": "众望布艺",
+      "change_pct": 9.98,
+      "price": 22.48,
+      "category": "强势股"
+     },
+     {
+      "code": "002620",
+      "name": "*ST瑞和",
+      "change_pct": 4.497,
+      "price": 4.88,
+      "category": "强势股"
+     }
+    ]
+   },
+   "consensus": []
+  },
+  {
+   "date": "2026-12-02",
    "categories": {
     "突破": [
      {
