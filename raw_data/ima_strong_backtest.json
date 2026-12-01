@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01 17:51:10",
+ "generated": "2026-12-01 17:53:15",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
  "cost_bps_per_side": 15,
@@ -128,46 +128,46 @@
    "bench_days": 55
   },
   "20d": {
-   "samples": 112,
+   "samples": 113,
    "immature": false,
    "win": 81,
-   "loss": 31,
-   "win_rate": 72.3,
-   "avg_return": 12.45,
-   "median_return": 6.46,
+   "loss": 32,
+   "win_rate": 71.7,
+   "avg_return": 12.11,
+   "median_return": 6.39,
    "best_return": 128.08,
    "worst_return": -33.53,
-   "max_drawdown": -12.55,
+   "max_drawdown": -12.68,
    "bench_avg_return": -3.0273,
    "bench_win_rate": 38.54,
    "bench_days": 55
   },
   "30d": {
-   "samples": 98,
+   "samples": 99,
    "immature": false,
    "win": 80,
-   "loss": 18,
-   "win_rate": 81.6,
-   "avg_return": 17.2,
-   "median_return": 8.04,
+   "loss": 19,
+   "win_rate": 80.8,
+   "avg_return": 16.81,
+   "median_return": 7.88,
    "best_return": 137.41,
    "worst_return": -30.73,
-   "max_drawdown": -15.8,
+   "max_drawdown": -15.95,
    "bench_avg_return": -3.3638,
    "bench_win_rate": 36.58,
    "bench_days": 54
   },
   "45d": {
-   "samples": 65,
+   "samples": 66,
    "immature": false,
    "win": 56,
-   "loss": 9,
-   "win_rate": 86.2,
-   "avg_return": 22.99,
-   "median_return": 13.69,
+   "loss": 10,
+   "win_rate": 84.8,
+   "avg_return": 22.17,
+   "median_return": 12.91,
    "best_return": 202.43,
-   "worst_return": -16.37,
-   "max_drawdown": -19.54,
+   "worst_return": -31.11,
+   "max_drawdown": -19.81,
    "bench_avg_return": -4.1616,
    "bench_win_rate": 34.12,
    "bench_days": 45
@@ -243,7 +243,7 @@
   }
  },
  "oos_segment": {
-  "generated": "2026-12-01 17:51 CST",
+  "generated": "2026-12-01 17:53 CST",
   "method": "信号日次一交易日开盘买入，T+5/T+10/T+20 收盘卖出，扣双边 0.30%",
   "split_rule": "按信号日时间顺序取 60% 分位为切点；first_selected < split = 样本内，>= split = 样本外；不在 OOS 重拟合",
   "min_oos_required": 30,
@@ -282,9 +282,9 @@
     "avg_return": 0.63
    },
    "20": {
-    "n": 22,
-    "win_rate": 63.6,
-    "avg_return": 14.96
+    "n": 23,
+    "win_rate": 60.9,
+    "avg_return": 13.2
    }
   },
   "sample_decay": {
