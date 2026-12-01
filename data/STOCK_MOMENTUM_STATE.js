@@ -15933,1773 +15933,219 @@ window.STOCK_MOMENTUM_STATE = (function() {
    "categories": {
     "突破": [
      {
-      "code": "688629",
-      "name": "华丰科技",
-      "change_pct": 20.0,
-      "price": 133.2,
-      "category": "突破"
-     },
-     {
-      "code": "605577",
-      "name": "龙版传媒",
-      "change_pct": 5.096,
-      "price": 21.24,
-      "category": "突破"
-     },
-     {
       "code": "688820",
       "name": "盛合晶微",
-      "change_pct": 19.997,
-      "price": 145.58,
-      "category": "突破"
-     },
-     {
-      "code": "002909",
-      "name": "集泰股份",
-      "change_pct": 4.098,
-      "price": 5.08,
-      "category": "突破"
-     },
-     {
-      "code": "002724",
-      "name": "海洋王",
-      "change_pct": 5.927,
-      "price": 9.83,
-      "category": "突破"
-     },
-     {
-      "code": "600540",
-      "name": "新赛股份",
-      "change_pct": 4.01,
-      "price": 4.15,
-      "category": "突破"
-     },
-     {
-      "code": "688082",
-      "name": "盛美上海",
-      "change_pct": 13.517,
-      "price": 277.89,
-      "category": "突破"
-     },
-     {
-      "code": "301421",
-      "name": "波长光电",
-      "change_pct": 18.501,
-      "price": 89.8,
-      "category": "突破"
-     },
-     {
-      "code": "688347",
-      "name": "华虹宏力",
-      "change_pct": 6.897,
-      "price": 227.05,
-      "category": "突破"
-     },
-     {
-      "code": "688037",
-      "name": "芯源微",
-      "change_pct": 14.219,
-      "price": 314.56,
-      "category": "突破"
-     },
-     {
-      "code": "000978",
-      "name": "桂林旅游",
-      "change_pct": 3.571,
-      "price": 5.8,
-      "category": "突破"
-     },
-     {
-      "code": "301313",
-      "name": "凡拓数创",
-      "change_pct": 20.002,
-      "price": 96.11,
-      "category": "突破"
-     },
-     {
-      "code": "301046",
-      "name": "能辉科技",
-      "change_pct": 8.187,
-      "price": 25.9,
-      "category": "突破"
-     },
-     {
-      "code": "688172",
-      "name": "燕东微",
-      "change_pct": 18.502,
-      "price": 44.77,
-      "category": "突破"
-     },
-     {
-      "code": "002811",
-      "name": "郑中设计",
-      "change_pct": 3.734,
-      "price": 13.89,
-      "category": "突破"
-     },
-     {
-      "code": "002172",
-      "name": "澳洋健康",
-      "change_pct": 3.101,
-      "price": 5.32,
+      "change_pct": 3.174,
+      "price": 150.2,
       "category": "突破"
      },
      {
       "code": "688502",
       "name": "茂莱光学",
-      "change_pct": 16.285,
-      "price": 496.77,
+      "change_pct": 4.676,
+      "price": 520.0,
       "category": "突破"
      },
      {
-      "code": "688809",
-      "name": "强一股份",
-      "change_pct": 15.088,
-      "price": 298.24,
-      "category": "突破"
-     },
-     {
-      "code": "002328",
-      "name": "新朋股份",
-      "change_pct": 5.996,
-      "price": 6.01,
-      "category": "突破"
-     },
-     {
-      "code": "688596",
-      "name": "正帆科技",
-      "change_pct": 9.867,
-      "price": 60.91,
-      "category": "突破"
-     },
-     {
-      "code": "688072",
-      "name": "拓荆科技",
-      "change_pct": 10.711,
-      "price": 606.0,
-      "category": "突破"
-     },
-     {
-      "code": "300666",
-      "name": "江丰电子",
-      "change_pct": 13.065,
-      "price": 236.34,
-      "category": "突破"
-     },
-     {
-      "code": "300604",
-      "name": "长川科技",
-      "change_pct": 18.911,
-      "price": 238.56,
-      "category": "突破"
-     },
-     {
-      "code": "002403",
-      "name": "爱仕达",
-      "change_pct": 9.98,
-      "price": 10.91,
-      "category": "突破"
-     },
-     {
-      "code": "688120",
-      "name": "华海清科",
-      "change_pct": 11.315,
-      "price": 242.5,
-      "category": "突破"
-     },
-     {
-      "code": "300290",
-      "name": "ST荣科",
-      "change_pct": 7.266,
-      "price": 5.61,
-      "category": "突破"
-     },
-     {
-      "code": "301227",
-      "name": "森鹰窗业",
-      "change_pct": 4.654,
-      "price": 18.89,
-      "category": "突破"
-     },
-     {
-      "code": "002164",
-      "name": "宁波东力",
-      "change_pct": 10.013,
-      "price": 25.49,
+      "code": "002514",
+      "name": "*ST宝馨",
+      "change_pct": 5.911,
+      "price": 2.15,
       "category": "突破"
      },
      {
       "code": "301316",
       "name": "慧博云通",
-      "change_pct": 20.0,
-      "price": 46.38,
+      "change_pct": 10.63,
+      "price": 51.31,
       "category": "突破"
      },
      {
-      "code": "002870",
-      "name": "香山股份",
-      "change_pct": 4.754,
-      "price": 33.49,
-      "category": "突破"
-     },
-     {
-      "code": "003006",
-      "name": "百亚股份",
-      "change_pct": 6.332,
-      "price": 20.15,
-      "category": "突破"
-     },
-     {
-      "code": "920075",
-      "name": "柏星龙",
-      "change_pct": 4.832,
-      "price": 14.97,
-      "category": "突破"
-     },
-     {
-      "code": "000523",
-      "name": "红棉股份",
-      "change_pct": 5.474,
-      "price": 2.89,
+      "code": "000993",
+      "name": "闽东电力",
+      "change_pct": 9.983,
+      "price": 12.67,
       "category": "突破"
      },
      {
       "code": "688535",
       "name": "华海诚科",
-      "change_pct": 20.0,
-      "price": 94.02,
-      "category": "突破"
-     },
-     {
-      "code": "688630",
-      "name": "芯碁微装",
-      "change_pct": 19.247,
-      "price": 299.5,
-      "category": "突破"
-     },
-     {
-      "code": "603757",
-      "name": "大元泵业",
-      "change_pct": 10.0,
-      "price": 36.85,
+      "change_pct": 4.871,
+      "price": 98.6,
       "category": "突破"
      },
      {
       "code": "000056",
       "name": "*ST皇庭",
-      "change_pct": 4.188,
-      "price": 1.99,
-      "category": "突破"
-     },
-     {
-      "code": "301086",
-      "name": "鸿富瀚",
-      "change_pct": 18.491,
-      "price": 114.32,
-      "category": "突破"
-     },
-     {
-      "code": "603421",
-      "name": "鼎信通讯",
-      "change_pct": 9.96,
-      "price": 5.52,
-      "category": "突破"
-     },
-     {
-      "code": "600814",
-      "name": "杭州解百",
-      "change_pct": 5.456,
-      "price": 10.05,
-      "category": "突破"
-     },
-     {
-      "code": "688691",
-      "name": "灿芯股份",
-      "change_pct": 14.504,
-      "price": 68.29,
-      "category": "突破"
-     },
-     {
-      "code": "688019",
-      "name": "安集科技",
-      "change_pct": 7.498,
-      "price": 246.01,
-      "category": "突破"
-     },
-     {
-      "code": "300943",
-      "name": "春晖智控",
-      "change_pct": 14.197,
-      "price": 27.43,
-      "category": "突破"
-     },
-     {
-      "code": "688729",
-      "name": "屹唐股份",
-      "change_pct": 7.593,
-      "price": 24.23,
-      "category": "突破"
-     },
-     {
-      "code": "688126",
-      "name": "沪硅产业",
-      "change_pct": 6.534,
-      "price": 23.48,
-      "category": "突破"
-     },
-     {
-      "code": "605580",
-      "name": "恒盛能源",
-      "change_pct": 4.717,
-      "price": 14.43,
-      "category": "突破"
-     },
-     {
-      "code": "301095",
-      "name": "广立微",
-      "change_pct": 4.198,
-      "price": 71.23,
-      "category": "突破"
-     },
-     {
-      "code": "002201",
-      "name": "九鼎新材",
-      "change_pct": 4.028,
-      "price": 7.49,
-      "category": "突破"
-     },
-     {
-      "code": "000731",
-      "name": "四川美丰",
-      "change_pct": 9.965,
-      "price": 6.29,
+      "change_pct": 9.045,
+      "price": 2.17,
       "category": "突破"
      },
      {
       "code": "600206",
       "name": "有研新材",
-      "change_pct": 8.157,
-      "price": 43.89,
-      "category": "突破"
-     },
-     {
-      "code": "600857",
-      "name": "宁波中百",
-      "change_pct": 4.053,
-      "price": 13.35,
-      "category": "突破"
-     },
-     {
-      "code": "603893",
-      "name": "瑞芯微",
-      "change_pct": 9.999,
-      "price": 232.89,
-      "category": "突破"
-     },
-     {
-      "code": "920690",
-      "name": "捷众科技",
-      "change_pct": 4.972,
-      "price": 22.8,
-      "category": "突破"
-     },
-     {
-      "code": "688652",
-      "name": "京仪装备",
-      "change_pct": 15.774,
-      "price": 112.81,
-      "category": "突破"
-     },
-     {
-      "code": "300553",
-      "name": "集智股份",
-      "change_pct": 6.067,
-      "price": 34.09,
-      "category": "突破"
-     },
-     {
-      "code": "605168",
-      "name": "三人行",
-      "change_pct": 9.997,
-      "price": 40.05,
-      "category": "突破"
-     },
-     {
-      "code": "001326",
-      "name": "联域股份",
-      "change_pct": 9.019,
-      "price": 61.65,
-      "category": "突破"
-     },
-     {
-      "code": "603303",
-      "name": "得邦照明",
-      "change_pct": 9.982,
-      "price": 24.02,
-      "category": "突破"
-     },
-     {
-      "code": "301133",
-      "name": "金钟股份",
-      "change_pct": 5.625,
-      "price": 21.97,
-      "category": "突破"
-     },
-     {
-      "code": "688090",
-      "name": "瑞松科技",
-      "change_pct": 10.641,
-      "price": 58.85,
-      "category": "突破"
-     },
-     {
-      "code": "300691",
-      "name": "联合光电",
-      "change_pct": 6.341,
-      "price": 14.59,
-      "category": "突破"
-     },
-     {
-      "code": "688195",
-      "name": "腾景科技",
-      "change_pct": 20.002,
-      "price": 122.81,
-      "category": "突破"
-     },
-     {
-      "code": "688141",
-      "name": "杰华特",
-      "change_pct": 19.092,
-      "price": 79.22,
+      "change_pct": 3.076,
+      "price": 45.24,
       "category": "突破"
      },
      {
       "code": "600186",
       "name": "莲花控股",
-      "change_pct": 9.99,
-      "price": 10.57,
-      "category": "突破"
-     },
-     {
-      "code": "688775",
-      "name": "影石创新",
-      "change_pct": 3.295,
-      "price": 120.7,
-      "category": "突破"
-     },
-     {
-      "code": "688249",
-      "name": "晶合集成",
-      "change_pct": 3.624,
-      "price": 31.45,
-      "category": "突破"
-     },
-     {
-      "code": "002272",
-      "name": "川润股份",
-      "change_pct": 10.037,
-      "price": 11.84,
-      "category": "突破"
-     },
-     {
-      "code": "603268",
-      "name": "松发股份",
-      "change_pct": 8.845,
-      "price": 193.69,
-      "category": "突破"
-     },
-     {
-      "code": "688200",
-      "name": "华峰测控",
-      "change_pct": 13.442,
-      "price": 253.6,
+      "change_pct": 6.244,
+      "price": 11.23,
       "category": "突破"
      },
      {
       "code": "605003",
       "name": "众望布艺",
-      "change_pct": 7.92,
-      "price": 20.44,
-      "category": "突破"
-     },
-     {
-      "code": "300346",
-      "name": "南大光电",
-      "change_pct": 5.165,
-      "price": 46.63,
-      "category": "突破"
-     },
-     {
-      "code": "603386",
-      "name": "骏亚科技",
-      "change_pct": 10.019,
-      "price": 17.57,
-      "category": "突破"
-     },
-     {
-      "code": "301252",
-      "name": "同星科技",
-      "change_pct": 3.275,
-      "price": 45.72,
-      "category": "突破"
-     },
-     {
-      "code": "603595",
-      "name": "东尼电子",
-      "change_pct": 6.849,
-      "price": 28.08,
-      "category": "突破"
-     },
-     {
-      "code": "300339",
-      "name": "润和软件",
-      "change_pct": 20.006,
-      "price": 41.63,
-      "category": "突破"
-     },
-     {
-      "code": "603051",
-      "name": "鹿山新材",
-      "change_pct": 10.017,
-      "price": 26.36,
-      "category": "突破"
-     },
-     {
-      "code": "688719",
-      "name": "爱科赛博",
-      "change_pct": 3.958,
-      "price": 38.35,
-      "category": "突破"
-     },
-     {
-      "code": "002902",
-      "name": "铭普光磁",
-      "change_pct": 10.028,
-      "price": 19.86,
-      "category": "突破"
-     },
-     {
-      "code": "600977",
-      "name": "中国电影",
-      "change_pct": 5.322,
-      "price": 16.82,
-      "category": "突破"
-     },
-     {
-      "code": "301269",
-      "name": "华大九天",
-      "change_pct": 8.308,
-      "price": 110.03,
-      "category": "突破"
-     },
-     {
-      "code": "688498",
-      "name": "源杰科技",
-      "change_pct": 15.843,
-      "price": 816.0,
-      "category": "突破"
-     },
-     {
-      "code": "603886",
-      "name": "元祖股份",
-      "change_pct": 3.94,
-      "price": 12.4,
-      "category": "突破"
-     },
-     {
-      "code": "603721",
-      "name": "中广天择",
-      "change_pct": 3.792,
-      "price": 18.34,
-      "category": "突破"
-     },
-     {
-      "code": "605599",
-      "name": "菜百股份",
-      "change_pct": 6.685,
-      "price": 15.8,
+      "change_pct": 9.98,
+      "price": 22.48,
       "category": "突破"
      }
     ],
     "加速": [
      {
-      "code": "688629",
-      "name": "华丰科技",
-      "change_pct": 20.0,
-      "price": 133.2,
-      "category": "加速"
-     },
-     {
-      "code": "605577",
-      "name": "龙版传媒",
-      "change_pct": 5.096,
-      "price": 21.24,
-      "category": "加速"
-     },
-     {
       "code": "688820",
       "name": "盛合晶微",
-      "change_pct": 19.997,
-      "price": 145.58,
-      "category": "加速"
-     },
-     {
-      "code": "002909",
-      "name": "集泰股份",
-      "change_pct": 4.098,
-      "price": 5.08,
-      "category": "加速"
-     },
-     {
-      "code": "002724",
-      "name": "海洋王",
-      "change_pct": 5.927,
-      "price": 9.83,
-      "category": "加速"
-     },
-     {
-      "code": "600540",
-      "name": "新赛股份",
-      "change_pct": 4.01,
-      "price": 4.15,
-      "category": "加速"
-     },
-     {
-      "code": "688082",
-      "name": "盛美上海",
-      "change_pct": 13.517,
-      "price": 277.89,
-      "category": "加速"
-     },
-     {
-      "code": "301421",
-      "name": "波长光电",
-      "change_pct": 18.501,
-      "price": 89.8,
-      "category": "加速"
-     },
-     {
-      "code": "688347",
-      "name": "华虹宏力",
-      "change_pct": 6.897,
-      "price": 227.05,
-      "category": "加速"
-     },
-     {
-      "code": "688037",
-      "name": "芯源微",
-      "change_pct": 14.219,
-      "price": 314.56,
-      "category": "加速"
-     },
-     {
-      "code": "000978",
-      "name": "桂林旅游",
-      "change_pct": 3.571,
-      "price": 5.8,
-      "category": "加速"
-     },
-     {
-      "code": "301313",
-      "name": "凡拓数创",
-      "change_pct": 20.002,
-      "price": 96.11,
-      "category": "加速"
-     },
-     {
-      "code": "301046",
-      "name": "能辉科技",
-      "change_pct": 8.187,
-      "price": 25.9,
-      "category": "加速"
-     },
-     {
-      "code": "688172",
-      "name": "燕东微",
-      "change_pct": 18.502,
-      "price": 44.77,
-      "category": "加速"
-     },
-     {
-      "code": "002811",
-      "name": "郑中设计",
-      "change_pct": 3.734,
-      "price": 13.89,
-      "category": "加速"
-     },
-     {
-      "code": "002172",
-      "name": "澳洋健康",
-      "change_pct": 3.101,
-      "price": 5.32,
+      "change_pct": 3.174,
+      "price": 150.2,
       "category": "加速"
      },
      {
       "code": "688502",
       "name": "茂莱光学",
-      "change_pct": 16.285,
-      "price": 496.77,
+      "change_pct": 4.676,
+      "price": 520.0,
       "category": "加速"
      },
      {
-      "code": "688809",
-      "name": "强一股份",
-      "change_pct": 15.088,
-      "price": 298.24,
-      "category": "加速"
-     },
-     {
-      "code": "002328",
-      "name": "新朋股份",
-      "change_pct": 5.996,
-      "price": 6.01,
-      "category": "加速"
-     },
-     {
-      "code": "688596",
-      "name": "正帆科技",
-      "change_pct": 9.867,
-      "price": 60.91,
-      "category": "加速"
-     },
-     {
-      "code": "688072",
-      "name": "拓荆科技",
-      "change_pct": 10.711,
-      "price": 606.0,
-      "category": "加速"
-     },
-     {
-      "code": "300666",
-      "name": "江丰电子",
-      "change_pct": 13.065,
-      "price": 236.34,
-      "category": "加速"
-     },
-     {
-      "code": "300604",
-      "name": "长川科技",
-      "change_pct": 18.911,
-      "price": 238.56,
-      "category": "加速"
-     },
-     {
-      "code": "002403",
-      "name": "爱仕达",
-      "change_pct": 9.98,
-      "price": 10.91,
-      "category": "加速"
-     },
-     {
-      "code": "688120",
-      "name": "华海清科",
-      "change_pct": 11.315,
-      "price": 242.5,
-      "category": "加速"
-     },
-     {
-      "code": "300290",
-      "name": "ST荣科",
-      "change_pct": 7.266,
-      "price": 5.61,
-      "category": "加速"
-     },
-     {
-      "code": "301227",
-      "name": "森鹰窗业",
-      "change_pct": 4.654,
-      "price": 18.89,
-      "category": "加速"
-     },
-     {
-      "code": "002164",
-      "name": "宁波东力",
-      "change_pct": 10.013,
-      "price": 25.49,
+      "code": "002514",
+      "name": "*ST宝馨",
+      "change_pct": 5.911,
+      "price": 2.15,
       "category": "加速"
      },
      {
       "code": "301316",
       "name": "慧博云通",
-      "change_pct": 20.0,
-      "price": 46.38,
+      "change_pct": 10.63,
+      "price": 51.31,
       "category": "加速"
      },
      {
-      "code": "002870",
-      "name": "香山股份",
-      "change_pct": 4.754,
-      "price": 33.49,
-      "category": "加速"
-     },
-     {
-      "code": "003006",
-      "name": "百亚股份",
-      "change_pct": 6.332,
-      "price": 20.15,
-      "category": "加速"
-     },
-     {
-      "code": "920075",
-      "name": "柏星龙",
-      "change_pct": 4.832,
-      "price": 14.97,
-      "category": "加速"
-     },
-     {
-      "code": "000523",
-      "name": "红棉股份",
-      "change_pct": 5.474,
-      "price": 2.89,
+      "code": "000993",
+      "name": "闽东电力",
+      "change_pct": 9.983,
+      "price": 12.67,
       "category": "加速"
      },
      {
       "code": "688535",
       "name": "华海诚科",
-      "change_pct": 20.0,
-      "price": 94.02,
-      "category": "加速"
-     },
-     {
-      "code": "688630",
-      "name": "芯碁微装",
-      "change_pct": 19.247,
-      "price": 299.5,
-      "category": "加速"
-     },
-     {
-      "code": "603757",
-      "name": "大元泵业",
-      "change_pct": 10.0,
-      "price": 36.85,
+      "change_pct": 4.871,
+      "price": 98.6,
       "category": "加速"
      },
      {
       "code": "000056",
       "name": "*ST皇庭",
-      "change_pct": 4.188,
-      "price": 1.99,
-      "category": "加速"
-     },
-     {
-      "code": "301086",
-      "name": "鸿富瀚",
-      "change_pct": 18.491,
-      "price": 114.32,
-      "category": "加速"
-     },
-     {
-      "code": "603421",
-      "name": "鼎信通讯",
-      "change_pct": 9.96,
-      "price": 5.52,
-      "category": "加速"
-     },
-     {
-      "code": "600814",
-      "name": "杭州解百",
-      "change_pct": 5.456,
-      "price": 10.05,
-      "category": "加速"
-     },
-     {
-      "code": "688691",
-      "name": "灿芯股份",
-      "change_pct": 14.504,
-      "price": 68.29,
-      "category": "加速"
-     },
-     {
-      "code": "688019",
-      "name": "安集科技",
-      "change_pct": 7.498,
-      "price": 246.01,
-      "category": "加速"
-     },
-     {
-      "code": "300943",
-      "name": "春晖智控",
-      "change_pct": 14.197,
-      "price": 27.43,
-      "category": "加速"
-     },
-     {
-      "code": "688729",
-      "name": "屹唐股份",
-      "change_pct": 7.593,
-      "price": 24.23,
-      "category": "加速"
-     },
-     {
-      "code": "688126",
-      "name": "沪硅产业",
-      "change_pct": 6.534,
-      "price": 23.48,
-      "category": "加速"
-     },
-     {
-      "code": "605580",
-      "name": "恒盛能源",
-      "change_pct": 4.717,
-      "price": 14.43,
-      "category": "加速"
-     },
-     {
-      "code": "301095",
-      "name": "广立微",
-      "change_pct": 4.198,
-      "price": 71.23,
-      "category": "加速"
-     },
-     {
-      "code": "002201",
-      "name": "九鼎新材",
-      "change_pct": 4.028,
-      "price": 7.49,
-      "category": "加速"
-     },
-     {
-      "code": "000731",
-      "name": "四川美丰",
-      "change_pct": 9.965,
-      "price": 6.29,
+      "change_pct": 9.045,
+      "price": 2.17,
       "category": "加速"
      },
      {
       "code": "600206",
       "name": "有研新材",
-      "change_pct": 8.157,
-      "price": 43.89,
-      "category": "加速"
-     },
-     {
-      "code": "600857",
-      "name": "宁波中百",
-      "change_pct": 4.053,
-      "price": 13.35,
-      "category": "加速"
-     },
-     {
-      "code": "603893",
-      "name": "瑞芯微",
-      "change_pct": 9.999,
-      "price": 232.89,
-      "category": "加速"
-     },
-     {
-      "code": "920690",
-      "name": "捷众科技",
-      "change_pct": 4.972,
-      "price": 22.8,
-      "category": "加速"
-     },
-     {
-      "code": "688652",
-      "name": "京仪装备",
-      "change_pct": 15.774,
-      "price": 112.81,
-      "category": "加速"
-     },
-     {
-      "code": "300553",
-      "name": "集智股份",
-      "change_pct": 6.067,
-      "price": 34.09,
-      "category": "加速"
-     },
-     {
-      "code": "605168",
-      "name": "三人行",
-      "change_pct": 9.997,
-      "price": 40.05,
-      "category": "加速"
-     },
-     {
-      "code": "001326",
-      "name": "联域股份",
-      "change_pct": 9.019,
-      "price": 61.65,
-      "category": "加速"
-     },
-     {
-      "code": "603303",
-      "name": "得邦照明",
-      "change_pct": 9.982,
-      "price": 24.02,
-      "category": "加速"
-     },
-     {
-      "code": "301133",
-      "name": "金钟股份",
-      "change_pct": 5.625,
-      "price": 21.97,
-      "category": "加速"
-     },
-     {
-      "code": "688090",
-      "name": "瑞松科技",
-      "change_pct": 10.641,
-      "price": 58.85,
-      "category": "加速"
-     },
-     {
-      "code": "300691",
-      "name": "联合光电",
-      "change_pct": 6.341,
-      "price": 14.59,
-      "category": "加速"
-     },
-     {
-      "code": "688195",
-      "name": "腾景科技",
-      "change_pct": 20.002,
-      "price": 122.81,
+      "change_pct": 3.076,
+      "price": 45.24,
       "category": "加速"
      }
     ],
     "短线选股": [
      {
-      "code": "688629",
-      "name": "华丰科技",
-      "change_pct": 20.0,
-      "price": 133.2,
-      "category": "短线选股"
-     },
-     {
-      "code": "605577",
-      "name": "龙版传媒",
-      "change_pct": 5.096,
-      "price": 21.24,
-      "category": "短线选股"
-     },
-     {
       "code": "688820",
       "name": "盛合晶微",
-      "change_pct": 19.997,
-      "price": 145.58,
-      "category": "短线选股"
-     },
-     {
-      "code": "002909",
-      "name": "集泰股份",
-      "change_pct": 4.098,
-      "price": 5.08,
-      "category": "短线选股"
-     },
-     {
-      "code": "002724",
-      "name": "海洋王",
-      "change_pct": 5.927,
-      "price": 9.83,
-      "category": "短线选股"
-     },
-     {
-      "code": "600540",
-      "name": "新赛股份",
-      "change_pct": 4.01,
-      "price": 4.15,
-      "category": "短线选股"
-     },
-     {
-      "code": "688082",
-      "name": "盛美上海",
-      "change_pct": 13.517,
-      "price": 277.89,
-      "category": "短线选股"
-     },
-     {
-      "code": "301421",
-      "name": "波长光电",
-      "change_pct": 18.501,
-      "price": 89.8,
-      "category": "短线选股"
-     },
-     {
-      "code": "688347",
-      "name": "华虹宏力",
-      "change_pct": 6.897,
-      "price": 227.05,
-      "category": "短线选股"
-     },
-     {
-      "code": "688037",
-      "name": "芯源微",
-      "change_pct": 14.219,
-      "price": 314.56,
-      "category": "短线选股"
-     },
-     {
-      "code": "000978",
-      "name": "桂林旅游",
-      "change_pct": 3.571,
-      "price": 5.8,
-      "category": "短线选股"
-     },
-     {
-      "code": "301313",
-      "name": "凡拓数创",
-      "change_pct": 20.002,
-      "price": 96.11,
-      "category": "短线选股"
-     },
-     {
-      "code": "301046",
-      "name": "能辉科技",
-      "change_pct": 8.187,
-      "price": 25.9,
-      "category": "短线选股"
-     },
-     {
-      "code": "688172",
-      "name": "燕东微",
-      "change_pct": 18.502,
-      "price": 44.77,
-      "category": "短线选股"
-     },
-     {
-      "code": "002811",
-      "name": "郑中设计",
-      "change_pct": 3.734,
-      "price": 13.89,
-      "category": "短线选股"
-     },
-     {
-      "code": "002172",
-      "name": "澳洋健康",
-      "change_pct": 3.101,
-      "price": 5.32,
+      "change_pct": 3.174,
+      "price": 150.2,
       "category": "短线选股"
      },
      {
       "code": "688502",
       "name": "茂莱光学",
-      "change_pct": 16.285,
-      "price": 496.77,
+      "change_pct": 4.676,
+      "price": 520.0,
       "category": "短线选股"
      },
      {
-      "code": "688809",
-      "name": "强一股份",
-      "change_pct": 15.088,
-      "price": 298.24,
-      "category": "短线选股"
-     },
-     {
-      "code": "002328",
-      "name": "新朋股份",
-      "change_pct": 5.996,
-      "price": 6.01,
-      "category": "短线选股"
-     },
-     {
-      "code": "688596",
-      "name": "正帆科技",
-      "change_pct": 9.867,
-      "price": 60.91,
-      "category": "短线选股"
-     },
-     {
-      "code": "688072",
-      "name": "拓荆科技",
-      "change_pct": 10.711,
-      "price": 606.0,
-      "category": "短线选股"
-     },
-     {
-      "code": "300666",
-      "name": "江丰电子",
-      "change_pct": 13.065,
-      "price": 236.34,
-      "category": "短线选股"
-     },
-     {
-      "code": "300604",
-      "name": "长川科技",
-      "change_pct": 18.911,
-      "price": 238.56,
-      "category": "短线选股"
-     },
-     {
-      "code": "002403",
-      "name": "爱仕达",
-      "change_pct": 9.98,
-      "price": 10.91,
-      "category": "短线选股"
-     },
-     {
-      "code": "688120",
-      "name": "华海清科",
-      "change_pct": 11.315,
-      "price": 242.5,
-      "category": "短线选股"
-     },
-     {
-      "code": "300290",
-      "name": "ST荣科",
-      "change_pct": 7.266,
-      "price": 5.61,
-      "category": "短线选股"
-     },
-     {
-      "code": "301227",
-      "name": "森鹰窗业",
-      "change_pct": 4.654,
-      "price": 18.89,
-      "category": "短线选股"
-     },
-     {
-      "code": "002164",
-      "name": "宁波东力",
-      "change_pct": 10.013,
-      "price": 25.49,
+      "code": "002514",
+      "name": "*ST宝馨",
+      "change_pct": 5.911,
+      "price": 2.15,
       "category": "短线选股"
      },
      {
       "code": "301316",
       "name": "慧博云通",
-      "change_pct": 20.0,
-      "price": 46.38,
+      "change_pct": 10.63,
+      "price": 51.31,
       "category": "短线选股"
      },
      {
-      "code": "002870",
-      "name": "香山股份",
-      "change_pct": 4.754,
-      "price": 33.49,
-      "category": "短线选股"
-     },
-     {
-      "code": "003006",
-      "name": "百亚股份",
-      "change_pct": 6.332,
-      "price": 20.15,
-      "category": "短线选股"
-     },
-     {
-      "code": "920075",
-      "name": "柏星龙",
-      "change_pct": 4.832,
-      "price": 14.97,
-      "category": "短线选股"
-     },
-     {
-      "code": "000523",
-      "name": "红棉股份",
-      "change_pct": 5.474,
-      "price": 2.89,
+      "code": "000993",
+      "name": "闽东电力",
+      "change_pct": 9.983,
+      "price": 12.67,
       "category": "短线选股"
      },
      {
       "code": "688535",
       "name": "华海诚科",
-      "change_pct": 20.0,
-      "price": 94.02,
-      "category": "短线选股"
-     },
-     {
-      "code": "688630",
-      "name": "芯碁微装",
-      "change_pct": 19.247,
-      "price": 299.5,
-      "category": "短线选股"
-     },
-     {
-      "code": "603757",
-      "name": "大元泵业",
-      "change_pct": 10.0,
-      "price": 36.85,
+      "change_pct": 4.871,
+      "price": 98.6,
       "category": "短线选股"
      },
      {
       "code": "000056",
       "name": "*ST皇庭",
-      "change_pct": 4.188,
-      "price": 1.99,
-      "category": "短线选股"
-     },
-     {
-      "code": "301086",
-      "name": "鸿富瀚",
-      "change_pct": 18.491,
-      "price": 114.32,
-      "category": "短线选股"
-     },
-     {
-      "code": "603421",
-      "name": "鼎信通讯",
-      "change_pct": 9.96,
-      "price": 5.52,
-      "category": "短线选股"
-     },
-     {
-      "code": "600814",
-      "name": "杭州解百",
-      "change_pct": 5.456,
-      "price": 10.05,
-      "category": "短线选股"
-     },
-     {
-      "code": "688691",
-      "name": "灿芯股份",
-      "change_pct": 14.504,
-      "price": 68.29,
-      "category": "短线选股"
-     },
-     {
-      "code": "688019",
-      "name": "安集科技",
-      "change_pct": 7.498,
-      "price": 246.01,
-      "category": "短线选股"
-     },
-     {
-      "code": "300943",
-      "name": "春晖智控",
-      "change_pct": 14.197,
-      "price": 27.43,
-      "category": "短线选股"
-     },
-     {
-      "code": "688729",
-      "name": "屹唐股份",
-      "change_pct": 7.593,
-      "price": 24.23,
-      "category": "短线选股"
-     },
-     {
-      "code": "688126",
-      "name": "沪硅产业",
-      "change_pct": 6.534,
-      "price": 23.48,
-      "category": "短线选股"
-     },
-     {
-      "code": "605580",
-      "name": "恒盛能源",
-      "change_pct": 4.717,
-      "price": 14.43,
-      "category": "短线选股"
-     },
-     {
-      "code": "301095",
-      "name": "广立微",
-      "change_pct": 4.198,
-      "price": 71.23,
-      "category": "短线选股"
-     },
-     {
-      "code": "002201",
-      "name": "九鼎新材",
-      "change_pct": 4.028,
-      "price": 7.49,
-      "category": "短线选股"
-     },
-     {
-      "code": "000731",
-      "name": "四川美丰",
-      "change_pct": 9.965,
-      "price": 6.29,
+      "change_pct": 9.045,
+      "price": 2.17,
       "category": "短线选股"
      },
      {
       "code": "600206",
       "name": "有研新材",
-      "change_pct": 8.157,
-      "price": 43.89,
-      "category": "短线选股"
-     },
-     {
-      "code": "600857",
-      "name": "宁波中百",
-      "change_pct": 4.053,
-      "price": 13.35,
-      "category": "短线选股"
-     },
-     {
-      "code": "603893",
-      "name": "瑞芯微",
-      "change_pct": 9.999,
-      "price": 232.89,
-      "category": "短线选股"
-     },
-     {
-      "code": "920690",
-      "name": "捷众科技",
-      "change_pct": 4.972,
-      "price": 22.8,
-      "category": "短线选股"
-     },
-     {
-      "code": "688652",
-      "name": "京仪装备",
-      "change_pct": 15.774,
-      "price": 112.81,
-      "category": "短线选股"
-     },
-     {
-      "code": "300553",
-      "name": "集智股份",
-      "change_pct": 6.067,
-      "price": 34.09,
-      "category": "短线选股"
-     },
-     {
-      "code": "605168",
-      "name": "三人行",
-      "change_pct": 9.997,
-      "price": 40.05,
-      "category": "短线选股"
-     },
-     {
-      "code": "001326",
-      "name": "联域股份",
-      "change_pct": 9.019,
-      "price": 61.65,
-      "category": "短线选股"
-     },
-     {
-      "code": "603303",
-      "name": "得邦照明",
-      "change_pct": 9.982,
-      "price": 24.02,
-      "category": "短线选股"
-     },
-     {
-      "code": "301133",
-      "name": "金钟股份",
-      "change_pct": 5.625,
-      "price": 21.97,
-      "category": "短线选股"
-     },
-     {
-      "code": "688090",
-      "name": "瑞松科技",
-      "change_pct": 10.641,
-      "price": 58.85,
-      "category": "短线选股"
-     },
-     {
-      "code": "300691",
-      "name": "联合光电",
-      "change_pct": 6.341,
-      "price": 14.59,
-      "category": "短线选股"
-     },
-     {
-      "code": "688195",
-      "name": "腾景科技",
-      "change_pct": 20.002,
-      "price": 122.81,
-      "category": "短线选股"
-     },
-     {
-      "code": "688141",
-      "name": "杰华特",
-      "change_pct": 19.092,
-      "price": 79.22,
+      "change_pct": 3.076,
+      "price": 45.24,
       "category": "短线选股"
      },
      {
       "code": "600186",
       "name": "莲花控股",
-      "change_pct": 9.99,
-      "price": 10.57,
-      "category": "短线选股"
-     },
-     {
-      "code": "688775",
-      "name": "影石创新",
-      "change_pct": 3.295,
-      "price": 120.7,
-      "category": "短线选股"
-     },
-     {
-      "code": "688249",
-      "name": "晶合集成",
-      "change_pct": 3.624,
-      "price": 31.45,
-      "category": "短线选股"
-     },
-     {
-      "code": "002272",
-      "name": "川润股份",
-      "change_pct": 10.037,
-      "price": 11.84,
-      "category": "短线选股"
-     },
-     {
-      "code": "603268",
-      "name": "松发股份",
-      "change_pct": 8.845,
-      "price": 193.69,
-      "category": "短线选股"
-     },
-     {
-      "code": "688200",
-      "name": "华峰测控",
-      "change_pct": 13.442,
-      "price": 253.6,
+      "change_pct": 6.244,
+      "price": 11.23,
       "category": "短线选股"
      },
      {
       "code": "605003",
       "name": "众望布艺",
-      "change_pct": 7.92,
-      "price": 20.44,
-      "category": "短线选股"
-     },
-     {
-      "code": "300346",
-      "name": "南大光电",
-      "change_pct": 5.165,
-      "price": 46.63,
-      "category": "短线选股"
-     },
-     {
-      "code": "603386",
-      "name": "骏亚科技",
-      "change_pct": 10.019,
-      "price": 17.57,
-      "category": "短线选股"
-     },
-     {
-      "code": "301252",
-      "name": "同星科技",
-      "change_pct": 3.275,
-      "price": 45.72,
-      "category": "短线选股"
-     },
-     {
-      "code": "603595",
-      "name": "东尼电子",
-      "change_pct": 6.849,
-      "price": 28.08,
-      "category": "短线选股"
-     },
-     {
-      "code": "300339",
-      "name": "润和软件",
-      "change_pct": 20.006,
-      "price": 41.63,
-      "category": "短线选股"
-     },
-     {
-      "code": "603051",
-      "name": "鹿山新材",
-      "change_pct": 10.017,
-      "price": 26.36,
-      "category": "短线选股"
-     },
-     {
-      "code": "688719",
-      "name": "爱科赛博",
-      "change_pct": 3.958,
-      "price": 38.35,
-      "category": "短线选股"
-     },
-     {
-      "code": "002902",
-      "name": "铭普光磁",
-      "change_pct": 10.028,
-      "price": 19.86,
-      "category": "短线选股"
-     },
-     {
-      "code": "600977",
-      "name": "中国电影",
-      "change_pct": 5.322,
-      "price": 16.82,
-      "category": "短线选股"
-     },
-     {
-      "code": "301269",
-      "name": "华大九天",
-      "change_pct": 8.308,
-      "price": 110.03,
-      "category": "短线选股"
-     },
-     {
-      "code": "688498",
-      "name": "源杰科技",
-      "change_pct": 15.843,
-      "price": 816.0,
-      "category": "短线选股"
-     },
-     {
-      "code": "603886",
-      "name": "元祖股份",
-      "change_pct": 3.94,
-      "price": 12.4,
-      "category": "短线选股"
-     },
-     {
-      "code": "603721",
-      "name": "中广天择",
-      "change_pct": 3.792,
-      "price": 18.34,
-      "category": "短线选股"
-     },
-     {
-      "code": "605599",
-      "name": "菜百股份",
-      "change_pct": 6.685,
-      "price": 15.8,
+      "change_pct": 9.98,
+      "price": 22.48,
       "category": "短线选股"
      }
     ],
     "强势股": [
      {
-      "code": "688141",
-      "name": "杰华特",
-      "change_pct": 19.092,
-      "price": 79.22,
-      "category": "强势股"
-     },
-     {
       "code": "600186",
       "name": "莲花控股",
-      "change_pct": 9.99,
-      "price": 10.57,
-      "category": "强势股"
-     },
-     {
-      "code": "688775",
-      "name": "影石创新",
-      "change_pct": 3.295,
-      "price": 120.7,
-      "category": "强势股"
-     },
-     {
-      "code": "688249",
-      "name": "晶合集成",
-      "change_pct": 3.624,
-      "price": 31.45,
-      "category": "强势股"
-     },
-     {
-      "code": "002272",
-      "name": "川润股份",
-      "change_pct": 10.037,
-      "price": 11.84,
-      "category": "强势股"
-     },
-     {
-      "code": "603268",
-      "name": "松发股份",
-      "change_pct": 8.845,
-      "price": 193.69,
-      "category": "强势股"
-     },
-     {
-      "code": "688200",
-      "name": "华峰测控",
-      "change_pct": 13.442,
-      "price": 253.6,
+      "change_pct": 6.244,
+      "price": 11.23,
       "category": "强势股"
      },
      {
       "code": "605003",
       "name": "众望布艺",
-      "change_pct": 7.92,
-      "price": 20.44,
-      "category": "强势股"
-     },
-     {
-      "code": "300346",
-      "name": "南大光电",
-      "change_pct": 5.165,
-      "price": 46.63,
-      "category": "强势股"
-     },
-     {
-      "code": "603386",
-      "name": "骏亚科技",
-      "change_pct": 10.019,
-      "price": 17.57,
-      "category": "强势股"
-     },
-     {
-      "code": "301252",
-      "name": "同星科技",
-      "change_pct": 3.275,
-      "price": 45.72,
-      "category": "强势股"
-     },
-     {
-      "code": "603595",
-      "name": "东尼电子",
-      "change_pct": 6.849,
-      "price": 28.08,
-      "category": "强势股"
-     },
-     {
-      "code": "300339",
-      "name": "润和软件",
-      "change_pct": 20.006,
-      "price": 41.63,
-      "category": "强势股"
-     },
-     {
-      "code": "603051",
-      "name": "鹿山新材",
-      "change_pct": 10.017,
-      "price": 26.36,
-      "category": "强势股"
-     },
-     {
-      "code": "688719",
-      "name": "爱科赛博",
-      "change_pct": 3.958,
-      "price": 38.35,
-      "category": "强势股"
-     },
-     {
-      "code": "002902",
-      "name": "铭普光磁",
-      "change_pct": 10.028,
-      "price": 19.86,
-      "category": "强势股"
-     },
-     {
-      "code": "600977",
-      "name": "中国电影",
-      "change_pct": 5.322,
-      "price": 16.82,
-      "category": "强势股"
-     },
-     {
-      "code": "301269",
-      "name": "华大九天",
-      "change_pct": 8.308,
-      "price": 110.03,
-      "category": "强势股"
-     },
-     {
-      "code": "688498",
-      "name": "源杰科技",
-      "change_pct": 15.843,
-      "price": 816.0,
-      "category": "强势股"
-     },
-     {
-      "code": "603886",
-      "name": "元祖股份",
-      "change_pct": 3.94,
-      "price": 12.4,
-      "category": "强势股"
-     },
-     {
-      "code": "603721",
-      "name": "中广天择",
-      "change_pct": 3.792,
-      "price": 18.34,
-      "category": "强势股"
-     },
-     {
-      "code": "605599",
-      "name": "菜百股份",
-      "change_pct": 6.685,
-      "price": 15.8,
+      "change_pct": 9.98,
+      "price": 22.48,
       "category": "强势股"
      }
     ]
