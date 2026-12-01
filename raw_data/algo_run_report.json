@@ -1,17 +1,8 @@
 {
-  "update_time": "2026-12-02 02:06:24",
-  "run_start": "2026-12-01 22:25:35",
-  "ok": 49,
-  "fail": 2,
-  "failed_scripts": [
-    {
-      "script": "scripts/fetch_sector_leaders.py",
-      "reason": "超时 >30min"
-    },
-    {
-      "script": "refresh_kline_freshness.py",
-      "reason": "超时 >40min"
-    }
-  ],
+  "update_time": "2026-12-02 02:52:19",
+  "run_start": "2026-12-02 02:23:31",
+  "ok": 14,
+  "fail": 0,
+  "failed_scripts": [],
   "skipped_by_time_gate": []
 }
