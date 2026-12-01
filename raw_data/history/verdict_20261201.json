@@ -1,23 +1,23 @@
 {
  "date": "2026-12-01",
- "generated": "2026-12-01 13:22:05",
+ "generated": "2026-12-01 14:42:15",
  "verdict": {
   "cap_pct": 30,
   "label": "观"
  },
  "inputs": {
-  "tactic_score": 1,
+  "tactic_score": -1,
   "tactic_exposure": 0.5,
   "senti_phase": "退潮",
   "senti_score": 85.0,
-  "zt": 229,
+  "zt": 232,
   "max_ladder": 5,
-  "up": 1058,
-  "down": 1206,
-  "breadth": 0.4673144876325088,
+  "up": 941,
+  "down": 1340,
+  "breadth": 0.4125383603682595,
   "crisis": 34.1,
-  "sh_close": 3664.23,
-  "sh_chg": -0.28,
+  "sh_close": 3661.35,
+  "sh_chg": -0.36,
   "zz1000_close": 6265.01,
   "flow_in_cnt": 40,
   "top_sectors": [
@@ -31,12 +31,12 @@
    "工商银行"
   ]
  },
- "checks_hit": 4,
+ "checks_hit": 3,
  "checks_total": 8,
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧11-30、validity=degraded、分辩度不足（乘子前最高分=9.1，健康阈值≥10）",
  "forward_ref": {
-  "sh_close": 3664.23,
+  "sh_close": 3661.35,
   "date": "2026-12-01"
  }
 }
