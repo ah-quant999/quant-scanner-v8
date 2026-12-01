@@ -1,1 +1,12 @@
-{"update_time":"2026-12-01 10:57:49","data_date":"2026-12-01","down_day":null,"index_chg_pct":null,"index_date":null,"ratio_max":0.403,"ratio_etf":"科创50ETF华夏(588000)","amount_max_yi":50.67,"base20_max_yi":125.68,"ok_count":4,"etfs":[{"code":"510300","name":"沪深300ETF华泰柏瑞","date":"2026-12-01","amount_yi":19.57,"base20_yi":83.89,"ratio":0.233},{"code":"510310","name":"沪深300ETF易方达","date":"2026-12-01","amount_yi":3.76,"base20_yi":28.16,"ratio":0.134},{"code":"159919","name":"沪深300ETF嘉实","date":"2026-12-01","amount_yi":3.0,"base20_yi":32.16,"ratio":0.093},{"code":"588000","name":"科创50ETF华夏","date":"2026-12-01","amount_yi":50.67,"base20_yi":125.68,"ratio":0.403}]}
+{
+  "data_date": "2026-12-01",
+  "update_time": "2026-12-01 11:15:29",
+  "ratio_max": 0.496,
+  "ratio_etf": "易方达创业板ETF",
+  "amount_max_yi": 67.71,
+  "down_day": null,
+  "index_chg_pct": null,
+  "ok_count": 5,
+  "source": "东方财富 push2his K线（6只头部宽基ETF 当日成交额/前20日均额）",
+  "note": "下跌日放量计护盘分；非下跌日中性50。D 路为护盘公开指纹，详见 gen_national_team.py 文档头。"
+}
