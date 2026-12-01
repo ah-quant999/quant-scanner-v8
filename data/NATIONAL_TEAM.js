@@ -1,10 +1,10 @@
 window.NATIONAL_TEAM = {
-  "data_date": "2026-11-27",
-  "update_time": "2026-11-30 23:43:55",
-  "source_time": "2026-11-30 23:43:42",
-  "score": 68.0,
-  "verdict": "偏活跃",
-  "verdict_color": "#f59e0b",
+  "data_date": "2026-11-30",
+  "update_time": "2026-12-01 15:55:03",
+  "source_time": "2026-12-01 15:54:46",
+  "score": 54.5,
+  "verdict": "中性",
+  "verdict_color": "#38bdf8",
   "ready_count": 4,
   "subs": [
     {
@@ -13,10 +13,10 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "T+1",
-      "value": 117.1,
+      "value": 13.1,
       "unit": "亿",
-      "detail": "宽基净申购 117.1 亿（5 只宽基ETF·主源五分类）",
-      "status": "✅活跃"
+      "detail": "宽基净申购 13.1 亿（1 只宽基ETF·主源五分类）",
+      "status": "🟡中性"
     },
     {
       "key": "B",
@@ -35,9 +35,9 @@ window.NATIONAL_TEAM = {
       "weight": 15,
       "ready": true,
       "freq": "盘后",
-      "value": -1.1,
+      "value": -10.4,
       "unit": "亿",
-      "detail": "大金融净流入 -1.1 亿（银行 -1.1）",
+      "detail": "大金融净流入 -10.4 亿（银行 -10.4）",
       "status": "❌流出"
     },
     {
@@ -46,9 +46,9 @@ window.NATIONAL_TEAM = {
       "weight": 25,
       "ready": true,
       "freq": "盘中",
-      "value": 1.71,
+      "value": 0.95,
       "unit": "×",
-      "detail": "易方达创业板ETF 当日成交 225.6 亿 = 20日均 1.71×（非下跌日·放量不判护盘），覆盖 6/6 只",
+      "detail": "华夏科创50ETF 当日成交 119.0 亿 = 20日均 0.95×（非下跌日·放量不判护盘），覆盖 5/6 只",
       "status": "🟡中性"
     }
   ],
@@ -61,5 +61,5 @@ window.NATIONAL_TEAM = {
     "D": "盘中（成交额实时，当日盘后亦可复核）"
   },
   "lag_summary": "盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）",
-  "oneline": "综合 68.0（偏活跃）：宽基ETF净申购 117.1 亿＝国资托盘指纹明确，大金融强势，大金融资金净流出 1.1 亿，非下跌日·放量信号中性 1.71×——托盘与市场共振，风险偏好可适度放宽。"
+  "oneline": "综合 54.5（中性）：宽基ETF净申购 13.1 亿＝托盘力度中性，大金融强势，大金融资金净流出 10.4 亿，非下跌日·放量信号中性 0.95×。"
 };
