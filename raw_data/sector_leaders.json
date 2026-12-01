@@ -1,6 +1,6 @@
 {
   "update_time": "2026-12-01 19:49",
-  "republish_time": "2026-12-02 03:54:25",
+  "republish_time": "2026-12-02 04:51:30",
   "data_date": "2026-11-30",
   "rule_ver": 2,
   "top_n": 5,
@@ -3737,42 +3737,42 @@
     {
       "name": "通信设备",
       "bk": "BK0448",
-      "cons_count": 94,
+      "cons_count": 88,
       "leaders": [
         {
           "code": "300563",
           "name": "神宇股份",
           "price": 24.6,
           "chg": 20.0,
-          "main_net": 167451552.0
+          "main_net": null
         },
         {
           "code": "688592",
           "name": "司南导航",
           "price": 21.25,
           "chg": 19.99,
-          "main_net": 20694379.0
+          "main_net": null
         },
         {
           "code": "688618",
           "name": "三旺通信",
           "price": 23.33,
           "chg": 12.27,
-          "main_net": 12645459.0
+          "main_net": null
         },
         {
           "code": "300353",
           "name": "东土科技",
           "price": 16.12,
           "chg": 10.87,
-          "main_net": 239964579.0
+          "main_net": null
         },
         {
           "code": "002281",
           "name": "光迅科技",
           "price": 105.34,
           "chg": 10.0,
-          "main_net": 553974128.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -3780,42 +3780,42 @@
     {
       "name": "金属新材料",
       "bk": "BK1288",
-      "cons_count": 36,
+      "cons_count": 33,
       "leaders": [
         {
           "code": "301141",
           "name": "中科磁业",
           "price": 38.1,
           "chg": 20.0,
-          "main_net": 45284320.0
+          "main_net": null
         },
         {
           "code": "300127",
           "name": "银河磁体",
           "price": 23.96,
           "chg": 19.26,
-          "main_net": 2771142.0
+          "main_net": null
         },
         {
           "code": "688077",
           "name": "大地熊",
           "price": 24.58,
           "chg": 17.38,
-          "main_net": 15681264.0
+          "main_net": null
         },
         {
           "code": "300748",
           "name": "金力永磁",
           "price": 26.2,
           "chg": 14.56,
-          "main_net": 114009961.0
+          "main_net": null
         },
         {
           "code": "301622",
           "name": "英思特",
           "price": 32.5,
           "chg": 14.24,
-          "main_net": 27693726.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -3823,42 +3823,42 @@
     {
       "name": "电子化学品",
       "bk": "BK1039",
-      "cons_count": 37,
+      "cons_count": 35,
       "leaders": [
         {
           "code": "603078",
           "name": "江化微",
           "price": 32.15,
           "chg": 5.9,
-          "main_net": 6970581.0
+          "main_net": null
         },
         {
           "code": "603931",
           "name": "格林达",
           "price": 34.22,
           "chg": 5.03,
-          "main_net": 44831325.0
+          "main_net": null
         },
         {
           "code": "688603",
           "name": "天承科技",
           "price": 79.0,
           "chg": 3.34,
-          "main_net": 99248271.0
+          "main_net": null
         },
         {
           "code": "300537",
           "name": "广信材料",
           "price": 20.32,
           "chg": 1.96,
-          "main_net": 13486016.0
+          "main_net": null
         },
         {
           "code": "002584",
           "name": "西陇科学",
           "price": 9.29,
           "chg": 1.75,
-          "main_net": 13399744.0
+          "main_net": null
         }
       ],
       "match": "norm"
@@ -4400,5 +4400,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-02 03:02:51 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-02 03:54:25 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-02 03:02:51 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-02 03:54:25 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-02 04:51:30 跟随 FINAL 重算(一劳永逸)"
 }
