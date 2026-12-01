@@ -94,14 +94,14 @@
   {
    "date": "2026-12-01",
    "stance": "watch",
-   "score_norm": 0.281,
-   "crisis": 34.1,
-   "zt": 232,
-   "zt_ratio": 2.18,
-   "sh_net5": 1039.0,
-   "tactic_score": -1,
-   "pace_hot": 6,
-   "pace_cool": 6,
+   "score_norm": 0.208,
+   "crisis": 34.3,
+   "zt": 235,
+   "zt_ratio": 2.21,
+   "sh_net5": 520.3,
+   "tactic_score": 0,
+   "pace_hot": 9,
+   "pace_cool": 5,
    "res_win": 41.3
   }
  ]

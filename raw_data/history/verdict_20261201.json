@@ -1,29 +1,29 @@
 {
  "date": "2026-12-01",
- "generated": "2026-12-01 14:42:15",
+ "generated": "2026-12-01 17:51:31",
  "verdict": {
   "cap_pct": 30,
   "label": "观"
  },
  "inputs": {
-  "tactic_score": -1,
+  "tactic_score": 0,
   "tactic_exposure": 0.5,
   "senti_phase": "退潮",
   "senti_score": 85.0,
-  "zt": 232,
+  "zt": 235,
   "max_ladder": 5,
-  "up": 941,
-  "down": 1340,
-  "breadth": 0.4125383603682595,
-  "crisis": 34.1,
-  "sh_close": 3661.35,
-  "sh_chg": -0.36,
+  "up": 764,
+  "down": 1521,
+  "breadth": 0.33435448577680527,
+  "crisis": 34.3,
+  "sh_close": 3653.22,
+  "sh_chg": -0.58,
   "zz1000_close": 6265.01,
-  "flow_in_cnt": 40,
+  "flow_in_cnt": 15,
   "top_sectors": [
-   "基金减仓",
-   "阿里巴巴概念",
-   "比亚迪概念"
+   "同花顺漂亮100",
+   "高股息精选",
+   "液冷概念"
   ],
   "top_stocks": [
    "招商银行",
@@ -31,12 +31,12 @@
    "工商银行"
   ]
  },
- "checks_hit": 3,
+ "checks_hit": 4,
  "checks_total": 8,
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧11-30、validity=degraded、分辩度不足（乘子前最高分=9.1，健康阈值≥10）",
  "forward_ref": {
-  "sh_close": 3661.35,
+  "sh_close": 3653.22,
   "date": "2026-12-01"
  }
 }
