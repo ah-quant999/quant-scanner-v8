@@ -30,6 +30,16 @@ REPO_DIR = r"E:/qs_workspaces/quant-scanner-v8"
 REPO = "ah-quant999/quant-scanner-v8"
 TOKEN_FILE = r"C:/Users/Administrator/.workbuddy/v8_gh_token.txt"
 PYLIBS = r"E:/v8data/qs8-tmp/pylibs"
+
+# 🔴 2026-12-01 血证「盘中构建每档都 rc=1」根因（本机中文 Windows）：
+#   子进程 stdout 被重定向到**管道或文件**时，Python 不再认为是控制台，改用系统 locale 编码（GBK），
+#   而 update_v8 / intraday_snapshot 的输出里有 emoji（🔍 ⏭️ ✅）⇒
+#   UnicodeEncodeError: 'gbk' codec can't encode character '\U0001f50d' ⇒ 整个构建在第 1552 行就崩。
+#   后果：09:29 / 09:43 两档实测 rc=1，只推了 raw_data 的 13 个文件，data/*.js 从未重建；
+#        「今日操作指南」等一切读 data/*.js 的卡在本地 tick 里等于没更新。
+#   修法：给所有子进程强制 UTF-8 输出（PYTHONUTF8 + PYTHONIOENCODING），与父进程解析口径一致。
+CHILD_ENV = {**os.environ, "PYTHONPATH": PYLIBS,
+             "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
 LOG_DIR = r"E:/v8data/v8_live"
 LOG = os.path.join(LOG_DIR, "tick.log")
 STATE = os.path.join(LOG_DIR, "tick_state.json")
@@ -130,8 +140,7 @@ def ut_of(data: bytes):
 
 # ---------------------------------------------------------------- 抓取
 def run_one(var):
-    env = dict(os.environ)
-    env["PYTHONPATH"] = PYLIBS
+    env = dict(CHILD_ENV)
     t0 = time.time()
     try:
         p = subprocess.run([sys.executable, "cloud_fetch_v8.py", "--only", var],
@@ -159,7 +168,7 @@ def fetch_round():
     # 板块资金日内快照（主力净额分时卡的直接来源）
     try:
         p = subprocess.run([sys.executable, "intraday_snapshot.py"], cwd=REPO_DIR,
-                           capture_output=True, text=True, timeout=120, env={**os.environ, "PYTHONPATH": PYLIBS},
+                           capture_output=True, text=True, timeout=120, env=CHILD_ENV,
                            encoding="utf-8", errors="ignore")
         if p.returncode == 0:
             log("日内快照 ok")
@@ -369,7 +378,7 @@ def run_tick(a, dt0=None):
             # V8_SKIP_WS_GUARD=1：跳过 update_v8 开头的「工作区 vs 远端一致性守卫」——该守卫会
             #   跑 git fetch，本机 DNS 间歇性解析失败时会挂 5-10 分钟（16:12 实测卡死 7 分钟），
             #   盘中 tick 不能有这个不确定性；本机工作区就是数据源，一致性由推送比对兜底。
-            env = {**os.environ, "PYTHONPATH": PYLIBS,
+            env = {**CHILD_ENV,
                    "V8_SKIP_EXPERIMENT_CARDS": "1", "V8_SKIP_WS_GUARD": "1"}
             # 🔴 绝不 capture_output：update_v8 会再派生子进程，子进程继承管道 ⇒ 超时 kill 后
             #   communicate() 仍会阻塞（16:28 实测卡死）。改为落日志文件 + 轮询 poll，超时不等它。
@@ -399,7 +408,7 @@ def run_tick(a, dt0=None):
     #        不依赖 build 是否走完；产出写 raw_data/verdict.json + data/V8_VERDICT.js，随本轮原子提交。
     if not a.push_only:
         try:
-            _env = {**os.environ, "PYTHONPATH": PYLIBS}
+            _env = CHILD_ENV
             _t0 = time.time()
             _vg = subprocess.run([sys.executable, "algorithms/gen_verdict.py"],
                                  cwd=REPO_DIR, env=_env, timeout=90,
