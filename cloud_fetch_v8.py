@@ -4882,6 +4882,162 @@ def _audit_holiday_authority(y, m):
           f"（核验 {auth['verified']} · SG{len(auth['SG'])}/HK{len(auth['HK'])}/US{len(auth['US'])} 条）")
 
 
+# ══════════════════════════════════════════════════════════════════════
+# 2026-12-01 主人令「有预计的就每天更新一次 —— 真实日期出来后要第一时间更新」
+#
+# 【事实前提·必须先说清】中央政治局会议、中央经济工作会议、中央农村工作会议、
+#   全国财政工作会议**从不提前公布日期**：都是会议期间/闭幕当天由新华社发通稿，
+#   通稿正文才写「12月10日至11日在北京举行」。所以不存在「等官方公布预计日期→再改」
+#   这个环节。正确机制是：通稿一出现 ⇒ 立刻把该事件日期锁定为通稿日期，
+#   页面标签由「预计」变成「✅已确认」。
+#
+# 【实现】探针只写 raw_data/v8_cal_confirm.json（覆盖层），由 f_v8_cal 合并时按 key
+#   覆盖 calendar_seed.json 的推算日期。
+#   为什么不直接改 calendar_seed.json：CI 里改源码会和每日 build 提交抢同一个文件，
+#   必然冲突；写成 raw_data 状态文件则每天被 `git add raw_data/` 自然带进提交，零冲突。
+#
+# 【纪律】
+#   1) 只在「标题命中关键词 + 日期可解析」时写入，绝不猜测；
+#   2) 新闻源全失败 ⇒ 保留上次结果、不写空文件（幂等）；
+#   3) 正文抽不到起止日 ⇒ 只认通稿发布日，并在 date_basis 里如实标注，不编造区间；
+#   4) 任何异常都不得影响日历生成本身。
+# ══════════════════════════════════════════════════════════════════════
+_CAL_CONFIRM_CACHE = None
+
+# key → (标题正则, 展示名)；与 calendar_seed.json 的 "key" 字段一一对应
+_CAL_TRACK = [
+    ("poliburo", r"中央政治局(召开|会议)", "中央政治局会议"),
+    ("cewc",     r"中央经济工作会议",      "中央经济工作会议"),
+    ("cwec",     r"中央农村工作会议",      "中央农村工作会议"),
+    ("nfwm",     r"全国财政工作会议",      "全国财政工作会议"),
+]
+
+
+def _cal_confirm_path():
+    return Path(RAW_DIR) / "v8_cal_confirm.json"
+
+
+def _cal_get(url, timeout=8):
+    import urllib.request
+    req = urllib.request.Request(url, headers={
+        "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"),
+        "Accept": "*/*",
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def _cal_news_feed():
+    """东财新闻列表（3 栏目 × 100 条，带 showTime/url）。整源失败返回 []。"""
+    out = []
+    for col in (344, 345, 346):
+        u = ("https://np-listapi.eastmoney.com/comm/web/getNewsByColumns"
+             f"?client=web&biz=web_news_col&column={col}&order=1&needInteractData=0"
+             "&page_index=1&page_size=100&req_trace=1&fields=code,showTime,title,url")
+        try:
+            d = json.loads(_cal_get(u).decode("utf-8", "replace"))
+            for it in ((d.get("data") or {}).get("list") or []):
+                out.append((str(it.get("showTime") or "")[:10],
+                            str(it.get("title") or ""),
+                            str(it.get("url") or "")))
+        except Exception as e:
+            print(f"    ⚠️ 日历探针取数失败 col={col}: {type(e).__name__}: {e}")
+    return out
+
+
+def _cal_body_range(url):
+    """从通稿正文抽「12月10日至11日」→ (月, 起日, 止日)；单日则止日 None；抽不到 → None。"""
+    try:
+        h = _cal_get(url, timeout=10).decode("utf-8", "replace")
+    except Exception:
+        return None
+    h = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", h, flags=re.I)
+    txt = re.sub(r"<[^>]+>", "", h)
+    m = re.search(r"(\d{1,2})月(\d{1,2})日\s*(?:至|到|-|—|－)\s*(?:(\d{1,2})月)?(\d{1,2})日", txt)
+    if m:
+        return int(m.group(1)), int(m.group(2)), int(m.group(4))
+    m = re.search(r"(\d{1,2})月(\d{1,2})日", txt)
+    if m:
+        return int(m.group(1)), int(m.group(2)), None
+    return None
+
+
+def _cal_probe_confirm(force=False):
+    """探测四大会议官方通稿 → 合并写入 raw_data/v8_cal_confirm.json。
+
+    返回 {key: {"date": "YYYY-MM-DD", "end": "YYYY-MM-DD"|None, "label","title",
+                "src_date","url","checked","date_basis"?}}
+    进程内只探一次（f_v8_cal 与 f_v8_cal_next 同进程，避免重复打网络）。
+    """
+    global _CAL_CONFIRM_CACHE
+    if _CAL_CONFIRM_CACHE is not None and not force:
+        return _CAL_CONFIRM_CACHE
+
+    path = _cal_confirm_path()
+    cur = {}
+    if path.exists():
+        try:
+            cur = (json.loads(path.read_text(encoding="utf-8")) or {}).get("events") or {}
+        except Exception as e:
+            print(f"    ⚠️ v8_cal_confirm.json 解析失败（按空处理）: {type(e).__name__}: {e}")
+
+    feed = _cal_news_feed()
+    if not feed:
+        print("    ℹ️ 日历探针：新闻源不可用，沿用上次确认结果（不覆盖、不清空）")
+        _CAL_CONFIRM_CACHE = cur
+        return cur
+
+    today_s = now_cst().strftime("%Y-%m-%d")
+    changed = False
+    for key, pat, label in _CAL_TRACK:
+        rx = re.compile(pat)
+        cands = sorted([x for x in feed if x[0] and rx.search(x[1])],
+                       key=lambda t: t[0], reverse=True)
+        if not cands:
+            continue
+        src_date, title, url = cands[0]
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", src_date):
+            continue
+        rng = _cal_body_range(url) if url else None
+        rec = {"label": label, "title": title, "src_date": src_date,
+               "url": url, "checked": today_s}
+        if rng:
+            mm, d1, d2 = rng
+            yr = int(src_date[:4])
+            # 跨年修正：元旦通稿报道 12 月会议 / 12 月通稿预告 1 月会议
+            if mm - int(src_date[5:7]) >= 6:
+                yr -= 1
+            elif int(src_date[5:7]) - mm >= 6:
+                yr += 1
+            rec["date"] = f"{yr:04d}-{mm:02d}-{d1:02d}"
+            if d2 and d2 >= d1:
+                rec["end"] = f"{yr:04d}-{mm:02d}-{d2:02d}"
+        else:
+            # 正文抽不到日期 ⇒ 只认通稿发布日，如实标注，不编造起止区间
+            rec["date"] = src_date
+            rec["date_basis"] = "通稿发布日（正文未解析出起止日）"
+        prev = cur.get(key) or {}
+        if prev.get("date") != rec.get("date") or prev.get("end") != rec.get("end"):
+            changed = True
+            _span = rec.get("date", "") + (" ~ " + rec["end"] if rec.get("end") else "")
+            print(f"    🆕 日历确认命中：{label} → {_span}（{title[:30]}）")
+        cur[key] = rec
+
+    _CAL_CONFIRM_CACHE = cur
+    if changed or not path.exists():
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(
+                json.dumps({"update_time": now_cst().strftime("%Y-%m-%d %H:%M:%S"),
+                            "events": cur}, ensure_ascii=False, indent=1),
+                encoding="utf-8")
+            print(f"    💾 已写 {path.name}（{len(cur)} 条确认）")
+        except Exception as e:
+            print(f"    ⚠️ v8_cal_confirm.json 写入失败: {type(e).__name__}: {e}")
+    return cur
+
+
 def f_v8_cal(today=None, ym=None):
     """重要事件日历：自动生成【当前月】日历。
     - 频率控制：仅在每月 1~3 号执行完整生成；其余日期直接返回已有缓存（v8_cal.json），
@@ -4999,10 +5155,16 @@ def f_v8_cal(today=None, ym=None):
     else:
         print(f"  ℹ️ 日历跨月继承：{_py}年{_pm}月无可用事件（归档/缓存均无），本月首周灰色格子将为空")
 
-    def add(day, text, cls, released=None):
+    def add(day, text, cls, released=None, est=False, confirmed=False):
         if 1 <= day <= last_day:
             rel = (day < today.day) if released is None else bool(released)
-            ev.setdefault(day, []).append({"text": text, "cls": cls, "released": rel})
+            item = {"text": text, "cls": cls, "released": rel}
+            # 2026-12-01：est=日期为历年规律推算（官方未通稿）；confirmed=官方通稿已锁定日期
+            if est:
+                item["est"] = True
+            if confirmed:
+                item["confirmed"] = True
+            ev.setdefault(day, []).append(item)
 
     # 期货/期权交割（每月第3周五）
     d3 = nth_weekday(y, m, 3, 4)
@@ -5253,19 +5415,40 @@ def f_v8_cal(today=None, ym=None):
             add(hd, ht, "appl")
 
     # 合并 seed（手工一次性事件：仅限非财报类补充，财报已内嵌上方）
+    # 2026-12-01：先跑一次「通稿确认探针」，命中的 key 用官方日期覆盖 seed 的推算日期。
+    #   探针异常绝不允许影响日历生成 —— 整体 try 包住，失败按空表处理。
+    try:
+        _conf = _cal_probe_confirm()
+    except Exception as e:
+        print(f"    ⚠️ 日历确认探针异常（不影响生成）: {type(e).__name__}: {e}")
+        _conf = {}
     seed_path = ROOT / "calendar_seed.json"
     if seed_path.exists():
         try:
             seed = json.loads(seed_path.read_text(encoding="utf-8"))
             items = seed.get("events", seed) if isinstance(seed, dict) else seed
             for item in items:
-                ds = str(item.get("date", ""))
+                _ov = _conf.get(item.get("key")) if item.get("key") else None
+                ds = str((_ov or {}).get("date") or item.get("date", ""))
                 try:
                     yy, mm2, dd = map(int, ds.split("-"))
                 except Exception:
                     continue
                 if (yy, mm2) == (y, m):
-                    add(dd, item.get("text", ""), item.get("cls", "data"), item.get("released", False))
+                    # 有官方通稿 ⇒ 不再是「预计」；否则沿用 seed 的 est 标记
+                    _est = bool(item.get("est")) and not _ov
+                    add(dd, item.get("text", ""), item.get("cls", "data"),
+                        item.get("released", False), est=_est, confirmed=bool(_ov))
+                    # 两天会（经济工作会议/农村工作会议）：确认了结束日就补第 2 天
+                    if _ov and _ov.get("end"):
+                        try:
+                            ey, em, ed = map(int, str(_ov["end"]).split("-"))
+                            if (ey, em) == (y, m) and ed != dd:
+                                add(ed, item.get("text", "") + "（第2天）",
+                                    item.get("cls", "data"), False,
+                                    est=False, confirmed=True)
+                        except Exception:
+                            pass
         except Exception as e:
             print(f"    ⚠️ calendar_seed.json 解析失败: {e}")
 

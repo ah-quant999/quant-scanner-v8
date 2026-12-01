@@ -29,6 +29,9 @@ h1{font-size:22px;font-weight:800;color:var(--txt);margin-bottom:8px;display:fle
 .day.dim{opacity:.4}
 .event{font-size:11px;line-height:1.4;padding:3px 6px;border-radius:3px;display:flex;align-items:center;gap:3px}
 .event .ck{font-size:10px;color:#0d6e2a;background:#a5d6a7;padding:0 3px;border-radius:2px;font-weight:700}
+/* 2026-12-01：日期三态 —— 预计(推算·待通稿) / 已确认(通稿锁定) / 已发(日期已过) */
+.event .ck.est{color:#c8a326;background:rgba(240,180,41,.16);border:1px solid rgba(240,180,41,.4)}
+.event .ck.ok{color:#06391a;background:#7ee0a1}
 .event.imp{background:rgba(239,83,80,.15);color:#ff8a80;border-left:3px solid var(--important)}
 .event.cb{background:rgba(21,101,192,.15);color:#64b5f6;border-left:3px solid var(--cb)}
 .event.data{background:rgba(251,191,36,.15);color:#fbbf24;border-left:3px solid var(--data)}
@@ -135,7 +138,12 @@ function renderCal(D){
     if(!events || !events.length) return '';
     return events.map(function(e){
       var cls = e.cls || 'data';
-      var mark = e.released ? '<span class="ck">✅已发</span>' : '';
+      /* 2026-12-01 主人令「预计日期出来后要第一时间更新」：三态角标
+         est=按历年规律推算（官方未通稿）· confirmed=官方通稿已锁定日期 · released=日期已过 */
+      var mark = '';
+      if(e.confirmed) mark = '<span class="ck ok">✅已确认</span>';
+      else if(e.est) mark = '<span class="ck est">预计</span>';
+      else if(e.released) mark = '<span class="ck">✅已发</span>';
       return '<div class="event '+cls+'">'+mark+e.text+'</div>';
     }).join('');
   }

@@ -1,15 +1,20 @@
 {
-  "_note": "人工一次性事件种子（仅非财报类补充）。规则事件（交割/LPR/PMI/非农/CPI/财报等）由 f_v8_cal 自动计算，勿在此重复。文字标「预计」的，是按历年规律推算、官方尚未公告，公告后请修正日期。",
-  "_format": "{\"events\":[{\"date\":\"YYYY-MM-DD\",\"text\":\"...\",\"cls\":\"imp|cb|data|data2|fomc|us|hk|ipo|option|future|a50|caixin|us_earnings\",\"released\":false}]}",
+  "_note": "人工一次性事件种子（仅非财报类补充）。规则事件（交割/LPR/PMI/非农/CPI/财报等）由 f_v8_cal 自动计算，勿在此重复。带 key+est 的条目＝按历年规律推算、官方尚未发通稿；一旦探测到官方通稿，f_v8_cal 会用 raw_data/v8_cal_confirm.json 的日期覆盖，页面标签自动由「预计」变「✅已确认」——不用改本文件，也不用人工提醒。",
+  "_format": "{\"events\":[{\"date\":\"YYYY-MM-DD\",\"text\":\"...\",\"cls\":\"imp|cb|data|data2|fomc|us|hk|ipo|option|future|a50|caixin|us_earnings\",\"released\":false,\"key\":\"跟踪键(可选)\",\"est\":false}]}",
+  "_keys": {
+    "poliburo": "中央政治局会议（定调次年经济）",
+    "cewc": "中央经济工作会议",
+    "cwec": "中央农村工作会议",
+    "nfwm": "全国财政工作会议"
+  },
   "events": [
     { "date": "2026-12-01", "text": "读懂中国国际会议（广州·12/1-3）", "cls": "imp" },
 
-    { "date": "2026-12-08", "text": "🇨🇳 中央政治局会议（预计·定调次年经济）", "cls": "imp" },
-    { "date": "2026-12-10", "text": "🇨🇳 中央经济工作会议（预计·第1天）", "cls": "imp" },
-    { "date": "2026-12-11", "text": "🇨🇳 中央经济工作会议（预计·第2天·定调「十五五」开局）", "cls": "imp" },
+    { "date": "2026-12-08", "text": "🇨🇳 中央政治局会议（定调次年经济）", "cls": "imp", "key": "poliburo", "est": true },
+    { "date": "2026-12-10", "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）", "cls": "imp", "key": "cewc", "est": true },
 
-    { "date": "2026-12-22", "text": "🇨🇳 中央农村工作会议（预计）", "cls": "imp" },
-    { "date": "2026-12-25", "text": "🇨🇳 全国财政工作会议（预计）", "cls": "cb" },
+    { "date": "2026-12-22", "text": "🇨🇳 中央农村工作会议", "cls": "imp", "key": "cwec", "est": true },
+    { "date": "2026-12-25", "text": "🇨🇳 全国财政工作会议", "cls": "cb", "key": "nfwm", "est": true },
 
     { "date": "2026-12-31", "text": "🇨🇳 年末收官 · 跨年资金面考核", "cls": "data2" }
   ]
