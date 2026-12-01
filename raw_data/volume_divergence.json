@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-02 03:52:47",
+ "update_time": "2026-12-02 07:37:42",
  "data_date": "2026-09-08",
  "universe": {
   "total": 1029,
@@ -94,21 +94,6 @@
    }
   },
   {
-   "code": "601100",
-   "name": "恒立液压",
-   "case": false,
-   "price": 98.55,
-   "above_ma20": true,
-   "vol_ratio": 1.232,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-24",
-    "days_ago": 4,
-    "vol_ratio": 0.775
-   }
-  },
-  {
    "code": "300703",
    "name": "创源股份",
    "case": false,
@@ -196,6 +181,21 @@
     "date": "2026-11-24",
     "days_ago": 5,
     "vol_ratio": 0.844
+   }
+  },
+  {
+   "code": "601100",
+   "name": "恒立液压",
+   "case": false,
+   "price": 97.58,
+   "above_ma20": true,
+   "vol_ratio": 1.352,
+   "off_high20": -0.98,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-11-24",
+    "days_ago": 5,
+    "vol_ratio": 0.775
    }
   }
  ],
