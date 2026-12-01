@@ -1,10 +1,10 @@
 {
   "version": "2.0",
-  "updated": "2026-11-22 20:32:36",
+  "updated": "2026-12-01 19:53:36",
   "sources": [
     "guanlan"
   ],
-  "total": 9,
+  "total": 39,
   "stocks": [
     {
       "name": "机器人",
@@ -12,68 +12,35 @@
       "full_code": "sz300024",
       "exchange": "SZ",
       "market": "深市",
-      "institution": "摩根大通",
-      "rating": "增持",
-      "source": "外资研投",
-      "added_date": "2026-11-20"
-    },
-    {
-      "name": "阿里巴巴",
-      "code": "09988",
-      "full_code": "09988.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
+      "institution": "花旗",
       "rating": "买入",
       "source": "外资研投",
-      "added_date": "2026-11-20"
+      "added_date": "2026-12-01"
     },
     {
-      "name": "英矽智能",
-      "code": "03696",
-      "full_code": "03696.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "德意志银行",
-      "rating": "买入",
-      "source": "外资研投",
-      "added_date": "2026-11-20"
-    },
-    {
-      "name": "德业股份",
-      "code": "605117",
-      "full_code": "605117.SH",
+      "name": "宇树科技",
+      "code": "688836",
+      "full_code": "sh688836",
       "exchange": "SH",
       "market": "沪市",
-      "institution": "摩根大通",
-      "rating": "增持",
+      "institution": "野村",
+      "rating": "买入",
       "source": "外资研投",
-      "added_date": "2026-11-20"
+      "added_date": "2026-12-01"
     },
     {
-      "name": "联想集团",
-      "code": "0992",
-      "full_code": "0992.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "摩根士丹利",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-11-20"
-    },
-    {
-      "name": "三花智控",
-      "code": "002050",
-      "full_code": "sz002050",
+      "name": "双环传动",
+      "code": "002472",
+      "full_code": "sz002472",
       "exchange": "SZ",
       "market": "深市",
-      "institution": "摩根大通",
-      "rating": "增持",
+      "institution": "野村",
+      "rating": "买入",
       "source": "外资研投",
-      "added_date": "2026-11-20"
+      "added_date": "2026-12-01"
     },
     {
-      "name": "和黄医药",
+      "name": "0013",
       "code": "0013",
       "full_code": "0013.HK",
       "exchange": "HK",
@@ -81,7 +48,7 @@
       "institution": "花旗",
       "rating": "买入",
       "source": "外资研投",
-      "added_date": "2026-11-20"
+      "added_date": "2026-12-01"
     },
     {
       "name": "和黄医药",
@@ -92,18 +59,381 @@
       "institution": "花旗",
       "rating": "买入",
       "source": "外资研投",
-      "added_date": "2026-11-20"
+      "added_date": "2026-12-01"
     },
     {
-      "name": "江苏宁沪高速公路",
-      "code": "0177",
-      "full_code": "0177.HK",
+      "name": "康方生物",
+      "code": "9926",
+      "full_code": "9926.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "花旗",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "双环传动",
+      "code": "002472",
+      "full_code": "002472.SZ",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "花旗",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "恒立液压",
+      "code": "601100",
+      "full_code": "601100.SH",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "花旗",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "优必选",
+      "code": "9880",
+      "full_code": "9880.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "花旗",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "宇树科技",
+      "code": "688836",
+      "full_code": "688836.SH",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "花旗",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "绿的谐波",
+      "code": "688017",
+      "full_code": "688017.SH",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "花旗",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "双环传动",
+      "code": "002472",
+      "full_code": "002472.SH",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "花旗",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "恒立液压",
+      "code": "601100",
+      "full_code": "sh601100",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "花旗",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "绿的谐波",
+      "code": "688017",
+      "full_code": "sh688017",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "花旗",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "保利发展",
+      "code": "600048",
+      "full_code": "sh600048",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "高盛",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "招商蛇口",
+      "code": "001979",
+      "full_code": "sz001979",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "高盛",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "中国金茂",
+      "code": "00817",
+      "full_code": "00817.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "高盛",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "绿城中国",
+      "code": "03900",
+      "full_code": "03900.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "高盛",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "龙湖集团",
+      "code": "00960",
+      "full_code": "00960.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "高盛",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "新城发展",
+      "code": "01030",
+      "full_code": "01030.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "高盛",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "华润置地",
+      "code": "01109",
+      "full_code": "01109.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "高盛",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "康方生物",
+      "code": "09926",
+      "full_code": "09926.HK",
       "exchange": "HK",
       "market": "港股",
       "institution": "摩根大通",
-      "rating": "增持",
+      "rating": "未评级",
       "source": "外资研投",
-      "added_date": "2026-11-20"
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "中微公司",
+      "code": "688012",
+      "full_code": "sh688012",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "拓荆科技",
+      "code": "688072",
+      "full_code": "sh688072",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "华海清科",
+      "code": "688120",
+      "full_code": "sh688120",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "屹唐股份",
+      "code": "688729",
+      "full_code": "sh688729",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "北方华创",
+      "code": "002371",
+      "full_code": "sz002371",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "中瓷电子",
+      "code": "003031",
+      "full_code": "sz003031",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "新莱应材",
+      "code": "300260",
+      "full_code": "sz300260",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "珂玛科技",
+      "code": "301611",
+      "full_code": "sz301611",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "精智达",
+      "code": "688627",
+      "full_code": "sh688627",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "恒运昌",
+      "code": "688785",
+      "full_code": "sh688785",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "生益科技",
+      "code": "600183",
+      "full_code": "sh600183",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "中天科技",
+      "code": "600522",
+      "full_code": "sh600522",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "长飞光纤",
+      "code": "601869",
+      "full_code": "sh601869",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "沪电股份",
+      "code": "002463",
+      "full_code": "sz002463",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "深南电路",
+      "code": "002916",
+      "full_code": "sz002916",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "中际旭创",
+      "code": "300308",
+      "full_code": "sz300308",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
+    },
+    {
+      "name": "胜宏科技",
+      "code": "300476",
+      "full_code": "sz300476",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-01"
     }
   ]
 }
