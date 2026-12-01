@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-01 18:06:01",
+  "update_time": "2026-12-01 22:25:35",
   "pool_size": 0,
   "raw_pool_size": 0,
   "selected_size": 0,
@@ -10,7 +10,7 @@
   "sentiment_meta": {
     "phase": "退潮",
     "score": 85.0,
-    "delta_pct": -71.24,
+    "delta_pct": -72.12,
     "advice": "⚠️ 情绪退潮中：高位股注意回撤，关注高低切换",
     "source": "LIMIT_UP_HEATMAP"
   },

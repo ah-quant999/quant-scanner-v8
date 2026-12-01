@@ -1,52 +1,52 @@
 {
-  "update_time": "2026-12-01 21:09:35",
+  "update_time": "2026-12-02 01:25:46",
   "suspended": [
     {
       "code": "688496",
       "name": "*ST清越",
-      "days": 81,
+      "days": 82,
       "reason": "刊登重要公告"
     },
     {
       "code": "002717",
       "name": "*ST岭南",
-      "days": 49,
+      "days": 50,
       "reason": "刊登重要公告"
     },
     {
       "code": "688121",
       "name": "*ST卓然",
-      "days": 33,
+      "days": 34,
       "reason": "刊登重要公告"
     },
     {
       "code": "300663",
       "name": "科蓝软件",
-      "days": 0,
+      "days": 1,
       "reason": "刊登重要公告"
     },
     {
       "code": "603030",
       "name": "全筑股份",
-      "days": 0,
+      "days": 1,
       "reason": "交易异常波动"
     },
     {
       "code": "600180",
       "name": "*ST瑞茂",
-      "days": 0,
+      "days": 1,
       "reason": "交易异常波动"
     },
     {
       "code": "688059",
       "name": "华锐精密",
-      "days": 0,
+      "days": 1,
       "reason": "拟筹划重大资产重组"
     },
     {
       "code": "300366",
       "name": "ST创意",
-      "days": 0,
+      "days": 1,
       "reason": "刊登重要公告"
     }
   ],

@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-01 21:41:52",
-  "generated": "2026-12-01 21:41:52",
+  "update_time": "2026-12-02 01:59:38",
+  "generated": "2026-12-02 01:59:38",
   "period_start": "2026-11-23",
   "period_end": "2026-11-29",
   "stats": {
@@ -16,22 +16,22 @@
       "file": "lhb_data.json",
       "label": "龙虎榜",
       "status": "ok",
-      "update_time": "2026-12-01 17:46:48",
-      "size_kb": 37.2
+      "update_time": "2026-12-01 11:58:43",
+      "size_kb": 58.5
     },
     {
       "file": "top10_daily.json",
       "label": "TOP10推荐池",
       "status": "ok",
-      "update_time": "2026-12-01 20:46:05",
-      "size_kb": 39.9
+      "update_time": "2026-12-01 01:10:07",
+      "size_kb": 39.8
     },
     {
       "file": "sector_rs.json",
       "label": "板块相对强度",
       "status": "ok",
-      "update_time": "2026-12-01 18:14",
-      "size_kb": 106.5
+      "update_time": "2026-12-01 22:35",
+      "size_kb": 107.0
     },
     {
       "file": "final_recommend.json",
@@ -44,15 +44,15 @@
       "file": "gold_pool.json",
       "label": "黄金池",
       "status": "ok",
-      "update_time": "2026-12-01 20:40:21",
-      "size_kb": 4159.8
+      "update_time": "2026-12-02 01:06:22",
+      "size_kb": 4159.6
     },
     {
       "file": "candidate.json",
       "label": "候选池",
       "status": "ok",
-      "update_time": "2026-12-01 17:57:15",
-      "size_kb": 586.7
+      "update_time": "2026-12-01 19:55:51",
+      "size_kb": 588.9
     }
   ],
   "source_note": "v8 周度运行汇总（轻量，离线可跑；由 algorithms/run_algorithms.py 周末链路调用）"
