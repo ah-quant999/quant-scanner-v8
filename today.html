@@ -809,21 +809,29 @@ function markFresh(D, isSnap){
     txt.textContent = '离线快照 ' + (up || '—') + ' · 非实时 · 点此重试';
     return;
   }
-  var n = dayDiff(dd);
+  /* 🔴 2026-12-01 主人令「开盘了，高频更新跟上」配套修正：
+     两个日期不能混用 ——
+       update_time = 这张卡**什么时候算出来的**（新鲜度看它，铁律：只认 update_time）
+       data_date   = 裁决所依据的**行情归属日**（盘中未收盘时必然停在上一交易日）
+     原实现拿 data_date 判新鲜度 ⇒ 盘中一重算就显示「T-1」，看着像数据没更新，
+     实际是今天 09:41 刚算的、只是行情归属还是 11-30。现分开显示。 */
+  var updD = up ? up.slice(0, 10) : '';
+  var n = dayDiff(updD);
+  var own = (dd && updD && dd !== updD) ? (' · 行情归属 ' + dd.slice(5)) : '';
   box.className = 'fresh';
   if(n === 0){
     dot.className = 'dot ok';
-    // 🔴 2026-12-01：盘中口径必须显式标注。涨停家数/情绪是逐时累积的，
-    //   09:40 读出来的「退潮」不代表收盘也是退潮 —— 不加这句会被当成定稿结论。
+    // 盘中口径必须显式标注：涨停家数/情绪是逐时累积的，
+    // 09:40 读出来的「退潮」不代表收盘也是退潮 —— 不加这句会被当成定稿结论。
     var _sfx = '';
     try{
       var _now = new Date(), _hm = _now.getHours() * 100 + _now.getMinutes();
       if(_hm >= 925 && _hm <= 1505) _sfx = ' · 盘中实时，收盘定稿';
     }catch(e){}
-    txt.textContent = '更新于 ' + (up || '—') + _sfx;
+    txt.textContent = '更新于 ' + (up || '—') + _sfx + own;
   } else if(n === 1){
     dot.className = 'dot';
-    txt.textContent = 'T-1 · ' + (up || '—');
+    txt.textContent = 'T-1 · ' + (up || '—') + own;
   } else if(n != null && n >= 3){
     box.className = 'fresh snap';
     dot.className = 'dot warn';
