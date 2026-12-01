@@ -1,22 +1,22 @@
 {
-  "update_time": "2026-12-01 17:51:19",
+  "update_time": "2026-12-02 00:08:17",
   "data_date": "2026-12-01",
   "source": "LIMIT_UP_HEATMAP",
   "phase": "退潮",
   "color": "#f97316",
   "score": 85.0,
-  "delta_pct": -72.12,
+  "delta_pct": -71.24,
   "advice": "⚠️ 情绪退潮中：高位股注意回撤，关注高低切换",
   "metrics": {
-    "total_up": 63,
+    "total_up": 65,
     "max_ladder": 5,
-    "high_ladder_count": 14,
+    "high_ladder_count": 15,
     "sectors_count": 12
   },
   "ladder_dist": {
-    "1": 43,
+    "1": 44,
     "2": 6,
-    "3": 10,
+    "3": 11,
     "4": 3,
     "5": 1
   },
