@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-01 16:59:17",
+  "update_time": "2026-12-01 17:54:32",
   "count": 20,
   "date_range": "2026-11-30 ~ 2026-12-01",
   "reports": [
@@ -279,7 +279,15 @@
       "rating": "未评级",
       "title": "摩根大通",
       "date": "2026-12-01",
-      "stocks": [],
+      "stocks": [
+        {
+          "name": "康方生物",
+          "code": "09926",
+          "full_code": "09926.HK",
+          "exchange": "HK",
+          "market": "港股"
+        }
+      ],
       "topic_id": 45548214888588528,
       "author": "西湖西子西窗烛",
       "source": "外资研投",
