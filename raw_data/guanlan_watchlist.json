@@ -1,10 +1,10 @@
 {
   "version": "2.0",
-  "updated": "2026-12-01 20:53:21",
+  "updated": "2026-12-01 21:43:07",
   "sources": [
     "guanlan"
   ],
-  "total": 21,
+  "total": 14,
   "stocks": [
     {
       "name": "机器人",
@@ -40,7 +40,7 @@
       "added_date": "2026-12-01"
     },
     {
-      "name": "0013",
+      "name": "和黄医药",
       "code": "0013",
       "full_code": "0013.HK",
       "exchange": "HK",
@@ -106,7 +106,7 @@
       "added_date": "2026-12-01"
     },
     {
-      "name": "宇树科技",
+      "name": "宇树科技-W",
       "code": "688836",
       "full_code": "688836.SH",
       "exchange": "SH",
@@ -156,83 +156,6 @@
       "exchange": "SH",
       "market": "沪市",
       "institution": "花旗",
-      "rating": "买入",
-      "source": "外资研投",
-      "added_date": "2026-12-01"
-    },
-    {
-      "name": "保利发展",
-      "code": "600048",
-      "full_code": "sh600048",
-      "exchange": "SH",
-      "market": "沪市",
-      "institution": "高盛",
-      "rating": "买入",
-      "source": "外资研投",
-      "added_date": "2026-12-01"
-    },
-    {
-      "name": "招商蛇口",
-      "code": "001979",
-      "full_code": "sz001979",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "高盛",
-      "rating": "买入",
-      "source": "外资研投",
-      "added_date": "2026-12-01"
-    },
-    {
-      "name": "中国金茂",
-      "code": "00817",
-      "full_code": "00817.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "买入",
-      "source": "外资研投",
-      "added_date": "2026-12-01"
-    },
-    {
-      "name": "绿城中国",
-      "code": "03900",
-      "full_code": "03900.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "买入",
-      "source": "外资研投",
-      "added_date": "2026-12-01"
-    },
-    {
-      "name": "龙湖集团",
-      "code": "00960",
-      "full_code": "00960.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "买入",
-      "source": "外资研投",
-      "added_date": "2026-12-01"
-    },
-    {
-      "name": "新城发展",
-      "code": "01030",
-      "full_code": "01030.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "买入",
-      "source": "外资研投",
-      "added_date": "2026-12-01"
-    },
-    {
-      "name": "华润置地",
-      "code": "01109",
-      "full_code": "01109.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
       "rating": "买入",
       "source": "外资研投",
       "added_date": "2026-12-01"
