@@ -1,17 +1,23 @@
 {
- "update_time": "2026-12-01 01:50:15",
- "source_update_time": "2026-11-30 16:16:17",
+ "update_time": "2026-12-01 21:46:48",
+ "source_update_time": "2026-12-01 05:36:16",
  "policy": "主人 2026-09-09 22:31 决策：分批 walk-forward，禁止直接硬编码高分；OOS IR > 0.3 且 4/5 年胜率 > 55% 方可上线。主人 2026-09-15 07:33 令：本表即「待回测候选因子台账」——准备回测/准备追加的因子一律先登记在此（备忘），回测达标则接入、不达标则从台账删除该条（不留遗体）。",
  "summary": {
-  "total": 0,
+  "total": 1,
   "pending": 0,
-  "done": 0,
+  "done": 1,
   "from_audit": 0,
-  "from_candidate": 0,
-  "batches": {},
-  "walkforward_run_at": "2026-11-30 19:51:10",
-  "walkforward_done": 0,
-  "walkforward_retired": 8,
+  "from_candidate": 1,
+  "batches": {
+   "3": {
+    "total": 1,
+    "pending": 0,
+    "done": 1
+   }
+  },
+  "walkforward_run_at": "2026-12-01 07:12:28",
+  "walkforward_done": 1,
+  "walkforward_retired": 7,
   "walkforward_integrated": [],
   "walkforward_p5_suspended": [],
   "integrated_into": "algorithms/generate_top10.py :: P5 段（候选池内分位前20%=+6 / 20~40%=+3）",
@@ -19,90 +25,79 @@
    {
     "name": "60日成交额中位数",
     "pool": "audit",
-    "ir_oos": 0.598,
-    "beat_base_rate": 58.6,
-    "top_win_avg": 46.9,
-    "base_win_avg": 45.1,
-    "spread_oos_pct": 1.2079,
+    "ir_oos": 0.488,
+    "beat_base_rate": 46.7,
+    "top_win_avg": 44.1,
+    "base_win_avg": 44.2,
+    "spread_oos_pct": 0.9614,
     "was_p5_integrated": true,
     "p5_gate_note": "⚠️ 本因子此前已接入 generate_top10.py :: P5 段，但本次复跑未过 P5 门槛（verdict=FAIL）⇒ 已自动停止加权，并从已接入清单移除。"
    },
    {
     "name": "60日波动率",
     "pool": "audit",
-    "ir_oos": 0.795,
-    "beat_base_rate": 51.7,
-    "top_win_avg": 45.8,
-    "base_win_avg": 45.1,
-    "spread_oos_pct": 2.3298,
+    "ir_oos": 1.236,
+    "beat_base_rate": 50.0,
+    "top_win_avg": 45.7,
+    "base_win_avg": 44.2,
+    "spread_oos_pct": 3.0423,
     "was_p5_integrated": false,
     "p5_gate_note": null
    },
    {
     "name": "12-1 跨周期动量",
     "pool": "candidate",
-    "ir_oos": -0.73,
-    "beat_base_rate": 44.8,
-    "top_win_avg": 44.1,
-    "base_win_avg": 45.1,
-    "spread_oos_pct": -2.0358,
+    "ir_oos": -1.34,
+    "beat_base_rate": 60.0,
+    "top_win_avg": 44.4,
+    "base_win_avg": 44.2,
+    "spread_oos_pct": -2.9236,
     "was_p5_integrated": false,
     "p5_gate_note": null
    },
    {
     "name": "残差动量",
     "pool": "candidate",
-    "ir_oos": -0.852,
-    "beat_base_rate": 48.3,
+    "ir_oos": -1.478,
+    "beat_base_rate": 63.3,
     "top_win_avg": 44.3,
-    "base_win_avg": 45.1,
-    "spread_oos_pct": -2.4028,
+    "base_win_avg": 44.2,
+    "spread_oos_pct": -3.2597,
     "was_p5_integrated": false,
     "p5_gate_note": null
    },
    {
     "name": "最大日收益 MAX",
     "pool": "candidate",
-    "ir_oos": 0.487,
-    "beat_base_rate": 44.8,
-    "top_win_avg": 45.7,
-    "base_win_avg": 45.1,
-    "spread_oos_pct": 0.9827,
+    "ir_oos": 0.455,
+    "beat_base_rate": 43.3,
+    "top_win_avg": 43.8,
+    "base_win_avg": 44.2,
+    "spread_oos_pct": 0.8548,
     "was_p5_integrated": false,
     "p5_gate_note": null
    },
    {
     "name": "特质波动率 IVOL",
     "pool": "candidate",
-    "ir_oos": 0.673,
-    "beat_base_rate": 55.2,
-    "top_win_avg": 46.0,
-    "base_win_avg": 45.1,
-    "spread_oos_pct": 1.8172,
+    "ir_oos": 0.915,
+    "beat_base_rate": 43.3,
+    "top_win_avg": 43.4,
+    "base_win_avg": 44.2,
+    "spread_oos_pct": 2.0806,
     "was_p5_integrated": false,
     "p5_gate_note": null
    },
    {
     "name": "换手率趋势",
     "pool": "candidate",
-    "ir_oos": 0.17,
-    "beat_base_rate": 48.3,
-    "top_win_avg": 45.8,
-    "base_win_avg": 45.1,
-    "spread_oos_pct": 0.3077,
+    "ir_oos": -0.27,
+    "beat_base_rate": 36.7,
+    "top_win_avg": 43.9,
+    "base_win_avg": 44.2,
+    "spread_oos_pct": -0.4512,
     "was_p5_integrated": true,
     "p5_gate_note": "⚠️ 本因子此前已接入 generate_top10.py :: P5 段，但本次复跑未过 P5 门槛（verdict=FAIL）⇒ 已自动停止加权，并从已接入清单移除。"
-   },
-   {
-    "name": "隔夜跳空累积",
-    "pool": "candidate",
-    "ir_oos": 1.046,
-    "beat_base_rate": 55.2,
-    "top_win_avg": 46.5,
-    "base_win_avg": 45.1,
-    "spread_oos_pct": 0.8626,
-    "was_p5_integrated": false,
-    "p5_gate_note": null
    }
   ],
   "retired_no_data": [
@@ -113,7 +108,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺总股本/总市值",
     "why_unsolvable": "kline_cache 无股本字段；STOCK_QUOTE.stocks 无市值字段",
-    "retired_at": "2026-11-30 19:51:10",
+    "retired_at": "2026-12-01 07:12:28",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -123,7 +118,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺 PE/EPS",
     "why_unsolvable": "pe_ttm 被 fetch_stock_quote_v8.py 白名单丢弃；fundamental.eps 恒为 null",
-    "retired_at": "2026-11-30 19:51:10",
+    "retired_at": "2026-12-01 07:12:28",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -133,7 +128,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺毛利/总资产",
     "why_unsolvable": "fundamental_quality 无此二字段",
-    "retired_at": "2026-11-30 19:51:10",
+    "retired_at": "2026-12-01 07:12:28",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -143,7 +138,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺经营现金流/总资产",
     "why_unsolvable": "fundamental_quality 无此二字段",
-    "retired_at": "2026-11-30 19:51:10",
+    "retired_at": "2026-12-01 07:12:28",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -153,7 +148,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺总负债/总资产",
     "why_unsolvable": "fundamental_quality 无此二字段",
-    "retired_at": "2026-11-30 19:51:10",
+    "retired_at": "2026-12-01 07:12:28",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -163,7 +158,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺毛利/总资产/经营现金流/负债/营收",
     "why_unsolvable": "同上，且 9 项中 7 项依赖缺失字段",
-    "retired_at": "2026-11-30 19:51:10",
+    "retired_at": "2026-12-01 07:12:28",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -173,7 +168,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺净利润/经营现金流/总资产",
     "why_unsolvable": "fundamental_quality 无此三字段",
-    "retired_at": "2026-11-30 19:51:10",
+    "retired_at": "2026-12-01 07:12:28",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -183,12 +178,38 @@
     "category": "NO_DATA",
     "missing_fields": "缺营业收入/总资产",
     "why_unsolvable": "fundamental_quality 无此二字段",
-    "retired_at": "2026-11-30 19:51:10",
+    "retired_at": "2026-12-01 07:12:28",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    }
   ],
   "retired_no_data_count": 8,
   "policy_nodata": "主人 2026-09-19 令：算不了的因子不再跟踪、直接从台账删除。★ 这不是「回测不达标」，而是「前置数据不存在 ⇒ 永不可算」；复活条件已写成规则（见每条 revive_rule），不靠人情。"
  },
- "factors": []
+ "factors": [
+  {
+   "name": "隔夜跳空累积",
+   "label": "日内拆分 OvernightMom",
+   "batch": 3,
+   "batch_label": "低优（框架已覆盖）",
+   "priority": "低",
+   "v8_status": "部分使用",
+   "data_source": "kline_cache 现成 ⇒ 就绪（零新数据）",
+   "gap": "隔夜与日内收益定价机制不同，可测是否含独立信息",
+   "logic": "近 20 日隔夜收益（今开 ÷ 昨收）之和",
+   "backtest_status": "done",
+   "oos_ir": 1.829,
+   "sharpe_oos": -1.533,
+   "max_drawdown_oos": -32.065,
+   "last_run_at": "2026-12-01 07:12:28",
+   "owner": "阿狸咪(kline_cache)",
+   "estimate_loops": "20d 滚动 + 12m×5y walk-forward",
+   "deploy_status": "已达标·待接入 generate_top10.py",
+   "pool": "candidate",
+   "notes": "✅ walk-forward 达标（2025-08-26~2026-10-27，29 个调仓点，hold=20d）：IR_OOS=1.829 · Top跑赢基准率=65.5% · Top绝对胜率=44.8%（基准43.9%）· Top回撤=-32.065%。",
+   "beat_base_rate": 65.5,
+   "top_win_avg": 44.8,
+   "base_win_avg": 43.9,
+   "spread_oos_pct": 1.277
+  }
+ ]
 }
