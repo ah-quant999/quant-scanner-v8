@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-02 00:41:01",
+ "update_time": "2026-12-02 02:14:16",
  "data_date": "2026-11-30",
  "universe": {
   "total": 962,
@@ -65,21 +65,6 @@
     "date": "2026-09-08",
     "days_ago": 0,
     "vol_ratio": 0.833
-   }
-  },
-  {
-   "code": "688082",
-   "name": "盛美上海",
-   "case": false,
-   "price": 277.89,
-   "above_ma20": true,
-   "vol_ratio": 0.992,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-24",
-    "days_ago": 4,
-    "vol_ratio": 0.844
    }
   },
   {
@@ -186,6 +171,21 @@
     "days_ago": 5,
     "vol_ratio": 0.788
    }
+  },
+  {
+   "code": "688082",
+   "name": "盛美上海",
+   "case": false,
+   "price": 255.91,
+   "above_ma20": true,
+   "vol_ratio": 1.034,
+   "off_high20": -7.91,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-11-24",
+    "days_ago": 5,
+    "vol_ratio": 0.844
+   }
   }
  ],
  "cases_now": [
@@ -230,10 +230,10 @@
    "code": "688222",
    "name": "成都先导",
    "case": true,
-   "price": 31.01,
+   "price": 29.6,
    "above_ma20": false,
-   "vol_ratio": 0.811,
-   "off_high20": -24.09,
+   "vol_ratio": 0.843,
+   "off_high20": -27.54,
    "hit_now": false,
    "recent": null
   }
