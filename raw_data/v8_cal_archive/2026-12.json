@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-01 21:30",
+ "update_time": "2026-12-02 00:22",
  "legend": [
   {
    "title": "重要政策",
@@ -113,12 +113,12 @@
     {
      "num": 1,
      "dim": false,
-     "today": true,
+     "today": false,
      "events": [
       {
        "text": "🇨🇳 财新制造业PMI",
        "cls": "caixin",
-       "released": false
+       "released": true
       },
       {
        "text": "读懂中国国际会议（广州·12/1-3）",
@@ -130,7 +130,7 @@
     {
      "num": 2,
      "dim": false,
-     "today": false,
+     "today": true,
      "events": []
     },
     {
