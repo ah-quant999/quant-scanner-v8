@@ -103,19 +103,6 @@
    "pace_hot": 9,
    "pace_cool": 5,
    "res_win": 41.3
-  },
-  {
-   "date": "2026-12-02",
-   "stance": "watch",
-   "score_norm": -0.135,
-   "crisis": 33.5,
-   "zt": 0,
-   "zt_ratio": null,
-   "sh_net5": 520.3,
-   "tactic_score": -2,
-   "pace_hot": 0,
-   "pace_cool": 0,
-   "res_win": 41.3
   }
  ]
 }

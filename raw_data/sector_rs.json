@@ -1,8 +1,8 @@
 {
-  "update_time": "2026-12-01 21:39",
+  "update_time": "2026-12-02 01:11",
   "data_date": "2026-12-01",
   "data_date_source": "kline",
-  "fetch_date": "2026-12-01",
+  "fetch_date": "2026-12-02",
   "data_available": true,
   "source": "同花顺",
   "sectors": [
@@ -69,14 +69,14 @@
       "pct_60d": -0.46,
       "pct_90d": -0.95,
       "pct_180d": -10.03,
-      "pct_52w": -7.49,
+      "pct_52w": null,
       "relative_5d": 3.36,
       "relative_20d": 3.12,
       "relative_30d": 8.96,
       "relative_60d": -0.46,
       "relative_90d": -0.95,
       "relative_180d": -10.03,
-      "relative_52w": -7.49
+      "relative_52w": null
     },
     {
       "name": "包装印刷",
@@ -339,14 +339,14 @@
       "pct_60d": -20.57,
       "pct_90d": -12.14,
       "pct_180d": -41.47,
-      "pct_52w": -31.68,
+      "pct_52w": null,
       "relative_5d": 3.36,
       "relative_20d": -6.09,
       "relative_30d": -9.7,
       "relative_60d": -20.57,
       "relative_90d": -12.14,
       "relative_180d": -41.47,
-      "relative_52w": -31.68
+      "relative_52w": null
     },
     {
       "name": "贵金属",
@@ -483,14 +483,14 @@
       "pct_60d": -21.08,
       "pct_90d": -1.22,
       "pct_180d": -22.22,
-      "pct_52w": -10.22,
+      "pct_52w": null,
       "relative_5d": 4.81,
       "relative_20d": 1.57,
       "relative_30d": -8.71,
       "relative_60d": -21.08,
       "relative_90d": -1.22,
       "relative_180d": -22.22,
-      "relative_52w": -10.22
+      "relative_52w": null
     },
     {
       "name": "环境治理",
@@ -987,14 +987,14 @@
       "pct_60d": -13.72,
       "pct_90d": -11.4,
       "pct_180d": -32.58,
-      "pct_52w": -38.9,
+      "pct_52w": null,
       "relative_5d": 1.27,
       "relative_20d": -6.34,
       "relative_30d": -9.89,
       "relative_60d": -13.72,
       "relative_90d": -11.4,
       "relative_180d": -32.58,
-      "relative_52w": -38.9
+      "relative_52w": null
     },
     {
       "name": "其他电源设备",
@@ -1005,14 +1005,14 @@
       "pct_60d": -23.36,
       "pct_90d": -11.37,
       "pct_180d": -35.72,
-      "pct_52w": -25.97,
+      "pct_52w": null,
       "relative_5d": 6.6,
       "relative_20d": -2.18,
       "relative_30d": -11.82,
       "relative_60d": -23.36,
       "relative_90d": -11.37,
       "relative_180d": -35.72,
-      "relative_52w": -25.97
+      "relative_52w": null
     },
     {
       "name": "其他电子",
@@ -1077,14 +1077,14 @@
       "pct_60d": -11.25,
       "pct_90d": -3.25,
       "pct_180d": -17.78,
-      "pct_52w": -10.89,
+      "pct_52w": null,
       "relative_5d": 4.4,
       "relative_20d": -1.44,
       "relative_30d": -6.17,
       "relative_60d": -11.25,
       "relative_90d": -3.25,
       "relative_180d": -17.78,
-      "relative_52w": -10.89
+      "relative_52w": null
     },
     {
       "name": "塑料制品",
@@ -1149,14 +1149,14 @@
       "pct_60d": -15.72,
       "pct_90d": -2.94,
       "pct_180d": -26.88,
-      "pct_52w": -15.66,
+      "pct_52w": null,
       "relative_5d": 3.19,
       "relative_20d": -7.02,
       "relative_30d": -9.2,
       "relative_60d": -15.72,
       "relative_90d": -2.94,
       "relative_180d": -26.88,
-      "relative_52w": -15.66
+      "relative_52w": null
     },
     {
       "name": "通信服务",
@@ -1545,14 +1545,14 @@
       "pct_60d": -13.61,
       "pct_90d": -11.86,
       "pct_180d": -15.0,
-      "pct_52w": -21.74,
+      "pct_52w": null,
       "relative_5d": 1.83,
       "relative_20d": -4.18,
       "relative_30d": -6.5,
       "relative_60d": -13.61,
       "relative_90d": -11.86,
       "relative_180d": -15.0,
-      "relative_52w": -21.74
+      "relative_52w": null
     },
     {
       "name": "中药",
@@ -2109,14 +2109,14 @@
       "pct_60d": -0.46,
       "pct_90d": -0.95,
       "pct_180d": -10.03,
-      "pct_52w": -7.49,
+      "pct_52w": null,
       "relative_5d": 3.36,
       "relative_20d": 3.12,
       "relative_30d": 8.96,
       "relative_60d": -0.46,
       "relative_90d": -0.95,
       "relative_180d": -10.03,
-      "relative_52w": -7.49
+      "relative_52w": null
     },
     {
       "name": "通信服务",
@@ -2291,14 +2291,14 @@
       "pct_60d": -0.46,
       "pct_90d": -0.95,
       "pct_180d": -10.03,
-      "pct_52w": -7.49,
+      "pct_52w": null,
       "relative_5d": 3.36,
       "relative_20d": 3.12,
       "relative_30d": 8.96,
       "relative_60d": -0.46,
       "relative_90d": -0.95,
       "relative_180d": -10.03,
-      "relative_52w": -7.49
+      "relative_52w": null
     },
     {
       "name": "通信服务",
@@ -2365,14 +2365,14 @@
       "pct_60d": -0.46,
       "pct_90d": -0.95,
       "pct_180d": -10.03,
-      "pct_52w": -7.49,
+      "pct_52w": null,
       "relative_5d": 3.36,
       "relative_20d": 3.12,
       "relative_30d": 8.96,
       "relative_60d": -0.46,
       "relative_90d": -0.95,
       "relative_180d": -10.03,
-      "relative_52w": -7.49
+      "relative_52w": null
     },
     {
       "name": "银行",
@@ -2547,14 +2547,14 @@
       "pct_60d": -0.46,
       "pct_90d": -0.95,
       "pct_180d": -10.03,
-      "pct_52w": -7.49,
+      "pct_52w": null,
       "relative_5d": 3.36,
       "relative_20d": 3.12,
       "relative_30d": 8.96,
       "relative_60d": -0.46,
       "relative_90d": -0.95,
       "relative_180d": -10.03,
-      "relative_52w": -7.49
+      "relative_52w": null
     },
     {
       "name": "银行",
@@ -2801,14 +2801,14 @@
       "pct_60d": -0.46,
       "pct_90d": -0.95,
       "pct_180d": -10.03,
-      "pct_52w": -7.49,
+      "pct_52w": null,
       "relative_5d": 3.36,
       "relative_20d": 3.12,
       "relative_30d": 8.96,
       "relative_60d": -0.46,
       "relative_90d": -0.95,
       "relative_180d": -10.03,
-      "relative_52w": -7.49
+      "relative_52w": null
     },
     {
       "name": "文化传媒",
@@ -2983,14 +2983,14 @@
       "pct_60d": -0.46,
       "pct_90d": -0.95,
       "pct_180d": -10.03,
-      "pct_52w": -7.49,
+      "pct_52w": null,
       "relative_5d": 3.36,
       "relative_20d": 3.12,
       "relative_30d": 8.96,
       "relative_60d": -0.46,
       "relative_90d": -0.95,
       "relative_180d": -10.03,
-      "relative_52w": -7.49
+      "relative_52w": null
     },
     {
       "name": "文化传媒",
@@ -3619,14 +3619,14 @@
       "pct_60d": -0.46,
       "pct_90d": -0.95,
       "pct_180d": -10.03,
-      "pct_52w": -7.49,
+      "pct_52w": null,
       "relative_5d": 3.36,
       "relative_20d": 3.12,
       "relative_30d": 8.96,
       "relative_60d": -0.46,
       "relative_90d": -0.95,
       "relative_180d": -10.03,
-      "relative_52w": -7.49
+      "relative_52w": null
     }
   ],
   "strong_relative_180d": [
@@ -3801,14 +3801,14 @@
       "pct_60d": -0.46,
       "pct_90d": -0.95,
       "pct_180d": -10.03,
-      "pct_52w": -7.49,
+      "pct_52w": null,
       "relative_5d": 3.36,
       "relative_20d": 3.12,
       "relative_30d": 8.96,
       "relative_60d": -0.46,
       "relative_90d": -0.95,
       "relative_180d": -10.03,
-      "relative_52w": -7.49
+      "relative_52w": null
     }
   ],
   "strong_52w": [
@@ -4293,14 +4293,14 @@
       "pct_60d": -13.72,
       "pct_90d": -11.4,
       "pct_180d": -32.58,
-      "pct_52w": -38.9,
+      "pct_52w": null,
       "relative_5d": 1.27,
       "relative_20d": -6.34,
       "relative_30d": -9.89,
       "relative_60d": -13.72,
       "relative_90d": -11.4,
       "relative_180d": -32.58,
-      "relative_52w": -38.9
+      "relative_52w": null
     },
     {
       "name": "农产品加工",
@@ -4329,14 +4329,14 @@
       "pct_60d": -13.61,
       "pct_90d": -11.86,
       "pct_180d": -15.0,
-      "pct_52w": -21.74,
+      "pct_52w": null,
       "relative_5d": 1.83,
       "relative_20d": -4.18,
       "relative_30d": -6.5,
       "relative_60d": -13.61,
       "relative_90d": -11.86,
       "relative_180d": -15.0,
-      "relative_52w": -21.74
+      "relative_52w": null
     },
     {
       "name": "港口航运",
@@ -4475,14 +4475,14 @@
       "pct_60d": -11.25,
       "pct_90d": -3.25,
       "pct_180d": -17.78,
-      "pct_52w": -10.89,
+      "pct_52w": null,
       "relative_5d": 4.4,
       "relative_20d": -1.44,
       "relative_30d": -6.17,
       "relative_60d": -11.25,
       "relative_90d": -3.25,
       "relative_180d": -17.78,
-      "relative_52w": -10.89
+      "relative_52w": null
     },
     {
       "name": "软件开发",
