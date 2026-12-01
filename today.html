@@ -257,6 +257,7 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
     <div class="fresh" id="hFreshBox" onclick="location.reload()">
       <span class="dot wait" id="hDot"></span>
       <span id="hFresh">载入中</span>
+      <span id="hAuto" style="opacity:.55;font-size:10.5px;margin-left:5px"></span>
     </div>
   </header>
 
@@ -407,7 +408,29 @@ function loadOne(key){
   });
 }
 
-function boot(){
+/* 🔴 2026-12-01 主人令「开盘了，高频更新跟上！特别是今日操作指南」：
+   原实现 boot() 只在页面加载时跑一次 ⇒ 盘中数据刷新了，人看到的还是打开那一刻的旧快照。
+   现在加自动刷新：盘中每 90 秒探一次、非盘中每 5 分钟一次；
+   **比对 5 个数据源的 update_time，变了才重绘**，没变不重绘（避免闪屏和高度抖动）。
+   静默刷新失败不糊掉已有内容（只有首屏失败才出错误页）。 */
+var _lastSig = '';
+var _autoTimer = null;
+var _lastCheck = 0;
+var _visBound = false;
+
+function sigOf(got){
+  return KEYS.map(function(k){
+    var o = got[k] || {};
+    return (o.update_time || o.republish_time || o.data_date || '-');
+  }).join('|');
+}
+
+function markAuto(t){
+  var el = $('hAuto');
+  if(el) el.textContent = t ? ('· ' + t) : '';
+}
+
+function boot(silent){
   Promise.all(KEYS.map(loadOne)).then(function(arr){
     var got = {};
     KEYS.forEach(function(k, i){ got[k] = arr[i]; });
@@ -416,14 +439,48 @@ function boot(){
       var snap = window.__V8_SNAP;
       if(snap && snap.V8_VERDICT){
         KEYS.forEach(function(k){ got[k] = snap[k] || null; });
+        _lastSig = sigOf(got);
         run(got, true);
         return;
       }
+      if(silent){ markAuto('刷新失败，保留当前'); return; }
       showError();
       return;
     }
+    var sig = sigOf(got);
+    if(silent && sig === _lastSig){ markAuto('已是最新'); return; }
+    _lastSig = sig;
     run(got, false);
-  }).catch(function(){ showError(); });
+    window.__D = got;
+    if(silent){
+      markAuto('刚刚更新');
+      if(typeof _sendH === 'function'){ setTimeout(_sendH, 80); setTimeout(_sendH, 500); }
+    }
+    startAuto();
+  }).catch(function(){ if(!silent) showError(); else markAuto('刷新失败，保留当前'); });
+}
+
+function startAuto(){
+  if(_autoTimer) return;
+  _lastCheck = Date.now();
+  _autoTimer = setInterval(function(){
+    var gap = 300;                      // 非盘中：5 分钟
+    try{
+      var n = new Date(), hm = n.getHours() * 100 + n.getMinutes();
+      if((hm >= 925 && hm <= 1135) || (hm >= 1255 && hm <= 1505)) gap = 90;   // 盘中：90 秒
+    }catch(e){}
+    if(Date.now() - _lastCheck < gap * 1000) return;
+    _lastCheck = Date.now();
+    try{ boot(true); }catch(e){}
+  }, 30000);
+  if(!_visBound){
+    _visBound = true;
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden) return;
+      _lastCheck = 0;                   // 切回页面立刻探一次（手机/iPad 后台回来不必等）
+      try{ boot(true); }catch(e){}
+    });
+  }
 }
 
 function showError(){
@@ -756,7 +813,14 @@ function markFresh(D, isSnap){
   box.className = 'fresh';
   if(n === 0){
     dot.className = 'dot ok';
-    txt.textContent = '更新于 ' + (up || '—');
+    // 🔴 2026-12-01：盘中口径必须显式标注。涨停家数/情绪是逐时累积的，
+    //   09:40 读出来的「退潮」不代表收盘也是退潮 —— 不加这句会被当成定稿结论。
+    var _sfx = '';
+    try{
+      var _now = new Date(), _hm = _now.getHours() * 100 + _now.getMinutes();
+      if(_hm >= 925 && _hm <= 1505) _sfx = ' · 盘中实时，收盘定稿';
+    }catch(e){}
+    txt.textContent = '更新于 ' + (up || '—') + _sfx;
   } else if(n === 1){
     dot.className = 'dot';
     txt.textContent = 'T-1 · ' + (up || '—');

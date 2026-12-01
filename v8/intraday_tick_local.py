@@ -390,7 +390,37 @@ def run_tick(a, dt0=None):
         except Exception as e:
             log(f"生成异常 {repr(e)[:100]}")
 
+    # 🔴 2026-12-01 主人令「开盘了，高频更新跟上！特别是今日操作指南」：
+    #   血证：当日 09:30 盘中 tick 只推了 13 个 raw_data 文件，data/V8_VERDICT.js 卡在 09:04，
+    #        到 09:50 仍未变 —— 「今日操作指南」整段盘中是死的。
+    #   根因：gen_verdict 排在 update_v8.build() 的**最后一步**，而本函数对 build 有 GEN_TIMEOUT
+    #        硬上限；盘中数据量大时 build 根本走不到最后一步 ⇒ 裁决卡永不重建。
+    #   修法：build 之后**单独直跑** gen_verdict（纯合成器，只读已上线产物，秒级），
+    #        不依赖 build 是否走完；产出写 raw_data/verdict.json + data/V8_VERDICT.js，随本轮原子提交。
+    if not a.push_only:
+        try:
+            _env = {**os.environ, "PYTHONPATH": PYLIBS}
+            _t0 = time.time()
+            _vg = subprocess.run([sys.executable, "algorithms/gen_verdict.py"],
+                                 cwd=REPO_DIR, env=_env, timeout=90,
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            _tail = (_vg.stdout or b"").decode("utf-8", "replace").strip().splitlines()[-1:] or [""]
+            log(f"裁决重算 gen_verdict rc={_vg.returncode} ({time.time()-_t0:.1f}s) {_tail[0][:90]}")
+        except Exception as e:
+            log(f"裁决重算异常 {repr(e)[:120]}")
+
     paths = collect_candidates(t_start, wide=a.wide)
+    # 裁决卡必推：V8_VERDICT 不在 VARS 白名单里（它是合成物，不走常规 data/*.js 重建路径），
+    # 漏了它前端就永远是上一档的裁决。
+    for _f in ("data/V8_VERDICT.js", "raw_data/verdict.json"):
+        if _f in paths:
+            continue
+        _fp = os.path.join(REPO_DIR, _f)
+        try:
+            if os.path.getmtime(_fp) >= t_start and os.path.getsize(_fp) > 200:
+                paths.append(_f)
+        except OSError:
+            pass
     write_marker("intraday tick")          # 只随本轮数据一起提交；推失败则线上标记保持陈旧
     n = push_atomic(paths + [MARKER], dry=a.dry_run)
     log(f"候选 {len(paths)} 个 → 推送 {n} 个")
