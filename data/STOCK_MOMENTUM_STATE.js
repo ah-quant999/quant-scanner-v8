@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-02 01:32",
- "generated": "2026-12-02 01:32",
+ "update_time": "2026-12-02 01:59",
+ "generated": "2026-12-02 01:59",
  "meta": {
-  "generated": "2026-12-02 01:32",
+  "generated": "2026-12-02 01:59",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 32,
   "days_with_consensus": 0,
@@ -16157,6 +16157,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
    "categories": {
     "突破": [
      {
+      "code": "688820",
+      "name": "盛合晶微",
+      "change_pct": 3.174,
+      "price": 150.2,
+      "category": "突破"
+     },
+     {
       "code": "688502",
       "name": "茂莱光学",
       "change_pct": 4.676,
@@ -16199,10 +16206,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
-      "code": "300925",
-      "name": "法本信息",
-      "change_pct": 5.009,
-      "price": 16.77,
+      "code": "600206",
+      "name": "有研新材",
+      "change_pct": 3.076,
+      "price": 45.24,
       "category": "突破"
      },
      {
@@ -16217,18 +16224,18 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "众望布艺",
       "change_pct": 9.98,
       "price": 22.48,
-      "category": "突破"
-     },
-     {
-      "code": "002620",
-      "name": "*ST瑞和",
-      "change_pct": 4.497,
-      "price": 4.88,
       "category": "突破"
      }
     ],
     "加速": [
      {
+      "code": "688820",
+      "name": "盛合晶微",
+      "change_pct": 3.174,
+      "price": 150.2,
+      "category": "加速"
+     },
+     {
       "code": "688502",
       "name": "茂莱光学",
       "change_pct": 4.676,
@@ -16271,15 +16278,22 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "加速"
      },
      {
-      "code": "300925",
-      "name": "法本信息",
-      "change_pct": 5.009,
-      "price": 16.77,
+      "code": "600206",
+      "name": "有研新材",
+      "change_pct": 3.076,
+      "price": 45.24,
       "category": "加速"
      }
     ],
     "短线选股": [
      {
+      "code": "688820",
+      "name": "盛合晶微",
+      "change_pct": 3.174,
+      "price": 150.2,
+      "category": "短线选股"
+     },
+     {
       "code": "688502",
       "name": "茂莱光学",
       "change_pct": 4.676,
@@ -16322,10 +16336,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
-      "code": "300925",
-      "name": "法本信息",
-      "change_pct": 5.009,
-      "price": 16.77,
+      "code": "600206",
+      "name": "有研新材",
+      "change_pct": 3.076,
+      "price": 45.24,
       "category": "短线选股"
      },
      {
@@ -16340,13 +16354,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "众望布艺",
       "change_pct": 9.98,
       "price": 22.48,
-      "category": "短线选股"
-     },
-     {
-      "code": "002620",
-      "name": "*ST瑞和",
-      "change_pct": 4.497,
-      "price": 4.88,
       "category": "短线选股"
      }
     ],
@@ -16363,13 +16370,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "众望布艺",
       "change_pct": 9.98,
       "price": 22.48,
-      "category": "强势股"
-     },
-     {
-      "code": "002620",
-      "name": "*ST瑞和",
-      "change_pct": 4.497,
-      "price": 4.88,
       "category": "强势股"
      }
     ]
