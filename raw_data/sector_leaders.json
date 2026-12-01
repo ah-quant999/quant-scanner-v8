@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-01 18:40",
-  "republish_time": "2026-12-02 02:17:30",
+  "update_time": "2026-12-01 19:49",
+  "republish_time": "2026-12-02 03:02:51",
   "data_date": "2026-11-30",
   "rule_ver": 2,
   "top_n": 5,
@@ -14,42 +14,42 @@
       "phase": "主升",
       "pct_5d": 15.08,
       "pct_20d": 7.32,
-      "cons_count": 67,
+      "cons_count": 62,
       "leaders": [
         {
           "code": "603186",
           "name": "华正新材",
           "price": 151.56,
           "chg": 10.0,
-          "main_net": 59178944.0
+          "main_net": null
         },
         {
           "code": "000823",
           "name": "超声电子",
           "price": 24.24,
           "chg": 9.98,
-          "main_net": 1272671440.0
+          "main_net": null
         },
         {
           "code": "000636",
           "name": "风华高科",
           "price": 34.19,
           "chg": 5.82,
-          "main_net": 524445376.0
+          "main_net": null
         },
         {
           "code": "002436",
           "name": "兴森科技",
           "price": 30.53,
           "chg": 5.09,
-          "main_net": -430086432.0
+          "main_net": null
         },
         {
           "code": "002815",
           "name": "崇达技术",
           "price": 18.4,
           "chg": 4.6,
-          "main_net": 132393746.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -60,42 +60,42 @@
       "phase": "主升",
       "pct_5d": 14.21,
       "pct_20d": 9.33,
-      "cons_count": 100,
+      "cons_count": 96,
       "leaders": [
-        {
-          "code": "603061",
-          "name": "金海通",
-          "price": 230.71,
-          "chg": 10.0,
-          "main_net": 73451472.0
-        },
-        {
-          "code": "600641",
-          "name": "先导基电",
-          "price": 33.59,
-          "chg": 9.99,
-          "main_net": 437584128.0
-        },
-        {
-          "code": "688798",
-          "name": "艾为电子",
-          "price": 59.8,
-          "chg": 6.14,
-          "main_net": 45877821.0
-        },
         {
           "code": "688535",
           "name": "华海诚科",
           "price": 98.6,
           "chg": 4.87,
-          "main_net": -62580512.0
+          "main_net": null
         },
         {
-          "code": "300613",
-          "name": "富瀚微",
-          "price": 88.98,
-          "chg": 3.83,
-          "main_net": 108388352.0
+          "code": "688820",
+          "name": "盛合晶微",
+          "price": 150.2,
+          "chg": 3.17,
+          "main_net": null
+        },
+        {
+          "code": "688729",
+          "name": "屹唐股份",
+          "price": 24.57,
+          "chg": 1.4,
+          "main_net": null
+        },
+        {
+          "code": "301678",
+          "name": "新恒汇",
+          "price": 42.49,
+          "chg": 0.0,
+          "main_net": null
+        },
+        {
+          "code": "688802",
+          "name": "沐曦股份-U",
+          "price": 406.0,
+          "chg": -0.07,
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -428,42 +428,42 @@
       "phase": "启动",
       "pct_5d": 11.69,
       "pct_20d": 3.77,
-      "cons_count": 99,
+      "cons_count": 90,
       "leaders": [
         {
           "code": "688260",
           "name": "昀冢科技",
           "price": 61.8,
           "chg": 10.77,
-          "main_net": 124637037.0
+          "main_net": null
         },
         {
           "code": "600130",
           "name": "波导股份",
           "price": 3.96,
           "chg": 10.0,
-          "main_net": 49214587.0
+          "main_net": null
         },
         {
           "code": "603633",
           "name": "徕木股份",
           "price": 5.7,
           "chg": 4.4,
-          "main_net": 41509826.0
+          "main_net": null
         },
         {
           "code": "300916",
           "name": "朗特智能",
           "price": 34.8,
           "chg": 4.13,
-          "main_net": 8455184.0
+          "main_net": null
         },
         {
           "code": "603626",
           "name": "科森科技",
           "price": 29.4,
           "chg": 3.27,
-          "main_net": -241704315.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -1394,42 +1394,42 @@
       "phase": "启动",
       "pct_5d": 6.2,
       "pct_20d": -0.48,
-      "cons_count": 12,
+      "cons_count": 11,
       "leaders": [
         {
           "code": "600983",
           "name": "惠而浦",
           "price": 8.53,
           "chg": 1.43,
-          "main_net": null
+          "main_net": -4464593.0
         },
         {
           "code": "000921",
           "name": "海信家电",
           "price": 24.45,
           "chg": 0.49,
-          "main_net": null
+          "main_net": -1796481.0
         },
         {
           "code": "001387",
           "name": "雪祺电气",
           "price": 9.46,
           "chg": 0.42,
-          "main_net": null
+          "main_net": 1553361.0
         },
         {
           "code": "000651",
           "name": "格力电器",
           "price": 40.12,
           "chg": 0.3,
-          "main_net": null
+          "main_net": -3340383.0
         },
         {
-          "code": "200016",
-          "name": "*ST康佳B",
-          "price": 0.71,
-          "chg": 0.0,
-          "main_net": null
+          "code": "000333",
+          "name": "美的集团",
+          "price": 92.5,
+          "chg": -0.09,
+          "main_net": -220475406.0
         }
       ],
       "match": "exact"
@@ -3689,47 +3689,47 @@
       "match": "norm"
     }
   ],
-  "fr_count": 10,
+  "fr_count": 12,
   "fr_sectors": [
     {
       "name": "元件",
       "bk": "BK0459",
-      "cons_count": 62,
+      "cons_count": 67,
       "leaders": [
         {
           "code": "603186",
           "name": "华正新材",
           "price": 151.56,
           "chg": 10.0,
-          "main_net": null
+          "main_net": 59178944.0
         },
         {
           "code": "000823",
           "name": "超声电子",
           "price": 24.24,
           "chg": 9.98,
-          "main_net": null
+          "main_net": 1272671440.0
         },
         {
           "code": "000636",
           "name": "风华高科",
           "price": 34.19,
           "chg": 5.82,
-          "main_net": null
+          "main_net": 524445376.0
         },
         {
           "code": "002436",
           "name": "兴森科技",
           "price": 30.53,
           "chg": 5.09,
-          "main_net": null
+          "main_net": -430086432.0
         },
         {
           "code": "002815",
           "name": "崇达技术",
           "price": 18.4,
           "chg": 4.6,
-          "main_net": null
+          "main_net": 132393746.0
         }
       ],
       "match": "exact"
@@ -3737,84 +3737,84 @@
     {
       "name": "通信设备",
       "bk": "BK0448",
-      "cons_count": 88,
+      "cons_count": 94,
       "leaders": [
         {
           "code": "300563",
           "name": "神宇股份",
           "price": 24.6,
           "chg": 20.0,
-          "main_net": null
+          "main_net": 167451552.0
         },
         {
           "code": "688592",
           "name": "司南导航",
           "price": 21.25,
           "chg": 19.99,
-          "main_net": null
+          "main_net": 20694379.0
         },
         {
           "code": "688618",
           "name": "三旺通信",
           "price": 23.33,
           "chg": 12.27,
-          "main_net": null
+          "main_net": 12645459.0
         },
         {
           "code": "300353",
           "name": "东土科技",
           "price": 16.12,
           "chg": 10.87,
-          "main_net": null
+          "main_net": 239964579.0
         },
         {
           "code": "002281",
           "name": "光迅科技",
           "price": 105.34,
           "chg": 10.0,
-          "main_net": null
+          "main_net": 553974128.0
         }
       ],
       "match": "exact"
     },
     {
-      "name": "金属新材料",
-      "bk": "BK1288",
-      "cons_count": 33,
+      "name": "半导体",
+      "bk": "BK1036",
+      "cons_count": 100,
       "leaders": [
         {
-          "code": "301141",
-          "name": "中科磁业",
-          "price": 38.1,
-          "chg": 20.0,
+          "code": "603061",
+          "name": "金海通",
+          "price": 230.71,
+          "chg": 10.0,
           "main_net": null
         },
         {
-          "code": "300127",
-          "name": "银河磁体",
-          "price": 23.96,
-          "chg": 19.26,
+          "code": "600641",
+          "name": "先导基电",
+          "price": 33.59,
+          "chg": 9.99,
           "main_net": null
         },
         {
-          "code": "688077",
-          "name": "大地熊",
-          "price": 24.58,
-          "chg": 17.38,
+          "code": "688798",
+          "name": "艾为电子",
+          "price": 59.8,
+          "chg": 6.14,
           "main_net": null
         },
         {
-          "code": "300748",
-          "name": "金力永磁",
-          "price": 26.2,
-          "chg": 14.56,
+          "code": "688535",
+          "name": "华海诚科",
+          "price": 98.6,
+          "chg": 4.87,
           "main_net": null
         },
         {
-          "code": "301622",
-          "name": "英思特",
-          "price": 32.5,
-          "chg": 14.24,
+          "code": "300613",
+          "name": "富瀚微",
+          "price": 88.98,
+          "chg": 3.83,
           "main_net": null
         }
       ],
@@ -3864,96 +3864,17 @@
       "match": "norm"
     },
     {
-      "name": "半导体",
-      "bk": "BK1036",
-      "cons_count": 96,
-      "leaders": [
-        {
-          "code": "688535",
-          "name": "华海诚科",
-          "price": 98.6,
-          "chg": 4.87,
-          "main_net": null
-        },
-        {
-          "code": "688820",
-          "name": "盛合晶微",
-          "price": 150.2,
-          "chg": 3.17,
-          "main_net": null
-        },
-        {
-          "code": "688729",
-          "name": "屹唐股份",
-          "price": 24.57,
-          "chg": 1.4,
-          "main_net": null
-        },
-        {
-          "code": "301678",
-          "name": "新恒汇",
-          "price": 42.49,
-          "chg": 0.0,
-          "main_net": null
-        },
-        {
-          "code": "688802",
-          "name": "沐曦股份-U",
-          "price": 406.0,
-          "chg": -0.07,
-          "main_net": null
-        }
-      ],
-      "match": "exact"
-    },
-    {
-      "name": "小金属",
-      "bk": "BK1027",
-      "cons_count": 25,
-      "leaders": [
-        {
-          "code": "600111",
-          "name": "北方稀土",
-          "price": 35.83,
-          "chg": 10.01,
-          "main_net": null
-        },
-        {
-          "code": "600259",
-          "name": "中稀有色",
-          "price": 58.52,
-          "chg": 10.0,
-          "main_net": null
-        },
-        {
-          "code": "600392",
-          "name": "盛和资源",
-          "price": 15.51,
-          "chg": 10.0,
-          "main_net": null
-        },
-        {
-          "code": "000831",
-          "name": "中国稀土",
-          "price": 43.49,
-          "chg": 9.99,
-          "main_net": null
-        },
-        {
-          "code": "600549",
-          "name": "厦门钨业",
-          "price": 37.57,
-          "chg": 8.15,
-          "main_net": null
-        }
-      ],
-      "match": "exact"
-    },
-    {
       "name": "IT服务",
       "bk": "BK1238",
-      "cons_count": 88,
+      "cons_count": 97,
       "leaders": [
+        {
+          "code": "688066",
+          "name": "*ST航图",
+          "price": 3.57,
+          "chg": 13.69,
+          "main_net": null
+        },
         {
           "code": "301316",
           "name": "慧博云通",
@@ -3969,28 +3890,150 @@
           "main_net": null
         },
         {
+          "code": "300096",
+          "name": "易联众",
+          "price": 8.41,
+          "chg": 3.83,
+          "main_net": null
+        },
+        {
           "code": "600410",
           "name": "华胜天成",
           "price": 23.8,
           "chg": 3.52,
           "main_net": null
-        },
-        {
-          "code": "002642",
-          "name": "荣联科技",
-          "price": 10.41,
-          "chg": 3.27,
-          "main_net": null
-        },
-        {
-          "code": "300017",
-          "name": "网宿科技",
-          "price": 16.35,
-          "chg": 2.0,
-          "main_net": null
         }
       ],
       "match": "norm"
+    },
+    {
+      "name": "自动化设备",
+      "bk": "BK1237",
+      "cons_count": 82,
+      "leaders": [
+        {
+          "code": "002008",
+          "name": "大族激光",
+          "price": 54.36,
+          "chg": 3.78,
+          "main_net": null
+        },
+        {
+          "code": "002957",
+          "name": "科瑞技术",
+          "price": 26.53,
+          "chg": 3.15,
+          "main_net": null
+        },
+        {
+          "code": "688623",
+          "name": "双元科技",
+          "price": 58.7,
+          "chg": 2.98,
+          "main_net": null
+        },
+        {
+          "code": "688310",
+          "name": "迈得医疗",
+          "price": 11.17,
+          "chg": 1.55,
+          "main_net": null
+        },
+        {
+          "code": "000988",
+          "name": "华工科技",
+          "price": 71.92,
+          "chg": 1.34,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "消费电子",
+      "bk": "BK1037",
+      "cons_count": 90,
+      "leaders": [
+        {
+          "code": "688260",
+          "name": "昀冢科技",
+          "price": 61.8,
+          "chg": 10.77,
+          "main_net": null
+        },
+        {
+          "code": "600130",
+          "name": "波导股份",
+          "price": 3.96,
+          "chg": 10.0,
+          "main_net": null
+        },
+        {
+          "code": "603633",
+          "name": "徕木股份",
+          "price": 5.7,
+          "chg": 4.4,
+          "main_net": null
+        },
+        {
+          "code": "300916",
+          "name": "朗特智能",
+          "price": 34.8,
+          "chg": 4.13,
+          "main_net": null
+        },
+        {
+          "code": "603626",
+          "name": "科森科技",
+          "price": 29.4,
+          "chg": 3.27,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "通用设备",
+      "bk": "BK0545",
+      "cons_count": 93,
+      "leaders": [
+        {
+          "code": "300984",
+          "name": "金沃股份",
+          "price": 37.52,
+          "chg": 19.99,
+          "main_net": null
+        },
+        {
+          "code": "688827",
+          "name": "钶锐锶",
+          "price": 116.88,
+          "chg": 12.16,
+          "main_net": null
+        },
+        {
+          "code": "300066",
+          "name": "三川智慧",
+          "price": 4.38,
+          "chg": 11.17,
+          "main_net": null
+        },
+        {
+          "code": "002943",
+          "name": "宇晶股份",
+          "price": 26.95,
+          "chg": 10.0,
+          "main_net": null
+        },
+        {
+          "code": "688828",
+          "name": "国仪公司-U",
+          "price": 67.6,
+          "chg": 8.82,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
     },
     {
       "name": "其他电子",
@@ -4036,43 +4079,86 @@
       "match": "norm"
     },
     {
-      "name": "软件开发",
-      "bk": "BK0737",
-      "cons_count": 95,
+      "name": "军工电子",
+      "bk": "BK1233",
+      "cons_count": 60,
       "leaders": [
         {
-          "code": "300369",
-          "name": "绿盟科技",
-          "price": 12.2,
-          "chg": 10.61,
+          "code": "603267",
+          "name": "鸿远电子",
+          "price": 37.62,
+          "chg": 7.15,
           "main_net": null
         },
         {
-          "code": "002261",
-          "name": "拓维信息",
-          "price": 27.91,
+          "code": "300726",
+          "name": "宏达电子",
+          "price": 42.85,
+          "chg": 6.8,
+          "main_net": null
+        },
+        {
+          "code": "000733",
+          "name": "振华科技",
+          "price": 35.81,
+          "chg": 5.6,
+          "main_net": null
+        },
+        {
+          "code": "603678",
+          "name": "火炬电子",
+          "price": 31.17,
+          "chg": 4.32,
+          "main_net": null
+        },
+        {
+          "code": "688636",
+          "name": "智明达",
+          "price": 22.5,
+          "chg": 3.83,
+          "main_net": null
+        }
+      ],
+      "match": "norm"
+    },
+    {
+      "name": "小金属",
+      "bk": "BK1027",
+      "cons_count": 25,
+      "leaders": [
+        {
+          "code": "600111",
+          "name": "北方稀土",
+          "price": 35.83,
           "chg": 10.01,
           "main_net": null
         },
         {
-          "code": "688030",
-          "name": "山石网科",
-          "price": 14.17,
-          "chg": 6.54,
+          "code": "600392",
+          "name": "盛和资源",
+          "price": 15.51,
+          "chg": 10.0,
           "main_net": null
         },
         {
-          "code": "300579",
-          "name": "数字认证",
-          "price": 23.55,
-          "chg": 5.84,
+          "code": "600259",
+          "name": "中稀有色",
+          "price": 58.52,
+          "chg": 10.0,
           "main_net": null
         },
         {
-          "code": "300047",
-          "name": "天源迪科",
-          "price": 11.04,
-          "chg": 5.75,
+          "code": "000831",
+          "name": "中国稀土",
+          "price": 43.49,
+          "chg": 9.99,
+          "main_net": null
+        },
+        {
+          "code": "600549",
+          "name": "厦门钨业",
+          "price": 37.57,
+          "chg": 8.15,
           "main_net": null
         }
       ],
@@ -4167,7 +4253,7 @@
         }
       ],
       "board_count": 6,
-      "bk": "BK1236"
+      "bk": "BK1237"
     },
     {
       "name": "AI算力",
@@ -4212,33 +4298,19 @@
         }
       ],
       "board_count": 4,
-      "bk": "BK0735"
+      "bk": "BK0737"
     },
     {
       "name": "半导体",
       "today": 29,
       "sum5": 73,
-      "cons_count": 230,
+      "cons_count": 226,
       "leaders": [
         {
           "code": "603186",
           "name": "华正新材",
           "price": 151.56,
           "chg": 10.0,
-          "main_net": null
-        },
-        {
-          "code": "603061",
-          "name": "金海通",
-          "price": 230.71,
-          "chg": 10.0,
-          "main_net": null
-        },
-        {
-          "code": "600641",
-          "name": "先导基电",
-          "price": 33.59,
-          "chg": 9.99,
           "main_net": null
         },
         {
@@ -4254,10 +4326,24 @@
           "price": 16.96,
           "chg": 8.09,
           "main_net": null
+        },
+        {
+          "code": "000062",
+          "name": "深圳华强",
+          "price": 21.56,
+          "chg": 6.52,
+          "main_net": null
+        },
+        {
+          "code": "603078",
+          "name": "江化微",
+          "price": 32.15,
+          "chg": 5.9,
+          "main_net": null
         }
       ],
       "board_count": 4,
-      "bk": "BK1039"
+      "bk": "BK1036"
     },
     {
       "name": "消费电子",
@@ -4302,7 +4388,7 @@
         }
       ],
       "board_count": 8,
-      "bk": "BK1245"
+      "bk": "BK1038"
     },
     {
       "name": "新能源车",
@@ -4347,7 +4433,7 @@
         }
       ],
       "board_count": 3,
-      "bk": "BK1521"
+      "bk": "BK0481"
     },
     {
       "name": "通信设备",
@@ -4399,6 +4485,6 @@
   "leaders_fail_count": 0,
   "neo_fallback_count": 0,
   "retained_count": 0,
-  "em_boards_source": "live",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-02 02:04:12 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-02 02:17:30 跟随 FINAL 重算(一劳永逸)"
+  "em_boards_source": "cache",
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-02 03:02:51 跟随 FINAL 重算(一劳永逸)"
 }

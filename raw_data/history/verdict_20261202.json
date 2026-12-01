@@ -1,6 +1,6 @@
 {
  "date": "2026-12-01",
- "generated": "2026-12-02 02:14:18",
+ "generated": "2026-12-02 03:00:06",
  "verdict": {
   "cap_pct": 30,
   "label": "观"
@@ -19,7 +19,7 @@
   "sh_close": 3653.22,
   "sh_chg": -0.58,
   "zz1000_close": 6195.44,
-  "flow_in_cnt": 15,
+  "flow_in_cnt": 35,
   "top_sectors": [
    "同花顺漂亮100",
    "高股息精选",
