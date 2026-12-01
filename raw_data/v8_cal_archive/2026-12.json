@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-01 09:00",
+ "update_time": "2026-12-01 11:01",
  "legend": [
   {
    "title": "重要政策",
@@ -187,9 +187,10 @@
      "today": false,
      "events": [
       {
-       "text": "🇨🇳 中央政治局会议（预计·定调次年经济）",
+       "text": "🇨🇳 中央政治局会议（定调次年经济）",
        "cls": "imp",
-       "released": false
+       "released": false,
+       "est": true
       }
      ]
     },
@@ -221,9 +222,10 @@
        "released": false
       },
       {
-       "text": "🇨🇳 中央经济工作会议（预计·第1天）",
+       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
        "cls": "imp",
-       "released": false
+       "released": false,
+       "est": true
       }
      ]
     },
@@ -235,11 +237,6 @@
       {
        "text": "🇺🇸 密歇根消费者信心预公布",
        "cls": "us",
-       "released": false
-      },
-      {
-       "text": "🇨🇳 中央经济工作会议（预计·第2天·定调「十五五」开局）",
-       "cls": "imp",
        "released": false
       }
      ]
@@ -382,9 +379,10 @@
      "today": false,
      "events": [
       {
-       "text": "🇨🇳 中央农村工作会议（预计）",
+       "text": "🇨🇳 中央农村工作会议",
        "cls": "imp",
-       "released": false
+       "released": false,
+       "est": true
       }
      ]
     },
@@ -437,9 +435,10 @@
        "released": false
       },
       {
-       "text": "🇨🇳 全国财政工作会议（预计）",
+       "text": "🇨🇳 全国财政工作会议",
        "cls": "cb",
-       "released": false
+       "released": false,
+       "est": true
       }
      ]
     },
