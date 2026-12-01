@@ -1,16 +1,16 @@
 {
  "date": "2026-12-01",
- "generated": "2026-12-02 06:04:06",
+ "generated": "2026-12-02 07:30:03",
  "verdict": {
   "cap_pct": 30,
-  "label": "观"
+  "label": "守"
  },
  "inputs": {
-  "tactic_score": -1,
-  "tactic_exposure": 0.5,
+  "tactic_score": -2,
+  "tactic_exposure": 0.3,
   "senti_phase": "狂热",
   "senti_score": 85.0,
-  "zt": 235,
+  "zt": 0,
   "max_ladder": 5,
   "up": 764,
   "down": 1521,
@@ -31,7 +31,7 @@
    "利通电子"
   ]
  },
- "checks_hit": 4,
+ "checks_hit": 3,
  "checks_total": 8,
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-01",
