@@ -1,6 +1,6 @@
 {
  "date": "2026-12-01",
- "generated": "2026-12-02 01:01:25",
+ "generated": "2026-12-02 00:41:04",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
@@ -18,23 +18,23 @@
   "crisis": 33.5,
   "sh_close": 3653.22,
   "sh_chg": -0.58,
-  "zz1000_close": 6195.44,
-  "flow_in_cnt": 35,
+  "zz1000_close": 6265.01,
+  "flow_in_cnt": 15,
   "top_sectors": [
    "同花顺漂亮100",
    "高股息精选",
    "液冷概念"
   ],
   "top_stocks": [
-   "思特威",
-   "蓝思科技",
-   "利通电子"
+   "招商银行",
+   "华友钴业",
+   "工商银行"
   ]
  },
  "checks_hit": 2,
  "checks_total": 8,
  "list_gate_ok": false,
- "list_gate_why": "榜单陈旧12-01",
+ "list_gate_why": "榜单陈旧11-30、validity=degraded、分辩度不足（乘子前最高分=9.1，健康阈值≥10）",
  "forward_ref": {
   "sh_close": 3653.22,
   "date": "2026-12-01"
