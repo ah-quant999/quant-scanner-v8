@@ -1,43 +1,43 @@
 {
-  "update_time": "2026-12-01 09:02:41",
+  "update_time": "2026-12-01 13:21:45",
   "data_date": "2026-12-01",
   "source": "LIMIT_UP_HEATMAP",
-  "phase": "狂热",
-  "color": "#ef4444",
+  "phase": "退潮",
+  "color": "#f97316",
   "score": 85.0,
-  "delta_pct": 0.0,
-  "advice": "🔥 情绪狂热：警惕追高，等待分歧后的二波机会",
+  "delta_pct": -70.8,
+  "advice": "⚠️ 情绪退潮中：高位股注意回撤，关注高低切换",
   "metrics": {
-    "total_up": 226,
+    "total_up": 66,
     "max_ladder": 5,
-    "high_ladder_count": 13,
+    "high_ladder_count": 18,
     "sectors_count": 12
   },
   "ladder_dist": {
-    "1": 80,
-    "2": 133,
-    "3": 10,
-    "4": 1,
-    "5": 2
+    "1": 41,
+    "2": 7,
+    "3": 14,
+    "4": 3,
+    "5": 1
   },
   "leaders": [
     {
-      "code": "603030",
-      "name": "全筑股份",
-      "lbc": 5,
-      "chg": 10.13
-    },
-    {
-      "code": "002872",
-      "name": "天圣制药",
-      "lbc": 5,
-      "chg": 10.01
-    },
-    {
       "code": "002197",
       "name": "证通电子",
+      "lbc": 5,
+      "chg": 9.95
+    },
+    {
+      "code": "000158",
+      "name": "常山北明",
       "lbc": 4,
-      "chg": 10.05
+      "chg": 10.0
+    },
+    {
+      "code": "002261",
+      "name": "拓维信息",
+      "lbc": 4,
+      "chg": 10.01
     }
   ],
   "prev_total": 226,

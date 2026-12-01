@@ -94,14 +94,14 @@
   {
    "date": "2026-12-01",
    "stance": "attack",
-   "score_norm": 0.437,
-   "crisis": 34.5,
-   "zt": 265,
-   "zt_ratio": 2.23,
+   "score_norm": 0.365,
+   "crisis": 34.1,
+   "zt": 229,
+   "zt_ratio": 2.15,
    "sh_net5": 1039.0,
-   "tactic_score": 3,
-   "pace_hot": 0,
-   "pace_cool": 0,
+   "tactic_score": 1,
+   "pace_hot": 11,
+   "pace_cool": 2,
    "res_win": 41.3
   }
  ]
