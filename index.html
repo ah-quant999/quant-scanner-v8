@@ -7799,9 +7799,10 @@ window.__renderIndexObserve = function(){
    - 纯前端哈希只能挡普通访客；真正防护 = 运维/逻辑详解的敏感数据(数据源/算法)不进公开仓库，
      部署时改由私有后端或 GitHub Secrets 提供，前端只渲染结果。
 */
-/* 2026-12-01 主人令「先弄密码，我进不去了」：管理员口令重置为 jiubao2026（只存 SHA-256，不可反推）。
-   原哈希 a3e5b452… 已无法还原明文。改口令 = 把新口令的 sha256 换到下面这一行。 */
-const ADMIN_HASH = "97979fd5b0b86409e7240714216b9021fa9e1d2ba73349a993b2ff725e5c34c3";
+/* 2026-12-01 主人令「新密码设置成cat789++」：管理员口令 = cat789++（只存 SHA-256，不可反推）。
+   历次：a3e5b452…（旧·已遗忘）→ 97979fd5…（临时）→ 991fbedf…（现行）。
+   改口令 = 把新口令的 sha256 换到下面这一行，别的都不用动。 */
+const ADMIN_HASH = "991fbedfec3a05adf31a5eca6c201f8c7b875a31516e9888a4d93ea0221f109e";
 function isAdmin(){ try{ if(location.protocol==='file:') return true; if(sessionStorage.getItem('v8_admin')==='1') return true; return false; }catch(e){ return false; } }
 function openLock(){ if(isAdmin())return; document.getElementById('lockMask').classList.add('show'); document.getElementById('adminPwd').focus(); }
 async function sha256(s){
