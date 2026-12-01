@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-02 01:26",
+  "update_time": "2026-12-02 05:41",
   "data_type": "real",
   "summary": {
     "in_count": 15,
@@ -12,11 +12,9 @@
     {
       "name": "高股息精选",
       "net": 9.22,
-      "net_5d": 307.35,
+      "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "net_5d_days": 5,
-      "source": "本地累加",
       "consecutive_days": 23,
       "trend": "in"
     },
@@ -236,11 +234,9 @@
     {
       "name": "高股息精选",
       "net": 9.22,
-      "net_5d": 307.35,
+      "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "net_5d_days": 5,
-      "source": "本地累加",
       "consecutive_days": 23,
       "trend": "in"
     },
@@ -591,12 +587,12 @@
       "net_20d": -77.97,
       "type": "概念",
       "net_5d_days": 5,
+      "source": "东财日K",
       "net_10d": -30.56,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d": -294.36,
       "net_60d_days": 60,
-      "source": "东财日K",
       "consecutive_days": 2,
       "trend": "out"
     },
@@ -979,17 +975,6 @@
       "source": "东财日K"
     },
     {
-      "name": "高股息精选",
-      "net": 9.22,
-      "net_5d": 307.35,
-      "net_20d": 0,
-      "type": "概念",
-      "net_5d_days": 5,
-      "source": "本地累加",
-      "consecutive_days": 23,
-      "trend": "in"
-    },
-    {
       "name": "液冷概念",
       "net": 83.58,
       "net_5d": 305.46,
@@ -1112,6 +1097,22 @@
       "net_20d_days": 20,
       "net_60d_days": 60,
       "source": "东财日K"
+    },
+    {
+      "name": "昨日首板",
+      "net": 66.1,
+      "net_5d": 186.02,
+      "net_20d": 143.88,
+      "net_60d": -85.9,
+      "type": "行业",
+      "consecutive_days": 1,
+      "trend": "in",
+      "net_5d_days": 5,
+      "net_10d": 164.88,
+      "net_10d_days": 10,
+      "net_20d_days": 20,
+      "net_60d_days": 60,
+      "source": "东财日K"
     }
   ],
   "trend_10d": [
@@ -1212,22 +1213,6 @@
       "source": "东财日K"
     },
     {
-      "name": "光通信模块",
-      "net": -37.77,
-      "net_5d": 184.21,
-      "net_20d": 142.19,
-      "net_60d": -1112.03,
-      "type": "行业",
-      "consecutive_days": 2,
-      "trend": "out",
-      "net_5d_days": 5,
-      "net_10d": 296.48,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d_days": 60,
-      "source": "东财日K"
-    },
-    {
       "name": "PCB",
       "net": -55.0,
       "net_5d": 168.9,
@@ -1306,6 +1291,21 @@
       "net_20d_days": 20,
       "net_60d_days": 60,
       "source": "东财日K"
+    },
+    {
+      "name": "元件",
+      "net": -7.82,
+      "net_5d": 23.49,
+      "net_20d": 39.02,
+      "net_60d": -324.99,
+      "type": "行业",
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_5d_days": 5,
+      "net_10d": 158.54,
+      "net_10d_days": 10,
+      "net_20d_days": 20,
+      "net_60d_days": 60
     }
   ],
   "trend_20d": [
@@ -1421,22 +1421,6 @@
       "source": "东财日K"
     },
     {
-      "name": "光通信模块",
-      "net": -37.77,
-      "net_5d": 184.21,
-      "net_20d": 142.19,
-      "net_60d": -1112.03,
-      "type": "行业",
-      "consecutive_days": 2,
-      "trend": "out",
-      "net_5d_days": 5,
-      "net_10d": 296.48,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d_days": 60,
-      "source": "东财日K"
-    },
-    {
       "name": "半导体概念",
       "net": -68.11,
       "net_5d": 197.12,
@@ -1492,6 +1476,22 @@
       "type": "行业",
       "consecutive_days": 17,
       "trend": "in",
+      "net_5d_days": 5,
+      "net_10d": 415.64,
+      "net_10d_days": 10,
+      "net_20d_days": 20,
+      "net_60d_days": 60,
+      "source": "东财日K"
+    },
+    {
+      "name": "5G概念",
+      "net": -56.46,
+      "net_5d": 258.44,
+      "net_20d": 92.56,
+      "net_60d": -2130.86,
+      "type": "概念",
+      "consecutive_days": 2,
+      "trend": "out",
       "net_5d_days": 5,
       "net_10d": 415.64,
       "net_10d_days": 10,
@@ -1609,7 +1609,7 @@
       "net_20d": 43.3,
       "net_60d": 101.52,
       "type": "行业",
-      "consecutive_days": 61,
+      "consecutive_days": 60,
       "trend": "in",
       "net_5d_days": 5,
       "net_10d": 18.38,
@@ -1624,7 +1624,7 @@
       "net_20d": 43.87,
       "net_60d": 101.45,
       "type": "行业",
-      "consecutive_days": 61,
+      "consecutive_days": 60,
       "trend": "in",
       "net_5d_days": 5,
       "net_10d": 18.73,
