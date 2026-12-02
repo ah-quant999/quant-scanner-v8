@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-02 06:10:24",
+  "update_time": "2026-12-02 21:20:39",
   "pool_size": 0,
   "raw_pool_size": 0,
   "selected_size": 0,
@@ -10,53 +10,53 @@
   "sentiment_meta": {
     "phase": "狂热",
     "score": 85.0,
-    "delta_pct": 0.0,
+    "delta_pct": 21.54,
     "advice": "🔥 情绪狂热：警惕追高，等待分歧后的二波机会",
     "source": "LIMIT_UP_HEATMAP"
   },
   "sector_meta": {
     "top_in": [
       {
-        "name": "小金属概念",
+        "name": "华为概念",
         "type": "概念",
-        "net": 22.27
+        "net": 90.37
       },
       {
-        "name": "稀土永磁",
+        "name": "央国企改革",
         "type": "概念",
-        "net": 21.23
+        "net": 78.72
       },
       {
-        "name": "MLCC",
+        "name": "通信技术",
         "type": "概念",
-        "net": 21.19
+        "net": 69.82
       },
       {
-        "name": "有色金属",
-        "type": "行业",
-        "net": 18.11
+        "name": "芯片概念",
+        "type": "概念",
+        "net": 66.87
       },
       {
-        "name": "稀缺资源",
+        "name": "物联网",
         "type": "概念",
-        "net": 15.65
+        "net": 64.89
       }
     ],
     "top_out": [
       {
-        "name": "轮毂电机",
-        "type": "概念",
-        "net": -0.01
+        "name": "光伏主材",
+        "type": "行业",
+        "net": -0.77
       },
       {
-        "name": "房屋检测",
-        "type": "概念",
-        "net": -0.05
+        "name": "航海装备Ⅱ",
+        "type": "行业",
+        "net": -0.79
       },
       {
-        "name": "油气资源",
-        "type": "概念",
-        "net": -0.07
+        "name": "航海装备Ⅲ",
+        "type": "行业",
+        "net": -0.79
       }
     ]
   },

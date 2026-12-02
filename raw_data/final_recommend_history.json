@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-02 09:07:36",
-  "update_time": "2026-12-02 09:07:36",
+  "generated": "2026-12-03 01:31:39",
+  "update_time": "2026-12-03 01:31:39",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
   "n_top": 3,
-  "days": 52,
+  "days": 53,
   "date_from": "2026-09-03",
-  "date_to": "2026-12-01",
+  "date_to": "2026-12-02",
   "by_date": {
     "2026-09-03": {
       "date": "2026-09-03",
@@ -2228,6 +2228,50 @@
           "close": 25.12,
           "close_date": "2026-12-01",
           "final_score": 6.5,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        }
+      ]
+    },
+    "2026-12-02": {
+      "date": "2026-12-02",
+      "update_time": "2026-12-03 01:28:18",
+      "file": "final_recommend_20261203.json",
+      "degraded": false,
+      "top3": [
+        {
+          "rank": 1,
+          "code": "300433",
+          "name": "蓝思科技",
+          "close": 25.27,
+          "close_date": "2026-12-02",
+          "final_score": 4.0,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        },
+        {
+          "rank": 2,
+          "code": "300223",
+          "name": "君正股份",
+          "close": 101.82,
+          "close_date": "2026-12-02",
+          "final_score": 3.2,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        },
+        {
+          "rank": 3,
+          "code": "002428",
+          "name": "云南锗业",
+          "close": 75.55,
+          "close_date": "2026-12-02",
+          "final_score": 2.8,
           "resonance": 1,
           "sources": [
             "因子榜"

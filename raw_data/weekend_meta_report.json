@@ -1,17 +1,35 @@
 {
-"update_time": "2026-12-02 07:31:58",
-"total": 0,
-"new_listings_count": 0,
-"delisted_count": 0,
-"new_listings": [],
-"delisted": [],
-"meta_enriched": 0,
-"guard_tripped": true,
-"guard_reasons": [
-"fresh 总数过小(0 < 1000)，fetch_stock_names 疑似失败",
-"口径塌缩：fresh(0) < old(9695) 的 90%",
-"单轮退市 9695 只 > 阈值 96 只（真实退市每日 0~5 只）"
+"update_time": "2026-12-03 01:28:08",
+"total": 9695,
+"new_listings_count": 9,
+"delisted_count": 11,
+"new_listings": [
+"688845 N傲拓",
+"00381 权识国际（新）",
+"02946 恒月控股股权",
+"02966 亚证地产",
+"02970 中国铸晨８１",
+"02974 泛远国际股权",
+"02975 大洋集团股权",
+"02979 精优药业",
+"08297 海纳星空科技－新"
 ],
-"old_universe": 9695,
-"fresh_universe": 0
+"delisted": [
+"00271 亚证地产",
+"00810 中国铸晨８１",
+"00858 精优药业",
+"02948 天瑞汽车内饰－旧",
+"02952 植华集团（旧）",
+"02960 谊和股份股权",
+"02962 飞天云动股权",
+"02982 弘海高新（四千）",
+"02984 新锐医药（八千）",
+"02998 金力集团（四千）",
+"08575 浙江联合投资股权"
+],
+"meta_enriched": 1,
+"guard_tripped": false,
+"guard_reasons": [],
+"old_universe": 9697,
+"fresh_universe": 9695
 }
