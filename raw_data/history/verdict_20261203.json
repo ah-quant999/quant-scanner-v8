@@ -1,42 +1,42 @@
 {
  "date": "2026-12-02",
- "generated": "2026-12-03 06:25:00",
+ "generated": "2026-12-03 05:39:03",
  "verdict": {
   "cap_pct": 50,
   "label": "攻"
  },
  "inputs": {
-  "tactic_score": 2,
+  "tactic_score": 3,
   "tactic_exposure": 0.95,
   "senti_phase": "狂热",
   "senti_score": 85.0,
-  "zt": 0,
+  "zt": 226,
   "max_ladder": 6,
-  "up": 1487,
-  "down": 789,
-  "breadth": 0.6533391915641477,
-  "crisis": 33.4,
-  "sh_close": 3667.76,
-  "sh_chg": 0.4,
-  "zz1000_close": 6281.69,
-  "flow_in_cnt": 40,
+  "up": 1323,
+  "down": 948,
+  "breadth": 0.582562747688243,
+  "crisis": 33.3,
+  "sh_close": 3662.45,
+  "sh_chg": 0.25,
+  "zz1000_close": 6195.44,
+  "flow_in_cnt": 15,
   "top_sectors": [
    "同花顺漂亮100",
-   "5G",
-   "数据中心(AIDC)"
+   "液冷概念",
+   "同花顺中特估100"
   ],
   "top_stocks": [
+   "思特威",
    "蓝思科技",
-   "君正股份",
-   "云南锗业"
+   "利通电子"
   ]
  },
- "checks_hit": 6,
+ "checks_hit": 7,
  "checks_total": 8,
  "list_gate_ok": false,
- "list_gate_why": "榜单陈旧12-02、validity=degraded、分辩度不足（乘子前最高分=5.0，健康阈值≥10）",
+ "list_gate_why": "榜单陈旧12-01",
  "forward_ref": {
-  "sh_close": 3667.76,
+  "sh_close": 3662.45,
   "date": "2026-12-02"
  }
 }

@@ -1,9 +1,9 @@
 {
- "update_time": "2026-12-03 05:25:36",
+ "update_time": "2026-12-03 05:39:01",
  "data_date": "2026-09-08",
  "universe": {
-  "total": 892,
-  "scanned": 888
+  "total": 252,
+  "scanned": 252
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
@@ -20,51 +20,6 @@
     "date": "2026-09-08",
     "days_ago": 0,
     "vol_ratio": 0.833
-   }
-  },
-  {
-   "code": "603268",
-   "name": "松发股份",
-   "case": false,
-   "price": 190.0,
-   "above_ma20": true,
-   "vol_ratio": 0.78,
-   "off_high20": -1.91,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-30",
-    "days_ago": 1,
-    "vol_ratio": 0.829
-   }
-  },
-  {
-   "code": "688596",
-   "name": "正帆科技",
-   "case": false,
-   "price": 59.48,
-   "above_ma20": true,
-   "vol_ratio": 0.872,
-   "off_high20": -2.35,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-30",
-    "days_ago": 2,
-    "vol_ratio": 0.817
-   }
-  },
-  {
-   "code": "002708",
-   "name": "光洋股份",
-   "case": false,
-   "price": 29.33,
-   "above_ma20": true,
-   "vol_ratio": 1.077,
-   "off_high20": -2.62,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-30",
-    "days_ago": 2,
-    "vol_ratio": 0.781
    }
   },
   {
@@ -128,21 +83,6 @@
    }
   },
   {
-   "code": "002724",
-   "name": "海洋王",
-   "case": false,
-   "price": 13.09,
-   "above_ma20": true,
-   "vol_ratio": 1.999,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-10-21",
-    "days_ago": 4,
-    "vol_ratio": 0.85
-   }
-  },
-  {
    "code": "688069",
    "name": "德林海",
    "case": false,
@@ -158,18 +98,18 @@
    }
   },
   {
-   "code": "002913",
-   "name": "奥士康",
+   "code": "000400",
+   "name": "许继电气",
    "case": false,
-   "price": 65.11,
+   "price": 26.67,
    "above_ma20": true,
-   "vol_ratio": 0.954,
-   "off_high20": 0.0,
+   "vol_ratio": 0.994,
+   "off_high20": -0.67,
    "hit_now": false,
    "recent": {
-    "date": "2026-08-31",
+    "date": "2026-11-24",
     "days_ago": 5,
-    "vol_ratio": 0.788
+    "vol_ratio": 0.845
    }
   }
  ],
@@ -215,10 +155,10 @@
    "code": "688222",
    "name": "成都先导",
    "case": true,
-   "price": 30.49,
+   "price": 29.6,
    "above_ma20": false,
-   "vol_ratio": 0.868,
-   "off_high20": -25.36,
+   "vol_ratio": 0.843,
+   "off_high20": -27.54,
    "hit_now": false,
    "recent": null
   }

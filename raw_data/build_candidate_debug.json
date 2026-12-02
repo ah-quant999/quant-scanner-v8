@@ -2,21 +2,20 @@
   "DATA": "/home/runner/work/quant-scanner-v8/quant-scanner-v8/algorithms/../out",
   "V8_OUT_DIR": "",
   "guanlan_watchlist": {
-    "exists": true,
-    "stocks": 19
+    "exists": false,
+    "stocks": 0
   },
   "guanlan_reports": {
-    "exists": true,
-    "reports": 20,
-    "stocks_in_reports": 22
+    "exists": false,
+    "stocks": 0
   },
   "source_dist": {
-    "主板成交前100": 139,
-    "外资研投": 254,
-    "创业板成交前100": 127,
-    "全市场流动性溢出": 408,
+    "主板成交前100": 150,
+    "创业板成交前100": 132,
+    "全市场流动性溢出": 567,
     "科创板成交前100": 99,
-    "港股成交前50": 124,
-    "因子优选": 156
+    "港股成交前50": 132,
+    "因子优选": 137,
+    "外资研投": 142
   }
 }
