@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-02 17:02:56",
+  "update_time": "2026-12-02 19:45:48",
   "source": "ima",
   "note_url": "https://ima.qq.com/wiki/?shareId=32c01f1da52044f743a01e4aa995d72e7940cc8e99cf413cc5f4c2eb39b4d389&folderId=folder_7507701210837524",
   "source_kind": "wiki",
@@ -64,7 +64,7 @@
     "expected": null,
     "source_channel": "full-snapshot",
     "snapshot_fetched_at": "2026-12-02 17:02:50",
-    "snapshot_age_h": 0.0,
+    "snapshot_age_h": 2.72,
     "truncated": false,
     "note": "v2 换代水源「短线情绪选股」主报告全文快照（成员连接器）；introduction 兜底通道受 ~300 字硬墙（如实降级 detail_complete=false）。"
   },
@@ -106,7 +106,7 @@
       "theme": "黑色食养/健康食品",
       "note": "题材有跟随（合计 3 家）；换手 28.2%（心法优质区间）；量比 4.16（显著放量）；封单 0.30 亿；非一字板，可参与",
       "_parse_missing": [],
-      "first_selected": "2026-12-01",
+      "first_selected": "2026-12-02",
       "trade_date": "2026-12-02"
     },
     {
