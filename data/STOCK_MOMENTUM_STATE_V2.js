@@ -1,6 +1,6 @@
 window.STOCK_MOMENTUM_ENHANCED = {
  "meta": {
-  "generated": "2026-12-03 05:23:33",
+  "generated": "2026-12-03 05:39:13",
   "description": "个股动量状态增强分析 V2：基于「H反推升级算法」(涨幅≥3%+量比≥1.2+突破前高+RS前25%) 每日自选强势突破 + 真实日K线(前复权)计算 T+1~T+10 回测",
   "data_source": "腾讯ifzq K线(日,前复权) + akshare东财日线兜底 + STOCK_QUOTE(涨幅/量比)",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
@@ -17243,14 +17243,14 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "stage": "启动",
      "consecutive_up_days": 0,
      "max_gain_pct": -2.45,
-     "max_drawdown_pct": 3.02,
+     "max_drawdown_pct": 2.45,
      "t1_gain_pct": -2.45,
-     "t3_gain_pct": -3.02,
-     "t5_gain_pct": -3.02,
-     "t10_gain_pct": -3.02,
-     "last_gain_pct": -3.02,
+     "t3_gain_pct": -2.45,
+     "t5_gain_pct": -2.45,
+     "t10_gain_pct": -2.45,
+     "last_gain_pct": -2.45,
      "pattern": "普通",
-     "note": "连涨前1天 回撤3.02%",
+     "note": "连涨前1天 回撤2.45%",
      "daily_returns": [
       {
        "T": "T+1",
@@ -17259,8 +17259,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+2",
-       "date": "2026-12-02",
-       "gain": -3.02
+       "date": "",
+       "gain": null
       },
       {
        "T": "T+3",
@@ -19883,14 +19883,14 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "stage": "启动",
      "consecutive_up_days": 0,
      "max_gain_pct": -0.32,
-     "max_drawdown_pct": 1.92,
+     "max_drawdown_pct": 0.32,
      "t1_gain_pct": -0.32,
-     "t3_gain_pct": -1.92,
-     "t5_gain_pct": -1.92,
-     "t10_gain_pct": -1.92,
-     "last_gain_pct": -1.92,
+     "t3_gain_pct": -0.32,
+     "t5_gain_pct": -0.32,
+     "t10_gain_pct": -0.32,
+     "last_gain_pct": -0.32,
      "pattern": "普通",
-     "note": "连涨前1天 回撤1.92%",
+     "note": "连涨前1天 回撤0.32%",
      "daily_returns": [
       {
        "T": "T+1",
@@ -19899,8 +19899,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+2",
-       "date": "2026-12-02",
-       "gain": -1.92
+       "date": "",
+       "gain": null
       },
       {
        "T": "T+3",
