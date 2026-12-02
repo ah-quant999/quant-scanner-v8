@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-02 21:41",
- "generated": "2026-12-02 21:41",
+ "update_time": "2026-12-03 01:51",
+ "generated": "2026-12-03 01:51",
  "meta": {
-  "generated": "2026-12-02 21:41",
+  "generated": "2026-12-03 01:51",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 32,
   "days_with_consensus": 0,
@@ -19345,9 +19345,16 @@ window.STOCK_MOMENTUM_STATE = (function() {
    "consensus": []
   },
   {
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "categories": {
     "突破": [
+     {
+      "code": "002197",
+      "name": "证通电子",
+      "change_pct": 10.011,
+      "price": 10.33,
+      "category": "突破"
+     },
      {
       "code": "002909",
       "name": "集泰股份",
@@ -19374,6 +19381,20 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "华宝股份",
       "change_pct": 10.474,
       "price": 17.72,
+      "category": "突破"
+     },
+     {
+      "code": "688809",
+      "name": "强一股份",
+      "change_pct": 8.702,
+      "price": 318.66,
+      "category": "突破"
+     },
+     {
+      "code": "300287",
+      "name": "飞利信",
+      "change_pct": 20.0,
+      "price": 4.74,
       "category": "突破"
      },
      {
@@ -19508,23 +19529,16 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "change_pct": 4.849,
       "price": 20.11,
       "category": "突破"
-     },
-     {
-      "code": "603886",
-      "name": "元祖股份",
-      "change_pct": 6.354,
-      "price": 13.39,
-      "category": "突破"
-     },
-     {
-      "code": "600809",
-      "name": "山西汾酒",
-      "change_pct": 3.423,
-      "price": 139.6,
-      "category": "突破"
      }
     ],
     "加速": [
+     {
+      "code": "002197",
+      "name": "证通电子",
+      "change_pct": 10.011,
+      "price": 10.33,
+      "category": "加速"
+     },
      {
       "code": "002909",
       "name": "集泰股份",
@@ -19551,6 +19565,20 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "华宝股份",
       "change_pct": 10.474,
       "price": 17.72,
+      "category": "加速"
+     },
+     {
+      "code": "688809",
+      "name": "强一股份",
+      "change_pct": 8.702,
+      "price": 318.66,
+      "category": "加速"
+     },
+     {
+      "code": "300287",
+      "name": "飞利信",
+      "change_pct": 20.0,
+      "price": 4.74,
       "category": "加速"
      },
      {
@@ -19633,6 +19661,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
     ],
     "短线选股": [
      {
+      "code": "002197",
+      "name": "证通电子",
+      "change_pct": 10.011,
+      "price": 10.33,
+      "category": "短线选股"
+     },
+     {
       "code": "002909",
       "name": "集泰股份",
       "change_pct": 3.119,
@@ -19658,6 +19693,20 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "华宝股份",
       "change_pct": 10.474,
       "price": 17.72,
+      "category": "短线选股"
+     },
+     {
+      "code": "688809",
+      "name": "强一股份",
+      "change_pct": 8.702,
+      "price": 318.66,
+      "category": "短线选股"
+     },
+     {
+      "code": "300287",
+      "name": "飞利信",
+      "change_pct": 20.0,
+      "price": 4.74,
       "category": "短线选股"
      },
      {
@@ -19792,20 +19841,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "change_pct": 4.849,
       "price": 20.11,
       "category": "短线选股"
-     },
-     {
-      "code": "603886",
-      "name": "元祖股份",
-      "change_pct": 6.354,
-      "price": 13.39,
-      "category": "短线选股"
-     },
-     {
-      "code": "600809",
-      "name": "山西汾酒",
-      "change_pct": 3.423,
-      "price": 139.6,
-      "category": "短线选股"
      }
     ],
     "强势股": [
@@ -19863,20 +19898,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "铭普光磁",
       "change_pct": 4.849,
       "price": 20.11,
-      "category": "强势股"
-     },
-     {
-      "code": "603886",
-      "name": "元祖股份",
-      "change_pct": 6.354,
-      "price": 13.39,
-      "category": "强势股"
-     },
-     {
-      "code": "600809",
-      "name": "山西汾酒",
-      "change_pct": 3.423,
-      "price": 139.6,
       "category": "强势股"
      }
     ]
