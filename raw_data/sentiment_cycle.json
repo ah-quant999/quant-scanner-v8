@@ -1,23 +1,24 @@
 {
-  "update_time": "2026-12-02 12:11:58",
+  "update_time": "2026-12-02 13:10:46",
   "data_date": "2026-12-02",
   "source": "LIMIT_UP_HEATMAP",
-  "phase": "退潮",
-  "color": "#f97316",
-  "score": 66.0,
-  "delta_pct": -36.92,
-  "advice": "⚠️ 情绪退潮中：高位股注意回撤，关注高低切换",
+  "phase": "高潮",
+  "color": "#f59e0b",
+  "score": 78.0,
+  "delta_pct": -18.46,
+  "advice": "✨ 高潮持续：聚焦核心龙头，注意仓位管理",
   "metrics": {
-    "total_up": 41,
+    "total_up": 53,
     "max_ladder": 5,
-    "high_ladder_count": 3,
+    "high_ladder_count": 5,
     "sectors_count": 12
   },
   "ladder_dist": {
-    "1": 33,
-    "2": 5,
+    "1": 44,
+    "2": 4,
+    "3": 1,
     "4": 2,
-    "5": 1
+    "5": 2
   },
   "leaders": [
     {
@@ -27,16 +28,16 @@
       "chg": 10.01
     },
     {
+      "code": "002261",
+      "name": "拓维信息",
+      "lbc": 5,
+      "chg": 10.0
+    },
+    {
       "code": "603608",
       "name": "天创股份",
       "lbc": 4,
       "chg": 9.99
-    },
-    {
-      "code": "002281",
-      "name": "光迅科技",
-      "lbc": 4,
-      "chg": 10.0
     }
   ],
   "prev_total": 65,

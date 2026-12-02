@@ -1,42 +1,42 @@
 {
- "date": "2026-11-30",
- "generated": "2026-12-01 23:44:30",
+ "date": "2026-12-01",
+ "generated": "2026-12-01 17:53:33",
  "verdict": {
   "cap_pct": 30,
-  "label": "攻"
+  "label": "观"
  },
  "inputs": {
-  "tactic_score": 2,
-  "tactic_exposure": 0.95,
+  "tactic_score": 0,
+  "tactic_exposure": 0.5,
   "senti_phase": "退潮",
-  "senti_score": 75.0,
-  "zt": 229,
+  "senti_score": 85.0,
+  "zt": 234,
   "max_ladder": 5,
-  "up": 1970,
-  "down": 352,
-  "breadth": 0.8484065460809647,
-  "crisis": 34.2,
-  "sh_close": 3660.02,
-  "sh_chg": 1.48,
-  "zz1000_close": 5982.91,
+  "up": 694,
+  "down": 1603,
+  "breadth": 0.3021332172398781,
+  "crisis": 34.1,
+  "sh_close": 3648.23,
+  "sh_chg": -0.71,
+  "zz1000_close": 6265.01,
   "flow_in_cnt": 40,
   "top_sectors": [
-   "比亚迪概念",
+   "基金减仓",
    "阿里巴巴概念",
-   "5G"
+   "比亚迪概念"
   ],
   "top_stocks": [
-   "创世纪",
-   "上海九百",
-   "星源材质"
+   "招商银行",
+   "华友钴业",
+   "工商银行"
   ]
  },
- "checks_hit": 6,
+ "checks_hit": 4,
  "checks_total": 8,
  "list_gate_ok": false,
- "list_gate_why": "榜单陈旧11-27、validity=degraded、分辩度不足（max_score=6.5，健康阈值≥10）",
+ "list_gate_why": "榜单陈旧11-30、validity=degraded、分辩度不足（乘子前最高分=9.1，健康阈值≥10）",
  "forward_ref": {
-  "sh_close": 3660.02,
-  "date": "2026-11-30"
+  "sh_close": 3648.23,
+  "date": "2026-12-01"
  }
 }
