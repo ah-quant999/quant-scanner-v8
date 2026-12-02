@@ -7449,7 +7449,7 @@ window.__renderIndexObserve = function(){
         var ROTATE_AFTER = 15;
         var WARN_DAYS = 8;
         // ── 防复发（2026-11-15）：updated/cycle 优先读 window.CRED_LEDGER（由 scripts/cred_expiry_watch.py
-        //    从 data/zsxq_token.json / data/maharo_token.json 的 updated 字段同步生成并部署），缺则降级硬编码。
+        //    从 data/zsxq_token.json + data/CRED_ROTATION.json 的 updated 字段同步生成并部署），缺则降级硬编码。
         //    换新凭证后只改 token json 的 updated，巡检自动重写 CRED_LEDGER.js 并邮件预警，台账永不与现实脱节。 ──
         var _LED = window.CRED_LEDGER || {};
         function _u(k, d){ return (_LED[k] && _LED[k].updated) ? _LED[k].updated : d; }
@@ -7471,11 +7471,13 @@ window.__renderIndexObserve = function(){
             local:true, cloud:false,
             updated:_u('qqmail','2026-09-11'), cycle:_c('qqmail',90), expires:'',
             how:'QQ邮箱 → 设置 → 账户 → 开启 SMTP 服务 → 生成授权码（16 位小写字母）' },
-          // 🗑 2026-12-02 主人令核查：mahoro cookie 条目已摘除。
-          //   理由（实测）：① data/maharo_token.json 从未存在，看门狗永远读兜底日期，既不预警也查不出真问题；
-          //   ② 该数据源 2026-08-28 已停跟、2026-09-15 整链下线（raw_data/mahoro.json 最后写入 09-15）；
-          //   ③ 全仓无任何 .py 读取 MAHORO_COOKIE，唯一残留是 workflow 里一行无效 env 注入。
-          //   ⇒ 它不需要「15 天换一次」，它已经不需要换。
+          // ⚠️ 2026-12-02 结论更正（首版曾把「旧源退役」误写成「整链下线」，以本段为准）：
+          //   ① 旧源确已彻底停用 —— data.maharo.cn（mahoro 拼写）2026-08-28 停跟；
+          //      raw_data/mahoro.json 内容停在 2026-08-26（本日已删）；data/maharo_macro.js 2026-10-03 已删并挂退役护栏；
+          //      MAHORO_COOKIE 全仓零消费方（本日已从 workflow 摘除）。
+          //   ② 现役新链照常在用，只是不需要凭证 —— data/maharo_insights.js 由家机自动化每日直推 main，
+          //      data/maharo_wm.js 由 update_v8.py 从 insights 同源同步，二者供「机构研究·AI解析建议」卡。
+          //   ⇒ 本表只登记「需定期轮换的凭证」；数据链不占位，mahoro cookie 是死条目（token 文件从未存在）已摘除。
         ];
         function _pd(s){
           if (!s) return null;
@@ -12045,7 +12047,8 @@ function drawUpDownChart(){
         '</tbody></table>'+
       '</div>';
 
-    // 2026-09-11 主人令：凭证台账（知识星球/邮箱/mahoro）并入本表，不再单开一卡占版面
+    // 2026-09-11 主人令：凭证台账（知识星球/邮箱）并入本表，不再单开一卡占版面
+    // 2026-12-02：mahoro 死条目已摘除；maharo 数据链（insights/wm）无需凭证 ⇒ 不进本表（见 __v8CredTable 注释）
     var _cred = (typeof window.__v8CredTable === 'function') ? window.__v8CredTable() : { rows:'', summary:'', warn:false };
 
     const extHtml =
@@ -12065,7 +12068,7 @@ function drawUpDownChart(){
         '<table style="width:100%;font-size:11px"><thead><tr><th style="text-align:left;padding:4px 6px;color:var(--dim);border-bottom:1px solid var(--border)">项目</th><th style="text-align:left;padding:4px 6px;color:var(--dim);border-bottom:1px solid var(--border);width:110px">状态</th><th style="text-align:left;padding:4px 6px;color:var(--dim);border-bottom:1px solid var(--border)">说明</th></tr></thead><tbody>'+
           _cred.rows+
         '</tbody></table>'+
-        '<div style="font-size:10px;color:var(--dim);margin-top:6px;line-height:1.6">⏰ 凭证口径：剩余 ≤ 7 天亮黄灯、超期亮红灯，届时按「换新方式」找主人拿新值；换新后只改卡片脚本里登记表的 <code>updated</code>（YYYY-MM-DD），剩余天数与灯色自动重算。本表只登记位置与日期，<b>不含任何凭据内容</b>；带「推定」的到期日来自历史记录，仅供参考。</div>'+
+        '<div style="font-size:10px;color:var(--dim);margin-top:6px;line-height:1.6">⏰ 凭证口径：<b>用满 15 天即亮黄灯</b>（该换了，实测寿命≈23 天，留 8 天缓冲）、剩余 ≤ 8 天转橙、超期亮红灯，届时按「换新方式」找主人拿新值；换新后只改 <code>data/CRED_ROTATION.json</code> 的 <code>updated</code>（巡检自动重写台账并邮件预警）。本表只登记位置与日期，<b>不含任何凭据内容</b>；带「推定」的到期日来自历史记录，仅供参考。<br>🔎 另：机构研究 maharo 数据链（<code>maharo_insights.js</code> 家机自动化直推 / <code>maharo_wm.js</code> 同源同步）<b>不使用任何凭证</b>，故不在本表；旧 mahoro 源（data.maharo.cn / mahoro_macro / raw_data/mahoro.json）已于 2026-10-03～12-02 全部退役删除。</div>'+
       '</div>';
 
     // 2026-08-11 主人令：文件新鲜度 + 外部数据源改为并排双列布局

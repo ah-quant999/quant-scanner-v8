@@ -396,7 +396,7 @@ CARD_DEFS = [
     {"id": "IMA_STRONG_STOCK", "name": "强势跟踪", "page": "选股策略", "freq": "工作日15:45/21:00", "max_age": 1440, "key_fields": ["data_date", "source"], "raw_file": "ima_strong_stock.json", "producer": "fetch_ima_strong_stock.py", "weekend_update": False},
     {"id": "TOP10_DAILY", "name": "最终推荐·Top5因子评分", "page": "最终推荐", "freq": "每日盘前1次(算法链)", "max_age": 1440, "heal_cat": "algo_run", "key_fields": ["total_scored"], "raw_file": "top10_daily.json", "producer": "generate_top10.py"},
     {"id": "FINAL_RECOMMEND_DATA", "name": "最终推荐·强势板块龙头股", "page": "最终推荐", "freq": "每日盘后(算法链)", "max_age": 1440, "heal_cat": "algo_run", "key_fields": ["total_candidates", "market_regime"], "raw_file": "final_recommend.json", "producer": "algorithms/final_recommend.py"},  # 🆕 2026-11-02 一劳永逸（九宝令）：此前 CARD_DEFS 完全漏登记 ⇒ 不监控+自愈够不到 ⇒ 永久假死(实测卡 11-01)
-    {"id": "MAHORO_INSIGHTS", "name": "机构研究·AI解析", "page": "观测平台", "freq": "盘中+每日3档", "max_age": 1440, "key_fields": ["update_time"], "_window_var": "MAHORO_INSIGHTS", "_source_file": "maharo_insights"},
+    {"id": "MAHORO_INSIGHTS", "name": "机构研究·AI解析", "page": "观测平台", "freq": "每日2档(08:30盘前/15:00盘后)", "max_age": 1440, "key_fields": ["update_time"], "_window_var": "MAHORO_INSIGHTS", "_source_file": "maharo_insights"},
     {"id": "INDEX_VALUE_FRAMEWORK", "name": "指数观测·四框架", "page": "观测平台", "freq": "每日盘前", "max_age": 1440, "heal_cat": "experiments", "key_fields": ["indices"], "raw_file": "index_value_framework.json"},
     {"id": "WAVE_ELLIOTT", "name": "艾略特波浪·深度分析", "page": "观测平台", "freq": "每交易日17:50前后(CN runner1号机日频)", "max_age": 1440, "key_fields": ["meta"], "cycle": (18, 0)},
     {"id": "CITIC_PE_THERMO", "name": "中信PE热力", "page": "观测平台", "freq": "收盘后1次", "max_age": 1440, "key_fields": ["current", "percentile"]},
@@ -2701,15 +2701,14 @@ _KNOWN_EXTRA_PAGES = {
 # window 变量名 ≠ 文件名 的别名映射（文件 id → window 变量名候选）
 _WINDOW_VAR_ALIASES = {
     "STOCK_MOMENTUM_STATE_V2": ["STOCK_MOMENTUM_ENHANCED"],
-    # 2026-09-07 一劳永逸：文件名 maharo_macro.js 但 window 变量是 MAHORO_MACRO（拼写不一致），
-    #   通用全量审计解析失败 -> 长期误报「maharo_macro.js 缺失或解析失败（未被 CARD_DEFS 登记）」红灯。
-    "maharo_macro": ["MAHORO_MACRO", "MAHARO_MACRO"],
+    # 2026-12-02 主人令「旧的删除干净」：原 maharo_macro 别名条目已删 ——
+    #   该文件 2026-10-03 已物理删除，别名只服务于已不存在的文件，属残渣。
     # 2026-09-10 一劳永逸：小九当日把 insights 从 maharo_macro.js 拆出独立文件
     #   data/maharo_insights.js -> window.MAHORO_INSIGHTS（已实证 6864B 有效）。
     #   拆分时漏登记别名 -> 全量审计解析失败 -> 长期误报「缺失或解析失败（未被 CARD_DEFS 登记）」红灯。
     "maharo_insights": ["MAHORO_INSIGHTS", "MAHARO_INSIGHTS"],
     # 🛡 2026-11-16 主人令「运维失败的一劳永逸修复」：文件名 maharo_wm.js 但 window 变量是
-    #   MAHORO_WM（机构研究·周/月解析判断种子库，本机 cookie 拉取、低频更新）。此前缺本别名
+    #   MAHORO_WM（机构研究·周/月解析种子库，由 update_v8.py 从 maharo_insights 同源同步，无凭证）。此前缺本别名
     #   ⇒ check_all_data_files 先用小写变量名 maharo_wm 解析失败、别名表又无此项
     #   ⇒ 长期误报「maharo_wm.js 缺失或解析失败（未被 CARD_DEFS 登记）」红（当日实测 fail）。
     "maharo_wm": ["MAHORO_WM", "MAHARO_WM"],
@@ -2785,9 +2784,8 @@ _LOW_FREQ_FILES = {
     #   它是每日回测批产物，本就该每日刷新」—— 本条即按同一口径对齐。
     "HEALTH_CHECK", "RUNNER_STATUS_HEALTH",
     "WEEKEND_RUN",
-    "maharo_macro",  # 2026-09-08 一劳永逸：本机 cookie 拉取(云端无权限)，家里机离线会陈旧 -> 7天容忍仅告警
-    "MAHORO_INSIGHTS", "maharo_insights",  # 2026-11-13 一劳永逸：补小写键（all_ 扫描用文件名小写 vid）；与 CARD_DEFS id 对齐（本机 cookie 拉取，云端无权限）-> 7天容忍仅告警
-    "maharo_wm", "MAHORO_WM",  # 2026-11-16 一劳永逸：机构研究·周/月解析种子库（本机 cookie 低频拉取）-> 7天容忍，超7天仍 fail 保留真故障可见性
+    "MAHORO_INSIGHTS", "maharo_insights",  # 2026-11-13 一劳永逸：补小写键（all_ 扫描用文件名小写 vid）；与 CARD_DEFS id 对齐。2026-12-02 更正口径：数据由家机自动化每日直推 main（LLM 型直写 data/*.js），**不需要任何 cookie** -> 7天容忍仅告警
+    "maharo_wm", "MAHORO_WM",  # 2026-11-16 一劳永逸：机构研究·周/月解析种子库（由 update_v8.py 从 insights 同源同步，无凭证）-> 7天容忍，超7天仍 fail 保留真故障可见性
     "MACRO",  # 2026-08-29：window.MACRO 已被 window.MACRO_DATA 取代，index.html 仅用 MACRO_DATA/MACRO_BRIEF，全站 0 渲染引用 → 白名单免误报
     # 🛡 2026-09-16 主人令一劳永逸：候选池 / 金股池是算法**上游水源**不是策略 ⇒ 不需要回测
     #   （09-14 已摘 CARD_DEFS 登记 + 删 algorithms/backtest_pools.py），但两份产物当时漏删，
@@ -2918,9 +2916,9 @@ _LOW_FREQ_MAX_AGE = {
     "US_HK_MAP": 3 * 24 * 60,     # 美股港股地图（v8_us_hk_map.yml 双种子盘前批；3天红线容忍偶发漏跑）
     "HUIJIN_HOLDINGS": 90 * 24 * 60,   # 汇金持仓季报披露（季度级更新，底层数据为季报；90天红线容忍季报空窗，超季未更仍报真故障）
     "HUIJIN_ETF_DRILL": 90 * 24 * 60,  # 汇金ETF下钻（公开披露季报级，静态研究型，与HUIJIN_HOLDINGS同族；此前被通用1620min红线误杀为fail，现进低频白名单+90天红线，超季未更仍报真故障）
-    "MAHORO_INSIGHTS": 7 * 24 * 60,    # 机构研究·AI解析（本机 cookie 拉取，云端无权限；小九离线即无法刷新）→ 7天容忍仅告警，超 7 天仍 fail 保留真故障可见性（2026-11-13 一劳永逸：原仅入白名单未给红线，致 CARD_DEFS 按 24h 误判 fail）
+    "MAHORO_INSIGHTS": 7 * 24 * 60,    # 机构研究·AI解析（家机自动化每日直推 main，无凭证；家机离线即无法刷新）→ 7天容忍仅告警，超 7 天仍 fail 保留真故障可见性（2026-11-13 一劳永逸：原仅入白名单未给红线，致 CARD_DEFS 按 24h 误判 fail）
     "maharo_insights": 7 * 24 * 60,    # 同上；all_ 通用扫描以文件名小写 vid 命中，补小写键使白名单+红线对 all_maharo_insights 生效（原大小写不匹配→白名单失效→落通用 24h 红线 fail）
-    "maharo_wm": 7 * 24 * 60,          # 机构研究·周/月解析种子库（本机 cookie 低频拉取，与 maharo_insights 同族）→ 7天容忍，超7天仍 fail（2026-11-16 一劳永逸）
+    "maharo_wm": 7 * 24 * 60,          # 机构研究·周/月解析种子库（从 maharo_insights 同源同步，无凭证，与 insights 同族）→ 7天容忍，超7天仍 fail（2026-11-16 一劳永逸）
     "SHAREHOLDER_CHANGE": 3 * 24 * 60, # 股东增减持监控（工作日20:30批，周末不跑）→ 3天红线：周五盘后→周一盘后正好72h，超3天报真故障（2026-11-24 主人令收紧，原4天多宽给1天）
     # ⚠️ 2026-11-30 主人令「删除干净」：CASHFLOW_QUALITY（100 天红线）与
     #   CASHFLOW_QUALITY_BACKTEST（9 天红线）已随全链退役一并摘除 —— 生成器、workflow 步、

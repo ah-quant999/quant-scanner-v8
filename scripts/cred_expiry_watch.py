@@ -51,10 +51,14 @@ DEFAULTS = {
     "zsxq": ("2026-12-02", ZSXQ_LIFE),
 }
 
-# 🗑 2026-12-02 已摘除 maharo 条目：该数据源 2026-08-28 停跟、09-15 整链下线，
-#    data/maharo_token.json 从未存在（旧条目连文件名都写错成 maharo），
-#    全仓无任何 .py 读 MAHORO_COOKIE ⇒ 它不是「要不要 15 天换」的问题，是已不需要换。
-#    旧版因此条目永远读 DEFAULTS，既不会预警、也发现不了真问题（幽灵条目）。
+# 🗑 2026-12-02 已摘除 maharo 条目（此处为首版措辞的更正，别再按「整链下线」理解）：
+#    ① 旧源确已停用 —— data.maharo.cn（mahoro 拼写）2026-08-28 停跟；raw_data/mahoro.json 内容停在
+#       2026-08-26（当日已删）；data/maharo_macro.js 2026-10-03 已删；MAHORO_COOKIE 全仓零消费方。
+#    ② 新链照常在用 —— data/maharo_insights.js（家机自动化每日直推 main）与 data/maharo_wm.js
+#       （update_v8.py 从 insights 同源同步）供「机构研究·AI解析建议」卡，**不使用任何凭证**，
+#       因此本来就不该出现在凭证轮换表里。
+#    ③ 旧条目的 token 文件 data/maharo_token.json 从未存在（文件名还拼错成 maharo）⇒ 永远读 DEFAULTS，
+#       既不会预警、也发现不了真问题（幽灵条目）。
 
 
 def _pd(s):
