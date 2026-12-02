@@ -1,5 +1,5 @@
 {
-  "DATA": "D:\\actions\\cn-runner\\_work\\quant-scanner-v8\\quant-scanner-v8\\algorithms\\..\\out",
+  "DATA": "/home/runner/work/quant-scanner-v8/quant-scanner-v8/algorithms/../out",
   "V8_OUT_DIR": "",
   "guanlan_watchlist": {
     "exists": false,
@@ -10,12 +10,12 @@
     "stocks": 0
   },
   "source_dist": {
-    "主板成交前100": 129,
-    "创业板成交前100": 124,
-    "全市场流动性溢出": 428,
-    "科创板成交前100": 100,
-    "港股成交前50": 117,
-    "因子优选": 163,
-    "外资研投": 236
+    "主板成交前100": 150,
+    "创业板成交前100": 132,
+    "全市场流动性溢出": 567,
+    "科创板成交前100": 99,
+    "港股成交前50": 132,
+    "因子优选": 137,
+    "外资研投": 142
   }
 }
