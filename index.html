@@ -15527,11 +15527,55 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     var stamp=String(V.update_time||'').replace(/[^0-9]/g,'').slice(0,12);
     // today.html 不在 ?v 戳体系内（独立文件）：verdict 时间戳 + 构建号双保险。
     // 构建号每次改 today.html 必须 +1，否则浏览器会一直吃旧页（「改了没生效」多半是这个）。
-    var build='b2612010952';
+    var build='b2612022230';
     var src='today.html?embed=1&b='+build+(stamp?('&t='+stamp):'');
     host.setAttribute('data-ready','1');
-    host.innerHTML='<iframe id="todayGuideFrame" src="'+src+'" title="今日操作指南" scrolling="no" '
-      + 'style="width:100%;height:780px;border:0;display:block;background:transparent"></iframe>';
+
+    /* 🔴 2026-12-02 主人令「今晚刚坏，修复」——主站「今日操作指南」裂图真根因：
+       Console 报 `Refused to display 'https://jiubao-console.pages.dev/' in a frame
+       because it set 'X-Frame-Options' to 'deny'`。代码没坏，是**宿主站响应头**拦的
+       （同一份代码在 GitHub Pages 上正常，那里没有该头），前端拿不到也改不了它。
+       修法：两条通道，自动降级 ——
+         ① 照旧先挂 iframe（能正常嵌入的环境零变化，缓存/同源语义都保留）；
+         ② 3.2 秒内收不到 today.html 上报的实高（t=v8today-h）即判定被拦，
+            改用「同源 fetch + srcdoc」：fetch 不受 X-Frame-Options 约束；
+            srcdoc 文档基准 URL = 父页 URL ⇒ 相对路径 data/*.js 照常解析，仍是同源同脚本。
+       注意：srcdoc 的 location.search 为空，故 today.html 增加 __V8_EMBED 开关识别嵌入态。 */
+    var _mkFrame=function(){
+      var f=document.createElement('iframe');
+      f.id='todayGuideFrame'; f.title='今日操作指南'; f.setAttribute('scrolling','no');
+      f.style.cssText='width:100%;height:780px;border:0;display:block;background:transparent';
+      return f;
+    };
+    var _mountIframe=function(){
+      var f=_mkFrame();
+      f.setAttribute('src',src);
+      host.innerHTML=''; host.appendChild(f);
+      window.__todayGuideMode='iframe';
+      // 看门狗：嵌入成功时 today.html 必定上报实高；收不到说明被 XFO/CSP 拦了
+      setTimeout(function(){
+        if(window.__todayGuideGotH) return;
+        if(window.__todayGuideMode!=='iframe') return;
+        _mountSrcdoc();
+      }, 3200);
+    };
+    var _mountSrcdoc=function(){
+      window.__todayGuideMode='srcdoc';
+      var f=_mkFrame(); f.setAttribute('data-mode','srcdoc');
+      host.innerHTML=''; host.appendChild(f);
+      fetch(src,{cache:'no-store',credentials:'same-origin'}).then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.text();
+      }).then(function(html){
+        html=html.replace(/<head([^>]*)>/i,'<head$1><script>window.__V8_EMBED=true;<\/script>');
+        f.srcdoc=html;
+        console.log('[todayGuide] iframe 被宿主站响应头拦截，已降级 srcdoc');
+      }).catch(function(e){
+        host.innerHTML='<div class="note" style="color:#ef5350">今日操作指南加载失败：'+e.message+'</div>';
+        console.warn('[todayGuide srcdoc]',e);
+      });
+    };
+    _mountIframe();
     // 卡头「更新于」统一版式：原由 renderVerdict 顺带填，卡身换成内嵌后需自己补（幂等可重入）
     var _fill=function(){ try{ window.__fillComprehensiveFresh && window.__fillComprehensiveFresh(); }catch(e){} };
     _fill(); setTimeout(_fill, 1200); setTimeout(_fill, 3000);
@@ -15546,6 +15590,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     window.__todayGuideMsgBound = true;
     window.addEventListener('message', function(e){
       if(!e || !e.data || e.data.t!=='v8today-h') return;
+      window.__todayGuideGotH=true;   // 嵌入通道健康信号：收到即说明 iframe 没被拦
       var f=document.getElementById('todayGuideFrame'); if(!f) return;
       var hh=Number(e.data.h);
       if(isFinite(hh) && hh>200) f.style.height=(hh+2)+'px';

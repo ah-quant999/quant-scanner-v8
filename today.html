@@ -844,7 +844,8 @@ function markFresh(D, isSnap){
 
 /* ══════════ 嵌入模式（被主站「今日操作指南」卡 iframe 引用：?embed=1）══════════
    唯一目的：主站与独立页共用同一份渲染逻辑（零双份漂移），嵌入时隐藏外壳并按内容实高回报父页。 */
-var EMBED = /[?&]embed=1(&|$)/.test(location.search);
+var EMBED = /[?&]embed=1(&|$)/.test(location.search) || window.__V8_EMBED === true;
+/* 🔴 2026-12-02：主站改用 srcdoc 降级通道时 location.search 为空，靠 __V8_EMBED 点亮嵌入态 */
 if(EMBED){
   document.documentElement.className += ' embed';
   /* 🔴 2026-11-30 主人令（截图：别碰下面空一大片）。
