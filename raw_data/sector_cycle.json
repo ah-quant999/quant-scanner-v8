@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-02 09:34:37",
+  "update_time": "2026-12-02 09:42:14",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -24,7 +24,7 @@
       "hot_days": 25,
       "peak": 35,
       "peak_date": "11/30",
-      "total": 268,
+      "total": 269,
       "ongoing": true
     },
     {
@@ -63,7 +63,7 @@
       "hot_days": 28,
       "peak": 30,
       "peak_date": "10/28",
-      "total": 335,
+      "total": 336,
       "ongoing": true
     },
     {
@@ -180,7 +180,7 @@
       "hot_days": 5,
       "peak": 6,
       "peak_date": "11/25",
-      "total": 27,
+      "total": 28,
       "ongoing": true
     },
     {
@@ -219,7 +219,7 @@
       "hot_days": 4,
       "peak": 16,
       "peak_date": "11/30",
-      "total": 48,
+      "total": 50,
       "ongoing": true
     },
     {
@@ -238,14 +238,14 @@
     {
       "sector": "电力",
       "start": "11/30",
-      "end": "12/01",
+      "end": "12/02",
       "start_idx": 28,
-      "end_idx": 29,
-      "days": 2,
-      "hot_days": 2,
+      "end_idx": 30,
+      "days": 3,
+      "hot_days": 3,
       "peak": 6,
       "peak_date": "11/30",
-      "total": 11,
+      "total": 14,
       "ongoing": true
     }
   ]
