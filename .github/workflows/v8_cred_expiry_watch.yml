@@ -100,12 +100,18 @@ jobs:
           ZSXQ_TOKEN: ${{ secrets.ZSXQ_TOKEN }}
         run: |
           cd $env:GITHUB_WORKSPACE
+          # 自托管 runner 工作区是复用的（不清空）⇒ 先清掉上一轮的输出，避免日志里回放历史
+          Remove-Item cred_watch_output.txt -ErrorAction SilentlyContinue
           python scripts/cred_expiry_watch.py *>> cred_watch_output.txt
           Get-Content cred_watch_output.txt
           $rc = $LASTEXITCODE
           "rc=$rc" | Out-File -FilePath "_cred_rc.txt" -Encoding ascii
-          if ($rc -eq 10) { Write-Host "[alert] 有凭证临近到期或已超期（详见上方 ALERT 行）" -ForegroundColor Yellow }
+          if ($rc -eq 10) { Write-Host "[alert] 有凭证需换新/临近超期（详见上方 ALERT 行）" -ForegroundColor Yellow }
           elseif ($rc -ne 0) { Write-Host "[fatal] cred_expiry_watch.py returned $rc" -ForegroundColor Red; exit 1 }
+          # 🔴 2026-12-02 修正：GitHub 会给 powershell step 追加 `exit $LASTEXITCODE`，
+          #   而预警路径退出码是 10 ⇒ 整个 run 被判 failure（12-02 首次验证实测）。
+          #   邮件已在下一步独立发出，这里把码归零，让「预警=黄信」而不是「预警=红崩」。
+          $global:LASTEXITCODE = 0
           if (-not (Test-Path 'data/CRED_LEDGER.js')) {
             Write-Host "[fatal] data/CRED_LEDGER.js not produced" -ForegroundColor Red
             exit 1

@@ -113,11 +113,20 @@ def _probe_zsxq():
             body = r.read().decode("utf-8", "ignore")
         try:
             d = json.loads(body)
-            if d.get("succeeded"):
-                return "ok", "探活通过（%s，API succeeded=true）" % src
-            return "dead", "API 返回 succeeded=false（%s）：%s" % (src, body[:120])
         except Exception:
             return "ok", "探活 HTTP 200（%s，响应非 JSON，按可用处理）" % src
+        if d.get("succeeded"):
+            return "ok", "探活通过（%s，API succeeded=true）" % src
+        code = d.get("code")
+        info = (d.get("info") or "") + " " + (d.get("error") or "")
+        # ⚠️ 2026-12-02 云端实测：从 GitHub runner（境外 IP）打观澜台会返回
+        #    code=1059「不支持非官方工具访问」—— 这是风控拦截，**不代表 token 失效**
+        #    （本机同一 token 打同一接口 succeeded=true）。此类一律判 skip，绝不发假告警。
+        if code == 1059 or "非官方" in info or "不支持" in info:
+            return "skip", "风控拦截 code=%s（非 token 失效，不判死活）" % code
+        if code in (401, 403) or "Unauthorized" in info:
+            return "dead", "鉴权失败 code=%s（%s）%s" % (code, src, info.strip()[:80])
+        return "skip", "业务码 code=%s（非鉴权问题，不判死活）%s" % (code, info.strip()[:60])
     except urllib.error.HTTPError as e:
         code = e.code
         head = e.read()[:120].decode("utf-8", "ignore")
