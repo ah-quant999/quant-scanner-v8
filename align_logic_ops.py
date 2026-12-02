@@ -34,9 +34,11 @@ INDEX = os.path.join(ROOT, "index.html")
 LOGIC = os.path.join(ROOT, "logic.html")
 
 # 文档源（2026-09-10 起三源合并；任一缺失只记录不报错）
+# 🔻 2026-12-02 主人令：运维面板已从公开主站彻底下架（迁私有控制台 jiubao-console.pages.dev），
+#    index.html 不再有 sec-op ⇒ 运维侧文档源改为**运行时探测**（见 main 里的 _ops 候选），
+#    CI 上无该文件 ⇒ 该侧跳过，仅「未文档化」类判定降级为 WARN（不再阻断 deploy）。
 DOC_SOURCES = [
     (INDEX, "lg", "index.html#sec-lg"),
-    (INDEX, "op", "index.html#sec-op"),
     (LOGIC, "lg", "logic.html#sec-lg"),
 ]
 
@@ -281,6 +283,23 @@ def main():
                 break
     if _lf and os.path.isfile(_lf):
         DOC_SOURCES.insert(0, (_lf, "lg", "logic.full.html#sec-lg"))
+
+    # 运维侧文档源：主站已下架 sec-op（2026-12-02），改为探测私有控制台的同一份运维页。
+    #   · 本机有 → 照旧严格比对（运维页与真 workflow 一致）
+    #   · CI 无 → 跳过该侧，且把「未文档化」类降级 WARN（见下方 add）
+    _ops = os.environ.get("V8_OPS_PAGE")
+    if _ops == "-":
+        _ops = None          # 显式禁用（用于复现云端 CI 场景：无运维页快照）
+    elif not (_ops and os.path.isfile(_ops)):
+        _ops = None
+        for _c in ("E:/v8_console_private/public/index.html",
+                   "E:/v8_console_private/src/v8_index_with_ops.html",
+                   os.path.join(ROOT, "..", "v8_console_private", "public", "index.html")):
+            if os.path.isfile(_c):
+                _ops = _c
+                break
+    if _ops:
+        DOC_SOURCES.append((_ops, "op", "私有控制台运维页#sec-op"))
     if not os.path.exists(INDEX):
         print("❌ index.html 不存在，无法校验")
         sys.exit(1)
@@ -300,15 +319,21 @@ def main():
     print()
 
     drift = []
+    warn = []
+    has_ops = any("运维" in lb for lb, _ in srcs)
+
+    def add(msg, needs_ops=False):
+        """needs_ops=True 且运维源缺失（如云端 CI）⇒ 降级 WARN，不再阻断部署。"""
+        (warn if (needs_ops and not has_ops) else drift).append(msg)
 
     # 方向1：MUST_HAVE_CRON 必须 (a) 有 cron (b) 文档化
     for stem, desc in MUST_HAVE_CRON.items():
         if stem not in stems_with_cron:
-            drift.append("%s（%s）：期望有 cron 但实际 workflow 无 cron 调度" % (desc, stem))
+            add("%s（%s）：期望有 cron 但实际 workflow 无 cron 调度" % (desc, stem))
             continue
         if stem not in doc:
-            drift.append("%s（%s）：实际有 cron 调度，但文档源（逻辑详解页/运维页）未文档化"
-                         % (desc, stem))
+            add("%s（%s）：实际有 cron 调度，但文档源（逻辑详解页/运维页）未文档化"
+                % (desc, stem), needs_ops=True)
 
     # 方向2：兜底 —— 任何有 cron 的 workflow 都要登记且文档化
     for stem in sorted(stems_with_cron):
@@ -328,6 +353,12 @@ def main():
                     drift.append("死登记：%s 里的 %s 在 .github/workflows/ 下已无对应文件，请清理名单"
                                  % (group, stem))
 
+    if warn:
+        print("⚠️ 运维页文档源缺失（主站已下架 sec-op），以下「未文档化」项降级为 WARN（不阻断）：")
+        for d in warn:
+            print("  ~ " + d)
+        print()
+
     if drift:
         print("⚠️ 逻辑详解页/运维页 与 实际 workflow 存在未对齐项：")
         for d in drift:
@@ -345,7 +376,10 @@ def main():
             print("⚠️ 写日志失败：%s" % e)
         sys.exit(2)
 
-    print("✅ 对齐校验通过：关键 workflow 均已文档化，无过期引用，名单无死登记。")
+    if warn:
+        print("✅ 对齐校验通过（含 %d 项因运维页下架而降级的 WARN，不阻断部署）。" % len(warn))
+    else:
+        print("✅ 对齐校验通过：关键 workflow 均已文档化，无过期引用，名单无死登记。")
     sys.exit(0)
 
 
