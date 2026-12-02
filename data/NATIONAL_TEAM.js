@@ -1,8 +1,8 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-12-01",
-  "update_time": "2026-12-02 15:59:37",
-  "source_time": "2026-12-02 15:59:32",
-  "score": 62.7,
+  "update_time": "2026-12-02 16:29:14",
+  "source_time": "2026-12-02 16:29:04",
+  "score": 57.9,
   "verdict": "偏活跃",
   "verdict_color": "#f59e0b",
   "ready_count": 3,
@@ -13,10 +13,10 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "T+1",
-      "value": 57.1,
+      "value": 29.7,
       "unit": "亿",
-      "detail": "宽基净申购 57.1 亿（3 只宽基ETF·主源五分类）",
-      "status": "✅活跃"
+      "detail": "宽基净申购 29.7 亿（3 只宽基ETF·主源五分类）",
+      "status": "🟡中性"
     },
     {
       "key": "B",
@@ -46,9 +46,9 @@ window.NATIONAL_TEAM = {
       "weight": 25,
       "ready": true,
       "freq": "盘中",
-      "value": 1.1,
+      "value": 0.58,
       "unit": "×",
-      "detail": "易方达创业板ETF 当日成交 155.9 亿 = 20日均 1.10×（非下跌日·放量不判护盘），覆盖 5/6 只",
+      "detail": "南方中证500ETF 当日成交 33.9 亿 = 20日均 0.58×（非下跌日·放量不判护盘），覆盖 3/6 只",
       "status": "🟡中性"
     }
   ],
@@ -61,5 +61,5 @@ window.NATIONAL_TEAM = {
     "D": "盘中（成交额实时，当日盘后亦可复核）"
   },
   "lag_summary": "盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）",
-  "oneline": "综合 62.7（偏活跃）：宽基ETF净申购 57.1 亿＝国资托盘指纹明确，大金融强势，非下跌日·放量信号中性 1.10×——托盘与市场共振，风险偏好可适度放宽。"
+  "oneline": "综合 57.9（偏活跃）：宽基ETF净申购 29.7 亿＝托盘力度中性，大金融强势，非下跌日·放量信号中性 0.58×。"
 };
