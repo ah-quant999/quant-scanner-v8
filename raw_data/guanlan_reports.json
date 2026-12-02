@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-02 18:27:05",
+  "update_time": "2026-12-02 19:25:55",
   "count": 19,
   "date_range": "2026-12-01 ~ 2026-12-02",
   "reports": [
@@ -10,7 +10,7 @@
       "date": "2026-12-02",
       "stocks": [
         {
-          "name": "2476",
+          "name": "胜宏科技",
           "code": "2476",
           "full_code": "2476.HK",
           "exchange": "HK",
