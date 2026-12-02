@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-02 01:11",
-  "republish_time": "2026-12-02 07:40:20",
+  "update_time": "2026-12-02 05:11",
+  "republish_time": "2026-12-02 08:41:47",
   "data_date": "2026-12-01",
   "rule_ver": 2,
   "top_n": 5,
@@ -14,42 +14,42 @@
       "phase": "主升",
       "pct_5d": 14.08,
       "pct_20d": 11.88,
-      "cons_count": 62,
+      "cons_count": 67,
       "leaders": [
         {
           "code": "603186",
           "name": "华正新材",
           "price": 151.56,
           "chg": 10.0,
-          "main_net": null
+          "main_net": 59178944.0
         },
         {
           "code": "000823",
           "name": "超声电子",
           "price": 24.24,
           "chg": 9.98,
-          "main_net": null
+          "main_net": 1272671440.0
         },
         {
           "code": "000636",
           "name": "风华高科",
           "price": 34.19,
           "chg": 5.82,
-          "main_net": null
+          "main_net": 524445376.0
         },
         {
           "code": "002436",
           "name": "兴森科技",
           "price": 30.53,
           "chg": 5.09,
-          "main_net": null
+          "main_net": -430086432.0
         },
         {
           "code": "002815",
           "name": "崇达技术",
           "price": 18.4,
           "chg": 4.6,
-          "main_net": null
+          "main_net": 132393746.0
         }
       ],
       "match": "exact"
@@ -60,42 +60,42 @@
       "phase": "主升",
       "pct_5d": 12.16,
       "pct_20d": 6.56,
-      "cons_count": 88,
+      "cons_count": 94,
       "leaders": [
         {
           "code": "300563",
           "name": "神宇股份",
           "price": 24.6,
           "chg": 20.0,
-          "main_net": null
+          "main_net": 167451552.0
         },
         {
           "code": "688592",
           "name": "司南导航",
           "price": 21.25,
           "chg": 19.99,
-          "main_net": null
+          "main_net": 20694379.0
         },
         {
           "code": "688618",
           "name": "三旺通信",
           "price": 23.33,
           "chg": 12.27,
-          "main_net": null
+          "main_net": 12645459.0
         },
         {
           "code": "300353",
           "name": "东土科技",
           "price": 16.12,
           "chg": 10.87,
-          "main_net": null
+          "main_net": 239964579.0
         },
         {
           "code": "002281",
           "name": "光迅科技",
           "price": 105.34,
           "chg": 10.0,
-          "main_net": null
+          "main_net": 553974128.0
         }
       ],
       "match": "exact"
@@ -106,42 +106,42 @@
       "phase": "主升",
       "pct_5d": 11.51,
       "pct_20d": 11.7,
-      "cons_count": 35,
+      "cons_count": 37,
       "leaders": [
         {
           "code": "603078",
           "name": "江化微",
           "price": 32.15,
           "chg": 5.9,
-          "main_net": null
+          "main_net": 6970581.0
         },
         {
           "code": "603931",
           "name": "格林达",
           "price": 34.22,
           "chg": 5.03,
-          "main_net": null
+          "main_net": 44831325.0
         },
         {
           "code": "688603",
           "name": "天承科技",
           "price": 79.0,
           "chg": 3.34,
-          "main_net": null
+          "main_net": 99248271.0
         },
         {
           "code": "300537",
           "name": "广信材料",
           "price": 20.32,
           "chg": 1.96,
-          "main_net": null
+          "main_net": 13486016.0
         },
         {
           "code": "002584",
           "name": "西陇科学",
           "price": 9.29,
           "chg": 1.75,
-          "main_net": null
+          "main_net": 13399744.0
         }
       ],
       "match": "norm"
@@ -1624,42 +1624,42 @@
       "phase": "启动",
       "pct_5d": 5.14,
       "pct_20d": -3.03,
-      "cons_count": 17,
+      "cons_count": 23,
       "leaders": [
         {
           "code": "301300",
           "name": "远翔新材",
           "price": 27.75,
           "chg": 7.06,
-          "main_net": null
+          "main_net": 1419760.0
         },
         {
           "code": "603650",
           "name": "彤程新材",
           "price": 53.23,
           "chg": 1.41,
-          "main_net": null
+          "main_net": 105549739.0
         },
         {
           "code": "603033",
           "name": "三维股份",
           "price": 5.99,
           "chg": 0.5,
-          "main_net": null
+          "main_net": -2686517.0
+        },
+        {
+          "code": "920188",
+          "name": "悦龙科技",
+          "price": 18.13,
+          "chg": 0.39,
+          "main_net": -207721.0
         },
         {
           "code": "002381",
           "name": "双箭股份",
           "price": 5.0,
           "chg": 0.2,
-          "main_net": null
-        },
-        {
-          "code": "002224",
-          "name": "三 力 士",
-          "price": 3.13,
-          "chg": 0.0,
-          "main_net": null
+          "main_net": 557330.0
         }
       ],
       "match": "alias:exact"
@@ -4080,8 +4080,8 @@
   "lu_sectors": [
     {
       "name": "机器人",
-      "today": 39,
-      "sum5": 135,
+      "today": 0,
+      "sum5": 96,
       "cons_count": 356,
       "leaders": [
         {
@@ -4125,8 +4125,8 @@
     },
     {
       "name": "AI算力",
-      "today": 29,
-      "sum5": 111,
+      "today": 0,
+      "sum5": 82,
       "cons_count": 297,
       "leaders": [
         {
@@ -4170,8 +4170,8 @@
     },
     {
       "name": "半导体",
-      "today": 29,
-      "sum5": 100,
+      "today": 0,
+      "sum5": 71,
       "cons_count": 230,
       "leaders": [
         {
@@ -4215,8 +4215,8 @@
     },
     {
       "name": "消费电子",
-      "today": 19,
-      "sum5": 76,
+      "today": 0,
+      "sum5": 57,
       "cons_count": 282,
       "leaders": [
         {
@@ -4260,8 +4260,8 @@
     },
     {
       "name": "新能源车",
-      "today": 18,
-      "sum5": 74,
+      "today": 0,
+      "sum5": 56,
       "cons_count": 116,
       "leaders": [
         {
@@ -4305,8 +4305,8 @@
     },
     {
       "name": "通信设备",
-      "today": 13,
-      "sum5": 50,
+      "today": 0,
+      "sum5": 37,
       "cons_count": 125,
       "leaders": [
         {
@@ -4353,6 +4353,6 @@
   "leaders_fail_count": 0,
   "neo_fallback_count": 0,
   "retained_count": 0,
-  "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-02 06:06:46 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-02 07:40:20 跟随 FINAL 重算(一劳永逸)"
+  "em_boards_source": "live",
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*)"
 }
