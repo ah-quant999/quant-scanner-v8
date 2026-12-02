@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-02 13:15:05",
+  "update_time": "2026-12-02 15:22:36",
   "count": 19,
   "date_range": "2026-12-01 ~ 2026-12-02",
   "reports": [
@@ -200,6 +200,13 @@
           "full_code": "sz300024",
           "exchange": "SZ",
           "market": "深市"
+        },
+        {
+          "name": "优必选",
+          "code": "09880",
+          "full_code": "09880.HK",
+          "exchange": "HK",
+          "market": "港股"
         }
       ],
       "topic_id": 55521482484841824,
@@ -344,13 +351,6 @@
       "title": "中国互联网：2027年展望——AI商业化、盈利能见度与创新（China Internet — 2027E Outlook: AI Monetization, Earnings Visibility & Innovation）",
       "date": "2026-12-02",
       "stocks": [
-        {
-          "name": "快手",
-          "code": "01024",
-          "full_code": "01024.HK",
-          "exchange": "HK",
-          "market": "港股"
-        },
         {
           "name": "网易",
           "code": "09999",
