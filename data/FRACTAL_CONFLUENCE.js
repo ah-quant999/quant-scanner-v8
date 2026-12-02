@@ -1,14 +1,14 @@
 window.FRACTAL_CONFLUENCE = {
- "update_time": "2026-12-02 16:49:31",
+ "update_time": "2026-12-02 17:34:56",
  "sample": {
   "start": "2005-01-04",
-  "end": "2026-12-01",
-  "days": 5321
+  "end": "2026-12-02",
+  "days": 5322
  },
  "random_baseline": {
   "n": 3000,
-  "wr5": 53.6,
-  "m5": 0.15
+  "wr5": 53.9,
+  "m5": 0.13
  },
  "source": "新浪/东财双路日K + 东财push2delay实时bar合成",
  "missing_layers": "L1主力资金（东财板块历史仅120天）、L5 regime（现行产物无历史）无法纳入历史回测【MISSING】；本回测覆盖 L2位置/L3量能/L4情绪冰点 三层可验证部分",
@@ -16,7 +16,7 @@ window.FRACTAL_CONFLUENCE = {
   {
    "name": "裸底分型（基线）",
    "note": "无过滤",
-   "n": 1241,
+   "n": 1242,
    "wr5": 53.3,
    "m5": 0.03,
    "m10": 0.2,
@@ -25,10 +25,10 @@ window.FRACTAL_CONFLUENCE = {
   {
    "name": "空头区(<MA60)",
    "note": "L2位置",
-   "n": 594,
-   "wr5": 52.9,
+   "n": 595,
+   "wr5": 52.8,
    "m5": -0.24,
-   "m10": -0.21,
+   "m10": -0.22,
    "m20": -0.13
   },
   {
@@ -168,7 +168,7 @@ window.FRACTAL_CONFLUENCE = {
   "dev250": -13.88,
   "vol_shrink": true,
   "live": true,
-  "as_of": "16:49",
+  "as_of": "17:34",
   "last_bottom": "2026-11-26",
   "last_top": "2026-11-30"
  },
