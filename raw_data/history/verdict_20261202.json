@@ -1,42 +1,42 @@
 {
- "date": "2026-11-30",
- "generated": "2026-12-02 10:05:53",
+ "date": "2026-12-02",
+ "generated": "2026-12-02 11:08:23",
  "verdict": {
   "cap_pct": 30,
   "label": "观"
  },
  "inputs": {
-  "tactic_score": 0,
+  "tactic_score": 1,
   "tactic_exposure": 0.5,
   "senti_phase": "退潮",
-  "senti_score": 75.0,
-  "zt": 229,
+  "senti_score": 69.0,
+  "zt": 200,
   "max_ladder": 5,
-  "up": 1970,
-  "down": 352,
-  "breadth": 0.8484065460809647,
-  "crisis": 34.2,
-  "sh_close": 3660.02,
-  "sh_chg": 1.48,
-  "zz1000_close": 5982.91,
-  "flow_in_cnt": 40,
+  "up": 1185,
+  "down": 1077,
+  "breadth": 0.5238726790450928,
+  "crisis": 33.3,
+  "sh_close": 3654.08,
+  "sh_chg": 0.02,
+  "zz1000_close": 6195.44,
+  "flow_in_cnt": 15,
   "top_sectors": [
-   "比亚迪概念",
-   "阿里巴巴概念",
-   "5G"
+   "同花顺漂亮100",
+   "液冷概念",
+   "同花顺中特估100"
   ],
   "top_stocks": [
-   "创世纪",
-   "上海九百",
-   "星源材质"
+   "思特威",
+   "蓝思科技",
+   "利通电子"
   ]
  },
  "checks_hit": 6,
  "checks_total": 8,
  "list_gate_ok": false,
- "list_gate_why": "榜单陈旧11-27、validity=degraded、分辩度不足（max_score=6.5，健康阈值≥10）",
+ "list_gate_why": "榜单陈旧12-01",
  "forward_ref": {
-  "sh_close": 3660.02,
-  "date": "2026-11-30"
+  "sh_close": 3654.08,
+  "date": "2026-12-02"
  }
 }
