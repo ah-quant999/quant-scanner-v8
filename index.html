@@ -7443,7 +7443,11 @@ window.__renderIndexObserve = function(){
          换新后只改下面登记表里的 updated YYYY-MM-DD，剩余天数与灯色自动重算。本表只登记位置与日期，不含任何凭据内容） ═══════════ -->
     <script>
     window.__v8CredTable = function(){
-        var WARN_DAYS = 7;
+        // ⏱ 2026-12-02 主人令「15 天就喊我换」：zsxq token 实测寿命 ≈23 天
+        //   （换新史 09-14 → 10-14 → 11-09 → 12-02 失效），原 cycle=30 高估 ⇒ 预警永远迟到。
+        //   现改为：用满 ROTATE_AFTER=15 天即提示「该换了」（留 8 天缓冲），cycle 按实测 23 天。
+        var ROTATE_AFTER = 15;
+        var WARN_DAYS = 8;
         // ── 防复发（2026-11-15）：updated/cycle 优先读 window.CRED_LEDGER（由 scripts/cred_expiry_watch.py
         //    从 data/zsxq_token.json / data/maharo_token.json 的 updated 字段同步生成并部署），缺则降级硬编码。
         //    换新凭证后只改 token json 的 updated，巡检自动重写 CRED_LEDGER.js 并邮件预警，台账永不与现实脱节。 ──
@@ -7459,7 +7463,7 @@ window.__renderIndexObserve = function(){
             use:'外资研投研报抓取（观澜台 → 候选池）',
             where:'本地 data/zsxq_token.json · 云端 Secret ZSXQ_TOKEN',
             local:true, cloud:true,
-            updated:_u('zsxq','2026-11-14'), cycle:_c('zsxq',30), expires:'',
+            updated:_u('zsxq','2026-12-02'), cycle:_c('zsxq',23), expires:'',
             how:'wx.zsxq.com 登录 → DevTools → Application → Cookies → 复制 zsxq_access_token' },
           { name:'QQ 邮箱授权码',
             use:'全站邮件告警出口（2814546@qq.com）',
@@ -7467,12 +7471,11 @@ window.__renderIndexObserve = function(){
             local:true, cloud:false,
             updated:_u('qqmail','2026-09-11'), cycle:_c('qqmail',90), expires:'',
             how:'QQ邮箱 → 设置 → 账户 → 开启 SMTP 服务 → 生成授权码（16 位小写字母）' },
-          { name:'mahoro cookie',
-            use:'机构研究 insights / maharo 数据源（2026-10-14 审计：现唯一消费方为闲置探针 scripts/probe_maharo.py）',
-            where:'云端 Secret MAHORO_COOKIE（本机无本地 cookie）',
-            local:false, cloud:true,
-            updated:_u('maharo','2026-11-14'), cycle:_c('maharo',30), expires:'', expire_note:'✅ 2026-11-14 cookie 已换新（云端 Secret 已更新），按 30 天周期重新倒计时',
-            how:'找主人拿新 cookie' }
+          // 🗑 2026-12-02 主人令核查：mahoro cookie 条目已摘除。
+          //   理由（实测）：① data/maharo_token.json 从未存在，看门狗永远读兜底日期，既不预警也查不出真问题；
+          //   ② 该数据源 2026-08-28 已停跟、2026-09-15 整链下线（raw_data/mahoro.json 最后写入 09-15）；
+          //   ③ 全仓无任何 .py 读取 MAHORO_COOKIE，唯一残留是 workflow 里一行无效 env 注入。
+          //   ⇒ 它不需要「15 天换一次」，它已经不需要换。
         ];
         function _pd(s){
           if (!s) return null;
@@ -7486,11 +7489,14 @@ window.__renderIndexObserve = function(){
           return new Date(n.getFullYear(), n.getMonth(), n.getDate());
         }
         function _status(c){
-          var exp = _pd(c.expires), upd = _pd(c.updated), left = null;
+          var exp = _pd(c.expires), upd = _pd(c.updated), left = null, age = null;
+          if (upd) age = Math.round((_today() - upd) / 86400000);
           if (exp) left = Math.round((exp - _today()) / 86400000);
           else if (upd && c.cycle) left = c.cycle - Math.round((_today() - upd) / 86400000);
           if (left === null) return { left:null, cls:'s-warn', txt:'未登记', remain:'—' };
           var remain = left > 0 ? ('剩 ' + left + ' 天') : ('超期 ' + (-left) + ' 天');
+          // 🔔 用满 ROTATE_AFTER 天就直接喊「该换了」，不等剩余天数见底（2026-12-02 主人令）
+          if (age !== null && age >= ROTATE_AFTER) return { left:left, cls:'s-warn', txt:'该换了（已用 ' + age + ' 天）', remain:remain };
           if (left > WARN_DAYS) return { left:left, cls:'s-ok',   txt:'正常',                   remain:remain };
           if (left > 0)         return { left:left, cls:'s-warn', txt:'临近 ' + left + ' 天',    remain:remain };
           return                       { left:left, cls:'s-err',  txt:'超期 ' + (-left) + ' 天', remain:remain };
@@ -7499,7 +7505,7 @@ window.__renderIndexObserve = function(){
         var rows = '', need = [], minL = null, minN = '';
         for (var i = 0; i < CREDS.length; i++){
           var c = CREDS[i], st = _status(c);
-          if (st.left === null || st.left <= WARN_DAYS) need.push(c.name);
+          if (st.cls !== 's-ok') need.push(c.name);
           if (st.left !== null && (minL === null || st.left < minL)) { minL = st.left; minN = c.name; }
           var scope = (c.local && c.cloud) ? '本地 + 云端' : (c.local ? '仅本地' : '仅云端');
           rows += '<tr>'
@@ -7619,7 +7625,7 @@ window.__renderIndexObserve = function(){
         <tr><td>v8_alimi_heartbeat</td><td>每 2 小时</td><td><span class="status-dot s-ok"></span>GitHub Actions</td><td>阿狸咪心跳（GitHub 派发·根治家机本地调度停摆）：alimi-cn runner 在线即跳，Contents API 直推 raw_data/hb_alimi.json，存活监控语义不变</td></tr>
         <!-- ✅ 2026-11-05 小九补登记（主人令「一劳永逸」）：强板块龙头股覆盖自愈链 -->
         <tr><td>v8_fr_leaders_followup</td><td>工作日 08:10/09:05/09:25 + 周六 08:10</td><td><span class="status-dot s-ok"></span>GitHub Actions</td><td>强板块龙头股覆盖自愈（cn runner）：FINAL 换板块而云端连不上主源致 fr_sectors 缺新板块时，覆盖检查→就地 --fr-only 重算→复检→推送（杜绝「上游字典尚未收录」占位再现）</td></tr>
-        <tr><td>v8_cred_expiry_watch</td><td>每日 09:10（全周）</td><td><span class="status-dot s-ok"></span>self-hosted cn</td><td>凭证到期巡检（cn runner）：读 data/*_token.json 真源重产 CRED_LEDGER 台账（内容变才推），凭证临近 ≤7 天/超期即邮件预警 2814546@qq.com（2026-11-17 补登记）</td></tr>
+        <tr><td>v8_cred_expiry_watch</td><td>每日 09:10（全周）</td><td><span class="status-dot s-ok"></span>self-hosted cn</td><td>凭证到期巡检（cn runner）：读 data/CRED_ROTATION.json 轮换台账（缺失才降级读 token json/兜底），每日对 zsxq token 做一次真实探活（401 立刻判红），凭证**用满 15 天**即邮件预警 2814546@qq.com（zsxq 实测寿命 ≈23 天，留 8 天缓冲；原「≤7 天」口径 2026-12-02 废止）</td></tr>
         <tr><td>v8_bond_futures</td><td>交易日 09:00-16:30 每30分</td><td><span class="status-dot s-ok"></span>self-hosted cn</td><td>🏦 国债期货利率罗盘：备源 nf_TL/T/TF/TS 实时 → data/BOND_FUTURES.js；长短端涨跌差判牛陡/熊平，股债跷跷板宏观研判（仅观测）</td></tr>
         <tr><td>v8_sector_tech</td><td>交易日 16:00</td><td><span class="status-dot s-ok"></span>GitHub 云端</td><td>🔬 板块技术研判：主源申万一级31行业日K+资金流 → data/SECTOR_TECH_JUDG.js；clist 不可达时静态BK兜底（盘后日频）</td></tr>
         <tr><td>v8_eqbond_attraction</td><td>交易日 19:20</td><td><span class="status-dot s-ok"></span>GitHub 云端</td><td>⚖️ 股债性价比：中证/估值源沪深300估值 + 中债10Y → data/EQBOND_ATTRACTION.js；ERP/股息利差/股债比价分位（盘后日频）</td></tr>
@@ -12196,7 +12202,7 @@ function drawUpDownChart(){
 
         cards:[
 
-          {name:'机构研究·AI解析', source:'MAHORO_INSIGHTS', freq:'每日1档', slots:['15:00'], note:'盘后出稿（11-27 起三档收一档）'},
+          {name:'机构研究·AI解析', source:'MAHORO_INSIGHTS', freq:'每日2档', slots:['08:30','15:00'], note:'盘前档 08:30（隔夜观澜台快照，落到本日操作）+ 盘后档 15:00；2026-12-02 主人令恢复盘前档'},
 
           {name:'指数观测·四框架', source:'INDEX_VALUE_FRAMEWORK', freq:'每日盘前', slots:['07:10'], note:'宏观观测'},
 
@@ -17209,7 +17215,13 @@ window.__renderComprehensiveSynthesis = function(){
       return;
     }
     var fresh = document.getElementById('maharoFresh');
-    if(fresh && typeof setBadge === 'function') setBadge('maharoFresh','盘前','短线', stamp);
+    /* 🔴 2026-12-02 主人令（截图「这个是盘前的，是旧的！」）根因修复：
+       原实现把 slot 硬编码成 '盘前' ⇒ 不论数据几点产出，徽章一律拼成「盘前档数据，盘中不刷新」，
+       12-01 15:10 产出的盘后稿被标成「盘前档」，主人据此误判「这张卡盘前没更新」。
+       现改为走全站唯一档位归一 window._slotByTs(stamp)（与胶囊标签同源、按真实产出时刻推档），
+       数据几点出就标几档：盘前 / 盘中 / 盘后 / 昨日盘后。零数据语义改动。 */
+    var _mhSlot = (typeof window._slotByTs === 'function') ? (window._slotByTs(stamp).slot || '盘后') : '盘后';
+    if(fresh && typeof setBadge === 'function') setBadge('maharoFresh', _mhSlot, '短线', stamp);
     function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
     /* 2026-09-13 主人令：三条主线要「1/2/3 加粗明显标识」，且
        事实层面 / 机构观点层面 / 本人判断 必须各自成段（原实现三者挤在同一行，
@@ -19180,13 +19192,13 @@ h+=`</div>`;
        + '<span style="font-size:14px;font-weight:800;color:var(--cyan);flex:0 0 auto;white-space:nowrap">机构研究 · AI 解析建议</span>'
        + '<span style="flex:0 0 auto" id="maharoFresh">—</span>'
        // 2026-09-13 主人令：频率标注（2026-11-27 起：日频 · 每日 15:00 出稿，原三档收为一档）
-       + '<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;color:#22c55e;border:1px solid rgba(52,211,153,.4);letter-spacing:.5px">📆 日更 · 每日 15:00 出稿</span>'
+       + '<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;color:#22c55e;border:1px solid rgba(52,211,153,.4);letter-spacing:.5px">📆 双档 · 盘前 08:30 / 盘后 15:00</span>'
        + '<span style="font-size:11px;color:var(--dim);margin-left:4px;flex:0 1 auto;min-width:120px">观澜台/金斧头/逻辑与思考/树枝报告/180K Research/智堡 Wisburg/Vito行研札记 · AI 阅读后撰写</span></div>'
        // ── ② 分析块（卡名下方）：核心 / 用法 / 限制；与下方两卡版式统一 ──
        + '<div style="padding:0 14px"><div style="border:1px solid rgba(52,211,153,.25);border-radius:8px;padding:10px 12px;margin:10px 0;line-height:1.7;font-size:12px;color:var(--txt)">'
        + '<b style="color:#22c55e">&#x1F4CC; 核心：</b>把机构研报原文交给 AI 阅读后写成可执行要点。<br>'
        + '<b style="color:#22c55e">&#x1F4A1; 用法：</b>盘前 5 分钟掌握机构共识与分歧，落到本日操作。<br>'
-       + '<b style="color:#22c55e">&#x26A0; 限制：</b>AI 摘要，判断需回原文核对；每日盘后 15:00 出稿一稿。</div></div>'
+       + '<b style="color:#22c55e">&#x26A0; 限制：</b>AI 摘要，判断需回原文核对；盘前 08:30 与盘后 15:00 各出一稿。</div></div>'
        + '<div id="maharoCardBody"><div class="note">加载中…</div></div></div>';
 
     hm += '</div>'; // /obsPaneMacro
