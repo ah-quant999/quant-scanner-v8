@@ -1,40 +1,60 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""cred_expiry_watch.py — 凭证到期巡检（防复发版，2026-11-15）
+"""cred_expiry_watch.py — 凭证到期巡检（2026-12-02 改造：15 天喊换 + 每日真探活）
 
-【为什么需要它】
-凭证台账曾硬编码 updated 在 index.html，续期后易遗忘 → 长期显示假「超期」。
-本脚本把「台账日期」改为**读 token json 文件的 updated 字段**（真源），实现：
-  1. 同步部署镜像 data/CRED_LEDGER.js（前端台账直接读它，永不与现实脱节）；
-  2. 计算各凭证剩余天数；
-  3. 到期 ≤7 天或已超期 → 退出码 10，供调度自动化发邮件 2814546@qq.com 预警。
+【为什么改（2026-12-02 主人令「肯定要修，15 天就喊我换」）】
+旧版两个结构性问题，导致它对 12-02 这次 zsxq token 失效**完全无感**（今早 08:50 仍打 ALL_OK）：
+  ① 周期高估：写死 cycle=30。但实测寿命 ≈23 天（换新史 09-14 → 10-14 → 11-09 → 12-02 失效），
+     按 30 天倒计时永远显示「还剩 7 天以上」→ 预警永远迟到，等喊的时候 token 已经死了。
+  ② 日期失真：真源 data/zsxq_token.json 被 .gitignore 挡在云端之外，runner 读不到 ⇒
+     级联落到 DEFAULTS 死值（2026-11-14），日志实测打出 `[zsxq] updated=2026-11-14`，
+     与真实换新日 11-09 不符 —— 云端巡检算的是个「假生日」。
 
-【真源文件】
-  data/zsxq_token.json   → { "updated": "YYYY-MM-DD", "token": "..." }
-  data/maharo_token.json → { "updated": "YYYY-MM-DD" }
-  （均 .gitignore 保护，不进 git；仅本机 / CN runner 可读）
+【现方案（三道闸）】
+  1. 真台账：data/CRED_ROTATION.json（只含日期+周期，**非敏感**，随仓提交）→ 云端也能读到真日期；
+     级联优先级 = token json（本机）> CRED_ROTATION.json > 上次 CRED_LEDGER 快照 > DEFAULTS。
+  2. 按「用满 N 天」喊：ROTATE_AFTER=15，用满 15 天即预警（cycle=23 天寿命，留 8 天缓冲）。
+  3. 每日真探活：拿 ZSXQ_TOKEN（云端 Secret）或本地 token 直打观澜台 API，
+     401 立刻判红并邮件 —— 不再靠日期猜死活（服务端也可能提前吊销）。
+
+【兼容】data/CRED_LEDGER.js 结构保持 {key: {updated, cycle}} 不变，前端台账无需改动。
 
 【用法】
-  python scripts/cred_expiry_watch.py
-  退出：0 = 全部有效（静默）；10 = 有凭证临近/超期（触发邮件）
+  python scripts/cred_expiry_watch.py            # 本地/云端均可
+  python scripts/cred_expiry_watch.py --no-probe # 跳过联网探活（离线排障用）
+  退出：0 = 全部有效（静默）；10 = 有预警（触发邮件）
 """
-import os, json, sys, datetime
+import os
+import sys
+import json
+import datetime
+import urllib.request
+import urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# key -> (真源文件路径, 默认复核周期)
+# ── 口径常量（2026-12-02 实测校准）──────────────────────────────
+ROTATE_AFTER = 15      # 用满 15 天即喊「该换了」（主人令）
+ZSXQ_LIFE = 23         # 实测寿命 ≈23 天（09-14→10-14→11-09→12-02）
+WARN_LEFT = 3          # 剩余 ≤3 天：加急
+PROBE_GROUP = "28882555515111"   # 观澜台·外资研投
+
+# key -> (真源文件路径, 周期)
 TOKEN_FILES = {
-    "zsxq":   ("data/zsxq_token.json", 30),
-    "maharo": ("data/maharo_token.json", 30),
+    "zsxq": ("data/zsxq_token.json", ZSXQ_LIFE),
 }
 # qqmail 无 token json（配置在 .workbuddy/v8_smtp_config.json，且无 updated 字段），用兜底值
 QQMAIL_DEFAULT = ("2026-09-11", 90)
 
-# 兜底（真源文件缺失时），与 index.html 硬编码默认值一致
+# 最后兜底（真源与台账全线缺失时）
 DEFAULTS = {
-    "zsxq":   ("2026-11-14", 30),
-    "maharo": ("2026-11-14", 30),
+    "zsxq": ("2026-12-02", ZSXQ_LIFE),
 }
+
+# 🗑 2026-12-02 已摘除 maharo 条目：该数据源 2026-08-28 停跟、09-15 整链下线，
+#    data/maharo_token.json 从未存在（旧条目连文件名都写错成 maharo），
+#    全仓无任何 .py 读 MAHORO_COOKIE ⇒ 它不是「要不要 15 天换」的问题，是已不需要换。
+#    旧版因此条目永远读 DEFAULTS，既不会预警、也发现不了真问题（幽灵条目）。
 
 
 def _pd(s):
@@ -44,59 +64,127 @@ def _pd(s):
         return None
 
 
-def _prev_ledger():
-    """🛡 2026-11-17 一劳永逸：真源三级级联 —— token json > 上次台账 CRED_LEDGER.js > DEFAULTS。
+def _read_json_obj(fp):
+    try:
+        d = json.load(open(fp, encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
 
-    背景：本脚本将挂进 v8_cred_expiry_watch.yml（cn runner 每日巡检）。runner 工作区
-    可能缺 .gitignore 的 token json 真源（双机不同步），若直接落 DEFAULTS 死值，
-    换新后的日期会被兜底值「倒拨」（假超期/假临近）。台账 js 本身就是**上次巡检的
-    真实快照**（非敏感：仅 updated 日期 + cycle，无 token 值），作为中间级最真实。
-    """
+
+def _rotation_ledger():
+    """data/CRED_ROTATION.json —— 轮换台账（非敏感，随仓提交，云端可读）。"""
+    return _read_json_obj(os.path.join(ROOT, "data", "CRED_ROTATION.json"))
+
+
+def _prev_ledger():
+    """上次巡检产出的 data/CRED_LEDGER.js 快照（三级级联的第三级）。"""
     fp = os.path.join(ROOT, "data", "CRED_LEDGER.js")
     try:
         txt = open(fp, encoding="utf-8").read()
         i, j = txt.find("{"), txt.rfind("}")
         if i < 0 or j <= i:
             return {}
-        import json as _json
-        d = _json.loads(txt[i:j + 1])
+        d = json.loads(txt[i:j + 1])
         return d if isinstance(d, dict) else {}
     except Exception:
         return {}
 
 
+def _probe_zsxq():
+    """真探活：401 = token 已死。返回 (state, detail)，state ∈ ok / dead / skip。"""
+    tok = (os.environ.get("ZSXQ_TOKEN") or "").strip()
+    src = "env"
+    if not tok:
+        d = _read_json_obj(os.path.join(ROOT, "data", "zsxq_token.json"))
+        tok = (d.get("token") or "").strip()
+        src = "token_json"
+    if not tok:
+        return "skip", "无凭据可探活（env 与 token json 皆空）"
+    url = "https://api.zsxq.com/v2/groups/%s/topics?count=1" % PROBE_GROUP
+    req = urllib.request.Request(url, headers={
+        "cookie": "zsxq_access_token=" + tok,
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept": "application/json",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            body = r.read().decode("utf-8", "ignore")
+        try:
+            d = json.loads(body)
+            if d.get("succeeded"):
+                return "ok", "探活通过（%s，API succeeded=true）" % src
+            return "dead", "API 返回 succeeded=false（%s）：%s" % (src, body[:120])
+        except Exception:
+            return "ok", "探活 HTTP 200（%s，响应非 JSON，按可用处理）" % src
+    except urllib.error.HTTPError as e:
+        code = e.code
+        head = e.read()[:120].decode("utf-8", "ignore")
+        if code in (401, 403):
+            return "dead", "HTTP %d 凭据已失效（%s）%s" % (code, src, head)
+        return "skip", "HTTP %d（非鉴权问题，不判死活）%s" % (code, head)
+    except Exception as e:
+        return "skip", "探活异常（%s: %s），不判死活" % (type(e).__name__, e)
+
+
 def main():
     today = datetime.date.today()
+    do_probe = "--no-probe" not in sys.argv
+    rot = _rotation_ledger()
+    prev = _prev_ledger()
     ledger = {}
     alerts = []
 
     for key, (rel, cyc) in TOKEN_FILES.items():
-        updated, real_cycle = None, cyc
-        fp = os.path.join(ROOT, rel)
-        if os.path.isfile(fp):
-            try:
-                d = json.load(open(fp, encoding="utf-8"))
-                updated = d.get("updated")
-                if d.get("cycle"):
-                    real_cycle = d["cycle"]
-            except Exception:
-                pass
+        updated, cycle = None, cyc
+        # 级联 1：token json（本机真源）
+        d = _read_json_obj(os.path.join(ROOT, rel))
+        if d.get("updated"):
+            updated = d["updated"]
+        if d.get("cycle"):
+            cycle = d["cycle"]
+        # 级联 2：轮换台账（云端也读得到）
+        if not updated and isinstance(rot.get(key), dict) and rot[key].get("updated"):
+            updated = rot[key]["updated"]
+            if rot[key].get("cycle"):
+                cycle = rot[key]["cycle"]
+        # 级联 3：上次巡检快照
+        if not updated and isinstance(prev.get(key), dict) and prev[key].get("updated"):
+            updated = prev[key]["updated"]
+            if prev[key].get("cycle"):
+                cycle = prev[key]["cycle"]
+        # 级联 4：兜底
         if not updated:
-            # 🛡 三级级联（2026-11-17）：token json 缺失 → 上次台账快照 → DEFAULTS
-            _prev = _prev_ledger().get(key)
-            if isinstance(_prev, dict) and _prev.get("updated"):
-                updated = _prev.get("updated")
-                if _prev.get("cycle"):
-                    real_cycle = _prev["cycle"]
-        if not updated:
-            updated, real_cycle = DEFAULTS.get(key, (None, cyc))
+            updated, cycle = DEFAULTS.get(key, (None, cyc))
+
         ud = _pd(updated)
-        left = None if ud is None else real_cycle - (today - ud).days
-        ledger[key] = {"updated": updated, "cycle": real_cycle}
-        flag = "✅" if (left is None or left > 7) else "⚠️"
-        print("[%s] updated=%s cycle=%s left=%s %s" % (key, updated, real_cycle, left, flag))
-        if left is not None and left <= 7:
-            alerts.append((key, left))
+        age = None if ud is None else (today - ud).days
+        left = None if ud is None else cycle - age
+        ledger[key] = {"updated": updated, "cycle": cycle}
+
+        marks = []
+        if age is not None and age >= ROTATE_AFTER:
+            marks.append("⚠️ 该换了（已用 %d 天）" % age)
+            alerts.append((key, "已用 %d 天 ≥ %d 天阈值" % (age, ROTATE_AFTER)))
+        if left is not None and left <= 0:
+            marks.append("🔴 已超期 %d 天" % (-left))
+            alerts.append((key, "已超期 %d 天" % (-left)))
+        elif left is not None and left <= WARN_LEFT:
+            marks.append("⚠️ 剩 %d 天" % left)
+            alerts.append((key, "剩 %d 天" % left))
+        print("[%s] updated=%s cycle=%s age=%s left=%s %s"
+              % (key, updated, cycle, age, left, "，".join(marks) if marks else "✅"))
+
+    # ── 每日真探活（401 立即红，不看日期）──
+    if do_probe:
+        state, detail = _probe_zsxq()
+        icon = {"ok": "✅", "dead": "🔴", "skip": "⏭️"}[state]
+        print("[zsxq-probe] %s %s" % (icon, detail))
+        if state == "dead":
+            alerts.append(("zsxq-probe", detail))
+    else:
+        print("[zsxq-probe] ⏭️ 本轮跳过（--no-probe）")
 
     # qqmail（无 json 真源，用兜底）
     qd, qc = QQMAIL_DEFAULT
@@ -104,19 +192,23 @@ def main():
     ledger["qqmail"] = {"updated": qd, "cycle": qc}
     print("[qqmail] updated=%s cycle=%s left=%s %s" % (qd, qc, ql, "✅" if ql > 7 else "⚠️"))
     if ql <= 7:
-        alerts.append(("qqmail", ql))
+        alerts.append(("qqmail", "剩 %d 天" % ql))
 
-    # 写部署镜像（前端台账直接读）
+    # 写部署镜像（前端台账直接读；结构保持 {updated, cycle} 不变）
     out = os.path.join(ROOT, "data", "CRED_LEDGER.js")
-    body = ("// AUTO-GENERATED by scripts/cred_expiry_watch.py — 勿手动改，改 data/*_token.json 的 updated 即可\n"
+    body = ("// AUTO-GENERATED by scripts/cred_expiry_watch.py — 勿手动改；"
+            "换新后改 data/CRED_ROTATION.json 的 updated\n"
             "window.CRED_LEDGER = " + json.dumps(ledger, ensure_ascii=False, indent=2) + ";\n")
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(body)
-    print("✅ wrote %s" % out)
+    try:
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "w", encoding="utf-8", newline="\n") as f:
+            f.write(body)
+        print("✅ wrote %s" % out)
+    except Exception as e:
+        print("⚠️ 写台账失败（不致命）: %s" % e)
 
     if alerts:
-        detail = "; ".join("%s 剩%s天" % (k, l) for k, l in alerts)
-        print("ALERT: %s" % detail)
+        print("ALERT: " + "; ".join("%s %s" % (k, d) for k, d in alerts))
         return 10
     print("ALL_OK")
     return 0

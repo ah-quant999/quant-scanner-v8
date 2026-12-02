@@ -7,7 +7,7 @@
 #   本 workflow 把巡检挂上周期（与 v8_shareholder_change_fetch.yml 同架构）。
 #
 # 节拍：每日 09:10 CST（= UTC 1:10，**全周 7 天**）—— 凭证续期与交易日无关，
-#   周末超期同样要预警；每日一档足够（台账 cycle 为 30/90 天级）。
+#   周末超期同样要预警；每日一档足够（台账 cycle 为 23/90 天级）。
 #   错峰：避开门禁高峰（09:08 patrol / 09:30 lemoncat）。
 #
 # 安全铁律（与 cn 系链一致）：
@@ -16,10 +16,15 @@
 #   3. 单一职责：只产出并推送 data/CRED_LEDGER.js；内容变才推（防空提交触发全量重建）。
 #
 # 语义闭环：
-#   · 真源级联 = data/*_token.json（本机）> 上次台账 CRED_LEDGER.js 快照 > DEFAULTS；
-#   · 巡检退出码 10（临近 ≤7 天/超期）→ v8_send_alert.py 发邮件 2814546@qq.com（level=stale）；
+#   · 真源级联 = data/*_token.json（本机）> data/CRED_ROTATION.json（随仓台账，云端可读）
+#                > 上次台账 CRED_LEDGER.js 快照 > DEFAULTS；
+#   · 🔔 2026-12-02 主人令「15 天就喊我换」：zsxq 实测寿命 ≈23 天（09-14→10-14→11-09→12-02 失效），
+#     原 cycle=30 高估导致预警永远迟到（今早 08:50 还真打 ALL_OK）⇒ 现按「用满 15 天」即预警，
+#     cycle 校准为 23 天，并新增每日真探活（ZSXQ_TOKEN 直打 API，401 立刻红）；
+#   · 巡检退出码 10（用满 15 天 / 剩 ≤3 天 / 已超期 / 探活 401）→ v8_send_alert.py 发邮件 2814546@qq.com；
 #   · 健康巡检侧（v8_health_check.py all_CRED_LEDGER）已同步改为按台账剩余天数判定，
 #     文件 update_time 新旧不再参与判定 ⇒ 本链漏跑一天不会亮红灯，超期/临近才是真信号。
+#   · 🗑 maharo 条目已摘除：该源 2026-08-28 停跟、09-15 整链下线，token 文件从未存在，无需轮换。
 name: "🔑 v8 凭证到期巡检 (cn runner)"
 
 on:
@@ -66,7 +71,7 @@ jobs:
             'Authorization' = "Bearer $env:GH_PAT"
           }
           # [ascii] 不用 Accept: raw（302 → raw.githubusercontent 可能不可达，必失败）
-          $files = @('scripts/cred_expiry_watch.py', 'scripts/api_put_file.py', 'v8_send_alert.py')
+          $files = @('scripts/cred_expiry_watch.py', 'scripts/api_put_file.py', 'v8_send_alert.py', 'data/CRED_ROTATION.json')
           foreach ($f in $files) {
             $url = "https://api.github.com/repos/$repo/contents/$f`?ref=main"
             try {
@@ -89,6 +94,10 @@ jobs:
       - name: "🔑 Run cred_expiry_watch.py（exit 10 = 有凭证临近/超期）"
         id: gen
         shell: powershell
+        env:
+          # 2026-12-02 新增：每日真探活。脚本拿它直打观澜台 API，401 立刻判红并发邮件，
+          # 不再靠「日期倒计时」猜 token 死活（服务端可提前吊销，日期算不出来）。
+          ZSXQ_TOKEN: ${{ secrets.ZSXQ_TOKEN }}
         run: |
           cd $env:GITHUB_WORKSPACE
           python scripts/cred_expiry_watch.py *>> cred_watch_output.txt
