@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-02 14:03:51",
+  "update_time": "2026-12-02 14:14:15",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -37,7 +37,7 @@
       "hot_days": 30,
       "peak": 83,
       "peak_date": "11/04",
-      "total": 1475,
+      "total": 1498,
       "ongoing": true
     },
     {
@@ -56,14 +56,14 @@
     {
       "sector": "新能源车",
       "start": "10/22",
-      "end": "12/01",
+      "end": "12/02",
       "start_idx": 0,
-      "end_idx": 28,
-      "days": 29,
-      "hot_days": 26,
+      "end_idx": 29,
+      "days": 30,
+      "hot_days": 27,
       "peak": 30,
       "peak_date": "10/28",
-      "total": 315,
+      "total": 329,
       "ongoing": true
     },
     {
@@ -76,7 +76,7 @@
       "hot_days": 28,
       "peak": 40,
       "peak_date": "11/30",
-      "total": 519,
+      "total": 546,
       "ongoing": true
     },
     {
@@ -89,7 +89,7 @@
       "hot_days": 29,
       "peak": 28,
       "peak_date": "11/30",
-      "total": 310,
+      "total": 323,
       "ongoing": true
     },
     {
@@ -160,14 +160,14 @@
     {
       "sector": "医药",
       "start": "11/25",
-      "end": "12/01",
+      "end": "12/02",
       "start_idx": 24,
-      "end_idx": 28,
-      "days": 5,
-      "hot_days": 4,
+      "end_idx": 29,
+      "days": 6,
+      "hot_days": 5,
       "peak": 8,
       "peak_date": "12/01",
-      "total": 23,
+      "total": 28,
       "ongoing": true
     },
     {
@@ -178,9 +178,9 @@
       "end_idx": 29,
       "days": 6,
       "hot_days": 5,
-      "peak": 7,
+      "peak": 9,
       "peak_date": "12/02",
-      "total": 31,
+      "total": 33,
       "ongoing": true
     },
     {
@@ -193,20 +193,20 @@
       "hot_days": 5,
       "peak": 32,
       "peak_date": "11/30",
-      "total": 75,
+      "total": 96,
       "ongoing": true
     },
     {
       "sector": "地产链",
       "start": "11/27",
-      "end": "12/01",
+      "end": "12/02",
       "start_idx": 26,
-      "end_idx": 28,
-      "days": 3,
-      "hot_days": 3,
+      "end_idx": 29,
+      "days": 4,
+      "hot_days": 4,
       "peak": 6,
       "peak_date": "11/30",
-      "total": 14,
+      "total": 18,
       "ongoing": true
     },
     {
@@ -219,20 +219,20 @@
       "hot_days": 4,
       "peak": 16,
       "peak_date": "11/30",
-      "total": 46,
+      "total": 50,
       "ongoing": true
     },
     {
       "sector": "军工",
       "start": "11/30",
-      "end": "12/01",
+      "end": "12/02",
       "start_idx": 27,
-      "end_idx": 28,
-      "days": 2,
-      "hot_days": 2,
-      "peak": 6,
-      "peak_date": "11/30",
-      "total": 11,
+      "end_idx": 29,
+      "days": 3,
+      "hot_days": 3,
+      "peak": 7,
+      "peak_date": "12/02",
+      "total": 18,
       "ongoing": true
     },
     {
