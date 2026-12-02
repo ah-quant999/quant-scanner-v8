@@ -186,7 +186,7 @@ window.__domReadyFns=[];
      国家集成电路产业投资基金一期/二期/三期）。此处漏注入 = 死块（恒 undefined）+ 卡面永久加载中。 -->
 <script src="data/DAJIJIN_REDUCTION.js?v=f9747a69bf" defer></script>
 <script src="data/SHAREHOLDER_CHANGE.js?v=6cb74a30ef" defer></script>
-<script src="data/INVEST_AVOID.js?v=403297f293" defer></script><!-- 投资避雷针 consolidate 单一源（盘前链 v8_morning_plan.yml 07:50 刷新） -->
+<script src="data/INVEST_AVOID.js?v=f81a703afa" defer></script><!-- 投资避雷针 consolidate 单一源（盘前链 v8_morning_plan.yml 07:50 刷新） -->
 <!-- 🆕 2026-10-30 主人令：严重异动雷达 + 重要公告速览（孤儿模块，全站零重复）；🆕 2026-11-05 主人令：重要公告速览卡迁「今日事件」页；🆕 2026-11-08 主人令：严重异动雷达卡迁「盘后数据」页（股东增减持·结构化监控卡下方）。 -->
     <script src="data/SEVERE_SWING.js?v=0f797acf03" defer></script>
     <script src="data/KEY_NOTICES.js?v=40120b75aa" defer></script>
@@ -2152,10 +2152,7 @@ window.STRATEGY_WALKFORWARD = {
 
 <header>
   <div class="logo"><span class="dot"></span>九宝数据 <span style="color:var(--cyan)">v8.0</span></div>
-  <div class="admin-badge" id="adminBar">
-    <span id="adminState">访客模式</span>
-    <button class="btn" id="adminBtn" onclick="openLock()">管理员登录</button>
-  </div>
+
 </header>
 
 <nav id="nav">
@@ -2166,12 +2163,7 @@ window.STRATEGY_WALKFORWARD = {
   <!-- 2026-08-08 主人令：最终推荐 = 全站唯一买卖决策入口，置于选股策略左侧并默认激活 -->
   <div class="tab active" data-sec="final" onclick="switchSec('final',this)">🏆 最终推荐</div>
   <div class="tab" data-sec="query" onclick="switchSec('query',this)">🔍 个股查询</div>
-  <!-- 2026-09-22 主人令：选股策略恢复加锁，仅管理员可见（作废 2026-09-15「取消加锁·全员可见」） -->
-  <div class="tab locked admin-only" data-sec="st" data-lock="1" onclick="guardLock('st',this)">🔒 选股策略 <span class="lk">[锁]</span></div>
-  <!-- 2026-08-07 主人令：暂未上架 从运维子 Tab 提升为一级 nav（仅管理员可见，guardLock 锁定） -->
-  <div class="tab locked admin-only" data-sec="ul" data-lock="1" onclick="guardLock('ul',this)">🔒 暂未上架 <span class="lk">[锁]</span></div>
-  <!-- 2026-08-29 主人令：已下架 从运维子 Tab 提升为一级 nav -->
-  <div class="tab locked admin-only" data-sec="dl" data-lock="1" onclick="guardLock('dl',this)">🔒 已下架 <span class="lk">[锁]</span></div>
+
 </nav>
 
 <main>
@@ -3425,277 +3417,7 @@ function fmtSigned(v){
   </section>
 
   <!-- ============ 选股策略（2026-09-22 主人令：恢复加锁，仅管理员可见） ============ -->
-  <section id="sec-st">
-    <div class="sec-head" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <h2 style="margin:0">🎯 选股策略</h2>
-      <span class="tag">选股池 · 选股生命周期 · 最终跟踪</span><!-- 🔴 2026-10-11：三重共识/逆势龙头(CRDS) 已下架移出；🔴 2026-10-18：四量终极下架移出 -->
-    </div>
-    <!-- 建议持有期纪律 banner 已于 2026-08-30 移至逻辑详解页「选股策略·持有期纪律」段，此处不再展示（避免客户可看区域堆文字） -->
-    <!-- TAB 按钮行（横排，独立于内容区） -->
-    <div class="st-tabs">
-      <!-- 2026-08-29 主人令：选股池作为选股策略子页面；2026-08-30 主人令：选股池移到三重共识前面 -->
-      <button class="st-tab active" data-st="pool" onclick="switchSt('pool')">🧭 选股池</button>
-      <button class="st-tab" data-st="life" onclick="switchSt('life')">📡 强势跟踪 <span class="st-tab-star" data-card="强势跟踪"></span></button>
-      <!-- 🆕 2026-11-22 主人令：回调池子tab（回调企稳信号展示；独立于指标榜的观察源，不参与Top3排序） -->
-      <button class="st-tab" data-st="pullback" onclick="switchSt('pullback')">🔄 回调池</button>
-      <!-- 🗑 2026-10-23 主人令：量质双擎（LQSQ）子页 tab 随算法整支下架删除 -->
-      <!-- 🗑 2026-11-04 主人令：资金异动三指标（FF3）子页 tab 随算法整支下架删除 -->
-      <!-- 2026-10-25 主人令「这3个移到选股策略最后，成立一个新tab，叫最终跟踪」
-           ⇒ 收益转化算法 / 回测 N 日胜率 / 每日 Top3 历史 三卡整组迁入本子页（原在「最终推荐·rec」）。 -->
-      <!-- 🗑 2026-11-08 主人令：📌 最终跟踪 子页整体下线（职责已由 📊 回测跟踪 st-bt 承接） -->
-      <!-- 2026-11-08 主人令：新建「回测跟踪」子页，集中两张回测卡（每日洞察回测 + 最终推荐回测） -->
-      <button class="st-tab" data-st="bt" onclick="switchSt('bt')">📊 信号验证 <span style="font-size:10px;color:var(--dim);font-weight:600">每日洞察·最终推荐</span></button>
-      <button class="st-tab" data-st="fa" onclick="switchSt('fa')">🧪 策略研究 <span style="font-size:10px;color:var(--dim);font-weight:600">非策略·加分项</span></button>
-      <!-- 🗑 2026-10-23 主人令：三新算法（缩量回踩/板块共振/龙虎机构）选股策略子页随算法整支下架删除 -->
-      <!-- 2026-09-18 晚 原记录：此处硬编码「弱市专用·0★观测」被改为接 st-tab-star chip（__committeeRate 实时计算）。
-           🔴 2026-09-18 (g) 更正 —— 该次改动的**方向对（统一星级出口）**，但它引用的依据是错的，
-              而且它把一处**潜藏的口径漏洞显性化**了（主人随即截图质问「这个也评星么」）：
-              · 原文写「实算逆势龙头 2.61⭐(n=87,cov95%)」—— n=85（非 87）是 **T+1 期**的样本，
-                不是「参与评分的各期」的样本；
-              · 真正参与加权的 T+5 / T+30 **各只有 4 笔**（short 档两期合计权重 0.60），
-                实测 score **4.63**（非 2.61），且 **68% 的分数压在 4 笔样本上**；
-              · 同一份产物里它的 is_primary 主口径行 T+5(n=4) 已被自身标为
-                「样本 4 < 门槛 30 → 累积中，**不进主表排名**」——
-                即**主表说「不排名」、tab 显示 4.63⭐**，同一事实两处相反结论；
-              · 本页 L3098 卡内注释（09-06）与 logic.html「不挂星级」也都被它打破。
-              ⇒ 根因不在这次改动，在**闸门口径**：原取「各期样本最大值(maxN)」做门槛，
-                被 T+1 的 85 笔掩护了 T+5/T+30 各 4 笔。本次已把闸门改为
-                **minActiveN（参与评分的每一期都要达门槛）**，逆势龙头遂回到「不可评级」，
-                与主表 / 卡内 / logic.html **四处口径重新一致**。
-                另：本项与回测卡「逆势龙头CRDS」此前同名不同星，已用 starKey 统一。 -->
-    </div>
 
-    <!-- ===== 2026-09-02 主人令：大牛股猎手 / 全站精选 与选股策略高度重复，彻底删除；四量终极迁回选股策略子页 ===== -->
-
-    <!-- ===== TAB 页面：🧭 选股池（2026-08-29 主人令：从盘后数据·已下架迁至选股策略子页；2026-08-30 移到首位并改为点击展开） ===== -->
-    <div id="st-pool" class="st-pane active">
-    <!-- ===== 2026-09-11 主人令纠正：候选股池来源级新鲜感不在选股策略页，已移至运维页数据健康总览卡内 ===== -->
-      <!-- ===== 2026-11-22 主人令：指标榜Top10卡已迁入「最终推荐 → 指标库」积分榜下方（本卡属指标库产物，不属选股池）；渲染触发同步迁移 ===== -->
-      <!-- ===== 2026-09-11 主人令：金股池卡片置于「观测候选股池」上方（数据源 GOLD_POOL）===== -->
-      <div class="card" style="border-left:4px solid #ffd024">
-        <h3 style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;row-gap:4px"><span class="ic">⭐</span>金股池 <span id="stGoldPoolTime">—</span> <span id="stGoldPoolSlot" style="font-size:11px;color:var(--sub);font-weight:400">累计信号池 · 盘后</span></h3>
-        <div id="stGoldPoolSummary" class="tp-stocklist"></div>
-        <div id="stGoldPoolList" class="tp-stocklist"></div>
-        <div id="stGoldPoolMore" style="display:none;margin:6px 0 4px">
-          <button id="stGoldPoolMoreBtn" onclick="window.toggleStGoldPool()" style="background:transparent;color:#ffd024;border:1px solid #ffd024;border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer">▾ 展开更多</button>
-        </div>
-        <div class="note">口径：候选池 ∩ (外资研投 或 多源共振≥2)；45 个交易日（按<b>真交易日历精确回溯</b>，排除周末与节假日）后自动出池。多源共振指同时命中候选池两个及以上来源（如主板前100 + 外资研投）。状态标记：<b style="color:#26d9c2">新晋</b>=今日首次入选 ｜ <b style="color:#ffd024">在池</b>=今日仍符合口径 ｜ <b style="color:#94a3b8">观察中</b>=仅继承保留（今日未复现口径，<b>不占金股优先位</b>）。按累计信号降序，默认展示前 36 只。</div>
-      </div>
-      <div class="card" style="border-left:4px solid #f9a8d4">
-        <h3 style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;row-gap:4px"><span class="ic">🧭</span>观测候选股池 <span id="stPoolTime">—</span> <span id="stPoolSlot" style="font-size:11px;color:var(--sub);font-weight:400">上游水源 · 盘后</span></h3> <!-- 2026-09-06 审计修复：选股池是初筛池非信号策略，与文档口径一致不挂星级 -->
-        <div id="stPoolSourceDist" class="tp-stocklist"></div>
-        <!-- 2026-09-02 主人令：外资研投默认直接展开，其余来源收起在下方弹窗式展开 -->
-        <div id="stPoolGlList" class="tp-stocklist"></div>
-        <div id="stPoolOtherToggle" style="display:none;margin:6px 0 4px">
-          <button id="stPoolOtherBtn" onclick="window.toggleStPoolOther()" style="background:transparent;color:var(--cyan);border:1px solid var(--cyan);border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer">▾ 展开其他来源（主板/创业板/科创板/港股）</button>
-        </div>
-        <div id="stPoolOtherList" class="tp-stocklist" style="display:none"></div>
-        <div class="note note-insight">筛选：主板成交前100 + 创业板成交前100 + 科创板成交前100 + 港股成交前50 + 外资研投(自选+研报) + 全市场流动性溢出(A股成交额前300保底) + 因子优选(amt60/turntrend/ivol60三指标全中)；防抖：掉出前N仍留5交易日(MEMBER_HYSTERESIS_DAYS=5)。三板合计≥280 且 全市场流动性溢出>0 且 因子优选>0 视为健康。</div>
-      </div>
-    </div><!--/st-pool-->
-
-
-    <!-- 🗑 2026-11-04 主人令：资金异动三指标（FF3）子页 pane 随算法整支下架删除 -->
-
-
-    <!-- ===== TAB 页面：强势跟踪（原「选股生命周期」子页 · 2026-09-16 主人令改名精简） =====
-         主人令：生命周期三个算法（选股生命周期 / 强势突破 / 高手强势股跟踪）横评后
-         「明显高手的更好」⇒ 本页只跟踪它，并改名为「强势跟踪」；
-         另两个效果不佳，连同各自回测表一并下架；数据层已于 2026-09-19 全站删除，不再产出。 -->
-    <div id="st-life" class="st-pane">
-      <div class="card" id="imaStrongBody" style="border-left:4px solid #c084fc">
-        <div class="note" style="padding:20px;text-align:center;color:var(--dim)">📡 强势跟踪 加载中…</div>
-      </div>
-      <div class="card" id="imaBackCard" style="border-left:4px solid #c084fc;margin-top:14px">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-          <span style="font-size:14px;font-weight:700;color:var(--txt)">📊 强势跟踪 · 回测 N 日胜率（信号层）</span>
-          <span style="font-size:10px;font-weight:700;color:#22c55e;border:1px solid rgba(34,197,94,.3);padding:1px 7px;border-radius:10px;white-space:nowrap">✅ 真实数据回测</span>
-        </div>
-        <div class="note" id="imaBackNote">加载中…</div>
-        <table id="imaBack"><thead><tr><th>持有期</th><th>样本</th><th>胜率</th><th>平均收益</th><th>中位数</th><th>最好</th><th>最差</th><th>最大回撤</th></tr></thead><tbody id="imaBackBody"></tbody></table>
-      </div>
-    </div><!--/st-life-->
-
-    <!-- ===== TAB 页面：🔄 回调池（2026-11-22 主人令新建，置于强势跟踪右侧）=====
-         数据源 window.PULLBACK_POOL（gen_pullback_pool.py 产出，每日盘后随算法链刷新）。
-         定位：独立于指标榜的观察源，用真值+前瞻持续验证；不参与 Top3 排序（Top3 硬闸 _aligned_topfactor 约束仍在）。
-         当下命中 0 只属正常（下跌尚未企稳），如实展示空态，不凑数（宁缺毋滥）。 -->
-    <div id="st-pullback" class="st-pane">
-      <div class="card" id="pullbackBody" style="border-left:4px solid #38bdf8">
-        <div class="note" style="padding:20px;text-align:center;color:var(--dim)">🔄 回调池 加载中…</div>
-      </div>
-    </div><!--/st-pullback-->
-
-
-    <!-- 2026-08-31 一劳永逸：删除重复的「观测候选股池」TAB 旧副本（迁移时复制未删），
-         原副本与新版 id 完全重复（st-pool / stPoolTime / stPoolSourceDist / stPoolStockList），
-         导致 getElementById 只命中第一份、第二份时间戳永远「—」且 tab 切换错乱。 -->
-
-  
-    <!-- ===== 子页：📌 最终跟踪（选股 → 执行 → 复盘，一条链路收在一处） ===== -->
-    <div id="st-track" class="st-pane">
-      <!-- 🗑 2026-11-08 主人令：📌 最终跟踪 子页整体下线（职责已由 📊 回测跟踪 st-bt 承接；收益转化算法 / 每日 Top3 历史 两卡随之下线） -->
-
-
-    </div>
-
-    <!-- ===== TAB 页面：📊 回测跟踪（2026-11-08 主人令：每日洞察·回测跟踪 + 最终推荐·回测 N 日胜率 两张回测卡迁入集中） ===== -->
-    <div id="st-bt" class="st-pane">
-      <!-- 2026-11-15 主人令：本页聚焦「最终推荐自己跑出来的股票的【真实收益率回测】」（FINAL_RECOMMEND_BACKTEST 真实信号流）。
-           2026-11-27 主人令：原第二张「最强共振 · 回测跟踪」卡已整卡下架 —— 该信号回测为单调负超额
-           （T+1 +0.31pp → T+5 −1.70 → T+10 −3.69 → T+20 −8.66pp，持有越久越亏），本页只留真实信号流回测。 -->
-      <div style="margin-bottom:12px;padding:9px 13px;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.32);border-radius:9px;font-size:12.5px;color:var(--sub);line-height:1.7">
-        <b style="color:#22c55e">📊 本页聚焦：最终推荐自己跑出来的股票的【真实收益率回测】</b>（信号层真实流 <code style="padding:1px 4px;border-radius:3px">FINAL_RECOMMEND_BACKTEST</code>，算法链每日真实选股快照）。
-        下方即本页<b>唯一</b>的回测卡 —— 最终推荐真实信号流，与宗旨「选出未来收益率最高的股票」同口径。
-      </div>
-
-      <!-- 📊 最终推荐 · 回测 N 日胜率（真实信号流 · 你要的，置顶为焦点） -->
-      <div class="card" id="finalRecBackCard" style="margin-top:0;border-left:4px solid #ffd024">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-          <span style="font-size:14px;font-weight:700;color:var(--txt)">📊 最终推荐 · 真实收益率回测（你要的 · 真实信号流）</span>
-          <span id="finalRecBackBadge"></span>
-          <span style="font-size:10px;font-weight:700;color:#22c55e;border:1px solid rgba(34,197,94,.3);padding:1px 7px;border-radius:10px;white-space:nowrap">✅ 真实信号流回测</span>
-        </div>
-        <div class="note" id="finalRecBackNote">加载中…</div>
-        <table id="finalRecBack"><thead><tr><th>持有期</th><th>样本</th><th>胜率</th><th>平均收益</th><th>中位数</th><th>最好</th><th>最差</th><th>最大回撤</th></tr></thead><tbody id="finalRecBackBody"></tbody></table>
-        <div style="margin-top:8px;font-size:11px;color:var(--dim);line-height:1.75">
-          信号源 = 算法链每日<b style="color:var(--txt)">真实选股</b>的 dated 快照归档（raw_data/history/final_recommend_YYYYMMDD.json，真实信号流口径，<b style="color:#22c55e">非历史规则回放</b>）；
-          次一交易日开盘买入 / 持有 N 日收盘卖出 / 双边成本 0.30%；与「强势跟踪」回测卡<b style="color:var(--txt)">同引擎、同口径、全站唯一真源</b>。
-          样本每日盘后累积，走满一档进一档（未成熟档如实标「0（未成熟）」，绝不以 0 冒充）；真实流自 2026-09-03 起累积。
-        </div>
-      </div>
-
-      <!-- 🗑 2026-11-27 主人令：最强共振·回测跟踪卡与 RESONANCE_TRACK 数据源整组删除（回测单调负超额，无 edge）。详见逻辑详解下架记录。 -->
-      <!-- 🚚 2026-11-25 主人令：增持榜回测卡移到「回测跟踪」页底部（原盘后数据页股东增减持卡下方）；
-           容器 id shIncBtHeader/shIncBtBody 与渲染函数 __renderShareholderIncreaseBT 不变，派发迁至 switchSt('bt') -->
-      <div class="card" style="margin-top:16px;border-top:1px dashed rgba(71,85,105,.35);padding-top:12px">
-        <div id="shIncBtHeader"></div>
-        <div id="shIncBtBody"><div class="note">增持榜回测数据加载中&#x2026;</div></div>
-      </div>
-      <!-- 🗑 2026-11-22 主人令「这卡没用了，删除吧」：原「📈 按收益率排选（真实回测）」卡（factorYieldCard，
-           读 FACTOR_LAB.yield_rank 的样本内回看榜）整卡删除——样本内回看非真实信号流、自带强势股偏置，
-           与宗旨「选出未来收益率最高」无关且易误导。数据源 FACTOR_LAB_BACKTEST 仍由算法链产出（供每日指标计算卡徽章用），
-           仅前端展示卡与渲染/调度同步下线。 -->
-    </div><!--/st-bt-->
-
-  
-    <!-- 🗂 2026-11-28 归档归位（A1）：策略研究自「🏆 最终推荐」迁入本页第 5 子页。
-         指标是选股方法论与中间产物，输出的是「加分项」而非「今天买哪几只」，故归「选股策略」。
-         容器 id factorHubCard、内嵌 4 tab（fa-pane-top10/dsb/dfc/lab）与三个渲染函数一行未改。 -->
-    <div id="st-fa" class="st-pane">
-<div class="card" id="factorHubCard" style="border-left:4px solid #26d9c2;margin-bottom:14px">
-      <style>
-        #factorHubCard .fa-tab{font-size:12px;font-weight:600;color:var(--sub);background:transparent;border:1px solid transparent;border-radius:8px;padding:5px 11px;cursor:pointer;transition:all .15s}
-        #factorHubCard .fa-tab:hover{color:var(--txt);background:var(--bg2)}
-        #factorHubCard .fa-tab.active{color:var(--txt);background:var(--card2);border-color:var(--border2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-        #factorHubCard .fa-pane{margin-top:2px}
-        #factorHubCard .fa-pane>h3{margin-top:0}
-      </style>
-      <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="ic">🧪</span>策略研究
-        <span style="padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;background:#26d9c222;color:#26d9c2;border:1px solid #26d9c24d">非选股策略 · 只加分不改池</span>
-      </h3>
-      <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:8px">
-        <button class="fa-tab active" data-fa="top10" onclick="switchFaTab('top10')">🎯 指标榜 Top10</button>
-        <button class="fa-tab" data-fa="dsb" onclick="switchFaTab('dsb')">🏆 当日计分榜</button>
-        <button class="fa-tab" data-fa="dfc" onclick="switchFaTab('dfc')">🧮 每日指标计算</button>
-        <button class="fa-tab" data-fa="lab" onclick="switchFaTab('lab')">📖 指标定位</button>
-      </div>
-      <div class="fa-pane" id="fa-pane-lab" style="display:none">
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-    <span style="font-size:15px;font-weight:700;color:var(--txt)">🧪 指标库</span>
-    <span style="padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;background:#94a3b822;color:var(--sub);border:1px solid #94a3b84d">非选股策略 · 不评星级</span>
-    </div>
-    <div style="font-size:12px;line-height:1.8;color:var(--sub)">
-    <b style="color:#25e5ff">定位</b>：本页只研究「这个指标有没有区分度」，<b>不进选股层、不产出股票池</b>。<br>
-    <b style="color:#25e5ff">它做什么</b>：只对<b>已经选出来的股</b>做<b>加分 / 减分</b> —— 命中即加计入 <code style="padding:1px 4px;border-radius:3px">final_score</code> 让排序前移，不命中则不动；<b style="color:#ffd024">绝不会因为某只票命中某个指标就把它拉进池子</b>。<br>
-    <b style="color:#25e5ff">与左侧策略的区别</b>：强势跟踪<b>产出股票池</b>；本页<b>不产池</b>，故为 <b>0⭐</b> 观测项，不参与星级评定。（🔴 2026-10-18：四量终极/三重共识/逆势龙头已下架）<br>
-    <b style="color:#25e5ff">与「策略回测」页的区别</b>：本页 = <b>指标分层研究</b>（五分位/看区分度）。（2026-09-20 主人令：策略回测页的 🧪 指标库回测卡<b>已整体移除</b> —— 它不是选股策略，不回测、不展示；指标跟踪只在最终推荐页。）<br>
-    <b style="color:#f59e0b">无转正路径</b>（2026-09-18 主人令）：指标<b>不做选股、不产池</b> ⇒ <b>不评星级</b>，也<b>不存在「升格为独立策略」</b>一说。
-    </div>
-    </div>
-
-    <!-- ═══════════════════════════════════════════════════
-         🧮 每日指标计算（2026-09-19 主人令新建；2026-09-20 主人令：原「已纳入指标」第二步已删，
-            本卡回归单卡单步 = 每日打分引擎（generate_top10.py 投影）的静态展示，与「🏆 当日指标计分榜」收口）
-           原话：「每天如何给入选的股票们打分的全部在新卡列出来，新卡名字叫每日指标计算」
-         数据源：algorithms/generate_top10.py 的**真实现**（P1~P5 段 + 形态/资金/板块/机构/基本面）
-         🔴 铁律：本卡是代码的**投影**，每个权重都必须能在源码里指到行；
-                  凡「未验证/薄样本」证据，一律如实标注，不许美化（沿用 09-18 主人令）。
-         ═══════════════════════════════════════════════════════════════ -->
-      <div class="fa-pane" id="fa-pane-dfc" style="display:none">
-    <!-- 🔻 2026-09-19 主人令（图像取证）：①「更新于」徽章提到卡名正后方（全站规范：卡名置顶 + 更新于紧随，仍读产物真值不写死）
-         ②、卡名行右侧「回测 时间」删除（不重复占卡头） ③「入选后打分全表 / 共 N 项」下移第二行 -->
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
-    <span style="font-size:15px;font-weight:700;color:var(--txt)">🧮 每日指标计算</span>
-    <span id="dfcUpdSlot" style="display:inline-flex;align-items:center;gap:6px"></span>
-    </div>
-    <!-- 🔍 2026-09-20 主人令（4 图取证）「放大」：本行徽章 + 项数 10px → 12px、内边距 1px 8px → 2px 10px，
-         与放大后的本行头部同档（全卡层级一致，禁某一段特立独行）。 -->
-    <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px">
-    <span style="padding:2px 10px;border-radius:11px;font-size:12px;font-weight:700;color:#41c9ff;border:1px solid #41c9ff4d">入选后打分全表</span>
-    <span id="dfcBadge" style="font-size:12px;color:var(--dim)"></span>
-    </div>
-    <div style="font-size:12px;line-height:1.8;color:var(--sub);margin-bottom:10px">
-    <b style="color:#41c9ff">它做什么</b>：<b>终选输出</b>（金股池按「指标综合分」降序的子集，即 <code style="padding:1px 4px;border-radius:3px">TOP10_DAILY.top10</code>）里的每只票，按下列<b>全部指标</b>逐项算分、加总成 
-    <code style="padding:1px 4px;border-radius:3px">raw_total</code>，
-    再归一化到 0~100 得 
-    <code style="padding:1px 4px;border-radius:3px">total_score</code>。
-    <b style="color:#ffd024">指标只改排序，不决定谁能进池</b> —— 进池由 scanner 选股策略决定。
-    <b style="color:#22c55e">当前实际计分 13 项</b>：P2 四信号 edge 4（金钻/缠论买/机构变红/上涨趋势——🆕 2026-11-21 审计起**方向与弃用态随每日 跨期验证 实测动态**，样本内外 分段异号信号自动 0 权重弃用，当前实测见下表明细）
-    + 个股历史胜率均益 1 + 回测反哺组合 1 + P5 跨期验证 达标 2（换手率趋势/60日成交额中位数，PASS 才启用）
-    + P4 研究 2（残差动量<span style="color:#ff5252">反</span>/低波动）+ 过热惩罚 2（RSI&gt;70 / 20日涨幅≥20%，<b>只罚不奖</b>）
-    + 质差一票否决 1（风控淘汰）。<b style="color:#94a3b8">已下架 14 项（整项）+ 2 项半下架</b>（RSI&lt;30 加分、20日涨幅 0~10% 加分 —— 加分侧删、惩罚侧保留），
-    <b>全部留在下方全表并逐项注明下架原因与证据</b>（逻辑详解页 2026-10-04 已整体下架，本表即指标逻辑唯一详解处）。
-    </div>
-    <!-- 🔻 2026-09-19 主人令：头部静态保留；明细全表默认折叠，主展示=「🏆 当日指标计分榜」（每日计算）
-         🔄 2026-10-25 主人令「现在到底多少个指标，写清楚」：26 为清账前旧口径 —— 清账后原表 26 项中
-         14 项整项下架、2 项半下架，另 2026-10-23 嵌入的「个股历史胜率/期望」此前漏登全表 → 已补入；
-         现全表 27 项 = 实际计分 13 + 已下架 14。计数由 dfcBadge 按行动态统计，不再硬编码。 -->
-    <details style="margin:4px 0 0">
-    <summary style="cursor:pointer;font-size:12px;font-weight:600;color:#41c9ff;user-select:none;padding:4px 0">▸ 展开 · 明细：指标打分全表 27 项 = 实际计分 13 + 已下架 14（保留原因）（静态口径 · 代码投影）</summary>
-    <div id="dfcHost"><div class="note" style="padding:14px;text-align:center;color:var(--dim)">&#x1F9EE; 每日指标计算加载中&#x2026;</div></div>
-    </details>
-
-    </div>
-    <!-- ═══════════════════════════════════════════════════════════════
-         🏆 当日指标计分榜（2026-09-19 主人令新建；同日二次令：标注「第三步」，为指标链条收口卡
-            顺序 = 指标库定位卡 → 🧮 每日指标计算 → 🏆 当日指标计分榜）
-           原话：「这张专门成立一张，把当天<b>终选输出</b>（金钻+缠论共振 38 只）的各指标加减分全列出来，
-                  按分数从高到低排列，最顶部的就是最终推荐的几只了，一目了然为什么选这几只」
-         数据源：data/TOP10_DAILY.js（= 当日<b>终选输出</b>：金股池按「指标综合分」降序的子集，由 generate_top10.py 落盘，每票 11 维指标分 + 文字明细；历史实绩 winrate_score 仅作置信微调与展示，不再定排序（2026-11-18 主人令「测算未来收益最好的股」范式）
-         🏷「最终推荐」标记 ← FINAL_RECOMMEND_DATA.stocks 当日实际推荐名单（代码精确匹配）
-         ═══════════════════════════════════════════════════════════════ -->
-      <div class="fa-pane" id="fa-pane-dsb" style="display:none">
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-    <span style="font-size:15px;font-weight:700;color:var(--txt)">🏆 当日指标计分榜</span>
-    <span id="dsbUpdSlot" style="display:inline-flex;align-items:center;gap:6px"></span>
-    <span style="padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;color:#f59e0b;border:1px solid #f59e0b4d">最新一轮榜单</span>
-    <span style="padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;color:#f59e0b;border:1px solid #f59e0b4d">全榜按指标总分降序 · 🏷=当日最终推荐</span>
-    <span id="dsbBadge" style="font-size:10px;color:var(--dim)"></span>
-    </div>
-    <div style="font-size:12px;line-height:1.8;color:var(--sub);margin-bottom:10px">
-    <b style="color:#f59e0b">怎么读</b>：<b>终选输出</b>每只票（金钻+缠论共振 38 只）的<b>各指标加减分</b>逐项列出（<span style="color:#ff5252">红=加分</span> / <span style="color:#26d9c2">绿=扣分</span> / 灰=0），<b>全榜按</b>
-    <code style="padding:1px 4px;border-radius:3px">total_score</code> <b>从高到低排列</b>；
-    标 🏷「最终推荐」= 当日 FINAL_RECOMMEND 实际推荐名单（🔴 2026-10-20 主人令「口径和评分都一致」：该名单严格 = 本榜 total_score 降序前 N 名、逐票 final_score := total_score，**同序同分**；不齐时算法层硬断言拒绝落盘 + 链闸 verify_fr_factor_consistency 两层校验报警）。
-    <br><span style="color:var(--dim)">⚠️ 本榜为<b>最新一轮盘后产物</b>（非实时）—— 产物日期见卡头「更新于」胶囊；「最终推荐」为独立管线，更新时刻可能早于/晚于本榜（错批时以链闸一致性校验为准，不一致即告警）。</span>
-    </div>
-    <div id="dsbHost"><div class="note" style="padding:14px;text-align:center;color:var(--dim)">&#x1F3C6; 当日指标计分榜加载中&#x2026;</div></div>
-    </div>
-
-    <!-- ═════════════════════════════════════════════════════════════════════════
-         🎯 指标榜 Top10（2026-11-22 主人令：指标榜属「指标库」产物，从选股池 tab 迁入本页，
-            置于「🏆 当日指标计分榜」下方；只展示 Top10，避免与「最终推荐」混淆）
-         数据源：TOP10_DAILY.top10（与计分榜同源），每日盘后随算法链刷新
-         ═════════════════════════════════════════════════════════════════════════ -->
-      <div class="fa-pane active" id="fa-pane-top10">
-      <h3 style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;row-gap:4px"><span class="ic">🎯</span>指标榜 Top10 <span id="stFinalSelTime">—</span> <span id="stFinalSelSlot" style="font-size:11px;color:var(--sub);font-weight:400">收益率优先 · 盘前</span></h3>
-      <div id="stFinalSelSummary" class="tp-stocklist"></div>
-      <div id="stFinalSelList" class="tp-stocklist"></div>
-      <div class="note">口径：金股池按「指标综合分」降序的精选子集（selection_mode=top_by_expected_return 为历史字段名沿用；实为 11 维指标加总：前瞻期望项 ±15（分值权重，非收益百分比）+ 证据门控指标 + winrate 置信微调 ±5，历史实绩不再定排序）。⚠️ 2026-11-27 主人令：样本外 T+10 胜率 24.7%/均益 −8.22%（n=1029）未过门槛，故本榜不再以「收益预测」命名。本卡 = <b>指标榜 Top10（本榜前 10 名）</b>；🏷 Top3 = 本榜前 3 名。⚠️ 本榜 = 金股池内收益率排序榜，非独立另建池，非「最终推荐」（最终推荐为独立管线）。</div>
-    </div>
-    </div>
-    </div><!--/st-fa-->
-</section>
 
 
   <!-- 🗑 2026-11-27 主人令「共振日历 TAB 页删除干净」：原「共振日历」整个 section（data-sec=rc）已删除。
@@ -7383,24 +7105,11 @@ window.__renderIndexObserve = function(){
 
 
   <!-- ============ 暂未上架（管理员 · 实验区 · 2026-08-07 提升为一级 Tab） ============ -->
-  <section id="sec-ul">
-    <div class="sec-head"><h2>🧪 暂未上架</h2><span class="tag">仅管理员可见 · 实验区 · 未正式上架卡片</span></div>
 
-    <!-- 💰 平均股价（全A等权）已于 2026-08-12 主人令从暂未上架移除，仅保留在「📡 实时数据」tab 跟随 AI 市场速览的紧凑版渲染 -->
-
-    <!-- 🚚 2026-11-18 主人令：板块技术研判卡（下半区资金验证表已删）移入 unlistedPanel 渲染骨架，
-         置于「🚀 主升/启动 板块·龙头」卡（sectorLeadersCard）上方 —— 见 renderUnlisted 骨架插入点；
-         容器 id="sectorTechBody"/"sectorTechTime" 与渲染函数 renderSectorTech 不变。 -->
-
-    <div id="unlistedPanel"></div>
-  </section>
 
 
   <!-- ============ 已下架（2026-08-29 主人令：从运维子 Tab 提升为一级 nav） ============ -->
-  <section id="sec-dl">
-    <div class="sec-head"><h2>🔒 已下架</h2><span class="tag">仅管理员可见 · 下沉卡片 · 保留可查（斐波那契 / 商品涨价弹性 / 资金流时间轴 / 宏观观测 等）</span></div>
-    <div id="delistedTopPanel"></div>
-  </section>
+
 
 </main>
 
@@ -7408,100 +7117,13 @@ window.__renderIndexObserve = function(){
 <!-- 2026-09-19 主人令：lifeMask 生命周期遮罩弹窗已删，走弱/待确认剔除改 openLifeModal(this,…) 就地折叠（__foldOpen） -->
 
 
-<!-- 管理员锁 -->
-<div class="lockmask" id="lockMask">
-  <div class="lockcard">
-    <div class="lk">🔒</div>
-    <h3>管理员验证</h3>
-    <p>选股策略 / 策略回测 / 运维 / 逻辑详解 板块需要管理员权限</p>
-    <input id="adminPwd" type="password" placeholder="输入管理员口令" onkeydown="if(event.key==='Enter')tryUnlock()" />
-    <div class="err" id="lockErr"></div>
-    <button class="btn" onclick="tryUnlock()">解锁</button>
-  </div>
+</div>
 </div>
 
 <script>
-/* ===== 管理员锁 =====
-   安全约束（部署铁律）：免费公开仓库绝不存明文密码/数据源 token/核心算法。
-   - 此处仅用 SHA-256 哈希校验（明文口令不入库，仓库里只有哈希；2026-10-04 主人令：旧 cat999 已作废，注释不再写明文）。
-   - 纯前端哈希只能挡普通访客；真正防护 = 运维/逻辑详解的敏感数据(数据源/算法)不进公开仓库，
-     部署时改由私有后端或 GitHub Secrets 提供，前端只渲染结果。
-*/
-/* 2026-12-01 主人令「新密码设置成cat789++」：管理员口令 = cat789++（只存 SHA-256，不可反推）。
-   历次：a3e5b452…（旧·已遗忘）→ 97979fd5…（临时）→ 991fbedf…（现行）。
-   改口令 = 把新口令的 sha256 换到下面这一行，别的都不用动。 */
-const ADMIN_HASH = "991fbedfec3a05adf31a5eca6c201f8c7b875a31516e9888a4d93ea0221f109e";
-function isAdmin(){ try{ if(location.protocol==='file:') return true; if(sessionStorage.getItem('v8_admin')==='1') return true; return false; }catch(e){ return false; } }
-function openLock(){ if(isAdmin())return; document.getElementById('lockMask').classList.add('show'); document.getElementById('adminPwd').focus(); }
-async function sha256(s){
-  const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
-  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
-}
-async function tryUnlock(){
-  const v=document.getElementById('adminPwd').value;
-  let ok=false; try{ ok = await sha256(v)===ADMIN_HASH; }catch(e){ ok=false; }
-  if(ok){
-    try{ sessionStorage.setItem('v8_admin','1'); }catch(e){}
-    document.getElementById('lockMask').classList.remove('show');
-    document.getElementById('adminState').innerHTML='<b>管理员已登录</b>';
-    document.getElementById('adminBtn').textContent='退出';
-    document.getElementById('adminBtn').setAttribute('onclick','logout()');
-    /* 解锁全部带 data-lock 的真锁页（暂未上架/已下架/运维/选股策略/策略回测）；无锁公开 tab 不在此列 */
-    document.querySelectorAll('.tab[data-lock="1"]').forEach(t=>{t.classList.remove('locked');const s=t.querySelector('.lk');if(s)s.remove();});
-    document.querySelectorAll('.tab.admin-only').forEach(t=>t.style.display='flex');
-    switchSec('st',document.querySelector('[data-sec="st"]'));
-  }else{
-    document.getElementById('lockErr').textContent='口令错误，请重试';
-  }
-}
-function logout(){ try{ sessionStorage.removeItem('v8_admin'); }catch(e){} location.reload(); }
-function guardLock(sec,el){ if(isAdmin()){switchSec(sec,el);}else{openLock();} }
-function refreshAdminUI(){
-  if(isAdmin()){
-    document.getElementById('adminState').innerHTML='<b>管理员已登录</b>';
-    document.getElementById('adminBtn').textContent='退出';
-    document.getElementById('adminBtn').setAttribute('onclick','logout()');
-    document.querySelectorAll('.tab[data-lock="1"]').forEach(t=>{t.classList.remove('locked');const s=t.querySelector('.lk');if(s)s.remove();});
-    document.querySelectorAll('.tab.admin-only').forEach(t=>t.style.display='flex');
-  }else{
-    var sb=document.getElementById('adminState');
-    if(sb) sb.innerHTML='访客模式';
-    var ab=document.getElementById('adminBtn');
-    if(ab){ ab.textContent='管理员登录'; ab.setAttribute('onclick','openLock()'); }
-  }
-}
-refreshAdminUI();
 
-/* 2026-09-15 主人令修订：Nav 兜底机制收窄。原「无条件强拆所有 .admin-only 的锁」会让运维/逻辑详解等
-   真锁页形同虚设（任何人打开都在 50ms 内被解锁），故改为：
-     · 只强制显示「未带 data-lock 的 admin-only tab」（即无锁的公开页）；
-     · 带 data-lock="1" 的真锁页一律不碰，交由 guardLock + isAdmin 判定。 */
-function _v8ForceUnlockAdminTabs(){
-  try{
-    var tabs = document.querySelectorAll('.tab.admin-only');
-    tabs.forEach(function(t){
-      if(t.getAttribute('data-lock')==='1') return;   /* 真锁页：不碰 */
-      t.classList.remove('locked');
-      t.style.display='flex';
-      var lk = t.querySelector('.lk'); if(lk) lk.remove();
-    });
-    /* admin bar 文案按真实登录态显示（不伪装已登录）*/
-    var sb=document.getElementById('adminState');
-    var ab=document.getElementById('adminBtn');
-    if(typeof isAdmin==='function' && isAdmin()){
-      if(sb && sb.textContent.indexOf('访客')>=0) sb.innerHTML='<b>管理员已登录</b>';
-      if(ab && ab.textContent==='管理员登录'){ ab.textContent='退出'; ab.setAttribute('onclick','logout()'); }
-    }else{
-      if(sb && sb.textContent.indexOf('管理员已登录')>=0) sb.innerHTML='访客模式';
-    }
-  }catch(e){}
-}
-if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded', _v8ForceUnlockAdminTabs);
-} else {
-  _v8ForceUnlockAdminTabs();
-}
-setInterval(_v8ForceUnlockAdminTabs, 1500);
+
+
 
 
 /* ===== 板块切换 ===== */
@@ -7610,8 +7232,7 @@ function switchSec(sec,el){
      控制台调用 / 刷新恢复 / URL 深链 / 其它模块内部调用 都能直接切进锁页看到内容。
      此处统一收口：目标 tab 带 data-lock="1" 且非管理员 ⇒ 拒绝切换并弹锁。
      对 暂未上架/已下架/运维/选股策略/策略回测 一体生效，不搞特例。 */
-  var _lkTab=document.querySelector('.tab[data-sec="'+sec+'"][data-lock="1"]');
-  if(_lkTab && !isAdmin()){ openLock(); return; }
+  /* 2026-12-02 主人令：三个锁页已整页删除，内容层守卫随之退役 */
   /* 🔴🔴 2026-10-04 主人令：目标板块容器不存在 ⇒ 禁止切换（一劳永逸根治「刷新即白屏」）。
      事故（已真浏览器复现）：v8_boot_sec 记忆了已迁出的 'lg'（逻辑详解已拆为独立页 logic.html，
      主站不再有 sec-lg 容器），F5 刷新触发恢复调用 switchSec('lg') ⇒ 下方 forEach 把全部
@@ -20473,12 +20094,7 @@ window.__renderV8CalToday();
   // 🗂 2026-11-28 A2：本页候选池子页已下线（候选池归「选股策略 · 观测候选股池」），
   //   原「查看完整候选池 →」按钮改调本函数跳转，避免结果页再摊一遍输入名单。
   window._gotoStPool = function(){
-    try{
-      var el = document.querySelector('[data-sec="st"]');
-      if(typeof window.guardLock === 'function') window.guardLock('st', el);
-      else window.switchSec('st', el);
-    }catch(e){ try{ window.switchSec('st', document.querySelector('[data-sec="st"]')); }catch(_e){} }
-    setTimeout(function(){ try{ window.switchSt('pool'); }catch(e){} }, 350);
+    /* 2026-12-02 主人令：选股策略页已下架（迁私有控制台），此跳转改为无操作 */
   };
 
   window.switchFinalTab = function(name){
@@ -20796,15 +20412,7 @@ window.__renderV8CalToday();
 
     var sec;
     if(_isReload && _saved){
-      /* 2026-09-22 主人令：真锁页恢复校验（一劳永逸）。
-         漏洞：v8_boot_sec 是「点过就记」，管理员登录期间点过 st/bt ⇒ 同标签页登出后刷新，
-         恢复逻辑会把访客直接送进锁页看到内容。此处统一校验：恢复目标为真锁页且非管理员 ⇒ 丢弃记忆。
-         丢弃后落到静态默认（最终推荐），不再走时段判定，避免与 ② 段语义混淆。 */
-      var _sk=document.querySelector('.tab[data-sec="'+_saved+'"][data-lock="1"]');
-      if(_sk && typeof isAdmin==='function' && !isAdmin()){
-        try{ sessionStorage.removeItem('v8_boot_sec'); }catch(e){}
-        _saved = null;
-      }
+
       /* 🔴 2026-10-04 主人令：恢复目标必须有真实容器（一劳永逸，与上面锁校验同思路）。
          漏洞：v8_boot_sec 记得 'lg'（「逻辑详解」已拆为独立页，主站无 sec-lg 容器），
          刷新后 switchSec('lg') 会把全部 section 的 active 清掉却无人补上 ⇒ 内容区整片空白。
