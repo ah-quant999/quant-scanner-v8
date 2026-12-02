@@ -26,7 +26,7 @@
 # ============================================================================
 
 meta:
-  updated: "2026-11-30 13:05"
+  updated: "2026-12-02 21:36"
   updated_by: 阿狸咪的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
@@ -34,7 +34,7 @@ meta:
   #   D 🔴 API 路径（本仓主用）：推单文件前重取该文件 blob sha；与读取时不一致
   #     ⇒ 不是 abort，而是**基于新内容重放**（追加语义天然可重放）
   #   E 推本文件时同一提交同步刷新 docs/ops/HANDOFF.ledger.json（[13/13] 门禁的外部锚）
-  next_id_seq: 195
+  next_id_seq: 196
   # 🔴 2026-11-06 瘦身：done/dropped 共 192 项归档至 docs/ops/HANDOFF.archive.yaml；活跃项仅留 68 项。同提交刷新 ledger.ids。
 items:
   - id: cred-ledger-js-build-race-deleted-1115
@@ -4590,3 +4590,35 @@ items:
       方可改 done。
     updated: "2026-11-30 13:05"
     updated_by: 小九的工程师
+  - id: stocknames-lhb-raw-stale-base-clobber-1202
+    owner: shared（小九的工程师：runner 工作树/链尾推送面排查落码 · 阿狸咪的工程师：已定性取证）
+    priority: P1
+    status: doing
+    created: 2026-12-02
+    title: raw_data/stock_names.json 与 raw_data/lhb_history.json 双卡 11-27 旧基底覆盖回退（推送成功但内容陈旧）⇒ 跨层门禁「真错位 2 项」拦 build_deploy 部署步
+    note: >-
+      登记方：阿狸咪的工程师（2026-12-02 21:17-21:36 CST 夜班巡检定性，取证
+      contents/blobs/actions API + build_deploy #46887874598 job 日志，详见同日交接件）。
+      【现象①】raw_data/stock_names.json 顶层 update_time=2026-11-27 07:11:56 卡 5 天，
+      但 cn_fetch 推送从未停（12-02 当天 a1047d7ec 15:17 / 01ddbaedc 13:30 / ca608517c
+      12:47 CST 等持续触碰）⇒ 推送全成功、内容全是 11-27 档 = 空转推送/旧基底覆盖族，
+      非 403 限流。【现象②】lhb_history.json 于 19:57 CST(b04cd5bd2) 曾为好版本
+      （数据键到 12-02 + 元数据 12-02 15:12:30），20:59 CST(ee5d903cc) 被旧基底覆盖
+      回退（数据键退 12-01 丢 12-02 键、元数据退回 11-27 03:16:51）⇒ 修复必被覆盖
+      已实证。【后果】v8_verify_layer_parity 判「真错位 2 项」（STOCK_LIST raw=11-27
+      vs data=12-02 09:07:21；LHB_HISTORY raw=11-27 vs data=12-02 20:23:37）自
+      12-02 16:47 起拦 build_deploy 部署步；门禁自判已过盘后窗口 20:30 ⇒ 当晚无
+      自愈路径。主站可感知面 0 影响（Pages 随 tip 重建，data/*.js 全部当日）。
+      【根因假设】双文件同卡 11-27 ⇒ 疑某 runner 工作树两份 raw 源被静默回退到
+      11-27 快照（§41 家族），链尾每轮以旧基底直推；与 algoraw-mass403-1106 同
+      后果族不同病灶（该案=推送 403，本案=内容源陈旧），勿合并处理。
+      【修复方向】① 定位持有旧基底的 runner（对照 11-27 快照 vs 各机本地两文件
+      字节数/md5）；② 推送侧加「内容时间戳不得倒退」硬预检（远端 update_time 更新
+      ⇒ 拒推并告警）；③ 门禁保留不动。
+    verify_how: >-
+      ① raw_data/stock_names.json 顶层 update_time 前进到 2026-12-03+ 且连续 2 轮
+      推送不回退；② raw_data/lhb_history.json 数据键含 12-02（或次日回补）且顶层
+      update_time 不再倒退；③ build_deploy 部署步跨层校验放行、build job success
+      连续 ≥2 轮。三条件同批满足方可转 done。
+    updated: "2026-12-02 21:36"
+    updated_by: 阿狸咪的工程师
