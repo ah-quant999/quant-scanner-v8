@@ -1389,7 +1389,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/OPTIMIZED_STRATEGY.js?v=54ca6e7b35" defer></script>
 <script src="data/EXPERIMENT.js?v=ab5ed4b008" defer></script>
 <!-- 🆕 2026-12-03 长线池（3 红利ETF + 2 个股）· 每日只更新价格不复排名，gen_longline_pool.py 产出 --><!-- 🔒 持仓数据只在私有控制台加载；公开站不注入（head 闸门判定），避免持仓被公开站直接拉到 -->
-<script>if(window.__V8_OPS__)document.write('<script src="data/LONGLINE_POOL.js?v=a3133918c7" defer><\/script>');</script><!-- 📈 2026-12-03 超额跟踪（周更）：只含聚合口径不含个券，仍只在控制台加载（与持仓同源，不给公开站） --><script>if(window.__V8_OPS__)document.write('<script src="data/ALPHA_TRACK.js?v=8fb9c9bbdb" defer><\/script>');</script><script src="data/FINAL_RECOMMEND_DATA.js?v=12b574ba84" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=82ad32fc8c" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=cfc3a22dc1" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
+<script>if(window.__V8_OPS__)document.write('<script src="data/LONGLINE_POOL.js?v=a3133918c7" defer><\/script>');</script><!-- 📈 2026-12-03 超额跟踪（周更）：只含聚合口径不含个券，仍只在控制台加载（与持仓同源，不给公开站） --><script>if(window.__V8_OPS__)document.write('<script src="data/ALPHA_TRACK.js?v=8fb9c9bbdb" defer><\/script>');</script><script src="data/FINAL_RECOMMEND_DATA.js?v=12b574ba84" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=9fdd7cd3dd" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=cfc3a22dc1" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
 <script src="data/V8_POOL_TRACKER.js?v=e7ee33705b" defer></script>
     <script src="data/IMA_STRONG_STOCK.js?v=94cc607ced" defer></script>
     <script src="data/NATIONAL_TEAM.js?v=75beba1a72" defer></script>
@@ -1428,7 +1428,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/RUNNER_STATUS.js?v=8b2a709b0d" defer></script>
 <script src="data/HB_XIAOJIU.js?v=c399e992f5" defer></script>
     <script src="data/AUDIT_TRAIL.js?v=c84ef50d71" defer></script>
-<script src="data/HEALTH_CHECK.js?v=517fea93e9" defer></script>
+<script src="data/HEALTH_CHECK.js?v=1f5ea27764" defer></script>
     <script src="data/COMMODITY_ELASTICITY.js?v=eafb0e76d9" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
     <script src="data/KONDRATIEV.js?v=aa19026c80" defer></script>
@@ -2145,7 +2145,7 @@ window.STRATEGY_WALKFORWARD = {
     <script src="data/SENTIMENT_CYCLE.js?v=14604ddd4e" defer></script>
     <!-- 🗑 2026-11-30 主人令：政策事件路径卡已删 ⇒ data/INDEX_HISTORY.js 注入一并摘除（原仅本卡消费）。 -->
     <script src="data/STOCK_MOMENTUM_STATE.js?v=618ffbfe98" defer></script>
-    <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=6a0eb3bec5" defer></script>
+    <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=e04595a391" defer></script>
     <script src="data/MOMENTUM_FILTER.js?v=8ac2c64c39" defer></script>
     <!-- 2026-09-02 主人令：策略回顾统一收纳全部算法回测，新增四量/全站/CRDS 回测注入 -->
     <script src="data/IMA_STRONG_BACKTEST.js?v=80c6bb9c31" defer></script><!-- 🆕 2026-10-14 主人令「IMA 卡马上补 v2」：v1 112 ∪ v2 期归档 68 ∪ 最新 = 188 笔真实信号流（raw_data/ima_strong_history_v2.json 持久归档 + backtest_life_cards.py 合并装载） -->
@@ -15739,7 +15739,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     // 🚀 V2 增强数据自愈（K线验证分析）
     if(window.STOCK_MOMENTUM_STATE && !window.STOCK_MOMENTUM_ENHANCED && !el.dataset.smeFailed){
       var _smeScript=document.createElement('script');
-      _smeScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE_V2')) || 'data/STOCK_MOMENTUM_STATE_V2.js?v=6a0eb3bec5');
+      _smeScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE_V2')) || 'data/STOCK_MOMENTUM_STATE_V2.js?v=e04595a391');
       _smeScript.onload=function(){ window.renderUnlisted(); };
       _smeScript.onerror=function(){ el.dataset.smeFailed='1'; };  // V2 缺失不阻塞基础卡
       document.head.appendChild(_smeScript);
