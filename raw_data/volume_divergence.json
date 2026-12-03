@@ -1,40 +1,55 @@
 {
- "update_time": "2026-12-03 13:23:31",
- "data_date": "2026-09-08",
+ "update_time": "2026-12-03 14:47:39",
+ "data_date": "2026-11-30",
  "universe": {
-  "total": 502,
-  "scanned": 501
+  "total": 849,
+  "scanned": 844
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
   {
-   "code": "688309",
-   "name": "恒誉科技",
+   "code": "688596",
+   "name": "正帆科技",
    "case": false,
-   "price": 81.65,
+   "price": 58.6,
    "above_ma20": true,
-   "vol_ratio": 0.833,
-   "off_high20": 0.0,
-   "hit_now": true,
+   "vol_ratio": 0.837,
+   "off_high20": -3.79,
+   "hit_now": false,
    "recent": {
-    "date": "2026-09-08",
-    "days_ago": 0,
-    "vol_ratio": 0.833
+    "date": "2026-11-30",
+    "days_ago": 1,
+    "vol_ratio": 0.817
    }
   },
   {
-   "code": "300703",
-   "name": "创源股份",
+   "code": "002708",
+   "name": "光洋股份",
    "case": false,
-   "price": 14.91,
+   "price": 30.12,
    "above_ma20": true,
-   "vol_ratio": 1.532,
+   "vol_ratio": 1.073,
    "off_high20": 0.0,
    "hit_now": false,
    "recent": {
-    "date": "2026-09-01",
+    "date": "2026-11-30",
+    "days_ago": 1,
+    "vol_ratio": 0.781
+   }
+  },
+  {
+   "code": "601100",
+   "name": "恒立液压",
+   "case": false,
+   "price": 98.55,
+   "above_ma20": true,
+   "vol_ratio": 1.232,
+   "off_high20": 0.0,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-11-24",
     "days_ago": 4,
-    "vol_ratio": 0.838
+    "vol_ratio": 0.775
    }
   },
   {

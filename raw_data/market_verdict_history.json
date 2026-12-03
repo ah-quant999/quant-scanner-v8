@@ -120,14 +120,14 @@
   {
    "date": "2026-12-03",
    "stance": "watch",
-   "score_norm": 0.021,
+   "score_norm": 0.094,
    "crisis": 33.4,
-   "zt": 132,
-   "zt_ratio": 1.06,
+   "zt": 141,
+   "zt_ratio": 1.13,
    "sh_net5": 1140.9,
-   "tactic_score": -1,
-   "pace_hot": 7,
-   "pace_cool": 9,
+   "tactic_score": 0,
+   "pace_hot": 6,
+   "pace_cool": 10,
    "res_win": 41.3
   }
  ]
