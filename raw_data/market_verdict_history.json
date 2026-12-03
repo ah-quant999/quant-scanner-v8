@@ -122,12 +122,12 @@
    "stance": "watch",
    "score_norm": 0.021,
    "crisis": 33.4,
-   "zt": 132,
-   "zt_ratio": 1.06,
+   "zt": 133,
+   "zt_ratio": 1.07,
    "sh_net5": 1140.9,
    "tactic_score": -1,
-   "pace_hot": 7,
-   "pace_cool": 9,
+   "pace_hot": 6,
+   "pace_cool": 10,
    "res_win": 41.3
   }
  ]

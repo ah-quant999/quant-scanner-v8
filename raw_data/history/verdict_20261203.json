@@ -1,6 +1,6 @@
 {
  "date": "2026-12-03",
- "generated": "2026-12-03 13:11:06",
+ "generated": "2026-12-03 13:23:51",
  "verdict": {
   "cap_pct": 50,
   "label": "观"
@@ -10,7 +10,7 @@
   "tactic_exposure": 0.5,
   "senti_phase": "狂热",
   "senti_score": 85.0,
-  "zt": 132,
+  "zt": 133,
   "max_ladder": 6,
   "up": 1619,
   "down": 636,
