@@ -11,7 +11,7 @@
   },
   "optimized": {
     "label": "🎯 优化策略(≥3共振+regime+5~10d)",
-    "total_signals": 30711,
+    "total_signals": 30720,
     "periods": {
       "T+5": {
         "win_rate_pct": 49.0,
@@ -30,10 +30,10 @@
       "avg_return_pct": -0.27
     },
     "T+10": {
-      "win_rate_pct": 48.3,
+      "win_rate_pct": 48.2,
       "avg_return_pct": -0.17
     },
-    "total_signals": 84793
+    "total_signals": 84848
   },
   "config": {
     "enabled": true,

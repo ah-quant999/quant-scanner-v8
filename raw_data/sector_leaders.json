@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-03 16:38",
-  "republish_time": "2026-12-03 20:14:33",
+  "update_time": "2026-12-03 17:27",
+  "republish_time": "2026-12-03 23:13:44",
   "data_date": "2026-12-02",
   "rule_ver": 2,
   "top_n": 5,
@@ -975,52 +975,6 @@
       "match": "exact"
     },
     {
-      "name": "电机",
-      "bk": "BK1030",
-      "phase": "启动",
-      "pct_5d": 12.64,
-      "pct_20d": -7.89,
-      "cons_count": 25,
-      "leaders": [
-        {
-          "code": "300626",
-          "name": "华瑞股份",
-          "price": 26.17,
-          "chg": 4.89,
-          "main_net": null
-        },
-        {
-          "code": "603819",
-          "name": "神力股份",
-          "price": 12.49,
-          "chg": 2.88,
-          "main_net": null
-        },
-        {
-          "code": "603320",
-          "name": "迪贝电气",
-          "price": 14.41,
-          "chg": 2.34,
-          "main_net": null
-        },
-        {
-          "code": "002576",
-          "name": "通达动力",
-          "price": 13.13,
-          "chg": 1.55,
-          "main_net": null
-        },
-        {
-          "code": "603988",
-          "name": "中电电机",
-          "price": 15.32,
-          "chg": 0.92,
-          "main_net": null
-        }
-      ],
-      "match": "norm"
-    },
-    {
       "name": "其他社会服务",
       "bk": null,
       "phase": "启动",
@@ -1065,52 +1019,6 @@
         }
       ],
       "match": "ths"
-    },
-    {
-      "name": "轨交设备",
-      "bk": "BK1236",
-      "phase": "启动",
-      "pct_5d": 11.78,
-      "pct_20d": -3.53,
-      "cons_count": 29,
-      "leaders": [
-        {
-          "code": "300594",
-          "name": "ST朗进",
-          "price": 12.73,
-          "chg": 3.75,
-          "main_net": null
-        },
-        {
-          "code": "002972",
-          "name": "科安达",
-          "price": 11.08,
-          "chg": 3.55,
-          "main_net": null
-        },
-        {
-          "code": "300923",
-          "name": "研奥股份",
-          "price": 18.28,
-          "chg": 3.34,
-          "main_net": null
-        },
-        {
-          "code": "688285",
-          "name": "高铁电气",
-          "price": 6.75,
-          "chg": 3.05,
-          "main_net": null
-        },
-        {
-          "code": "605001",
-          "name": "威奥股份",
-          "price": 4.79,
-          "chg": 3.01,
-          "main_net": null
-        }
-      ],
-      "match": "norm"
     },
     {
       "name": "化学制品",
@@ -1479,6 +1387,98 @@
         }
       ],
       "match": "alias:exact"
+    },
+    {
+      "name": "电机",
+      "bk": "BK1030",
+      "phase": "启动",
+      "pct_5d": 10.14,
+      "pct_20d": -6.95,
+      "cons_count": 25,
+      "leaders": [
+        {
+          "code": "300626",
+          "name": "华瑞股份",
+          "price": 26.17,
+          "chg": 4.89,
+          "main_net": null
+        },
+        {
+          "code": "603819",
+          "name": "神力股份",
+          "price": 12.49,
+          "chg": 2.88,
+          "main_net": null
+        },
+        {
+          "code": "603320",
+          "name": "迪贝电气",
+          "price": 14.41,
+          "chg": 2.34,
+          "main_net": null
+        },
+        {
+          "code": "002576",
+          "name": "通达动力",
+          "price": 13.13,
+          "chg": 1.55,
+          "main_net": null
+        },
+        {
+          "code": "603988",
+          "name": "中电电机",
+          "price": 15.32,
+          "chg": 0.92,
+          "main_net": null
+        }
+      ],
+      "match": "norm"
+    },
+    {
+      "name": "轨交设备",
+      "bk": "BK1236",
+      "phase": "启动",
+      "pct_5d": 10.03,
+      "pct_20d": -2.43,
+      "cons_count": 29,
+      "leaders": [
+        {
+          "code": "300594",
+          "name": "ST朗进",
+          "price": 12.73,
+          "chg": 3.75,
+          "main_net": null
+        },
+        {
+          "code": "002972",
+          "name": "科安达",
+          "price": 11.08,
+          "chg": 3.55,
+          "main_net": null
+        },
+        {
+          "code": "300923",
+          "name": "研奥股份",
+          "price": 18.28,
+          "chg": 3.34,
+          "main_net": null
+        },
+        {
+          "code": "688285",
+          "name": "高铁电气",
+          "price": 6.75,
+          "chg": 3.05,
+          "main_net": null
+        },
+        {
+          "code": "605001",
+          "name": "威奥股份",
+          "price": 4.79,
+          "chg": 3.01,
+          "main_net": null
+        }
+      ],
+      "match": "norm"
     },
     {
       "name": "建筑装饰",
@@ -2636,42 +2636,42 @@
       "phase": "启动",
       "pct_5d": 6.38,
       "pct_20d": 2.21,
-      "cons_count": 24,
+      "cons_count": 21,
       "leaders": [
         {
           "code": "300824",
           "name": "北鼎股份",
           "price": 9.99,
           "chg": 7.65,
-          "main_net": 19704737.0
+          "main_net": null
         },
         {
           "code": "001259",
           "name": "利仁科技",
           "price": 35.26,
           "chg": 5.38,
-          "main_net": 3683284.0
-        },
-        {
-          "code": "920199",
-          "name": "倍益康",
-          "price": 24.24,
-          "chg": 4.98,
-          "main_net": 4886217.0
+          "main_net": null
         },
         {
           "code": "688169",
           "name": "石头科技",
           "price": 149.29,
           "chg": 3.76,
-          "main_net": -41488372.0
+          "main_net": null
         },
         {
           "code": "603486",
           "name": "科沃斯",
           "price": 50.4,
           "chg": 3.47,
-          "main_net": 12888035.0
+          "main_net": null
+        },
+        {
+          "code": "603219",
+          "name": "富佳股份",
+          "price": 11.97,
+          "chg": 2.84,
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -4061,15 +4061,15 @@
           "main_net": null
         },
         {
-          "code": "301208",
-          "name": "中亦科技",
-          "price": 32.11,
+          "code": "301153",
+          "name": "中科江南",
+          "price": 20.71,
           "chg": 19.99,
           "main_net": null
         }
       ],
       "board_count": 4,
-      "bk": "BK1238"
+      "bk": "BK0737"
     },
     {
       "name": "机器人",
@@ -4114,7 +4114,7 @@
         }
       ],
       "board_count": 6,
-      "bk": "BK1237"
+      "bk": "BK0910"
     },
     {
       "name": "消费电子",
@@ -4189,22 +4189,22 @@
           "main_net": null
         },
         {
-          "code": "300736",
-          "name": "百邦科技",
-          "price": 27.6,
-          "chg": 10.4,
-          "main_net": null
-        },
-        {
           "code": "688549",
           "name": "中巨芯-U",
           "price": 19.21,
           "chg": 10.4,
           "main_net": null
+        },
+        {
+          "code": "300736",
+          "name": "百邦科技",
+          "price": 27.6,
+          "chg": 10.4,
+          "main_net": null
         }
       ],
       "board_count": 4,
-      "bk": "BK0459"
+      "bk": "BK1039"
     },
     {
       "name": "通信设备",
@@ -4302,5 +4302,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-03 19:47:51 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-03 20:14:33 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-03 23:13:44 跟随 FINAL 重算(一劳永逸)"
 }
