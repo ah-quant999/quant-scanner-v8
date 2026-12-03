@@ -5,6 +5,14 @@ html>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <!-- 2026-11-28 主人令「只能我看」：全站禁止被搜索引擎收录/缓存。
      不依赖改名——收录靠 URL+内容+外链，改名字挡不住；只有这条 meta 是真开关。 -->
+<!-- 🔒 2026-12-03 主人令「主站的最终推荐页删除吧，我只在控制台看就行，不想别人看到我的持仓」：
+     公开站（ah-quant999.github.io）不显示「最终推荐」页、也不加载持仓数据 data/LONGLINE_POOL.js；
+     私有控制台（jiubao-console.pages.dev）与本机预览照旧。
+     为什么是「宿主闸门」而不是硬删源码：控制台首页由本文件叠加运维内容生成，
+     sec-final 内还挂着控制台专用的 switchFinalTab（因子实验室），硬删会让控制台一起没。
+     闸门在 <head> 首行执行并打 html.v8-pub 类，样式即刻生效 ⇒ 公开站连一瞬间的闪烁都没有。 -->
+<script>(function(){var h=location.hostname||'';var ops=/jiubao-console|\.pages\.dev$/i.test(h)||/^(localhost|127\.0\.0\.1)$/.test(h)||location.protocol==='file:';window.__V8_OPS__=ops;document.documentElement.className+=(ops?' v8-ops':' v8-pub');})();</script>
+<style>.v8-pub #navSecFinal,.v8-pub #sec-final{display:none!important}</style>
 <!-- deploy-trigger 2026-09-01T07:30 rebuild-from buckets-to-details + grid2col - 4桶胶囊改为<details>默认展开+前8只股票预览;共识段grid 2列+卡内3行(代码名🤝/chips/入场以来%);删__jumpBucket+document代理 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -1380,7 +1388,8 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 
 <script src="data/OPTIMIZED_STRATEGY.js?v=de37cd87c4" defer></script>
 <script src="data/EXPERIMENT.js?v=a89e98e75c" defer></script>
-<!-- 🆕 2026-12-03 长线池（3 红利ETF + 2 个股）· 每日只更新价格不复排名，gen_longline_pool.py 产出 --><script src="data/LONGLINE_POOL.js?v=a3133918c7" defer></script><script src="data/FINAL_RECOMMEND_DATA.js?v=e48760e27a" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=1691e8fe58" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=cd79f1df61" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
+<!-- 🆕 2026-12-03 长线池（3 红利ETF + 2 个股）· 每日只更新价格不复排名，gen_longline_pool.py 产出 --><!-- 🔒 持仓数据只在私有控制台加载；公开站不注入（head 闸门判定），避免持仓被公开站直接拉到 -->
+<script>if(window.__V8_OPS__)document.write('<script src="data/LONGLINE_POOL.js?v=a3133918c7" defer><\/script>');</script><script src="data/FINAL_RECOMMEND_DATA.js?v=e48760e27a" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=1691e8fe58" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=cd79f1df61" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
 <script src="data/V8_POOL_TRACKER.js?v=140a1fbb96" defer></script>
     <script src="data/IMA_STRONG_STOCK.js?v=94cc607ced" defer></script>
     <script src="data/NATIONAL_TEAM.js?v=3427c6af91" defer></script>
@@ -2161,7 +2170,8 @@ window.STRATEGY_WALKFORWARD = {
   <div class="tab" data-sec="rt" onclick="switchSec('rt',this)">📡 实时数据</div>
   <div class="tab" data-sec="ph" onclick="switchSec('ph',this)">🌙 盘后数据</div>
   <!-- 2026-08-08 主人令：最终推荐 = 全站唯一买卖决策入口，置于选股策略左侧并默认激活 -->
-  <div class="tab active" data-sec="final" onclick="switchSec('final',this)">🏆 最终推荐</div>
+  <!-- 🔒 2026-12-03 主人令：本 tab 仅私有控制台可见，公开站由 head 的 v8-pub 闸门隐藏并移除 -->
+  <div class="tab active" id="navSecFinal" data-sec="final" onclick="switchSec('final',this)">🏆 最终推荐</div>
   <div class="tab" data-sec="query" onclick="switchSec('query',this)">🔍 个股查询</div>
 
 </nav>
@@ -7244,9 +7254,11 @@ function switchSec(sec,el){
   if(!secEl){
     try{ sessionStorage.removeItem('v8_boot_sec'); }catch(e){}
     if(!document.querySelector('section.active')){
-      var _fbSec=document.getElementById('sec-final');
+      /* 🔒 2026-12-03 主人令：公开站已移除 sec-final，保底页改「最终推荐 → 观测平台」依次回退，
+         否则会落到「零 active」= 主站内容区整片空白（历史事故同族）。 */
+      var _fbSec=document.getElementById('sec-final')||document.getElementById('sec-obs');
       if(_fbSec) _fbSec.classList.add('active');
-      var _fbTab=document.querySelector('.tab[data-sec="final"]');
+      var _fbTab=document.querySelector('.tab[data-sec="'+(_fbSec?_fbSec.id.slice(4):'final')+'"]');
       if(_fbTab) _fbTab.classList.add('active');
     }
     return;
@@ -15545,7 +15557,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     var stamp=String(V.update_time||'').replace(/[^0-9]/g,'').slice(0,12);
     // today.html 不在 ?v 戳体系内（独立文件）：verdict 时间戳 + 构建号双保险。
     // 构建号每次改 today.html 必须 +1，否则浏览器会一直吃旧页（「改了没生效」多半是这个）。
-    var build='b2612031920';
+    var build='b2612031950';
     var src='today.html?embed=1&b='+build+(stamp?('&t='+stamp):'');
     host.setAttribute('data-ready','1');
 
@@ -20601,6 +20613,15 @@ window.__renderV8CalToday();
      静态默认（final 的 active）刻意保留：JS 失效/被拦时页面依旧有内容，不会空白。 -->
 <script>
 (function(){
+  /* 🔒 2026-12-03 主人令：公开站不出现「最终推荐」。此处①把该页节点与 tab 从 DOM 物理摘掉
+     （样式只是第一层，摘节点是第二层：即便有人用开发者工具改 CSS 也看不到持仓表）；
+     ②把「静态默认页 / 刷新恢复 / 时段兜底」三处写死的 'final' 统一改走 _DEF_SEC。 */
+  var _DEF_SEC = window.__V8_OPS__ ? 'final' : 'obs';
+  if(!window.__V8_OPS__){
+    [['sec-final',1],['navSecFinal',1]].forEach(function(p){
+      var n=document.getElementById(p[0]); if(n && n.parentNode) n.parentNode.removeChild(n);
+    });
+  }
   try{
     // ── ① 会话内记忆（仅「刷新」时尊重；新开标签/新会话一律按时段重判）──
     var _nav = null;
@@ -20620,7 +20641,7 @@ window.__renderV8CalToday();
         try{ sessionStorage.removeItem('v8_boot_sec'); }catch(e){}
         _saved = null;
       }
-      sec = _saved || 'final';                               // 刷新：停在用户正在看的那一页
+      sec = _saved || _DEF_SEC;                              // 刷新：停在用户正在看的那一页
     }else{
       // ── ② 时段判定（北京时间；UTC 偏移换算，不依赖浏览器本地时区）──
       var d = new Date();
@@ -20629,7 +20650,7 @@ window.__renderV8CalToday();
       var isPre   = (t >= 5*60      && t <  9*60+30);        // 盘前 05:00–09:30
       var isTrade = (t >= 9*60+30   && t <= 11*60+30)        // 上午 09:30–11:30
                  || (t >= 13*60     && t <= 15*60);          // 下午 13:00–15:00
-      sec = isPre ? 'obs' : (isTrade ? 'rt' : 'final');
+      sec = isPre ? 'obs' : (isTrade ? 'rt' : _DEF_SEC);
       try{ sessionStorage.removeItem('v8_boot_sec'); }catch(e){}
     }
 
@@ -20651,7 +20672,11 @@ window.__renderV8CalToday();
       }, true);
     }
 
-    if(!sec || sec === 'final') return;   // 静态默认已是最终推荐 → 无需任何动作
+    /* 目标页若已处于激活态则无需动作（原写法写死 'final'，公开站已无该页）。
+       公开站默认页 = obs，走 switchSec('obs') 正常激活；控制台默认页 = final，原样返回。 */
+    if(!sec) return;
+    var _tgtEl = document.getElementById('sec-'+sec);
+    if(_tgtEl && _tgtEl.classList.contains('active')) return;
 
     var go = function(){
       if(typeof switchSec !== 'function') return;
