@@ -1,5 +1,5 @@
 window.STRATEGY_WALKFORWARD = {
-  "update_time": "2026-12-03 08:17:41",
+  "update_time": "2026-12-03 19:49:59",
   "source": "raw_data/history/final_recommend_*.json（60 个每日快照）",
   "method": "因子清账 + 胜率加权 组合的【样本外选股稳定性】walk-forward（非收益率 OOS，历史快照无已实现盈亏）",
   "is_ratio": 0.7,
@@ -12,9 +12,9 @@ window.STRATEGY_WALKFORWARD = {
   },
   "oos_window": {
     "n": 18,
-    "overlap_ratio": 0.352,
-    "industry_hhi": 0.537,
-    "max_industry_pct": 57.411,
+    "overlap_ratio": 0.324,
+    "industry_hhi": 0.525,
+    "max_industry_pct": 55.556,
     "avg_final_score": 12.111
   },
   "verdict": "样本外需关注 ⚠️",
@@ -376,15 +376,15 @@ window.STRATEGY_WALKFORWARD = {
     },
     {
       "date": "20261202",
-      "overlap_ratio": 0.367,
+      "overlap_ratio": 0.317,
       "industry_hhi": 0.5444,
       "max_industry_pct": 56.7
     },
     {
       "date": "20261203",
-      "overlap_ratio": 0.367,
-      "industry_hhi": 0.5667,
-      "max_industry_pct": 60.0
+      "overlap_ratio": 0.317,
+      "industry_hhi": 0.5444,
+      "max_industry_pct": 56.7
     }
   ],
   "rows": [
@@ -913,8 +913,8 @@ window.STRATEGY_WALKFORWARD = {
     {
       "date": "20261202",
       "n": 2,
-      "overlap": 1,
-      "overlap_ratio": 0.5,
+      "overlap": 0,
+      "overlap_ratio": 0.0,
       "industry_hhi": 0.5,
       "max_industry_pct": 50.0,
       "avg_final_score": 7.3
@@ -924,8 +924,8 @@ window.STRATEGY_WALKFORWARD = {
       "n": 3,
       "overlap": 0,
       "overlap_ratio": 0.0,
-      "industry_hhi": 0.5556,
-      "max_industry_pct": 66.7,
+      "industry_hhi": 0.3333,
+      "max_industry_pct": 33.3,
       "avg_final_score": 3.33
     }
   ]

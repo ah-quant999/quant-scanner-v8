@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-03 08:17:36",
- "update_time": "2026-12-03 08:17:36",
+ "generated": "2026-12-03 19:49:54",
+ "update_time": "2026-12-03 19:49:54",
  "card": "最终推荐 · Top5",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
@@ -32,7 +32,7 @@
  "total_signals": 34,
  "signal_days": 13,
  "signal_date_range": "2026-11-02 ~ 2026-12-02",
- "kline_calendar_range": "2023-07-07 ~ 2026-12-02",
+ "kline_calendar_range": "2023-07-07 ~ 2026-12-03",
  "periods": {
   "1d": {
    "samples": 28,
@@ -45,24 +45,24 @@
    "best_return": 21.84,
    "worst_return": -9.25,
    "max_drawdown": -1.17,
-   "bench_avg_return": 0.3263,
-   "bench_win_rate": 45.29,
-   "bench_days": 12
+   "bench_avg_return": 0.2981,
+   "bench_win_rate": 45.02,
+   "bench_days": 13
   },
   "2d": {
-   "samples": 25,
+   "samples": 27,
    "immature": false,
-   "win": 10,
-   "loss": 15,
-   "win_rate": 40.0,
-   "avg_return": 1.87,
+   "win": 11,
+   "loss": 16,
+   "win_rate": 40.7,
+   "avg_return": 1.67,
    "median_return": -0.3,
    "best_return": 34.03,
    "worst_return": -18.35,
-   "max_drawdown": -3.79,
-   "bench_avg_return": 1.2535,
-   "bench_win_rate": 54.08,
-   "bench_days": 11
+   "max_drawdown": -3.58,
+   "bench_avg_return": 1.2119,
+   "bench_win_rate": 53.84,
+   "bench_days": 12
   },
   "3d": {
    "samples": 24,
@@ -75,24 +75,24 @@
    "best_return": 32.04,
    "worst_return": -13.14,
    "max_drawdown": -4.84,
-   "bench_avg_return": 2.5327,
-   "bench_win_rate": 57.66,
+   "bench_avg_return": 2.4032,
+   "bench_win_rate": 57.22,
    "bench_days": 11
   },
   "5d": {
-   "samples": 19,
+   "samples": 22,
    "immature": false,
-   "win": 10,
-   "loss": 9,
-   "win_rate": 52.6,
-   "avg_return": 4.12,
-   "median_return": 0.25,
+   "win": 12,
+   "loss": 10,
+   "win_rate": 54.5,
+   "avg_return": 4.68,
+   "median_return": 0.76,
    "best_return": 55.17,
    "worst_return": -15.3,
-   "max_drawdown": -7.46,
-   "bench_avg_return": 2.6696,
-   "bench_win_rate": 57.55,
-   "bench_days": 9
+   "max_drawdown": -6.91,
+   "bench_avg_return": 3.3392,
+   "bench_win_rate": 60.34,
+   "bench_days": 10
   },
   "10d": {
    "samples": 9,
@@ -104,7 +104,10 @@
    "median_return": 8.65,
    "best_return": 30.54,
    "worst_return": -32.41,
-   "max_drawdown": -20.0
+   "max_drawdown": -20.0,
+   "bench_avg_return": -0.2956,
+   "bench_win_rate": 37.22,
+   "bench_days": 5
   },
   "20d": {
    "samples": 3,
