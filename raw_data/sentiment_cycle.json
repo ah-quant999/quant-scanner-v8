@@ -1,22 +1,21 @@
 {
-  "update_time": "2026-12-03 10:46:26",
+  "update_time": "2026-12-03 11:15:45",
   "data_date": "2026-12-03",
   "source": "LIMIT_UP_HEATMAP",
   "phase": "退潮",
   "color": "#f97316",
-  "score": 84.0,
-  "delta_pct": -30.59,
+  "score": 42.0,
+  "delta_pct": -80.0,
   "advice": "⚠️ 情绪退潮中：高位股注意回撤，关注高低切换",
   "metrics": {
-    "total_up": 59,
+    "total_up": 17,
     "max_ladder": 6,
-    "high_ladder_count": 2,
+    "high_ladder_count": 1,
     "sectors_count": 12
   },
   "ladder_dist": {
-    "1": 49,
-    "2": 8,
-    "3": 1,
+    "1": 11,
+    "2": 5,
     "6": 1
   },
   "leaders": [
@@ -27,16 +26,16 @@
       "chg": 9.99
     },
     {
-      "code": "000525",
-      "name": "红太阳",
-      "lbc": 3,
-      "chg": 10.04
-    },
-    {
       "code": "603206",
       "name": "嘉环科技",
       "lbc": 2,
       "chg": 10.01
+    },
+    {
+      "code": "000536",
+      "name": "华映科技",
+      "lbc": 2,
+      "chg": 10.06
     }
   ],
   "prev_total": 85,
