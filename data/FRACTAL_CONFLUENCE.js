@@ -162,7 +162,7 @@ window.FRACTAL_CONFLUENCE = {
  ],
  "today": {
   "date": "2026-12-03",
-  "close": 3664.02,
+  "close": 3664.0214,
   "above_ma60": false,
   "kdj_j": 113.8,
   "dev250": -13.97,
