@@ -200,6 +200,16 @@ MUST_HAVE_CRON = {
     #   每小时 :30 云端跑 scripts/alimi_bell.py（纯标准库 + GitHub API，判定/阈值/去重全在脚本内）。
     #   建链时漏本名单 ⇒ build_deploy [4/8] 判「有 cron 但未登记」红 ⇒ 云端 deploy 被阻断。
     "v8_bell_cloud": "双机分时按铃(云端·每小时:30·数据缺口派发)",
+
+    # 🔴 2026-12-03 阿狸咪的工程师补登记（建链当轮漏双登记·自 18:34 起 build_deploy [4/8] 连红 8 轮）：
+    #   🎯 长线池每日更新（cron '20 14 * * *' = 每日 22:20 CST，[self-hosted, cn]，
+    #   跑 algorithms/gen_longline_pool.py → data/LONGLINE_POOL.js + raw_data/longline/state.json）。
+    #   主人令「每天只推 3-5 只、中长线持有，3 只 ETF + 2 只股票」。建链于 f10eddd49d 时未登记本名单。
+    "v8_longline_pool": "🎯 长线池每日更新(3ETF+2股·持仓表非名次表·每日22:20)",
+    #   📈 超额跟踪周更（cron '40 8 * * 5' = 每周五 16:40 CST，[self-hosted, cn]，
+    #   跑 algorithms/track_alpha.py → data/ALPHA_TRACK.js + raw_data/alpha_track/*）。
+    #   主人令「我要的就是超额」→ 可证伪跟踪：组合 vs 上证红利指数，价格口径，事前定判定档位。
+    "v8_alpha_track": "📈 超额跟踪周更(组合vs红利指数·可证伪·每周五16:40)",
 }
 
 # ── 刻意无 cron（仅 workflow_dispatch 应急 / 事件驱动）──────────
