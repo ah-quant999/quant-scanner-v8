@@ -492,7 +492,7 @@ def main():
     a = ap.parse_args()
 
     if a.loop:
-        log("=" * 20 + " 盘中 tick 守护启动（交易日 09:25-15:05 自行节拍）")
+        log("=" * 20 + " 盘中 tick 守护启动（交易日 09:25-11:30 / 13:00-15:05 自行节拍，午休停跑）")
         while True:
             try:
                 run_tick(a)
