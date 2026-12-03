@@ -1,51 +1,45 @@
 {
-  "update_time": "2026-12-03 22:27:21",
+  "update_time": "2026-12-04 04:45:44",
   "suspended": [
     {
       "code": "688496",
       "name": "*ST清越",
-      "days": 83,
+      "days": 84,
       "reason": "刊登重要公告"
     },
     {
       "code": "002717",
       "name": "*ST岭南",
-      "days": 51,
-      "reason": "刊登重要公告"
-    },
-    {
-      "code": "688121",
-      "name": "*ST卓然",
-      "days": 35,
+      "days": 52,
       "reason": "刊登重要公告"
     },
     {
       "code": "688059",
       "name": "华锐精密",
-      "days": 2,
+      "days": 3,
       "reason": "拟筹划重大资产重组"
     },
     {
       "code": "603030",
       "name": "全筑股份",
-      "days": 2,
+      "days": 3,
       "reason": "交易异常波动"
     },
     {
       "code": "600180",
       "name": "*ST瑞茂",
-      "days": 2,
-      "reason": "交易异常波动"
-    },
-    {
-      "code": "000698",
-      "name": "ST沈化",
-      "days": 1,
+      "days": 3,
       "reason": "刊登重要公告"
     },
     {
       "code": "000877",
       "name": "天山股份",
+      "days": 1,
+      "reason": "刊登重要公告"
+    },
+    {
+      "code": "603213",
+      "name": "镇洋发展",
       "days": 0,
       "reason": "刊登重要公告"
     }
