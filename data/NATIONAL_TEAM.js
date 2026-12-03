@@ -1,11 +1,11 @@
 window.NATIONAL_TEAM = {
-  "data_date": "2026-12-01",
-  "update_time": "2026-12-02 21:52:39",
-  "source_time": "2026-12-02 21:52:31",
-  "score": 57.9,
-  "verdict": "偏活跃",
-  "verdict_color": "#f59e0b",
-  "ready_count": 3,
+  "data_date": "2026-12-02",
+  "update_time": "2026-12-03 16:04:51",
+  "source_time": "2026-12-03 16:04:43",
+  "score": 50.3,
+  "verdict": "中性",
+  "verdict_color": "#38bdf8",
+  "ready_count": 4,
   "subs": [
     {
       "key": "A",
@@ -13,9 +13,9 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "T+1",
-      "value": 29.7,
+      "value": 14.1,
       "unit": "亿",
-      "detail": "宽基净申购 29.7 亿（3 只宽基ETF·主源五分类）",
+      "detail": "宽基净申购 14.1 亿（3 只宽基ETF·主源五分类）",
       "status": "🟡中性"
     },
     {
@@ -24,21 +24,21 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "盘后",
-      "value": 1.89,
+      "value": 2.76,
       "unit": "%",
-      "detail": "大金融 relative_5d 均值 1.89%（保险/多元金融/银行/证券）",
+      "detail": "大金融 relative_5d 均值 2.76%（保险/多元金融/银行/证券）",
       "status": "✅强势"
     },
     {
       "key": "C",
       "name": "大金融资金净流入",
       "weight": 15,
-      "ready": false,
+      "ready": true,
       "freq": "盘后",
-      "value": null,
+      "value": -11.4,
       "unit": "亿",
-      "detail": "SECTOR_FUND_FLOW.js 未就绪",
-      "status": "—未就绪"
+      "detail": "大金融净流入 -11.4 亿（银行 -11.4）",
+      "status": "❌流出"
     },
     {
       "key": "D",
@@ -46,10 +46,10 @@ window.NATIONAL_TEAM = {
       "weight": 25,
       "ready": true,
       "freq": "盘中",
-      "value": 1.24,
+      "value": 0.45,
       "unit": "×",
-      "detail": "南方中证1000ETF 当日成交 85.0 亿 = 20日均 1.24×（非下跌日·放量不判护盘），覆盖 6/6 只",
-      "status": "🟡中性"
+      "detail": "华夏上证50ETF 当日成交 16.4 亿 = 20日均 0.45×（大盘跌 -0.10%），覆盖 3/6 只",
+      "status": "❌缩量"
     }
   ],
   "method": "4 子信号加权（缺失项权重重分）；宽基ETF净申购30%（T+1·上交所份额日环比） + 大金融相对强度30%（盘后） + 大金融资金净流入15%（盘后） + 宽基ETF放量异动25%（盘中·头部宽基成交额/20日均额，护盘公开指纹）。2026-11-05 主人令新接入 D 路；2026-11-27 主人令权重科学化 A40→30 / D15→25（滞后单点源降权、不可停源升权，历史分不可横向对比）。汇金持仓环比胶囊已于 2026-11-04 移除（季报滞后约2年、权重0%、无增量信息）。",
@@ -61,5 +61,5 @@ window.NATIONAL_TEAM = {
     "D": "盘中（成交额实时，当日盘后亦可复核）"
   },
   "lag_summary": "盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）",
-  "oneline": "综合 57.9（偏活跃）：宽基ETF净申购 29.7 亿＝托盘力度中性，大金融强势，非下跌日·放量信号中性 1.24×。"
+  "oneline": "综合 50.3（中性）：宽基ETF净申购 14.1 亿＝托盘力度中性，大金融强势，大金融资金净流出 11.4 亿，下跌日宽基ETF未显著放量 0.45×。"
 };
