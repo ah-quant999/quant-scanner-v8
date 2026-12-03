@@ -1,13 +1,9 @@
 {
-  "update_time": "2026-12-03 05:17:37",
-  "run_start": "2026-12-03 01:59:34",
-  "ok": 49,
-  "fail": 2,
+  "update_time": "2026-12-03 08:17:56",
+  "run_start": "2026-12-03 07:58:30",
+  "ok": 13,
+  "fail": 1,
   "failed_scripts": [
-    {
-      "script": "refresh_kline_freshness.py",
-      "reason": "超时 >40min"
-    },
     {
       "script": "v8/fetch_citic_pe.py",
       "reason": "退出码 1 | [citic-pe-fetch] ❌ 增量无数据，退出"
