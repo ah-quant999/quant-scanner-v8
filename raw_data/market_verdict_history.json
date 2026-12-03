@@ -119,15 +119,15 @@
   },
   {
    "date": "2026-12-03",
-   "stance": "attack",
-   "score_norm": 0.333,
+   "stance": "watch",
+   "score_norm": 0.156,
    "crisis": 33.4,
-   "zt": 0,
-   "zt_ratio": null,
+   "zt": 119,
+   "zt_ratio": 0.95,
    "sh_net5": 1140.9,
-   "tactic_score": 2,
-   "pace_hot": 0,
-   "pace_cool": 0,
+   "tactic_score": 1,
+   "pace_hot": 10,
+   "pace_cool": 8,
    "res_win": 41.3
   }
  ]
