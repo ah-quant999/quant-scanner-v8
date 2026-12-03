@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-04 00:07:29",
+ "update_time": "2026-12-04 00:50:44",
  "engine": "algorithms/factor_walkforward.py",
  "methodology": "时点无前视：t 只用 ≤t 的 K 线；入场 = 次日开盘，出场 = (t+1+h) 开盘；调仓间隔 10 交易日；分层=五分位(L1 最强)；成本=往返 0.20%；IS/OOS = 调仓点前 60%/后 40% 切分。判据：IR_OOS>0.3 且 连续 5 年窗口内 ≥4 年 Top 层胜率>55%。  ⚠️2026-10-21科学升级(五项全接)：①OOS Top收益加PSR显著性(psr_oos≥0.95显著,治D9假显著)+Purged walk-forward多折OOS IR(D2/D3)；②交易约束可行域——次日一字涨停买不进剔除(buy_blocked)+开盘跌停卖出顺延≤3日(sell_defer_days)+停牌过滤，基准/分层/IC 同口径；③regime四桶(牛/熊×高/低波,全池等权指数逐日标注)分桶统计OOS超额(regime_oos)；④逐期截面Spearman IC+衰减检测(recent后1/3,decay<-0.05且recent<0.02⇒建议降级,接verdict闸门)；⑤组合层波动率目标仓位对照(targetσ=15%,cap=1,按调仓频率年化,无前视)(vol_target_oos)。",
  "universe_n": 6682,
@@ -21,13 +21,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": 0.254,
-   "spread_is_pct": 1.8957,
+   "spread_avg_pct": 0.253,
+   "spread_is_pct": 1.894,
    "spread_oos_pct": -2.2085,
    "top_win_avg": 44.9,
-   "top_avg_pct": -0.0882,
-   "bottom_avg_pct": -0.3422,
-   "ir_is": 2.188,
+   "top_avg_pct": -0.0885,
+   "bottom_avg_pct": -0.3415,
+   "ir_is": 2.184,
    "ir_oos": -0.854,
    "sharpe_oos": -1.242,
    "base_win_avg": 44.4,
@@ -41,7 +41,7 @@
      "top_win": 47.7,
      "base_win": 50.4,
      "beat_base": 77.8,
-     "spread_avg": 0.4743
+     "spread_avg": 0.4709
     },
     "2026": {
      "n": 21,
@@ -75,10 +75,10 @@
     }
    },
    "ic": {
-    "mean_ic": -0.0214,
-    "ic_ir": -0.082,
+    "mean_ic": -0.0215,
+    "ic_ir": -0.083,
     "recent_ic": -0.1744,
-    "decay": -0.2295,
+    "decay": -0.2293,
     "suggest": "downgrade"
    },
    "vol_target_oos": null,
@@ -87,7 +87,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": -1.183,
-     "ir_is": 2.329,
+     "ir_is": 2.333,
      "spread_oos_pct": -2.0336,
      "beat_base_rate": 54.8,
      "years_beat_gt55": 1,
@@ -98,7 +98,7 @@
     },
     "hold_10": {
      "ir_oos": -0.854,
-     "ir_is": 2.188,
+     "ir_is": 2.184,
      "spread_oos_pct": -2.2085,
      "beat_base_rate": 63.3,
      "years_beat_gt55": 2,
@@ -109,7 +109,7 @@
     },
     "hold_20": {
      "ir_oos": -1.162,
-     "ir_is": 2.9,
+     "ir_is": 2.904,
      "spread_oos_pct": -4.4982,
      "beat_base_rate": 51.7,
      "years_beat_gt55": 0,
@@ -127,13 +127,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": 0.2867,
-   "spread_is_pct": 2.0963,
+   "spread_avg_pct": 0.2837,
+   "spread_is_pct": 2.0913,
    "spread_oos_pct": -2.4277,
    "top_win_avg": 45.3,
-   "top_avg_pct": -0.0108,
-   "bottom_avg_pct": -0.2976,
-   "ir_is": 2.29,
+   "top_avg_pct": -0.0134,
+   "bottom_avg_pct": -0.2971,
+   "ir_is": 2.279,
    "ir_oos": -0.917,
    "sharpe_oos": -1.246,
    "base_win_avg": 44.4,
@@ -147,7 +147,7 @@
      "top_win": 47.8,
      "base_win": 50.4,
      "beat_base": 77.8,
-     "spread_avg": 0.8305
+     "spread_avg": 0.8204
     },
     "2026": {
      "n": 21,
@@ -181,10 +181,10 @@
     }
    },
    "ic": {
-    "mean_ic": -0.0269,
+    "mean_ic": -0.0271,
     "ic_ir": -0.099,
     "recent_ic": -0.1847,
-    "decay": -0.2366,
+    "decay": -0.2364,
     "suggest": "downgrade"
    },
    "vol_target_oos": null,
@@ -204,7 +204,7 @@
     },
     "hold_10": {
      "ir_oos": -0.917,
-     "ir_is": 2.29,
+     "ir_is": 2.279,
      "spread_oos_pct": -2.4277,
      "beat_base_rate": 66.7,
      "years_beat_gt55": 2,
@@ -215,7 +215,7 @@
     },
     "hold_20": {
      "ir_oos": -1.204,
-     "ir_is": 3.16,
+     "ir_is": 3.163,
      "spread_oos_pct": -4.7664,
      "beat_base_rate": 55.2,
      "years_beat_gt55": 1,
@@ -233,13 +233,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": -0.5001,
-   "spread_is_pct": -1.2269,
+   "spread_avg_pct": -0.499,
+   "spread_is_pct": -1.2251,
    "spread_oos_pct": 0.5901,
    "top_win_avg": 46.1,
    "top_avg_pct": -0.2633,
-   "bottom_avg_pct": 0.2367,
-   "ir_is": -1.562,
+   "bottom_avg_pct": 0.2357,
+   "ir_is": -1.558,
    "ir_oos": 0.258,
    "sharpe_oos": -1.441,
    "base_win_avg": 44.4,
@@ -253,7 +253,7 @@
      "top_win": 55.5,
      "base_win": 50.4,
      "beat_base": 33.3,
-     "spread_avg": -0.8321
+     "spread_avg": -0.8286
     },
     "2026": {
      "n": 21,
@@ -299,7 +299,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": 0.387,
-     "ir_is": -1.768,
+     "ir_is": -1.763,
      "spread_oos_pct": 0.6775,
      "beat_base_rate": 51.6,
      "years_beat_gt55": 1,
@@ -310,7 +310,7 @@
     },
     "hold_10": {
      "ir_oos": 0.258,
-     "ir_is": -1.562,
+     "ir_is": -1.558,
      "spread_oos_pct": 0.5901,
      "beat_base_rate": 40.0,
      "years_beat_gt55": 0,
@@ -321,7 +321,7 @@
     },
     "hold_20": {
      "ir_oos": 0.338,
-     "ir_is": -2.182,
+     "ir_is": -2.178,
      "spread_oos_pct": 1.0504,
      "beat_base_rate": 51.7,
      "years_beat_gt55": 0,
@@ -339,13 +339,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": -0.4342,
-   "spread_is_pct": -1.6653,
+   "spread_avg_pct": -0.4355,
+   "spread_is_pct": -1.6674,
    "spread_oos_pct": 1.4124,
    "top_win_avg": 44.5,
    "top_avg_pct": -0.4448,
-   "bottom_avg_pct": -0.0105,
-   "ir_is": -1.802,
+   "bottom_avg_pct": -0.0093,
+   "ir_is": -1.805,
    "ir_oos": 0.526,
    "sharpe_oos": -1.591,
    "base_win_avg": 44.4,
@@ -359,7 +359,7 @@
      "top_win": 52.7,
      "base_win": 50.4,
      "beat_base": 33.3,
-     "spread_avg": -1.0895
+     "spread_avg": -1.0937
     },
     "2026": {
      "n": 21,
@@ -396,7 +396,7 @@
     "mean_ic": 0.0513,
     "ic_ir": 0.188,
     "recent_ic": 0.1764,
-    "decay": 0.1877,
+    "decay": 0.1876,
     "suggest": "keep"
    },
    "vol_target_oos": null,
@@ -405,7 +405,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": 0.806,
-     "ir_is": -2.134,
+     "ir_is": -2.14,
      "spread_oos_pct": 1.5632,
      "beat_base_rate": 41.9,
      "years_beat_gt55": 1,
@@ -416,7 +416,7 @@
     },
     "hold_10": {
      "ir_oos": 0.526,
-     "ir_is": -1.802,
+     "ir_is": -1.805,
      "spread_oos_pct": 1.4124,
      "beat_base_rate": 40.0,
      "years_beat_gt55": 0,
@@ -427,7 +427,7 @@
     },
     "hold_20": {
      "ir_oos": 0.695,
-     "ir_is": -2.277,
+     "ir_is": -2.287,
      "spread_oos_pct": 2.572,
      "beat_base_rate": 37.9,
      "years_beat_gt55": 0,
@@ -445,13 +445,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": -0.5185,
-   "spread_is_pct": -0.2485,
+   "spread_avg_pct": -0.5257,
+   "spread_is_pct": -0.2605,
    "spread_oos_pct": -0.9236,
    "top_win_avg": 44.5,
-   "top_avg_pct": -0.4448,
-   "bottom_avg_pct": 0.0738,
-   "ir_is": -0.496,
+   "top_avg_pct": -0.4468,
+   "bottom_avg_pct": 0.079,
+   "ir_is": -0.522,
    "ir_oos": -0.475,
    "sharpe_oos": -1.912,
    "base_win_avg": 44.4,
@@ -465,7 +465,7 @@
      "top_win": 57.2,
      "base_win": 50.4,
      "beat_base": 55.6,
-     "spread_avg": 0.6258
+     "spread_avg": 0.6019
     },
     "2026": {
      "n": 21,
@@ -499,10 +499,10 @@
     }
    },
    "ic": {
-    "mean_ic": 0.0379,
+    "mean_ic": 0.0378,
     "ic_ir": 0.214,
     "recent_ic": 0.0982,
-    "decay": 0.0905,
+    "decay": 0.0906,
     "suggest": "keep"
    },
    "vol_target_oos": null,
@@ -511,7 +511,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": 0.531,
-     "ir_is": -0.455,
+     "ir_is": -0.47,
      "spread_oos_pct": 0.6537,
      "beat_base_rate": 48.4,
      "years_beat_gt55": 1,
@@ -522,7 +522,7 @@
     },
     "hold_10": {
      "ir_oos": -0.475,
-     "ir_is": -0.496,
+     "ir_is": -0.522,
      "spread_oos_pct": -0.9236,
      "beat_base_rate": 40.0,
      "years_beat_gt55": 1,
@@ -533,7 +533,7 @@
     },
     "hold_20": {
      "ir_oos": -0.553,
-     "ir_is": -0.449,
+     "ir_is": -0.474,
      "spread_oos_pct": -1.5661,
      "beat_base_rate": 48.3,
      "years_beat_gt55": 1,
@@ -551,13 +551,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": 0.5146,
-   "spread_is_pct": 0.9381,
+   "spread_avg_pct": 0.512,
+   "spread_is_pct": 0.9338,
    "spread_oos_pct": -0.1207,
-   "top_win_avg": 45.1,
-   "top_avg_pct": 0.1596,
-   "bottom_avg_pct": -0.355,
-   "ir_is": 1.315,
+   "top_win_avg": 45.0,
+   "top_avg_pct": 0.1573,
+   "bottom_avg_pct": -0.3547,
+   "ir_is": 1.308,
    "ir_oos": -0.165,
    "sharpe_oos": -1.196,
    "base_win_avg": 44.4,
@@ -568,10 +568,10 @@
    "years": {
     "2025": {
      "n": 9,
-     "top_win": 50.2,
+     "top_win": 50.1,
      "base_win": 50.4,
      "beat_base": 55.6,
-     "spread_avg": 0.5793
+     "spread_avg": 0.5707
     },
     "2026": {
      "n": 21,
@@ -608,7 +608,7 @@
     "mean_ic": 0.0196,
     "ic_ir": 0.182,
     "recent_ic": 0.002,
-    "decay": -0.0264,
+    "decay": -0.0263,
     "suggest": "keep"
    },
    "vol_target_oos": null,
@@ -617,7 +617,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": -0.809,
-     "ir_is": 1.414,
+     "ir_is": 1.419,
      "spread_oos_pct": -0.7295,
      "beat_base_rate": 38.7,
      "years_beat_gt55": 0,
@@ -628,7 +628,7 @@
     },
     "hold_10": {
      "ir_oos": -0.165,
-     "ir_is": 1.315,
+     "ir_is": 1.308,
      "spread_oos_pct": -0.1207,
      "beat_base_rate": 53.3,
      "years_beat_gt55": 1,
@@ -639,7 +639,7 @@
     },
     "hold_20": {
      "ir_oos": 0.711,
-     "ir_is": 2.395,
+     "ir_is": 2.381,
      "spread_oos_pct": 0.7751,
      "beat_base_rate": 51.7,
      "years_beat_gt55": 0,
@@ -657,13 +657,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": -0.2651,
-   "spread_is_pct": -2.0026,
+   "spread_avg_pct": -0.2672,
+   "spread_is_pct": -2.0061,
    "spread_oos_pct": 2.341,
    "top_win_avg": 45.9,
    "top_avg_pct": -0.1506,
-   "bottom_avg_pct": 0.1146,
-   "ir_is": -1.853,
+   "bottom_avg_pct": 0.1167,
+   "ir_is": -1.858,
    "ir_oos": 0.765,
    "sharpe_oos": -1.033,
    "base_win_avg": 44.4,
@@ -677,7 +677,7 @@
      "top_win": 51.7,
      "base_win": 50.4,
      "beat_base": 44.4,
-     "spread_avg": -1.2788
+     "spread_avg": -1.2858
     },
     "2026": {
      "n": 21,
@@ -714,7 +714,7 @@
     "mean_ic": 0.0548,
     "ic_ir": 0.173,
     "recent_ic": 0.2051,
-    "decay": 0.2255,
+    "decay": 0.2254,
     "suggest": "keep"
    },
    "vol_target_oos": null,
@@ -734,7 +734,7 @@
     },
     "hold_10": {
      "ir_oos": 0.765,
-     "ir_is": -1.853,
+     "ir_is": -1.858,
      "spread_oos_pct": 2.341,
      "beat_base_rate": 43.3,
      "years_beat_gt55": 0,
@@ -745,7 +745,7 @@
     },
     "hold_20": {
      "ir_oos": 0.974,
-     "ir_is": -2.436,
+     "ir_is": -2.447,
      "spread_oos_pct": 3.9346,
      "beat_base_rate": 48.3,
      "years_beat_gt55": 0,
@@ -763,13 +763,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": -0.919,
-   "spread_is_pct": -1.7816,
+   "spread_avg_pct": -0.9198,
+   "spread_is_pct": -1.7829,
    "spread_oos_pct": 0.375,
    "top_win_avg": 45.0,
-   "top_avg_pct": -0.4922,
-   "bottom_avg_pct": 0.4268,
-   "ir_is": -1.647,
+   "top_avg_pct": -0.4946,
+   "bottom_avg_pct": 0.4251,
+   "ir_is": -1.648,
    "ir_oos": 0.157,
    "sharpe_oos": -1.86,
    "base_win_avg": 44.4,
@@ -780,10 +780,10 @@
    "years": {
     "2025": {
      "n": 9,
-     "top_win": 57.0,
+     "top_win": 56.9,
      "base_win": 50.4,
      "beat_base": 55.6,
-     "spread_avg": -1.028
+     "spread_avg": -1.0307
     },
     "2026": {
      "n": 21,
@@ -817,10 +817,10 @@
     }
    },
    "ic": {
-    "mean_ic": 0.0071,
+    "mean_ic": 0.007,
     "ic_ir": 0.027,
     "recent_ic": 0.1422,
-    "decay": 0.2026,
+    "decay": 0.2027,
     "suggest": "keep"
    },
    "vol_target_oos": null,
@@ -829,7 +829,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": 0.254,
-     "ir_is": -2.191,
+     "ir_is": -2.195,
      "spread_oos_pct": 0.4,
      "beat_base_rate": 41.9,
      "years_beat_gt55": 0,
@@ -840,7 +840,7 @@
     },
     "hold_10": {
      "ir_oos": 0.157,
-     "ir_is": -1.647,
+     "ir_is": -1.648,
      "spread_oos_pct": 0.375,
      "beat_base_rate": 43.3,
      "years_beat_gt55": 1,
@@ -851,7 +851,7 @@
     },
     "hold_20": {
      "ir_oos": 0.073,
-     "ir_is": -2.334,
+     "ir_is": -2.343,
      "spread_oos_pct": 0.25,
      "beat_base_rate": 41.4,
      "years_beat_gt55": 0,
@@ -869,13 +869,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": 0.7986,
-   "spread_is_pct": 1.1165,
+   "spread_avg_pct": 0.7997,
+   "spread_is_pct": 1.1183,
    "spread_oos_pct": 0.3219,
    "top_win_avg": 46.2,
    "top_avg_pct": 0.432,
-   "bottom_avg_pct": -0.3667,
-   "ir_is": 1.751,
+   "bottom_avg_pct": -0.3677,
+   "ir_is": 1.754,
    "ir_oos": 0.175,
    "sharpe_oos": -0.802,
    "base_win_avg": 44.4,
@@ -889,7 +889,7 @@
      "top_win": 55.2,
      "base_win": 50.4,
      "beat_base": 55.6,
-     "spread_avg": 1.6878
+     "spread_avg": 1.6914
     },
     "2026": {
      "n": 21,
@@ -924,7 +924,7 @@
    },
    "ic": {
     "mean_ic": 0.0737,
-    "ic_ir": 0.378,
+    "ic_ir": 0.379,
     "recent_ic": 0.0897,
     "decay": 0.024,
     "suggest": "keep"
@@ -935,7 +935,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": 0.503,
-     "ir_is": 0.484,
+     "ir_is": 0.482,
      "spread_oos_pct": 0.7225,
      "beat_base_rate": 58.1,
      "years_beat_gt55": 1,
@@ -946,7 +946,7 @@
     },
     "hold_10": {
      "ir_oos": 0.175,
-     "ir_is": 1.751,
+     "ir_is": 1.754,
      "spread_oos_pct": 0.3219,
      "beat_base_rate": 63.3,
      "years_beat_gt55": 2,
@@ -957,7 +957,7 @@
     },
     "hold_20": {
      "ir_oos": 0.911,
-     "ir_is": 0.261,
+     "ir_is": 0.256,
      "spread_oos_pct": 2.0521,
      "beat_base_rate": 58.6,
      "years_beat_gt55": 1,
@@ -975,13 +975,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": -0.4506,
-   "spread_is_pct": -0.6567,
+   "spread_avg_pct": -0.453,
+   "spread_is_pct": -0.6607,
    "spread_oos_pct": -0.1415,
    "top_win_avg": 43.0,
-   "top_avg_pct": -0.5454,
-   "bottom_avg_pct": -0.0948,
-   "ir_is": -0.824,
+   "top_avg_pct": -0.5455,
+   "bottom_avg_pct": -0.0925,
+   "ir_is": -0.83,
    "ir_oos": -0.077,
    "sharpe_oos": -1.401,
    "base_win_avg": 44.4,
@@ -995,7 +995,7 @@
      "top_win": 50.4,
      "base_win": 50.4,
      "beat_base": 55.6,
-     "spread_avg": 1.1128
+     "spread_avg": 1.1048
     },
     "2026": {
      "n": 21,
@@ -1029,10 +1029,10 @@
     }
    },
    "ic": {
-    "mean_ic": 0.0373,
+    "mean_ic": 0.0372,
     "ic_ir": 0.199,
     "recent_ic": 0.0969,
-    "decay": 0.0894,
+    "decay": 0.0895,
     "suggest": "keep"
    },
    "vol_target_oos": null,
@@ -1041,7 +1041,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": 1.413,
-     "ir_is": -1.229,
+     "ir_is": -1.234,
      "spread_oos_pct": 2.0478,
      "beat_base_rate": 45.2,
      "years_beat_gt55": 1,
@@ -1052,7 +1052,7 @@
     },
     "hold_10": {
      "ir_oos": -0.077,
-     "ir_is": -0.824,
+     "ir_is": -0.83,
      "spread_oos_pct": -0.1415,
      "beat_base_rate": 40.0,
      "years_beat_gt55": 1,
@@ -1063,7 +1063,7 @@
     },
     "hold_20": {
      "ir_oos": -0.462,
-     "ir_is": -1.514,
+     "ir_is": -1.531,
      "spread_oos_pct": -1.5605,
      "beat_base_rate": 41.4,
      "years_beat_gt55": 0,
@@ -1081,13 +1081,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": -1.1769,
-   "spread_is_pct": -1.0294,
+   "spread_avg_pct": -1.1748,
+   "spread_is_pct": -1.0259,
    "spread_oos_pct": -1.3982,
    "top_win_avg": 45.4,
    "top_avg_pct": -0.4752,
-   "bottom_avg_pct": 0.7017,
-   "ir_is": -1.249,
+   "bottom_avg_pct": 0.6996,
+   "ir_is": -1.242,
    "ir_oos": -0.514,
    "sharpe_oos": -1.306,
    "base_win_avg": 44.4,
@@ -1101,7 +1101,7 @@
      "top_win": 54.0,
      "base_win": 50.4,
      "beat_base": 55.6,
-     "spread_avg": 0.2486
+     "spread_avg": 0.2557
     },
     "2026": {
      "n": 21,
@@ -1135,10 +1135,10 @@
     }
    },
    "ic": {
-    "mean_ic": 0.0388,
-    "ic_ir": 0.161,
+    "mean_ic": 0.0389,
+    "ic_ir": 0.162,
     "recent_ic": 0.093,
-    "decay": 0.0813,
+    "decay": 0.0812,
     "suggest": "keep"
    },
    "vol_target_oos": null,
@@ -1147,7 +1147,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": 1.744,
-     "ir_is": -1.445,
+     "ir_is": -1.425,
      "spread_oos_pct": 3.0123,
      "beat_base_rate": 45.2,
      "years_beat_gt55": 1,
@@ -1158,7 +1158,7 @@
     },
     "hold_10": {
      "ir_oos": -0.514,
-     "ir_is": -1.249,
+     "ir_is": -1.242,
      "spread_oos_pct": -1.3982,
      "beat_base_rate": 46.7,
      "years_beat_gt55": 1,
@@ -1169,7 +1169,7 @@
     },
     "hold_20": {
      "ir_oos": -0.589,
-     "ir_is": -1.75,
+     "ir_is": -1.732,
      "spread_oos_pct": -2.3907,
      "beat_base_rate": 51.7,
      "years_beat_gt55": 1,
@@ -1187,13 +1187,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": 0.1794,
-   "spread_is_pct": 1.833,
+   "spread_avg_pct": 0.1806,
+   "spread_is_pct": 1.8351,
    "spread_oos_pct": -2.3011,
    "top_win_avg": 45.3,
-   "top_avg_pct": -0.1739,
-   "bottom_avg_pct": -0.3533,
-   "ir_is": 2.498,
+   "top_avg_pct": -0.1722,
+   "bottom_avg_pct": -0.3528,
+   "ir_is": 2.504,
    "ir_oos": -0.938,
    "sharpe_oos": -1.377,
    "base_win_avg": 44.4,
@@ -1207,7 +1207,7 @@
      "top_win": 49.9,
      "base_win": 50.4,
      "beat_base": 44.4,
-     "spread_avg": 0.5493
+     "spread_avg": 0.5535
     },
     "2026": {
      "n": 21,
@@ -1241,10 +1241,10 @@
     }
    },
    "ic": {
-    "mean_ic": -0.0185,
-    "ic_ir": -0.071,
+    "mean_ic": -0.0186,
+    "ic_ir": -0.072,
     "recent_ic": -0.1789,
-    "decay": -0.2407,
+    "decay": -0.2404,
     "suggest": "downgrade"
    },
    "vol_target_oos": null,
@@ -1253,7 +1253,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": -1.201,
-     "ir_is": 2.334,
+     "ir_is": 2.34,
      "spread_oos_pct": -1.9664,
      "beat_base_rate": 54.8,
      "years_beat_gt55": 1,
@@ -1264,7 +1264,7 @@
     },
     "hold_10": {
      "ir_oos": -0.938,
-     "ir_is": 2.498,
+     "ir_is": 2.504,
      "spread_oos_pct": -2.3011,
      "beat_base_rate": 53.3,
      "years_beat_gt55": 1,
@@ -1275,7 +1275,7 @@
     },
     "hold_20": {
      "ir_oos": -1.295,
-     "ir_is": 3.479,
+     "ir_is": 3.476,
      "spread_oos_pct": -4.5445,
      "beat_base_rate": 55.2,
      "years_beat_gt55": 1,
@@ -1293,13 +1293,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": 0.5541,
-   "spread_is_pct": 0.3514,
+   "spread_avg_pct": 0.552,
+   "spread_is_pct": 0.348,
    "spread_oos_pct": 0.8581,
    "top_win_avg": 44.4,
    "top_avg_pct": 0.1836,
-   "bottom_avg_pct": -0.3705,
-   "ir_is": 0.524,
+   "bottom_avg_pct": -0.3685,
+   "ir_is": 0.519,
    "ir_oos": 0.442,
    "sharpe_oos": -0.53,
    "base_win_avg": 44.4,
@@ -1313,7 +1313,7 @@
      "top_win": 45.4,
      "base_win": 50.4,
      "beat_base": 33.3,
-     "spread_avg": -1.6535
+     "spread_avg": -1.6603
     },
     "2026": {
      "n": 21,
@@ -1350,7 +1350,7 @@
     "mean_ic": -0.0168,
     "ic_ir": -0.088,
     "recent_ic": -0.079,
-    "decay": -0.0933,
+    "decay": -0.0934,
     "suggest": "downgrade"
    },
    "vol_target_oos": null,
@@ -1359,7 +1359,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": -1.093,
-     "ir_is": 1.314,
+     "ir_is": 1.316,
      "spread_oos_pct": -1.6133,
      "beat_base_rate": 48.4,
      "years_beat_gt55": 1,
@@ -1370,7 +1370,7 @@
     },
     "hold_10": {
      "ir_oos": 0.442,
-     "ir_is": 0.524,
+     "ir_is": 0.519,
      "spread_oos_pct": 0.8581,
      "beat_base_rate": 46.7,
      "years_beat_gt55": 0,
@@ -1381,7 +1381,7 @@
     },
     "hold_20": {
      "ir_oos": -0.008,
-     "ir_is": 1.236,
+     "ir_is": 1.237,
      "spread_oos_pct": -0.023,
      "beat_base_rate": 51.7,
      "years_beat_gt55": 0,
@@ -1399,13 +1399,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": -0.5647,
-   "spread_is_pct": -1.7773,
+   "spread_avg_pct": -0.5637,
+   "spread_is_pct": -1.7756,
    "spread_oos_pct": 1.2541,
    "top_win_avg": 45.2,
    "top_avg_pct": -0.2775,
-   "bottom_avg_pct": 0.2872,
-   "ir_is": -1.662,
+   "bottom_avg_pct": 0.2862,
+   "ir_is": -1.659,
    "ir_oos": 0.407,
    "sharpe_oos": -1.468,
    "base_win_avg": 44.4,
@@ -1419,7 +1419,7 @@
      "top_win": 51.7,
      "base_win": 50.4,
      "beat_base": 44.4,
-     "spread_avg": -0.4863
+     "spread_avg": -0.4828
     },
     "2026": {
      "n": 21,
@@ -1465,7 +1465,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": 0.677,
-     "ir_is": -1.92,
+     "ir_is": -1.909,
      "spread_oos_pct": 1.5791,
      "beat_base_rate": 48.4,
      "years_beat_gt55": 1,
@@ -1476,7 +1476,7 @@
     },
     "hold_10": {
      "ir_oos": 0.407,
-     "ir_is": -1.662,
+     "ir_is": -1.659,
      "spread_oos_pct": 1.2541,
      "beat_base_rate": 40.0,
      "years_beat_gt55": 0,
@@ -1505,13 +1505,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": -0.5477,
-   "spread_is_pct": -0.3514,
+   "spread_avg_pct": -0.5517,
+   "spread_is_pct": -0.3581,
    "spread_oos_pct": -0.8422,
    "top_win_avg": 45.0,
    "top_avg_pct": -0.3863,
-   "bottom_avg_pct": 0.1613,
-   "ir_is": -0.683,
+   "bottom_avg_pct": 0.1654,
+   "ir_is": -0.697,
    "ir_oos": -1.527,
    "sharpe_oos": -1.694,
    "base_win_avg": 44.4,
@@ -1525,7 +1525,7 @@
      "top_win": 54.5,
      "base_win": 50.4,
      "beat_base": 55.6,
-     "spread_avg": -0.526
+     "spread_avg": -0.5394
     },
     "2026": {
      "n": 21,
@@ -1571,7 +1571,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": -0.999,
-     "ir_is": -0.431,
+     "ir_is": -0.426,
      "spread_oos_pct": -0.5239,
      "beat_base_rate": 48.4,
      "years_beat_gt55": 1,
@@ -1582,7 +1582,7 @@
     },
     "hold_10": {
      "ir_oos": -1.527,
-     "ir_is": -0.683,
+     "ir_is": -0.697,
      "spread_oos_pct": -0.8422,
      "beat_base_rate": 43.3,
      "years_beat_gt55": 1,
@@ -1593,7 +1593,7 @@
     },
     "hold_20": {
      "ir_oos": -2.715,
-     "ir_is": -0.54,
+     "ir_is": -0.542,
      "spread_oos_pct": -2.069,
      "beat_base_rate": 44.8,
      "years_beat_gt55": 1,
@@ -1611,13 +1611,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": 0.0744,
-   "spread_is_pct": -1.6802,
+   "spread_avg_pct": 0.0754,
+   "spread_is_pct": -1.6785,
    "spread_oos_pct": 2.7063,
    "top_win_avg": 45.1,
    "top_avg_pct": -0.2867,
-   "bottom_avg_pct": -0.3611,
-   "ir_is": -1.762,
+   "bottom_avg_pct": -0.3621,
+   "ir_is": -1.759,
    "ir_oos": 0.998,
    "sharpe_oos": -1.1,
    "base_win_avg": 44.4,
@@ -1631,7 +1631,7 @@
      "top_win": 49.8,
      "base_win": 50.4,
      "beat_base": 33.3,
-     "spread_avg": -0.9526
+     "spread_avg": -0.9492
     },
     "2026": {
      "n": 21,
@@ -1668,7 +1668,7 @@
     "mean_ic": 0.0425,
     "ic_ir": 0.139,
     "recent_ic": 0.185,
-    "decay": 0.2138,
+    "decay": 0.2137,
     "suggest": "keep"
    },
    "vol_target_oos": null,
@@ -1677,7 +1677,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": 0.643,
-     "ir_is": -2.5,
+     "ir_is": -2.498,
      "spread_oos_pct": 1.4305,
      "beat_base_rate": 45.2,
      "years_beat_gt55": 1,
@@ -1688,7 +1688,7 @@
     },
     "hold_10": {
      "ir_oos": 0.998,
-     "ir_is": -1.762,
+     "ir_is": -1.759,
      "spread_oos_pct": 2.7063,
      "beat_base_rate": 40.0,
      "years_beat_gt55": 0,
@@ -1699,7 +1699,7 @@
     },
     "hold_20": {
      "ir_oos": 1.357,
-     "ir_is": -2.762,
+     "ir_is": -2.764,
      "spread_oos_pct": 4.4408,
      "beat_base_rate": 51.7,
      "years_beat_gt55": 0,
@@ -1717,13 +1717,13 @@
    "n_points": 30,
    "date_from": "2025-08-27",
    "date_to": "2026-11-11",
-   "spread_avg_pct": 0.0508,
-   "spread_is_pct": 0.4756,
+   "spread_avg_pct": 0.0498,
+   "spread_is_pct": 0.4738,
    "spread_oos_pct": -0.5864,
    "top_win_avg": 43.9,
    "top_avg_pct": -0.3056,
-   "bottom_avg_pct": -0.3564,
-   "ir_is": 1.432,
+   "bottom_avg_pct": -0.3553,
+   "ir_is": 1.424,
    "ir_oos": -0.995,
    "sharpe_oos": -1.809,
    "base_win_avg": 44.4,
@@ -1737,7 +1737,7 @@
      "top_win": 50.2,
      "base_win": 50.4,
      "beat_base": 66.7,
-     "spread_avg": 0.2913
+     "spread_avg": 0.2877
     },
     "2026": {
      "n": 21,
@@ -1771,10 +1771,10 @@
     }
    },
    "ic": {
-    "mean_ic": -0.0259,
+    "mean_ic": -0.0258,
     "ic_ir": -0.269,
     "recent_ic": -0.0656,
-    "decay": -0.0596,
+    "decay": -0.0597,
     "suggest": "downgrade"
    },
    "vol_target_oos": null,
@@ -1783,7 +1783,7 @@
    "by_hold": {
     "hold_5": {
      "ir_oos": -0.076,
-     "ir_is": 0.729,
+     "ir_is": 0.722,
      "spread_oos_pct": -0.0263,
      "beat_base_rate": 38.7,
      "years_beat_gt55": 0,
@@ -1794,7 +1794,7 @@
     },
     "hold_10": {
      "ir_oos": -0.995,
-     "ir_is": 1.432,
+     "ir_is": 1.424,
      "spread_oos_pct": -0.5864,
      "beat_base_rate": 53.3,
      "years_beat_gt55": 1,
@@ -1805,7 +1805,7 @@
     },
     "hold_20": {
      "ir_oos": -0.589,
-     "ir_is": 1.892,
+     "ir_is": 1.903,
      "spread_oos_pct": -0.6279,
      "beat_base_rate": 58.6,
      "years_beat_gt55": 2,

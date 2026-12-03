@@ -1,6 +1,6 @@
 {
-  "calc_time": "2026-12-03",
-  "update_time": "2026-12-03",
+  "calc_time": "2026-12-04",
+  "update_time": "2026-12-04",
   "method": "①持仓周期≤10d + ②≥3信号共振 + ③市场regime门控(grind/panic)",
   "backtest_sample": {
     "stocks_analyzed": 1218,
@@ -33,7 +33,7 @@
       "win_rate_pct": 48.7,
       "avg_return_pct": -0.09
     },
-    "total_signals": 108404
+    "total_signals": 108354
   },
   "config": {
     "enabled": true,
