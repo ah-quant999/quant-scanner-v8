@@ -1,6 +1,6 @@
 {
   "update_time": "2026-12-03 02:07",
-  "republish_time": "2026-12-03 16:37:47",
+  "republish_time": "2026-12-03 17:13:05",
   "data_date": "2026-12-02",
   "rule_ver": 2,
   "top_n": 5,
@@ -3725,42 +3725,42 @@
     {
       "name": "金属新材料",
       "bk": "BK1288",
-      "cons_count": 33,
+      "cons_count": 36,
       "leaders": [
         {
           "code": "300963",
           "name": "中洲特材",
           "price": 9.12,
           "chg": 3.99,
-          "main_net": null
+          "main_net": 13937407.0
         },
         {
           "code": "688811",
           "name": "有研复材",
           "price": 16.23,
           "chg": 3.64,
-          "main_net": null
+          "main_net": 9157243.0
         },
         {
           "code": "605376",
           "name": "博迁新材",
           "price": 82.1,
           "chg": 3.56,
-          "main_net": null
+          "main_net": 174392141.0
         },
         {
           "code": "000633",
           "name": "合金投资",
           "price": 4.32,
           "chg": 3.1,
-          "main_net": null
+          "main_net": -4233906.0
         },
         {
           "code": "605158",
           "name": "华达新材",
           "price": 6.14,
           "chg": 3.02,
-          "main_net": null
+          "main_net": -543430.0
         }
       ],
       "match": "exact"
@@ -3768,42 +3768,42 @@
     {
       "name": "IT服务",
       "bk": "BK1238",
-      "cons_count": 97,
+      "cons_count": 100,
       "leaders": [
         {
           "code": "301208",
           "name": "中亦科技",
           "price": 32.11,
           "chg": 19.99,
-          "main_net": null
+          "main_net": 67254037.0
         },
         {
           "code": "000555",
           "name": "神州信息",
           "price": 10.73,
           "chg": 10.05,
-          "main_net": null
+          "main_net": 78523385.0
         },
         {
           "code": "002642",
           "name": "荣联科技",
           "price": 12.6,
           "chg": 10.04,
-          "main_net": null
+          "main_net": 98729439.0
         },
         {
           "code": "000158",
           "name": "常山北明",
           "price": 22.36,
           "chg": 9.99,
-          "main_net": null
+          "main_net": 856278256.0
         },
         {
           "code": "002065",
           "name": "东华软件",
           "price": 7.38,
           "chg": 9.99,
-          "main_net": null
+          "main_net": 235036015.0
         }
       ],
       "match": "norm"
@@ -4302,5 +4302,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-03 17:13:05 跟随 FINAL 重算(一劳永逸)"
 }

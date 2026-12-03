@@ -1,6 +1,6 @@
 {
  "date": "2026-12-03",
- "generated": "2026-12-03 14:47:46",
+ "generated": "2026-12-03 17:10:24",
  "verdict": {
   "cap_pct": 50,
   "label": "观"
@@ -10,20 +10,20 @@
   "tactic_exposure": 0.5,
   "senti_phase": "狂热",
   "senti_score": 85.0,
-  "zt": 141,
+  "zt": 142,
   "max_ladder": 6,
-  "up": 1619,
-  "down": 636,
-  "breadth": 0.7179600886917961,
-  "crisis": 33.4,
-  "sh_close": 3663.97,
+  "up": 1551,
+  "down": 725,
+  "breadth": 0.6814586994727593,
+  "crisis": 33.6,
+  "sh_close": 3664.02,
   "sh_chg": -0.1,
   "zz1000_close": 6281.69,
-  "flow_in_cnt": 40,
+  "flow_in_cnt": 38,
   "top_sectors": [
    "同花顺漂亮100",
-   "5G",
-   "数据中心(AIDC)"
+   "高股息精选",
+   "液冷概念"
   ],
   "top_stocks": [
    "蓝思科技",
@@ -36,7 +36,7 @@
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-02、validity=degraded、分辩度不足（乘子前最高分=5.0，健康阈值≥10）",
  "forward_ref": {
-  "sh_close": 3663.97,
+  "sh_close": 3664.02,
   "date": "2026-12-03"
  }
 }

@@ -1,118 +1,12 @@
 {
- "update_time": "2026-12-03 14:47:39",
- "data_date": "2026-11-30",
+ "update_time": "2026-12-03 17:10:21",
+ "data_date": null,
  "universe": {
-  "total": 849,
-  "scanned": 844
+  "total": 82,
+  "scanned": 82
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
- "hits": [
-  {
-   "code": "688596",
-   "name": "正帆科技",
-   "case": false,
-   "price": 58.6,
-   "above_ma20": true,
-   "vol_ratio": 0.837,
-   "off_high20": -3.79,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-30",
-    "days_ago": 1,
-    "vol_ratio": 0.817
-   }
-  },
-  {
-   "code": "002708",
-   "name": "光洋股份",
-   "case": false,
-   "price": 30.12,
-   "above_ma20": true,
-   "vol_ratio": 1.073,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-30",
-    "days_ago": 1,
-    "vol_ratio": 0.781
-   }
-  },
-  {
-   "code": "601100",
-   "name": "恒立液压",
-   "case": false,
-   "price": 98.55,
-   "above_ma20": true,
-   "vol_ratio": 1.232,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-24",
-    "days_ago": 4,
-    "vol_ratio": 0.775
-   }
-  },
-  {
-   "code": "002724",
-   "name": "海洋王",
-   "case": false,
-   "price": 13.09,
-   "above_ma20": true,
-   "vol_ratio": 1.999,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-10-21",
-    "days_ago": 4,
-    "vol_ratio": 0.85
-   }
-  },
-  {
-   "code": "688069",
-   "name": "德林海",
-   "case": false,
-   "price": 36.76,
-   "above_ma20": true,
-   "vol_ratio": 0.58,
-   "off_high20": -4.59,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-09-09",
-    "days_ago": 5,
-    "vol_ratio": 0.819
-   }
-  },
-  {
-   "code": "002913",
-   "name": "奥士康",
-   "case": false,
-   "price": 65.11,
-   "above_ma20": true,
-   "vol_ratio": 0.954,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-08-31",
-    "days_ago": 5,
-    "vol_ratio": 0.788
-   }
-  },
-  {
-   "code": "000400",
-   "name": "许继电气",
-   "case": false,
-   "price": 26.67,
-   "above_ma20": true,
-   "vol_ratio": 0.994,
-   "off_high20": -0.67,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-24",
-    "days_ago": 5,
-    "vol_ratio": 0.845
-   }
-  }
- ],
+ "hits": [],
  "cases_now": [
   {
    "code": "688758",
