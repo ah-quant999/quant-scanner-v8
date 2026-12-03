@@ -20456,8 +20456,13 @@ window.__renderV8CalToday();
     }catch(e){ console.warn('最终推荐回测渲染失败',e); }
     // 候选池只在切换到该 tab 时渲染，默认不渲染
   };
-  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', window.__renderFinalSec); }
-  else { window.__renderFinalSec(); }
+  /* 🔒 2026-12-03 主人令：公开站已摘除 sec-final，不再调度本页渲染。
+     否则每夜 DOMContentLoaded 都会走一遍「元素不存在」的受控异常，日志噪声会被误判成故障。
+     `!== false` 而非真值判断：闸门缺失（旧拷贝）时保持原行为，不让控制台因漏带闸门而白屏。 */
+  if(window.__V8_OPS__ !== false){
+    if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', window.__renderFinalSec); }
+    else { window.__renderFinalSec(); }
+  }
 })();
 </script>
 <!-- 2026-08-15 A2 懒加载：首屏不下载 4 个大参考表，首屏渲染完成后按需注入，到位后重放渲染回调 -->
