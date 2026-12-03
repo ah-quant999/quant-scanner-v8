@@ -1380,7 +1380,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 
 <script src="data/OPTIMIZED_STRATEGY.js?v=de37cd87c4" defer></script>
 <script src="data/EXPERIMENT.js?v=2b169b4030" defer></script>
-<script src="data/FINAL_RECOMMEND_DATA.js?v=e48760e27a" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=cb773de15f" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=cd79f1df61" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
+<!-- 🆕 2026-12-03 长线池（3 红利ETF + 2 个股）· 每日只更新价格不复排名，gen_longline_pool.py 产出 --><script src="data/LONGLINE_POOL.js?v=a3133918c7" defer></script><script src="data/FINAL_RECOMMEND_DATA.js?v=e48760e27a" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=cb773de15f" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=cd79f1df61" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
 <script src="data/V8_POOL_TRACKER.js?v=140a1fbb96" defer></script>
     <script src="data/IMA_STRONG_STOCK.js?v=f575c25f2f" defer></script>
     <script src="data/NATIONAL_TEAM.js?v=4138d6b4a7" defer></script>
@@ -19700,6 +19700,138 @@ window.__renderV8CalToday();
   }
   try{ window.renderVerdict=renderVerdict; }catch(e){}
 
+  /* 🔴 2026-12-03 主人令「每天只推 3-5 只、中长线持有而不是短线」——
+     「最终推荐」首屏改挂长线池（3 只红利 ETF + 2 只个股），数据源 data/LONGLINE_POOL.js。
+     与旧 Top3 的根本差别：这是一张「持仓表」，不是每天重排的名次表。
+     排名每天变不触发换仓；只有 出池 / 流动性枯竭 / 排名跌破池内 30% / 相对成本 -20% / 满 250 日 才换。
+     依据 scripts/verify/_rebalance_test.py（2023-08~2026-09，含 0.13% 双边成本）：
+       每日按排名换 = 年换手 297 只次，成本确定吃掉 3~4pp/年；
+       中长线规则与「每20日按排名换」的日收益差 t=-0.35（无统计差别），故取换手低、持有长的一侧。 */
+  function renderLonglinePool(){
+    var el=document.getElementById('finalRecBody'); if(!el) return;
+    var LP=window.LONGLINE_POOL||null;
+    if(!LP || !LP.items || !LP.items.length){
+      el.innerHTML='<div class="note" style="padding:16px 18px;line-height:1.8;color:var(--sub)">'
+        +'长线池数据未到位（<code>data/LONGLINE_POOL.js</code>）· 待算法链下一轮更新</div>';
+      return;
+    }
+    var U='var(--up)', DN='var(--down)', GD='var(--gold)';
+    function n2(v){ return (v==null||v==='') ? '—' : Number(v).toFixed(2); }
+    function pxfmt(it){                       // ETF 报价习惯 3 位小数，个股 2 位
+      if(it.px==null) return '—';
+      return Number(it.px).toFixed(it.type==='etf'?3:2);
+    }
+    function pnl(v){
+      if(v==null) return '<span style="color:var(--dim)">—</span>';
+      var x=Number(v), c = x>0 ? U : (x<0 ? DN : 'var(--dim)');
+      return '<span style="color:'+c+';font-variant-numeric:tabular-nums">'+(x>0?'+':'')+x.toFixed(2)+'%</span>';
+    }
+    var rows = (LP.items||[]).map(function(it){
+      var isEtf = it.type==='etf';
+      var tagTxt = isEtf ? 'ETF' : '股票';
+      var tagBg = isEtf ? 'rgba(65,201,255,.12)' : 'rgba(255,208,36,.12)';
+      var tagCl = isEtf ? 'var(--cyan)' : GD;
+      var isNew = it.action==='new';
+      var actHtml = isNew
+        ? '<span style="font-size:11px;padding:1px 6px;border-radius:4px;background:rgba(255,208,36,.14);color:'+GD+'">新建仓</span>'
+        : '<span style="font-size:11px;color:var(--sub)">继续持有</span>';
+      var sub;
+      if(isEtf){
+        sub = '20日均额 ' + (it.amt20_yi==null?'—':it.amt20_yi+'亿')
+            + (it.mdd1y==null?'':' · 1年回撤 '+it.mdd1y+'%');
+      }else{
+        var b=[];
+        if(it.ind) b.push(it.ind);
+        b.push('股息率 '+(it.dy==null?'—':it.dy+'%'));
+        b.push('综合分位 '+(it.score_pct==null?'—':it.score_pct+'%'));
+        if(it.streak!=null) b.push('连分 '+it.streak+' 年');
+        if(it.cover!=null) b.push('现金流/分红 '+it.cover+'x');
+        sub = b.join(' · ');
+      }
+      var holdTxt = it.hold_td==null ? '—'
+        : (it.hold_td===0 ? '今日建仓' : it.hold_td+' 日');
+      return '<tr style="border-top:1px solid var(--border)">'
+        + '<td style="padding:10px 8px;vertical-align:middle">'
+        +   '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
+        +     '<span style="font-size:10px;padding:1px 5px;border-radius:4px;background:'+tagBg+';color:'+tagCl+';font-weight:600">'+tagTxt+'</span>'
+        +     '<b style="font-weight:600;font-size:13.5px;color:var(--txt)">'+String(it.name||'')+'</b>'
+        +     '<span style="color:var(--dim);font-size:11px;font-variant-numeric:tabular-nums">'+String(it.code||'')+'</span>'
+        +   '</div>'
+        +   '<div style="color:var(--dim);font-size:11px;margin-top:3px;line-height:1.5">'+sub+'</div>'
+        + '</td>'
+        + '<td style="text-align:center;white-space:nowrap">'+actHtml+'</td>'
+        + '<td style="text-align:right;font-variant-numeric:tabular-nums">'+pxfmt(it)+'</td>'
+        + '<td style="text-align:right;font-variant-numeric:tabular-nums;color:'+(it.dy==null?'var(--dim)':'var(--txt)')+'">'
+        +   (it.dy==null?'—':it.dy+'%')+'</td>'
+        + '<td style="text-align:right;font-variant-numeric:tabular-nums;color:var(--sub)">'
+        +   (it.vol==null?'—':it.vol+'%')+'</td>'
+        + '<td style="text-align:right;white-space:nowrap;color:var(--sub)">'+holdTxt+'</td>'
+        + '<td style="text-align:right;padding-right:8px">'+pnl(it.pnl_pct)+'</td>'
+        + '</tr>';
+    }).join('');
+
+    var exitHtml='';
+    if(LP.exits && LP.exits.length){
+      exitHtml='<div class="note" style="margin-top:10px;padding:9px 12px;line-height:1.7;font-size:11.5px;'
+        +'background:rgba(239,68,68,.07);border-left:3px solid var(--down);border-radius:4px;color:var(--sub)">'
+        +'<b style="color:var(--down)">本次换出</b>：'
+        + LP.exits.map(function(e){ return String(e.name||e.code)+'（'+(e.reasons||[]).join('；')+'）'; }).join(' / ')
+        +'</div>';
+    }
+
+    var watchHtml='';
+    if(LP.watch && LP.watch.length){
+      watchHtml='<details style="margin-top:10px">'
+        +'<summary style="cursor:pointer;color:var(--sub);font-size:12px;padding:4px 0">观察席（'+(LP.watch.length)+' 只 · 不构成买入指令，仅作下一轮候选）</summary>'
+        +'<div style="margin-top:6px;font-size:11.5px;color:var(--sub);line-height:1.9">'
+        + LP.watch.map(function(w){
+            return '<span style="display:inline-block;min-width:150px">'+String(w.name||'')+' <span style="color:var(--dim)">'+String(w.code||'')+'</span> '
+              + '<span style="color:var(--txt)">'+w.dy+'%</span> <span style="color:var(--dim)">波动'+w.vol60+'%</span> <span style="color:var(--dim)">'+String(w.ind||'')+'</span></span>';
+          }).join('')
+        +'</div></details>';
+    }
+
+    var asOf = String(LP.as_of||LP.update_time||'').slice(0,10);
+    var nr = (LP.next_review_in==null? '—' : LP.next_review_in);
+    el.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;'
+      + 'padding:2px 2px 10px">'
+      +   '<div style="font-size:12px;color:var(--sub)">'
+      +     '<b style="color:var(--txt);font-size:13px">长线池 · 5 只</b>'
+      +     '<span style="color:var(--dim)"> · '+(function(){var ne=0,ns=0;(LP.items||[]).forEach(function(x){if(x.type==='etf')ne++;else ns++;});return ne+' 只红利 ETF 打底 + '+ns+' 只个股';})()+'</span>'
+      +   '</div>'
+      +   '<div style="font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums">'
+      +     '更新 '+String(LP.update_time||asOf)+' · 池 '+String(LP.pool_size||'—')+' 只'
+      +     ' · 下次审核还有 <b style="color:var(--sub)">'+nr+'</b> 个交易日'
+      +   '</div>'
+      + '</div>'
+      + '<div style="overflow-x:auto">'
+      + '<table style="width:100%;border-collapse:collapse;font-size:12.5px;min-width:600px">'
+      + '<thead><tr style="color:var(--dim);font-size:11px;font-weight:600">'
+      +   '<th style="text-align:left;padding:6px 8px;font-weight:600">标的</th>'
+      +   '<th style="text-align:center;font-weight:600">动作</th>'
+      +   '<th style="text-align:right;font-weight:600">现价</th>'
+      +   '<th style="text-align:right;font-weight:600">股息率</th>'
+      +   '<th style="text-align:right;font-weight:600">年化波动</th>'
+      +   '<th style="text-align:right;font-weight:600">持有</th>'
+      +   '<th style="text-align:right;padding-right:8px;font-weight:600">盈亏</th>'
+      + '</tr></thead><tbody>' + rows + '</tbody></table></div>'
+      + exitHtml
+      + '<div class="note" style="margin-top:10px;padding:9px 12px;line-height:1.75;font-size:11.5px;'
+      + 'color:var(--sub);background:rgba(255,255,255,.02);border-left:3px solid var(--border2);border-radius:4px">'
+      +   '<b style="color:var(--txt)">怎么用</b>：这是一张持仓表，不是每日名次表。'
+      +   '排名每天变化<b>不</b>触发换仓；只在「年报重筛出池 / 成交额跌破 5000 万 / 池内排名跌破 30% / 相对成本跌 20% / 持有满 250 个交易日」时换出，每 20 个交易日审核一次。'
+      +   '<br>持股满 <b>1 年</b>股息红利税为 0%，1 月~1 年 10%，不足 1 月 20% —— 这是「别急着换」的第一条硬理由。'
+      + '</div>'
+      + watchHtml
+      + '<div style="margin-top:8px;font-size:11px;color:var(--dim);line-height:1.7">'
+      +   '数据：东财分红送配 + 业绩报表（年报口径）· 新浪实时价 · 腾讯前复权日线；ETF 为新交所日线（已做份额折算复权）。'
+      +   '回测区间 2023-08~2026-09，年化约 20%、最大回撤约 -17%（非承诺）。'
+      +   '<b style="color:var(--sub)">以上为量化筛选结果，不构成投资建议。</b>'
+      + '</div>';
+  }
+  try{ window.renderLonglinePool = renderLonglinePool; }catch(e){}
+
   function renderFinalRec(){
     // 🔴 2026-08-13 主人紧急修复：加 try/catch + 错误显示（之前 __renderFinalSec 静默吞错导致顶部 nav 加载中）
     try {
@@ -19717,6 +19849,8 @@ window.__renderV8CalToday();
   }
   function renderFinalRecInner(){
     var el=document.getElementById('finalRecBody'); if(!el) return;
+    /* 🔴 2026-12-03 长线池接管首屏；旧 Top3 分支保留为「数据缺失时的说明页」，不再渲染旧榜单 */
+    if(window.LONGLINE_POOL){ renderLonglinePool(); return; }
     var D=window.FINAL_RECOMMEND_DATA||null;
     // 🔴 2026-10-26 主人令「最终推荐必须 = 终选输出 Top3，旧管线删掉」：
     //   主推与辅助全部直接来源于已上线的 TOP10_DAILY.top10（= 终选输出：金钻+缠论共振 38 只），
