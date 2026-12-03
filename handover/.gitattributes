@@ -1,0 +1,7 @@
+# 2026-11-19 一劳永逸：行尾铁律（根因: Windows机器/API推送把CRLF写进blob, YAML容忍但bash run块中"\\"续行断裂=exit 127, 实测lemoncat盘中dispatch步连环炸; text属性使git在add/checkout时强制LF, 三台机器+API以外通道全覆盖)
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf

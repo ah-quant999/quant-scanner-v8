@@ -1,0 +1,68 @@
+# 九宝量化 v8.0 — 超额跟踪 · 周更（可证伪，事前定规则）
+#
+# 为什么需要这个工作流：
+#   主人 2026-12-03 要「真超额」，并接受唯一诚实的做法：小资金、2~3 个月、
+#   只跑一个可证伪的假设、每周一张对比表，跑出统计显著再加钱。
+#   本工作流就是那张表的自动产出，避免「凭感觉判断赚了没赚」。
+#
+# 假设与判定（写死在 algorithms/track_alpha.py 头部，跑完不许改口径）：
+#   假设 = 低换手+高股息+质量剔除的 5 只，8~12 周内相对红利指数取得正的价格超额
+#   口径 = 组合与基准都用**不复权价格** ⇒ 分红差异被剔除，量到的是纯选股超额
+#   加钱 = 累计超额>0 且 周度 t>2（且周数≥8）；该停 = 累计超额<0 且 t<-1
+#
+# 数据源全部走新浪（ETF/个股/指数），刻意不用东财 push2：
+#   东财对高频/海外 IP 会限流（Push2RateLimitError），周更任务一旦撞上就整周断档。
+#
+# 提交三份产物：
+#   data/ALPHA_TRACK.js            前端/控制台可读（只含聚合口径，不含个券）
+#   raw_data/alpha_track/state.json  T0 建仓价与周度历史；不提交则每次从空白重建
+#   raw_data/alpha_track/report.md   人读周报
+#
+# 触发：每周五 16:40 CST（08:40 UTC）收盘后；支持手动兜底（先手动跑一次验证）。
+
+name: "📈 v8 超额跟踪周更"
+
+on:
+  schedule:
+    - cron: "40 8 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v8-main-push
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+
+jobs:
+  alpha:
+    runs-on: [self-hosted, cn]
+    timeout-minutes: 30
+    steps:
+      - name: 检出 main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 计算累计超额
+        run: |
+          python -m pip install -q --upgrade akshare pandas numpy 2>/dev/null || true
+          python algorithms/track_alpha.py
+
+      - name: 回写产物
+        run: |
+          git config user.name "九宝量化·超额跟踪"
+          git config user.email "2814546@qq.com"
+          git add data/ALPHA_TRACK.js raw_data/alpha_track/state.json raw_data/alpha_track/report.md
+          if git diff --cached --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "📈 超额跟踪周更 $(date +%F)"
+            git pull --rebase --autostash origin main || \
+              git pull --rebase --autostash --strategy-option=theirs origin main
+            bash v8_git_push.sh origin main
+          fi

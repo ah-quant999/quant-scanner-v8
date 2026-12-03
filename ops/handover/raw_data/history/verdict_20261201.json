@@ -1,0 +1,42 @@
+{
+ "date": "2026-11-30",
+ "generated": "2026-12-01 23:44:30",
+ "verdict": {
+  "cap_pct": 30,
+  "label": "攻"
+ },
+ "inputs": {
+  "tactic_score": 2,
+  "tactic_exposure": 0.95,
+  "senti_phase": "退潮",
+  "senti_score": 75.0,
+  "zt": 229,
+  "max_ladder": 5,
+  "up": 1970,
+  "down": 352,
+  "breadth": 0.8484065460809647,
+  "crisis": 34.2,
+  "sh_close": 3660.02,
+  "sh_chg": 1.48,
+  "zz1000_close": 5982.91,
+  "flow_in_cnt": 40,
+  "top_sectors": [
+   "比亚迪概念",
+   "阿里巴巴概念",
+   "5G"
+  ],
+  "top_stocks": [
+   "创世纪",
+   "上海九百",
+   "星源材质"
+  ]
+ },
+ "checks_hit": 6,
+ "checks_total": 8,
+ "list_gate_ok": false,
+ "list_gate_why": "榜单陈旧11-27、validity=degraded、分辩度不足（max_score=6.5，健康阈值≥10）",
+ "forward_ref": {
+  "sh_close": 3660.02,
+  "date": "2026-11-30"
+ }
+}

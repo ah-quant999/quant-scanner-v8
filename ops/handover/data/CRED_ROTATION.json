@@ -1,0 +1,20 @@
+{
+  "_note": "九宝 v8 · 凭证轮换台账（非敏感：只记日期与周期，不含任何 token 值）。随仓提交，供云端 runner 读到真实换新日 —— 因为 data/zsxq_token.json 被 .gitignore 挡在仓库外。换新凭证后**必须**同步改这里的 updated，否则巡检会按旧日期算（2026-12-02 立：zsxq 实测寿命 ≈23 天，用满 15 天即预警）。",
+  "_owner": "小九（adat）· 2026-12-02 主人令「15 天就喊我换」",
+  "zsxq": {
+    "updated": "2026-12-02",
+    "cycle": 23,
+    "rotate_after": 15,
+    "life_evidence": "换新史 2026-09-14 → 09-14+30=10-14 → 11-09 → 2026-12-02 实测 HTTP 401 失效，间隔约 23 天",
+    "where": "本地 data/zsxq_token.json + 云端 Secret ZSXQ_TOKEN（两处必须同值）",
+    "how": "wx.zsxq.com 登录 → F12 Console 执行 document.cookie → 取 zsxq_access_token → python E:/v8data/qs8-tmp/_apply_zsxq_token.py <TOKEN>（自动双写+探活+核对 Secret）"
+  },
+  "qqmail": {
+    "updated": "2026-09-11",
+    "cycle": 90,
+    "where": ".workbuddy/v8_smtp_config.json（双机各一份，不跨机同步）"
+  },
+  "_retired": {
+    "mahoro": "2026-12-02 摘除：数据源 2026-08-28 停跟、09-15 整链下线；data/maharo_token.json 从未存在（旧登记名还写错成 maharo）；全仓无 .py 读 MAHORO_COOKIE。不需要换，因为没有再用了。"
+  }
+}

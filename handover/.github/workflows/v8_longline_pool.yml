@@ -1,0 +1,75 @@
+# 九宝量化 v8.0 — 长线池每日更新（3 只红利 ETF + 2 只个股）
+#
+# 为什么需要这个工作流：
+#   algorithms/gen_longline_pool.py 每天必须跑一次，否则主站「最终推荐」首屏的价格、
+#   持有天数、盈亏、下次审核倒计时都会停在旧日期。
+#
+# 数据依赖（2026-12-03 补齐）：
+#   生成器只**读** raw_data/div_quality 下的财报快照，自己不抓：
+#     fhps_*.csv（分红送配）+ yjbb_*.csv（业绩报表）+ _px/（个股日线）+ _etfpx/（ETF 日线）
+#   这些文件此前未纳入版本控制，CI 检出后必然 SystemExit「缺少年报分红数据」——
+#   已随本次提交一并入库，否则该工作流是死链。
+#
+# 与旧「最终推荐 Top3」的本质差别：
+#   旧链每天重排名次、每天换股；本链是一张**持仓表**，每日只更新价格与状态，
+#   换人只由「出池 / 流动性枯竭 / 排名跌破 30% / 止损 -20% / 满 250 日」触发，
+#   且每 20 个交易日才审核一次（依据 scripts/verify/_rebalance_test.py 实测：
+#   每日按排名换 = 年换手 297 只次、成本确定吃掉 3~4pp/年；中长线规则与其日收益差 t=-0.35）。
+#
+# 为什么 runs-on: [self-hosted, cn]：
+#   数据源为东财分红送配 + 新浪实时行情 + 腾讯日线，海外 IP 会被限流/拒绝。
+#
+# 提交两份产物（缺一不可）：
+#   data/LONGLINE_POOL.js        前端注入
+#   raw_data/longline/state.json 持仓状态；不提交则每次 CI 都从空白重建，「持有天数」永远归零
+#
+# 触发：每天 22:20 CST（14:20 UTC）盘后，晚于盘后算法链落库；支持手动兜底。
+
+name: "🎯 v8 长线池每日更新"
+
+on:
+  schedule:
+    - cron: "20 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v8-main-push
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+
+jobs:
+  longline:
+    runs-on: [self-hosted, cn]
+    timeout-minutes: 40
+    steps:
+      - name: 检出 main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 运行长线池生成器
+        env:
+          V8_ROOT: ${{ github.workspace }}
+        run: |
+          python -m pip install -q --upgrade akshare pandas numpy 2>/dev/null || true
+          python algorithms/gen_longline_pool.py
+
+      - name: 回写产物
+        run: |
+          git config user.name "九宝量化·长线池"
+          git config user.email "2814546@qq.com"
+          git add data/LONGLINE_POOL.js raw_data/longline/state.json
+          if git diff --cached --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "🎯 长线池每日更新 $(date +%F)"
+            git pull --rebase --autostash origin main || \
+              git pull --rebase --autostash --strategy-option=theirs origin main
+            bash v8_git_push.sh origin main
+          fi
