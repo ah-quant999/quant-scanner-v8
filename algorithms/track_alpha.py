@@ -229,7 +229,10 @@ def main() -> int:
     REPORT_F.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
 
     print("\n".join(L[:6]))
-    print(f"\n[OK] {OUT_JS.relative_to(BASE)} / {REPORT_F.relative_to(BASE)} 已更新")
+    try:
+        print(f"\n[OK] {OUT_JS.relative_to(BASE)} / {REPORT_F.relative_to(BASE)} 已更新")
+    except ValueError:                                  # 被测试桩改到别处时不炸
+        print(f"\n[OK] {OUT_JS} / {REPORT_F} 已更新")
     return 0
 
 
