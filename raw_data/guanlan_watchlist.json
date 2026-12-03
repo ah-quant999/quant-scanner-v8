@@ -1,21 +1,32 @@
 {
   "version": "2.0",
-  "updated": "2026-11-22 20:32:36",
+  "updated": "2026-12-03 15:52:15",
   "sources": [
     "guanlan"
   ],
-  "total": 9,
+  "total": 14,
   "stocks": [
     {
-      "name": "机器人",
-      "code": "300024",
-      "full_code": "sz300024",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "摩根大通",
-      "rating": "增持",
+      "name": "快手",
+      "code": "01024",
+      "full_code": "01024.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "花旗",
+      "rating": "推荐",
       "source": "外资研投",
-      "added_date": "2026-11-20"
+      "added_date": "2026-12-03"
+    },
+    {
+      "name": "美团",
+      "code": "3690",
+      "full_code": "3690.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "瑞银",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-03"
     },
     {
       "name": "阿里巴巴",
@@ -23,43 +34,65 @@
       "full_code": "09988.HK",
       "exchange": "HK",
       "market": "港股",
-      "institution": "高盛",
+      "institution": "瑞银",
       "rating": "买入",
       "source": "外资研投",
-      "added_date": "2026-11-20"
+      "added_date": "2026-12-03"
     },
     {
-      "name": "英矽智能",
-      "code": "03696",
-      "full_code": "03696.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "德意志银行",
-      "rating": "买入",
-      "source": "外资研投",
-      "added_date": "2026-11-20"
-    },
-    {
-      "name": "德业股份",
-      "code": "605117",
-      "full_code": "605117.SH",
+      "name": "潍柴动力",
+      "code": "000338",
+      "full_code": "000338.SH",
       "exchange": "SH",
       "market": "沪市",
       "institution": "摩根大通",
       "rating": "增持",
       "source": "外资研投",
-      "added_date": "2026-11-20"
+      "added_date": "2026-12-03"
     },
     {
-      "name": "联想集团",
-      "code": "0992",
-      "full_code": "0992.HK",
+      "name": "携程集团",
+      "code": "9961",
+      "full_code": "9961.HK",
       "exchange": "HK",
       "market": "港股",
-      "institution": "摩根士丹利",
-      "rating": "未评级",
+      "institution": "德意志银行",
+      "rating": "买入",
       "source": "外资研投",
-      "added_date": "2026-11-20"
+      "added_date": "2026-12-03"
+    },
+    {
+      "name": "银轮股份",
+      "code": "002126",
+      "full_code": "002126.SZ",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "增持",
+      "source": "外资研投",
+      "added_date": "2026-12-03"
+    },
+    {
+      "name": "银轮股份",
+      "code": "002126",
+      "full_code": "sz002126",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "增持",
+      "source": "外资研投",
+      "added_date": "2026-12-03"
+    },
+    {
+      "name": "恒立液压",
+      "code": "601100",
+      "full_code": "sh601100",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "花旗",
+      "rating": "推荐",
+      "source": "外资研投",
+      "added_date": "2026-12-02"
     },
     {
       "name": "三花智控",
@@ -67,43 +100,65 @@
       "full_code": "sz002050",
       "exchange": "SZ",
       "market": "深市",
-      "institution": "摩根大通",
-      "rating": "增持",
-      "source": "外资研投",
-      "added_date": "2026-11-20"
-    },
-    {
-      "name": "和黄医药",
-      "code": "0013",
-      "full_code": "0013.HK",
-      "exchange": "HK",
-      "market": "港股",
       "institution": "花旗",
       "rating": "买入",
       "source": "外资研投",
-      "added_date": "2026-11-20"
+      "added_date": "2026-12-02"
     },
     {
-      "name": "和黄医药",
-      "code": "00013",
-      "full_code": "00013.HK",
-      "exchange": "HK",
-      "market": "港股",
+      "name": "机器人",
+      "code": "300024",
+      "full_code": "sz300024",
+      "exchange": "SZ",
+      "market": "深市",
       "institution": "花旗",
       "rating": "买入",
       "source": "外资研投",
-      "added_date": "2026-11-20"
+      "added_date": "2026-12-02"
     },
     {
-      "name": "江苏宁沪高速公路",
-      "code": "0177",
-      "full_code": "0177.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "摩根大通",
-      "rating": "增持",
+      "name": "拓普集团",
+      "code": "601689",
+      "full_code": "sh601689",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "花旗",
+      "rating": "买入",
       "source": "外资研投",
-      "added_date": "2026-11-20"
+      "added_date": "2026-12-02"
+    },
+    {
+      "name": "新泉股份",
+      "code": "603179",
+      "full_code": "sh603179",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "花旗",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-02"
+    },
+    {
+      "name": "绿的谐波",
+      "code": "688017",
+      "full_code": "sh688017",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "花旗",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-02"
+    },
+    {
+      "name": "太阳能",
+      "code": "000591",
+      "full_code": "sz000591",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "花旗",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-02"
     }
   ]
 }
