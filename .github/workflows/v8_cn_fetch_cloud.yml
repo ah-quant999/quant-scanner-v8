@@ -74,7 +74,12 @@ on:
     #     却给盘前档 08:00/08:20/08:40 三个原生种子；配合下方类别判定的
     #     「08:00–09:00 判 premarket」窗，盘前档从「单点 cron」变为「三种子冗余」。
     #     幂等闸门会自动去重，不构成额外抓取负担。
-    - cron: '*/20 0 * * 1-5'          # 08:00-08:40 盘前种子（盘中档 10:00-14:40 已交回 lemoncat 单源调度，避免 scheduled/intraday 双组并发踩踏 · 2026-10-27 风暴治理）
+    # 🔴 2026-12-03 主人令「都是云端自动刷新和部署，不需要人盯着，不需要双机一直待机」：
+    #   本条由「只做盘前 08:00-08:40 种子」扩为「08:00-14:40 全时段每 20 分种子」。
+    #   不新增 cron 条目（仍为 5 条），绕开平台「≤5 条」隐性约束。
+    #   意义：盘中不再依赖本机 WorkBuddy / 本机哨兵派发 —— 机器不开机也不会有整段空窗。
+    #   与自接力链重叠的档位由幂等闸门判「已有新鲜数据」直接跳过，不构成风暴。
+    - cron: '*/20 0-6 * * 1-5'        # 08:00-14:40 CST 每 20 分（盘前种子 + 盘中主时钟·云端自持）
     - cron: '20 9-11 * * 1-5'  # 17:20/18:20/19:20 CST 盘后三档（不变）
     # 🆕 2026-09-30 主人令「首板倍量前哨每天15:30推送」：收盘定稿档——涨停池/连板数 15:00 定型，
     #   15:30 即出当日「连板梯队前哨」（首板倍量+二进三），比原盘后最早档(17:20)提前 110 分钟。
@@ -1380,16 +1385,21 @@ jobs:
               print(f"[relay] 在途查询失败({e}) ⇒ 保守照常派发")
 
           # ① 派发下一轮 intraday（自接力主环）
-          # 🔴 2026-11-26 根治：改派中国 IP 链（selfhosted）。原派 hosted 链 ⇒ 东财源必 empty，
-          #   且 hosted 单档占并发组 39 分钟 ⇒ 把唯一能产数的 cn 链挤成 pending 再被顶杀（饥饿）。
+          # 🔴 2026-12-03 主人令「不需要双机一直待机」定案：正环回到云端自持。
+          #   历史（2026-11-26）：曾改派 selfhosted（小九·中国 IP 机）以拿东财数据；
+          #     代价是「小九不在线 ⇒ 链条把下一环派给离线 runner ⇒ 一路排队到死」，
+          #     与「无人值守」直接冲突，且实测出现 #5629 排队 27 分钟不起 job。
+          #   现改为：本链派自己（v8_cn_fetch_cloud.yml），链条不再绑任何一台电脑。
+          #   东财系（板块/概念/涨停/资金流）若因海外 IP 抓空，交由 landcheck 判红后的
+          #     cn 兜底机制处理（watchdog / cloud_dispatcher），主时钟本身不等人开机。
           try:
               if successor:
                   print("[relay] ⏭ 跳过本轮 intraday 派发")
               else:
                   api("POST",
-                      f"https://api.github.com/repos/{repo}/actions/workflows/v8_cn_fetch_cloud_selfhosted.yml/dispatches",
+                      f"https://api.github.com/repos/{repo}/actions/workflows/v8_cn_fetch_cloud.yml/dispatches",
                       {"ref": "main", "inputs": {"category": "intraday"}})
-                  print("[relay] ✅ 已派发下一轮 intraday（自接力）")
+                  print("[relay] ✅ 已派发下一轮 intraday（云端自接力）")
           except Exception as e:
               print(f"[relay] ❌ 派发失败: {e} —— 链条断于此，由 v8_cn_fetch_watchdog(>45min) 恢复")
               sys.exit(0)
