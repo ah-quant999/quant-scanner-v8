@@ -54,7 +54,10 @@ VARS = [
     "AVG_PRICE_DATA", "MARKET_FUND_FLOW_DATA", "CANDIDATE_QUOTES",
 ]
 MARKER = "raw_data/local_tick.json"   # 心跳标记，供云端链判断「本机已接管」
-MIN_GAP_MIN = 11     # 距上次成功推送不足 N 分钟则跳过（tick 一档 ≈ 5-7 分钟，11 分钟节拍不重叠）
+# 2026-12-03 主人令（A 方案）：目标「盘中固定 15 分钟一档」。
+#   单档实测 2-3 分钟（fetch 快时 27s，慢时 130s），故节流取 12 ⇒ 12+2~3 ≈ 14-15 分钟一档。
+#   旧值 11 时实测周期漂到 17-23 分钟，且夹着 34-45 分钟空档，页面永远落后一档。
+MIN_GAP_MIN = 12
 FETCH_TIMEOUT = 260  # 单模块超时（秒）
 MAX_WORKERS = 6
 GEN_TIMEOUT = 150    # update_v8 生成上限（秒）；超时即推已完成部分，不许拖住节拍
@@ -78,9 +81,46 @@ def log(msg):
         pass
 
 
+# 2026-12-03 主人令（A 方案「盘中固定一档、午休停、开盘补档」）：窗口拆两段
+AM_START, AM_END = "09:25", "11:30"   # 上午盘（09:25 起，含开盘前预热首档）
+PM_START, PM_END = "13:00", "15:05"   # 下午盘（15:05 收尾档）
+OPEN_CATCHUP_MIN = 6                  # 开盘锚点：开盘后 N 分钟内强制补一档
+
+
 def in_window(dt):
-    """交易日 09:25-15:05（CST）。周末直接跳过；法定节假日靠内容不变自动跳过推送。"""
-    return dt.weekday() < 5 and ("09:25" <= dt.strftime("%H:%M") <= "15:05")
+    """交易日 09:25-11:30 / 13:00-15:05（CST）。周末直接跳过；法定节假日靠内容不变自动跳过推送。
+
+    🔴 2026-12-03 主人令「A 方案」改法：
+       旧实现是一整段 09:25-15:05 —— **午休 11:30-13:00 照跑**。那 90 分钟行情冻结，
+       每轮抓回来的是同一批数，但 gen_time 一路刷新 ⇒ 卡片看着「在更新」，实为假新鲜，
+       还白烧 6-8 轮抓取配额。改为两段窗口，午休整段不跑。
+    """
+    if dt.weekday() >= 5:
+        return False
+    hm = dt.strftime("%H:%M")
+    return (AM_START <= hm <= AM_END) or (PM_START <= hm <= PM_END)
+
+
+def open_anchor_hit(dt, last_ok):
+    """开盘锚点：处于开盘后 OPEN_CATCHUP_MIN 分钟内、且上一档早于开盘 ⇒ 忽略节流强补一档。
+
+    2026-12-03 主人令配套：午休停跑后，13:00 复牌时线上还是 11:2x 的稿；旧逻辑要等满
+    MIN_GAP_MIN 才动，今日实测 12:27→13:01 空了 34 分钟，开盘头 6 分钟是午间死数。
+    语义与前端 index.html 的 _sessionOpenEpochMs（9:30 / 13:00 开盘立即硬刷）对齐：
+    后端先出新档，前端那次开盘刷新才不落空。
+    """
+    if not last_ok:
+        return True
+    try:
+        lo = datetime.datetime.strptime(last_ok, "%Y-%m-%d %H:%M:%S").replace(tzinfo=CST)
+    except Exception:
+        return True
+    for o in ("09:30", "13:00"):
+        oh, om = int(o[:2]), int(o[3:])
+        o_dt = dt.replace(hour=oh, minute=om, second=0, microsecond=0)
+        if o_dt <= dt <= o_dt + datetime.timedelta(minutes=OPEN_CATCHUP_MIN):
+            return lo < o_dt
+    return False
 
 
 def load_token():
@@ -360,7 +400,7 @@ def run_tick(a, dt0=None):
     if not a.force and last_ok:
         try:
             gap = (dt - datetime.datetime.strptime(last_ok, "%Y-%m-%d %H:%M:%S").replace(tzinfo=CST)).total_seconds() / 60
-            if gap < MIN_GAP_MIN:
+            if gap < MIN_GAP_MIN and not open_anchor_hit(dt, last_ok):
                 return -1
         except Exception:
             pass
