@@ -120,8 +120,8 @@
   {
    "date": "2026-12-03",
    "stance": "attack",
-   "score_norm": 0.385,
-   "crisis": 33.3,
+   "score_norm": 0.333,
+   "crisis": 33.4,
    "zt": 0,
    "zt_ratio": null,
    "sh_net5": 1140.9,

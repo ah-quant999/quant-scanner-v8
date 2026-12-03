@@ -1,6 +1,6 @@
 {
  "date": "2026-12-02",
- "generated": "2026-12-03 08:26:03",
+ "generated": "2026-12-03 05:58:28",
  "verdict": {
   "cap_pct": 50,
   "label": "攻"
@@ -15,15 +15,15 @@
   "up": 1487,
   "down": 789,
   "breadth": 0.6533391915641477,
-  "crisis": 33.3,
+  "crisis": 33.4,
   "sh_close": 3667.76,
   "sh_chg": 0.4,
   "zz1000_close": 6281.69,
   "flow_in_cnt": 40,
   "top_sectors": [
    "同花顺漂亮100",
-   "高股息精选",
-   "液冷概念"
+   "5G",
+   "数据中心(AIDC)"
   ],
   "top_stocks": [
    "蓝思科技",
