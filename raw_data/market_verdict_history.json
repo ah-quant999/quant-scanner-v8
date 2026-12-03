@@ -106,15 +106,15 @@
   },
   {
    "date": "2026-12-02",
-   "stance": "watch",
-   "score_norm": 0.208,
-   "crisis": 34.2,
-   "zt": 199,
-   "zt_ratio": 1.72,
-   "sh_net5": 520.3,
-   "tactic_score": 1,
-   "pace_hot": 10,
-   "pace_cool": 5,
+   "stance": "attack",
+   "score_norm": 0.521,
+   "crisis": 33.3,
+   "zt": 226,
+   "zt_ratio": 1.96,
+   "sh_net5": 1140.9,
+   "tactic_score": 4,
+   "pace_hot": 11,
+   "pace_cool": 7,
    "res_win": 41.3
   },
   {
@@ -122,12 +122,12 @@
    "stance": "watch",
    "score_norm": 0.021,
    "crisis": 33.4,
-   "zt": 133,
-   "zt_ratio": 1.07,
+   "zt": 132,
+   "zt_ratio": 1.06,
    "sh_net5": 1140.9,
    "tactic_score": -1,
-   "pace_hot": 6,
-   "pace_cool": 10,
+   "pace_hot": 7,
+   "pace_cool": 9,
    "res_win": 41.3
   }
  ]
