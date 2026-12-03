@@ -1,1 +1,0 @@
-window.HB_ALIMI = {"last_time":"2026-12-03 21:04:25","status":"ok","machine":"alimi-cn","source":"alimi_heartbeat","mail_channel":"down","mail_channel_detail":"flag: reason=config_missing first_down_at=2026-10-20T21:57:41 streak=1","update_time":"2026-12-03 21:04:25","republish_time":"2026-12-03 21:09:24"};
