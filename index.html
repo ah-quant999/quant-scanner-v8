@@ -2169,7 +2169,7 @@ window.STRATEGY_WALKFORWARD = {
 <main>
   <!-- ============ 🏆 最终推荐（2026-08-08 新建：全站唯一买卖决策入口） ============ -->
   <section id="sec-final" class="active">
-    <div class="sec-head"><h2>🏆 最终推荐</h2><span class="tag" id="finalHeaderTag">指标积分榜同序同分 · Top3 · --</span></div>
+    <div class="sec-head"><h2>🏆 最终推荐</h2><span class="tag" id="finalHeaderTag">长线池 · 中长线持有 · 每 20 个交易日审核</span></div>
 
     <!-- ═══════════════════════════════════════════════════════════════════════
          🎯 综合研判 · 唯一卡头（2026-11-26 主人令第四轮收口）
@@ -2189,11 +2189,12 @@ window.STRATEGY_WALKFORWARD = {
          强势跟踪当日新入选仍入候选池展示，但不凭强度分竞位 Top3（事故：迪安诊断 78.0 插队致两榜对不上）。 -->
     <div id="final-pane-rec" class="final-pane active">
       <div class="card" style="margin-bottom:16px;border-left:4px solid #ffd024">
-        <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="ic">🏆</span>最终推荐 · Top<span id="finalTopN">3</span>
+        <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="ic">🏆</span>最终推荐 · 长线池
           <span id="finalStatusBadges" style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap"></span>
         </h3>
         <div style="font-size:11.5px;line-height:1.65;color:var(--sub);background:rgba(255,208,36,.06);border-left:3px solid #ffd02466;border-radius:0 6px 6px 0;padding:6px 9px;margin:0 2px 8px">
-          <b style="color:#ffd024">这 3 只是「候选」，不是「买入信号」。</b>
+          <b style="color:#ffd024">5 只 · 中长线持有，不是短线买卖信号。</b>
+          <span style="color:var(--dim)"> 这是一张持仓表，不是每日名次表 —— 排名每天变化不触发换仓。</span>
         </div>
         <div id="finalRecBody" style="padding:4px 2px 2px"><div class="note">加载中…</div></div>
       </div>
@@ -15544,7 +15545,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     var stamp=String(V.update_time||'').replace(/[^0-9]/g,'').slice(0,12);
     // today.html 不在 ?v 戳体系内（独立文件）：verdict 时间戳 + 构建号双保险。
     // 构建号每次改 today.html 必须 +1，否则浏览器会一直吃旧页（「改了没生效」多半是这个）。
-    var build='b2612022230';
+    var build='b2612031920';
     var src='today.html?embed=1&b='+build+(stamp?('&t='+stamp):'');
     host.setAttribute('data-ready','1');
 
@@ -19826,7 +19827,9 @@ window.__renderV8CalToday();
       + watchHtml
       + '<div style="margin-top:8px;font-size:11px;color:var(--dim);line-height:1.7">'
       +   '数据：东财分红送配 + 业绩报表（年报口径）· 新浪实时价 · 腾讯前复权日线；ETF 为新交所日线（已做份额折算复权）。'
-      +   '回测区间 2023-08~2026-09，年化约 20%、最大回撤约 -17%（非承诺）。'
+      +   '回测区间 2023-08~2026-09 年化约 20%、最大回撤约 -17%（非承诺）；'
+      +   '其中大部分是同期市场整体上涨的 beta，与「全池随机」相比超额不显著（t≈0.4）——'
+      +   '本表的目标是<b style="color:var(--sub)">稳定收息 + 低波动</b>，不是跑赢大盘。'
       +   '<b style="color:var(--sub)">以上为量化筛选结果，不构成投资建议。</b>'
       + '</div>';
   }

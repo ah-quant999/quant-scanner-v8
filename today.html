@@ -122,6 +122,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
   font-size:10.5px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
 .lang{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:11.5px}
 .lang .n{color:var(--sub)}
+.lang .n .c{font-style:normal;color:var(--dim);font-size:10.5px;margin-right:5px;font-variant-numeric:tabular-nums;opacity:.9}
 .lang .n em{font-style:normal;color:var(--dim);font-size:10px;margin-left:4px}
 .lang .v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 
@@ -723,12 +724,17 @@ function renderEtf(P, M){
     var ti = (M.top_inflow || []).slice(0, 2), to = (M.top_outflow || []).slice(0, 2);
     if(ti.length || to.length){
       h += '<div class="etfL">';
+      /* 2026-12-03 主人令「这里的 ETF 要加上代码」：名称前挂 6 位代码，缺 code 时留空不占位 */
+      var nm = function(x){
+        var c = x.code ? '<i class="c">' + esc(x.code) + '</i>' : '';
+        return c + esc(x.name);
+      };
       ti.forEach(function(x){
-        h += '<div class="lang"><span class="n">' + esc(x.name) + '<em>进</em></span>'
+        h += '<div class="lang"><span class="n">' + nm(x) + '<em>进</em></span>'
           +  '<span class="v up">' + yiTxt(x.net) + '</span></div>';
       });
       to.forEach(function(x){
-        h += '<div class="lang"><span class="n">' + esc(x.name) + '<em>出</em></span>'
+        h += '<div class="lang"><span class="n">' + nm(x) + '<em>出</em></span>'
           +  '<span class="v down">' + yiTxt(x.net) + '</span></div>';
       });
       h += '</div>';
