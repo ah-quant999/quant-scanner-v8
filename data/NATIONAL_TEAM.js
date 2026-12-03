@@ -1,8 +1,8 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-12-02",
-  "update_time": "2026-12-03 18:00:37",
-  "source_time": "2026-12-03 18:00:30",
-  "score": 52.7,
+  "update_time": "2026-12-03 18:48:07",
+  "source_time": "2026-12-03 18:20",
+  "score": 53.1,
   "verdict": "中性",
   "verdict_color": "#38bdf8",
   "ready_count": 4,
@@ -24,9 +24,9 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "盘后",
-      "value": 2.76,
+      "value": 3.05,
       "unit": "%",
-      "detail": "大金融 relative_5d 均值 2.76%（保险/多元金融/银行/证券）",
+      "detail": "大金融 relative_5d 均值 3.05%（保险/多元金融/银行/证券）",
       "status": "✅强势"
     },
     {
@@ -61,5 +61,5 @@ window.NATIONAL_TEAM = {
     "D": "盘中（成交额实时，当日盘后亦可复核）"
   },
   "lag_summary": "盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）",
-  "oneline": "综合 52.7（中性）：宽基ETF净申购 14.1 亿＝托盘力度中性，大金融强势，大金融资金净流出 11.4 亿，下跌日宽基ETF未显著放量 0.74×。"
+  "oneline": "综合 53.1（中性）：宽基ETF净申购 14.1 亿＝托盘力度中性，大金融强势，大金融资金净流出 11.4 亿，下跌日宽基ETF未显著放量 0.74×。"
 };
