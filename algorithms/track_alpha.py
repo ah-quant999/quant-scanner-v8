@@ -203,7 +203,7 @@ def main() -> int:
         "flags": flags[-8:],
     }
     OUT_JS.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JS.write_text("window.ALPHA_TRACK = " + json.dumps(payload, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    OUT_JS.write_text("window.ALPHA_TRACK = " + json.dumps(payload, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8", newline="\n")
 
     STATE_F.parent.mkdir(parents=True, exist_ok=True)
     STATE_F.write_text(json.dumps({
@@ -211,7 +211,7 @@ def main() -> int:
         "bench_t0": float(bpx.loc[t0]),
         "last_date": last_day,
         "history": payload["weekly"],
-    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    }, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
     # 人读报告
     L = [f"# 超额跟踪 · {BENCH_NAME}", "",
@@ -226,7 +226,7 @@ def main() -> int:
             L.append(f"| {r['date']} | {r['port']*100:+.2f}% | {r['bench']*100:+.2f}% | {r['ex']*100:+.2f}% |")
     if flags:
         L += ["", "⚠️ 待核："] + [f"- {x}" for x in flags[-5:]]
-    REPORT_F.write_text("\n".join(L) + "\n", encoding="utf-8")
+    REPORT_F.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
 
     print("\n".join(L[:6]))
     print(f"\n[OK] {OUT_JS.relative_to(BASE)} / {REPORT_F.relative_to(BASE)} 已更新")
