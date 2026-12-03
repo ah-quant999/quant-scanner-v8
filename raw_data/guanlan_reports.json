@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-03 17:30:47",
+  "update_time": "2026-12-03 18:23:43",
   "count": 20,
   "date_range": "2026-12-02 ~ 2026-12-03",
   "reports": [
@@ -30,7 +30,7 @@
       "date": "2026-12-03",
       "stocks": [
         {
-          "name": "美团",
+          "name": "美团-W",
           "code": "3690",
           "full_code": "3690.HK",
           "exchange": "HK",
@@ -77,7 +77,7 @@
       "date": "2026-12-03",
       "stocks": [
         {
-          "name": "携程集团",
+          "name": "携程集团-S",
           "code": "9961",
           "full_code": "9961.HK",
           "exchange": "HK",

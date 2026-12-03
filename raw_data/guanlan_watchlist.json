@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updated": "2026-12-03 17:30:47",
+  "updated": "2026-12-03 18:23:43",
   "sources": [
     "guanlan"
   ],
@@ -18,7 +18,7 @@
       "added_date": "2026-12-03"
     },
     {
-      "name": "美团",
+      "name": "美团-W",
       "code": "3690",
       "full_code": "3690.HK",
       "exchange": "HK",
@@ -51,7 +51,7 @@
       "added_date": "2026-12-03"
     },
     {
-      "name": "携程集团",
+      "name": "携程集团-S",
       "code": "9961",
       "full_code": "9961.HK",
       "exchange": "HK",
