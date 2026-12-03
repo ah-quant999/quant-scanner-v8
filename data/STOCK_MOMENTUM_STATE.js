@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-03 19:26",
- "generated": "2026-12-03 19:26",
+ "update_time": "2026-12-03 20:08",
+ "generated": "2026-12-03 20:08",
  "meta": {
-  "generated": "2026-12-03 19:26",
+  "generated": "2026-12-03 20:08",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 33,
   "days_with_consensus": 0,
@@ -19580,6 +19580,27 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "688489",
+      "name": "三未信安",
+      "change_pct": 20.0,
+      "price": 41.34,
+      "category": "突破"
+     },
+     {
+      "code": "688027",
+      "name": "国盾量子",
+      "change_pct": 19.999,
+      "price": 413.06,
+      "category": "突破"
+     },
+     {
+      "code": "688262",
+      "name": "国芯科技",
+      "change_pct": 17.911,
+      "price": 29.69,
+      "category": "突破"
+     },
+     {
       "code": "600876",
       "name": "凯盛新能",
       "change_pct": 3.152,
@@ -19615,6 +19636,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "688146",
+      "name": "中船特气",
+      "change_pct": 20.0,
+      "price": 179.76,
+      "category": "突破"
+     },
+     {
       "code": "301149",
       "name": "隆华新材",
       "change_pct": 3.483,
@@ -19626,6 +19654,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "六国化工",
       "change_pct": 9.931,
       "price": 4.76,
+      "category": "突破"
+     },
+     {
+      "code": "300520",
+      "name": "科大国创",
+      "change_pct": 20.009,
+      "price": 25.79,
       "category": "突破"
      },
      {
@@ -19664,38 +19699,17 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "688268",
+      "name": "华特气体",
+      "change_pct": 17.665,
+      "price": 119.03,
+      "category": "突破"
+     },
+     {
       "code": "688196",
       "name": "卓越新能",
       "change_pct": 3.97,
       "price": 30.9,
-      "category": "突破"
-     },
-     {
-      "code": "688010",
-      "name": "福光股份",
-      "change_pct": 6.873,
-      "price": 24.88,
-      "category": "突破"
-     },
-     {
-      "code": "603970",
-      "name": "中农立华",
-      "change_pct": 5.016,
-      "price": 9.84,
-      "category": "突破"
-     },
-     {
-      "code": "600358",
-      "name": "国旅联合",
-      "change_pct": 3.07,
-      "price": 4.7,
-      "category": "突破"
-     },
-     {
-      "code": "688169",
-      "name": "石头科技",
-      "change_pct": 3.76,
-      "price": 149.29,
       "category": "突破"
      }
     ],
@@ -19705,6 +19719,27 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "集泰股份",
       "change_pct": 10.019,
       "price": 5.82,
+      "category": "加速"
+     },
+     {
+      "code": "688489",
+      "name": "三未信安",
+      "change_pct": 20.0,
+      "price": 41.34,
+      "category": "加速"
+     },
+     {
+      "code": "688027",
+      "name": "国盾量子",
+      "change_pct": 19.999,
+      "price": 413.06,
+      "category": "加速"
+     },
+     {
+      "code": "688262",
+      "name": "国芯科技",
+      "change_pct": 17.911,
+      "price": 29.69,
       "category": "加速"
      }
     ],
@@ -19717,6 +19752,27 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "688489",
+      "name": "三未信安",
+      "change_pct": 20.0,
+      "price": 41.34,
+      "category": "短线选股"
+     },
+     {
+      "code": "688027",
+      "name": "国盾量子",
+      "change_pct": 19.999,
+      "price": 413.06,
+      "category": "短线选股"
+     },
+     {
+      "code": "688262",
+      "name": "国芯科技",
+      "change_pct": 17.911,
+      "price": 29.69,
+      "category": "短线选股"
+     },
+     {
       "code": "600876",
       "name": "凯盛新能",
       "change_pct": 3.152,
@@ -19752,6 +19808,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "688146",
+      "name": "中船特气",
+      "change_pct": 20.0,
+      "price": 179.76,
+      "category": "短线选股"
+     },
+     {
       "code": "301149",
       "name": "隆华新材",
       "change_pct": 3.483,
@@ -19763,6 +19826,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "六国化工",
       "change_pct": 9.931,
       "price": 4.76,
+      "category": "短线选股"
+     },
+     {
+      "code": "300520",
+      "name": "科大国创",
+      "change_pct": 20.009,
+      "price": 25.79,
       "category": "短线选股"
      },
      {
@@ -19801,38 +19871,17 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "688268",
+      "name": "华特气体",
+      "change_pct": 17.665,
+      "price": 119.03,
+      "category": "短线选股"
+     },
+     {
       "code": "688196",
       "name": "卓越新能",
       "change_pct": 3.97,
       "price": 30.9,
-      "category": "短线选股"
-     },
-     {
-      "code": "688010",
-      "name": "福光股份",
-      "change_pct": 6.873,
-      "price": 24.88,
-      "category": "短线选股"
-     },
-     {
-      "code": "603970",
-      "name": "中农立华",
-      "change_pct": 5.016,
-      "price": 9.84,
-      "category": "短线选股"
-     },
-     {
-      "code": "600358",
-      "name": "国旅联合",
-      "change_pct": 3.07,
-      "price": 4.7,
-      "category": "短线选股"
-     },
-     {
-      "code": "688169",
-      "name": "石头科技",
-      "change_pct": 3.76,
-      "price": 149.29,
       "category": "短线选股"
      }
     ],
@@ -19873,6 +19922,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
+      "code": "688146",
+      "name": "中船特气",
+      "change_pct": 20.0,
+      "price": 179.76,
+      "category": "强势股"
+     },
+     {
       "code": "301149",
       "name": "隆华新材",
       "change_pct": 3.483,
@@ -19884,6 +19940,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "六国化工",
       "change_pct": 9.931,
       "price": 4.76,
+      "category": "强势股"
+     },
+     {
+      "code": "300520",
+      "name": "科大国创",
+      "change_pct": 20.009,
+      "price": 25.79,
       "category": "强势股"
      },
      {
@@ -19922,38 +19985,17 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
+      "code": "688268",
+      "name": "华特气体",
+      "change_pct": 17.665,
+      "price": 119.03,
+      "category": "强势股"
+     },
+     {
       "code": "688196",
       "name": "卓越新能",
       "change_pct": 3.97,
       "price": 30.9,
-      "category": "强势股"
-     },
-     {
-      "code": "688010",
-      "name": "福光股份",
-      "change_pct": 6.873,
-      "price": 24.88,
-      "category": "强势股"
-     },
-     {
-      "code": "603970",
-      "name": "中农立华",
-      "change_pct": 5.016,
-      "price": 9.84,
-      "category": "强势股"
-     },
-     {
-      "code": "600358",
-      "name": "国旅联合",
-      "change_pct": 3.07,
-      "price": 4.7,
-      "category": "强势股"
-     },
-     {
-      "code": "688169",
-      "name": "石头科技",
-      "change_pct": 3.76,
-      "price": 149.29,
       "category": "强势股"
      }
     ]

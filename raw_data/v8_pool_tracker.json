@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-03 01:59:34",
+  "update_time": "2026-12-03 17:23:11",
   "pool_size": 0,
   "raw_pool_size": 0,
   "selected_size": 0,
@@ -10,53 +10,53 @@
   "sentiment_meta": {
     "phase": "狂热",
     "score": 85.0,
-    "delta_pct": 21.54,
+    "delta_pct": 3.53,
     "advice": "🔥 情绪狂热：警惕追高，等待分歧后的二波机会",
     "source": "LIMIT_UP_HEATMAP"
   },
   "sector_meta": {
     "top_in": [
       {
-        "name": "华为概念",
+        "name": "氟化工概念",
         "type": "概念",
-        "net": 90.37
+        "net": 22.82
       },
       {
-        "name": "央国企改革",
+        "name": "数字货币",
         "type": "概念",
-        "net": 78.72
+        "net": 22.41
       },
       {
-        "name": "通信技术",
+        "name": "工业气体",
         "type": "概念",
-        "net": 69.82
+        "net": 21.99
       },
       {
-        "name": "芯片概念",
+        "name": "氦气概念",
         "type": "概念",
-        "net": 66.87
+        "net": 16.18
       },
       {
-        "name": "物联网",
+        "name": "量子科技",
         "type": "概念",
-        "net": 64.89
+        "net": 14.73
       }
     ],
     "top_out": [
       {
-        "name": "光伏主材",
+        "name": "影视院线",
         "type": "行业",
-        "net": -0.77
+        "net": -1.86
       },
       {
-        "name": "航海装备Ⅱ",
+        "name": "环保",
         "type": "行业",
-        "net": -0.79
+        "net": -1.86
       },
       {
-        "name": "航海装备Ⅲ",
+        "name": "LED",
         "type": "行业",
-        "net": -0.79
+        "net": -1.89
       }
     ]
   },

@@ -1,6 +1,6 @@
 {
  "date": "2026-12-03",
- "generated": "2026-12-03 17:10:24",
+ "generated": "2026-12-03 20:09:24",
  "verdict": {
   "cap_pct": 50,
   "label": "观"
@@ -18,23 +18,23 @@
   "crisis": 33.6,
   "sh_close": 3664.02,
   "sh_chg": -0.1,
-  "zz1000_close": 6281.69,
+  "zz1000_close": 7945.96,
   "flow_in_cnt": 38,
   "top_sectors": [
-   "同花顺漂亮100",
-   "高股息精选",
-   "液冷概念"
+   "基金减仓",
+   "2026中报预增",
+   "半导体概念"
   ],
   "top_stocks": [
-   "蓝思科技",
-   "君正股份",
-   "云南锗业"
+   "海博思创",
+   "传音控股",
+   "广发证券"
   ]
  },
  "checks_hit": 6,
  "checks_total": 8,
  "list_gate_ok": false,
- "list_gate_why": "榜单陈旧12-02、validity=degraded、分辩度不足（乘子前最高分=5.0，健康阈值≥10）",
+ "list_gate_why": "validity=degraded、分辩度不足（乘子前最高分=4.6，健康阈值≥10）",
  "forward_ref": {
   "sh_close": 3664.02,
   "date": "2026-12-03"
