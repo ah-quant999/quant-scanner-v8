@@ -137,7 +137,7 @@ window.__domReadyFns=[];
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
 
-    <script src="data/ETF_INTRADAY_HEAT.js?v=a43ce978ad" defer></script>
+    <script src="data/ETF_INTRADAY_HEAT.js?v=4ca878c529" defer></script>
     <!-- 🆕 2026-11-23 主人拍板：ETF 量能配速+局部异动灯（gen_etf_pace.py，盘中链重算；口径见逻辑详解页） -->
     <script src="data/ETF_PACE.js?v=00ed5a9c95" defer></script>
     <!-- 🆕 2026-11-24 主人拍板：市场攻防档位·五信号合成（gen_market_regime.py，实验卡链重算；口径见逻辑详解页）。
@@ -147,13 +147,13 @@ window.__domReadyFns=[];
     <script src="data/MARKET_VERDICT.js?v=d52e839a2b" defer></script>
     <!-- 🎯 2026-11-26 主人拍板：今日作战指令·唯一裁决卡（gen_verdict.py，纯合成器零新预测；
          仓位 = min(攻防档位, 情绪闸门, 风控系数)；数据落 raw_data/verdict.json，口径见逻辑详解页） -->
-    <script src="data/V8_VERDICT.js?v=6e32dea95c" defer></script>
-    <script src="data/SECTOR_FUND_FLOW.js?v=c39ed80dfe" defer></script>
+    <script src="data/V8_VERDICT.js?v=830e459336" defer></script>
+    <script src="data/SECTOR_FUND_FLOW.js?v=4d829bc7aa" defer></script>
     <script src="data/ETF_NET_SUBSCRIPTION.js?v=cb094e33eb" defer></script>
     <script src="data/ETF_SUBSCRIPTION_TYPE.js?v=aded7c8ae1" defer></script>
 
     <script src="data/SECTOR_FUND_FLOW_TREND.js?v=e13c2ffce4" defer></script>
-    <script src="data/SECTOR_FUND_FLOW_INTRADAY.js?v=ea1c4d034b" defer></script>
+    <script src="data/SECTOR_FUND_FLOW_INTRADAY.js?v=9d066587b1" defer></script>
     <script src="data/DO_NOT_DELETE.js?v=e8a7d8d5e2" defer></script>
     <script src="data/CRED_LEDGER.js?v=0853313bcf" defer></script>
     <!-- 2026-08-31 精简：data/ANALYST_RATINGS.js（3.5 KB）前端零引用，停止注入（省 3.5 KB） -->
@@ -172,19 +172,19 @@ window.__domReadyFns=[];
 <!-- 🛡 2026-08-31 重要事件日历归档索引（回看旧月用） -->
 <script src="data/archive/V8_CAL_INDEX.js" defer></script>
 <!-- A2 懒加载：LHB_HISTORY 移至文末 loader 按需注入 -->
-<script src="data/CONCEPT_RANKING.js?v=b8b4f66b39" defer></script>
+<script src="data/CONCEPT_RANKING.js?v=5b99def6d5" defer></script>
 <!-- 2026-09-02 08:57 主人令：恢复 3 卡到「暂未上架」平铺（renderUnlisted 已重建 body+fill）；此处恢复对应数据注入（数据文件 main 上确实存在） -->
 <script src="data/INDEX_QUOTES.js?v=22b596a1d5" defer></script>
 <script src="data/AI_MARKET_BRIEF.js?v=8cf436fa0c" defer></script>
 <script src="data/MARGIN_DATA.js?v=baf886eed1" defer></script>
 <script src="data/CFFEX_HOLDINGS.js?v=c0d12549e5" defer></script>
-<script src="data/FUTURES_REALTIME.js?v=f7cf41fcbd" defer></script>
-<script src="data/BOND_FUTURES.js?v=b25c2f79f3" defer></script>
+<script src="data/FUTURES_REALTIME.js?v=010e677786" defer></script>
+<script src="data/BOND_FUTURES.js?v=cf6cbc4aeb" defer></script>
 <script src="data/SECTOR_TECH_JUDG.js?v=f37b124e7a" defer></script>
 <script src="data/IPO_DATA.js?v=cbb91721d2" defer></script>
     <script src="data/CRISIS_DATA.js?v=b16aa56cc3" defer></script>
     <script src="data/JUDGMENT_DATA.js?v=2ad1aa16ef" defer></script>
-    <script src="data/OVERSEAS_MARKETS.js?v=398092fc17" defer></script>
+    <script src="data/OVERSEAS_MARKETS.js?v=0abc3b2520" defer></script>
 <!-- 🌙 2026-09-19 主人令：隔夜美股强势 → A股/港股 映射（观测卡）。
      数据由 cloud_fetch_v8.py::f_us_hk_map() 盘前 08:25 单档生成 → raw_data/us_hk_map.json
      → update_v8.py → data/US_HK_MAP.js（window.US_HK_MAP）。此处漏注入 = 死块（恒 undefined）。 -->
@@ -196,7 +196,7 @@ window.__domReadyFns=[];
 <script src="data/SHAREHOLDER_CHANGE.js?v=b5354e600a" defer></script>
 <script src="data/INVEST_AVOID.js?v=3c7e680940" defer></script><!-- 投资避雷针 consolidate 单一源（盘前链 v8_morning_plan.yml 07:50 刷新） -->
 <!-- 🆕 2026-10-30 主人令：严重异动雷达 + 重要公告速览（孤儿模块，全站零重复）；🆕 2026-11-05 主人令：重要公告速览卡迁「今日事件」页；🆕 2026-11-08 主人令：严重异动雷达卡迁「盘后数据」页（股东增减持·结构化监控卡下方）。 -->
-    <script src="data/SEVERE_SWING.js?v=787322fd84" defer></script>
+    <script src="data/SEVERE_SWING.js?v=d589a79c21" defer></script>
     <script src="data/KEY_NOTICES.js?v=d2596bedab" defer></script>
 <!-- 🔴 2026-10-06 CN runner2号机的工程师：H_AUTO_BUY.js / H_AUTO_BUY_TRACK.js 经全文件审计为「全局零读取」死注入（H 反推短线买点策略已下线，无任何代码读 window.H_AUTO_BUY / window.H_AUTO_BUY_TRACK）⇒ 移除前端 script 注入。 -->
     <!-- 🗑 2026-10-08 主人令：「实验区·模块去向索引」卡退役：渲染函数 / 专用子容器 / 轮询补填 / 切页触发 / 注册表条目 / V8_PAGE_SCHEDULE 条目同批删除，本 js 注入随之移除（其全局对象全文件零读取）。 -->
@@ -227,7 +227,7 @@ window.__domReadyFns=[];
          前端 renderTaskSchedule()（L10793）与 logic.html 同函数真读 window.FRESHNESS_STATUS.check_time
          作时间候选，但此前从未注入 ⇒ 后端产了、前端永远拿不到。 -->
     <script src="data/FRESHNESS_STATUS.js?v=250c0db56c" defer></script>
-  <script src="data/AVG_PRICE_DATA.js?v=afb776961a" defer></script>
+  <script src="data/AVG_PRICE_DATA.js?v=d47b6a0ec7" defer></script>
     <!-- 🗑 2026-11-27：CONCEPT_ETF_MAP 注入已停（卡片下线，前端无消费方）；data/CONCEPT_ETF_MAP.js 文件保留备查。 -->    <!-- 🆕 2026-11-21 主人令「指标审计·一劳永逸」：backtest_expectancy 回测产物发布为 data/*.js，
          消除指标计分卡 P2 显示层硬表镜像滞后（09-20 镜像 vs 11-21 实测：机构变红/上涨趋势方向翻转+异号弃用）；
          ?v=0 由 cache-bot/链尾缓存戳步骤接管 -->
@@ -1372,16 +1372,16 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/SECTOR_PHASE_HISTORY.js?v=df37221b6a" defer></script>
 <script src="data/INST_TRADE.js?v=5c79bd6b0f" defer></script>
 <script src="data/NORTH_FUND.js?v=e4654d081f" defer></script>
-<script src="data/MARKET_ALERTS.js?v=93743dd2d5" defer></script>
-<script src="data/MARKET_FUND_FLOW_DATA.js?v=103312aeae" defer></script>
-<script src="data/LIMIT_UP_HEATMAP.js?v=773fbad943" defer></script>
+<script src="data/MARKET_ALERTS.js?v=bf51cee090" defer></script>
+<script src="data/MARKET_FUND_FLOW_DATA.js?v=93808bf61b" defer></script>
+<script src="data/LIMIT_UP_HEATMAP.js?v=7859970f3b" defer></script>
 <!-- 📚 2026-09-16 主人令「放宽，用于累积」：板块周期档案（累积型重要数据，禁止误删）
      记录每个板块的「启动 → 退潮」周期区间，可跨年回查；由 build_sector_cycle_archive.py 派生。 -->
 <script src="data/SECTOR_CYCLE_ARCHIVE.js?v=877c40acf8" defer></script>
-<script src="data/LIMIT_UP_BROKEN.js?v=af20b74d82" defer></script>
+<script src="data/LIMIT_UP_BROKEN.js?v=5f88bc9415" defer></script>
 <script src="data/VOLATILITY.js?v=a0f99673ca" defer></script>
-<script src="data/CAPITAL_FLOW_DATA.js?v=f8d1325ef2" defer></script>
-<script src="data/SH_SZ_HISTORY.js?v=2f4074e248" defer></script>
+<script src="data/CAPITAL_FLOW_DATA.js?v=6202ee3ff2" defer></script>
+<script src="data/SH_SZ_HISTORY.js?v=96845fbb25" defer></script>
 <script src="data/CANDIDATE.js?v=3c5875e6f7" defer></script>
 
     <script src="data/STOCK_STOP_DATA.js?v=1ddff34c66" defer></script>
@@ -1404,7 +1404,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
      （实测该数据曾被当成「低绩效策略」提请下架）。 -->
     <script src="data/FACTOR_LAB.js?v=724621748d" defer></script>
 <!-- 🔴 2026-10-06 CN runner2号机的工程师：ALGO_TRACK.js 经全文件审计为「全局零读取」死注入（renderLifeBacktests 实际读 window.IMA_STRONG_BACKTEST，非 ALGO_TRACK；上方 2026-09-16 注释「回测页需要它」与实证不符）⇒ 移除前端 script 注入。生成管线与后端监控见 ALGO_TRACK 类处理（护栏：非孤立死注入前不擅删管线）。 -->
-<script src="data/ETF_PULSE.js?v=22af29402d" defer></script>
+<script src="data/ETF_PULSE.js?v=e761b1412e" defer></script>
 <script src="data/ETF_DAILY_MONITOR.js?v=3104aba0d4" defer></script>
 <script src="data/TOP10_DAILY.js?v=ceeb91d530" defer></script>
 <!-- 🔴 2026-11-29 阿狸咪·轻量化（主人令「要轻量版」）：做T空间改**按需加载**。
