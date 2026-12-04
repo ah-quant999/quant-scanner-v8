@@ -1,22 +1,22 @@
 {
-  "update_time": "2026-12-04 13:47:50",
+  "update_time": "2026-12-04 18:09:15",
   "data_date": "2026-12-04",
   "source": "LIMIT_UP_HEATMAP",
   "phase": "退潮",
   "color": "#f97316",
-  "score": 46.0,
-  "delta_pct": -64.77,
+  "score": 52.0,
+  "delta_pct": -57.95,
   "advice": "⚠️ 情绪退潮中：高位股注意回撤，关注高低切换",
   "metrics": {
-    "total_up": 31,
+    "total_up": 37,
     "max_ladder": 3,
-    "high_ladder_count": 2,
+    "high_ladder_count": 3,
     "sectors_count": 12
   },
   "ladder_dist": {
-    "1": 21,
-    "2": 8,
-    "3": 2
+    "1": 27,
+    "2": 7,
+    "3": 3
   },
   "leaders": [
     {
@@ -32,10 +32,10 @@
       "chg": 10.03
     },
     {
-      "code": "002226",
-      "name": "江南化工",
-      "lbc": 2,
-      "chg": 10.03
+      "code": "000536",
+      "name": "华映科技",
+      "lbc": 3,
+      "chg": 9.97
     }
   ],
   "prev_total": 88,

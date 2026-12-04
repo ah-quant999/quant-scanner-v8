@@ -1,6 +1,6 @@
 {
  "date": "2026-12-04",
- "generated": "2026-12-04 13:48:05",
+ "generated": "2026-12-04 18:09:39",
  "verdict": {
   "cap_pct": 30,
   "label": "观"
@@ -9,21 +9,21 @@
   "tactic_score": -1,
   "tactic_exposure": 0.5,
   "senti_phase": "退潮",
-  "senti_score": 46.0,
-  "zt": 134,
+  "senti_score": 52.0,
+  "zt": 137,
   "max_ladder": 3,
-  "up": 202,
-  "down": 2143,
-  "breadth": 0.0861407249466951,
-  "crisis": 33.4,
-  "sh_close": 3608.74,
-  "sh_chg": -1.51,
+  "up": 236,
+  "down": 2113,
+  "breadth": 0.10046828437633035,
+  "crisis": 33.6,
+  "sh_close": 3618.69,
+  "sh_chg": -1.24,
   "zz1000_close": 6315.79,
-  "flow_in_cnt": 38,
+  "flow_in_cnt": 22,
   "top_sectors": [
-   "基金减仓",
-   "2026中报预增",
-   "半导体概念"
+   "同花顺漂亮100",
+   "高股息精选",
+   "液冷概念"
   ],
   "top_stocks": [
    "海博思创",
@@ -36,7 +36,7 @@
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-03、validity=degraded、分辩度不足（乘子前最高分=4.6，健康阈值≥10）",
  "forward_ref": {
-  "sh_close": 3608.74,
+  "sh_close": 3618.69,
   "date": "2026-12-04"
  }
 }

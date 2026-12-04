@@ -133,14 +133,14 @@
   {
    "date": "2026-12-04",
    "stance": "watch",
-   "score_norm": 0.0,
-   "crisis": 33.4,
-   "zt": 134,
-   "zt_ratio": 1.03,
-   "sh_net5": 880.5,
+   "score_norm": -0.156,
+   "crisis": 33.6,
+   "zt": 137,
+   "zt_ratio": 1.06,
+   "sh_net5": -996.3,
    "tactic_score": -1,
-   "pace_hot": 14,
-   "pace_cool": 4,
+   "pace_hot": 9,
+   "pace_cool": 3,
    "res_win": 41.3
   }
  ]
