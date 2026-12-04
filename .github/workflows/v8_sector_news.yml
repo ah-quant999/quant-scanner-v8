@@ -1,0 +1,66 @@
+name: "📰 板块催化标注（SECTOR_NEWS）"
+
+# 2026-12-04 主人令「选 A：接一个新闻源（每日抓 + 按板块匹配关键词），能做真催化」。
+# 职责单一：抓东财快讯 → 按板块别名严格匹配 → 写 data/SECTOR_NEWS.js → 推送。
+# 🔴 刻意独立成文件：不改 v8_cn_fetch_cloud.yml（那个 1000+ 行，动它风险远大于收益）。
+# 🔴 只写 data/SECTOR_NEWS.js 一个文件，不碰任何行情/策略数据。
+
+on:
+  schedule:
+    # 收盘后一次（15:20，等 15:00 收盘价与快讯沉淀完）
+    - cron: '20 7 * * 1-5'      # UTC 07:20 = 北京 15:20
+    # 午间一次（12:10），让盘中也能看到当日催化
+    - cron: '10 4 * * 1-5'      # UTC 04:10 = 北京 12:10
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v8-sector-news
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: pip install --quiet requests
+
+      - name: 抓取并生成
+        id: gen
+        continue-on-error: true
+        run: |
+          python algorithms/fetch_sector_news.py
+          rc=$?
+          if [ "$rc" != "0" ]; then
+            echo "::error title=v8-softfail:sector_news(exit=$rc)::板块催化抓取失败（403/接口变更/无匹配），SECTOR_NEWS 保留旧值"
+            exit 1
+          fi
+
+      - name: 推送（only SECTOR_NEWS.js）
+        run: |
+          if [ ! -f data/SECTOR_NEWS.js ]; then echo "无产物，跳过"; exit 0; fi
+          git config user.name  "jiubao-bot"
+          git config user.email "2814546@qq.com"
+          git add data/SECTOR_NEWS.js
+          if git diff --cached --quiet; then
+            echo "无变化（逐字节一致），不产生空提交"
+            exit 0
+          fi
+          git commit -q -m "data(sector-news): 板块催化标注 $(TZ=Asia/Shanghai date '+%m-%d %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase --autostash -q origin main && git push -q origin main && break
+            echo "push 第 $i 次失败，重试…"; sleep 5
+          done
+          echo "✅ 已推送"
