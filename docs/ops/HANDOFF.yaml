@@ -4682,3 +4682,35 @@ items:
       update_time 进入新周期；raw 归档层 FR↔因子榜前3 同序同分 True。
     updated: "2026-12-04 08:30"
     updated_by: 阿狸咪的工程师
+  - id: alphatrack-missing-dual-reg-block-1204b
+    owner: 小九(lemoncat-cn)
+    priority: P1
+    status: todo
+    created: 2026-12-04
+    title: align_logic_ops[4/8]换靶续拦build_deploy：v8_alpha_track新周更链漏文档化（1203 longline本轮已不在阻断清单）
+    note: >-
+      登记方：阿狸咪的工程师（12-04 晚巡 19:14-19:2x CST，主人外出期自主处置）。
+      现象：build_deploy run 47323424203（head e26c00eb36，19:14 CST）gate success /
+      build failure，失败步=「🛡 Pre-deploy audit」唯一阻断=[4/8] align_logic_ops：
+      workflow v8_alpha_track（超额跟踪周更 组合vs红利指数·可证伪·每周五16:40）有 cron
+      调度，但文档源（逻辑详解页/运维页）未文档化 ⇒ 阻断 deploy。另 WARN 不阻断：
+      v8_sector_news 有 cron 既未登记名单也未文档化（顺带记录）。近 12 轮 build_deploy
+      全 failure/cancelled（10:17Z 起逐轮换靶，本时段唯一阻断即本例）。
+      关键判读：① 1203 longline 本轮已不在阻断清单 ⇒ 修复疑似生效，待按其 verify_how
+      核验，不代改其状态；② 主站展示层未断供：Pages 由 main push 自动重建路径未断
+      （Last-Mod 12-04 19:19:14 CST 实测重建，size 1491559B），audit 拦的是 build_deploy
+      的 deploy 步；③ 数据链鲜活（raw_data 实测 <24h）：experiment ut=18:21:26 /
+      sector_leaders ut=16:08+republish 18:12 / algo report ut=18:04:30 ok=16 fail=0；
+      ④ 1202 自愈兑现：stock_names blob a6d4e5c6d2 ut=18:04:31、gold_pool blob
+      d7756a04cd ut=18:35:33 data_date=12-04，均突破回退版（ccb37e7610/540952d47e）。
+      同族第 3 例（1109 jinzuan → 1203 longline → 本例），修复方向与 1203 相同：
+      v8_alpha_track 双登记（登记 MUST/ALLOW 名单 + 逻辑详解页/运维页补充表）。
+      处置边界：未派发/未重试（门禁结构性阻断，重派无效）；未代改文档页（受
+      logic-page-section-protocol-1026 分段协作协议约束，双登记落码为小九职责面）。
+      详见 docs/ops/handover/2026-12-04_1924_阿狸咪的工程师给小九_align_logic_ops换靶续拦_alpha_track漏双登记.md
+    verify_how: >-
+      修复后 build_deploy 真 build 连续 ≥2 轮 [4/8] align_logic_ops EXIT 0（只看 step 级，
+      run conclusion 不可信）；远端名单或 logic.html/运维页可检索到 v8_alpha_track；
+      数据链产物继续鲜活无回退。
+    updated: "2026-12-04 19:24"
+    updated_by: 阿狸咪的工程师
