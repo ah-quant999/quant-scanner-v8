@@ -185,7 +185,7 @@ window.__domReadyFns=[];
 <script src="data/IPO_DATA.js?v=835cd96fa1" defer></script>
     <script src="data/CRISIS_DATA.js?v=e97b0d9d5b" defer></script>
     <script src="data/JUDGMENT_DATA.js?v=4fb8316cfb" defer></script>
-    <script src="data/OVERSEAS_MARKETS.js?v=6c68bd022c" defer></script>
+    <script src="data/OVERSEAS_MARKETS.js?v=c2b790609e" defer></script>
 <!-- 🌙 2026-09-19 主人令：隔夜美股强势 → A股/港股 映射（观测卡）。
      数据由 cloud_fetch_v8.py::f_us_hk_map() 盘前 08:25 单档生成 → raw_data/us_hk_map.json
      → update_v8.py → data/US_HK_MAP.js（window.US_HK_MAP）。此处漏注入 = 死块（恒 undefined）。 -->
@@ -238,7 +238,7 @@ window.__domReadyFns=[];
     <!-- 🆕 2026-11-22 主人令：回调池前瞻跟踪台账（gen_pullback_pool.py 同链产出 → data/PULLBACK_TRACK.js，回调池卡展示 T+5/T+20 真实回填战报） -->
     <script src="data/PULLBACK_TRACK.js?v=aa1629ba28" defer></script>
     <!-- 🚀 2026-09-18 主人令：补 SECTOR_LEADERS 注入（09-17 建卡漏注入=恒不渲染死块；主升/启动板块·龙头股 独立卡用） -->
-    <script src="data/SECTOR_LEADERS.js?v=896ec7bcf8" defer></script>
+    <script src="data/SECTOR_LEADERS.js?v=00aee39123" defer></script>
         <!-- 🚀 板块龙头领涨（SECTOR_LEADERS）观测卡数据源见上方 209 行注入 -->
     <!-- 2026-08-30 删除 data/PORTFOLIO_COST.js：与 PORTFOLIO_DATA 重复且更陈旧，持仓成本统一从 PORTFOLIO_DATA 读取 -->
     <script src="data/PORTFOLIO.js?v=3afaa7d7b1" defer></script>
@@ -1367,10 +1367,10 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
      故不再注入 AI_INSIGHTS_COMPARE 数据文件（文件本身连同 fetcher 一并从仓库删除）。 -->
 <script src="data/WAVE_ELLIOTT.js?v=250d4292dc" defer></script>
 <script src="data/SZ_FIB.js?v=3dbc1412d4" defer></script>
-<script src="data/SECTOR_RS.js?v=da409cb0a5" defer></script>
+<script src="data/SECTOR_RS.js?v=c4ab0e350f" defer></script>
 <!-- 🆕 2026-11-27 主人令 P1：板块共振度 absorb ratio（PC1 解释占比），数据端 v8/gen_sector_resonance.py 产出 -->
 <script src="data/SECTOR_RESONANCE.js?v=8e06d7aaab" defer></script>
-<script src="data/SECTOR_PHASE_HISTORY.js?v=cd99981daa" defer></script>
+<script src="data/SECTOR_PHASE_HISTORY.js?v=b364c31344" defer></script>
 <script src="data/INST_TRADE.js?v=5c79bd6b0f" defer></script>
 <script src="data/NORTH_FUND.js?v=e149c9c40d" defer></script>
 <script src="data/MARKET_ALERTS.js?v=d692b97d8a" defer></script>
@@ -1419,8 +1419,8 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/WEEKEND_RUN.js?v=5b7d5e740a" defer></script>
 <script src="data/W52_HIGH.js?v=ac595c936d" defer></script>
 <!-- 2026-08-30：盘后数据页新增解禁日历 + 业绩预告 -->
-<script src="data/RESTRICTED_RELEASE.js?v=ef4c15011a" defer></script>
-<script src="data/PERFORMANCE_FORECAST.js?v=ecdc24f5e8" defer></script>
+<script src="data/RESTRICTED_RELEASE.js?v=8baecf7459" defer></script>
+<script src="data/PERFORMANCE_FORECAST.js?v=e395f42f03" defer></script>
 <script src="data/CFFEX_POSITION.js?v=c86f50972c" defer></script>
 <!-- 🆕 2026-11-18 主人令：股债性价比温度计观测卡（沪深300估值 vs 中债10Y） -->
 <script src="data/EQBOND_ATTRACTION.js?v=4e1ac45217" defer></script>
@@ -1428,8 +1428,8 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <!-- 2026-08-31 精简：data/CANDIDATE_QUOTES.js（31.5 KB）前端零引用，停止注入（省 31.5 KB） -->
 <script src="data/RUNNER_STATUS.js?v=669d44430b" defer></script>
 <script src="data/HB_XIAOJIU.js?v=4fa03ffbae" defer></script>
-    <script src="data/AUDIT_TRAIL.js?v=980f809e2f" defer></script>
-<script src="data/HEALTH_CHECK.js?v=3e87889ded" defer></script>
+    <script src="data/AUDIT_TRAIL.js?v=672065340b" defer></script>
+<script src="data/HEALTH_CHECK.js?v=1521e0493d" defer></script>
     <script src="data/COMMODITY_ELASTICITY.js?v=d02afd84af" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
     <script src="data/KONDRATIEV.js?v=aa19026c80" defer></script>
@@ -2146,7 +2146,7 @@ window.STRATEGY_WALKFORWARD = {
     <script src="data/SENTIMENT_CYCLE.js?v=d0f0e3d27b" defer></script>
     <!-- 🗑 2026-11-30 主人令：政策事件路径卡已删 ⇒ data/INDEX_HISTORY.js 注入一并摘除（原仅本卡消费）。 -->
     <script src="data/STOCK_MOMENTUM_STATE.js?v=7555b11dfc" defer></script>
-    <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=d7b8bc03db" defer></script>
+    <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=526eb8d50a" defer></script>
     <script src="data/MOMENTUM_FILTER.js?v=17bc4e96dd" defer></script>
     <!-- 2026-09-02 主人令：策略回顾统一收纳全部算法回测，新增四量/全站/CRDS 回测注入 -->
     <script src="data/IMA_STRONG_BACKTEST.js?v=39a673cb60" defer></script><!-- 🆕 2026-10-14 主人令「IMA 卡马上补 v2」：v1 112 ∪ v2 期归档 68 ∪ 最新 = 188 笔真实信号流（raw_data/ima_strong_history_v2.json 持久归档 + backtest_life_cards.py 合并装载） -->
@@ -14661,7 +14661,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
    注入行 ⇒ window.SECTOR_LEADERS 恒 undefined、整块恒不渲染（死块）。本版三项全治：
      ① 生成器 scripts/fetch_sector_leaders.py 扩 主升+启动（板块带 phase 字段）；
      ② 独立卡置于「概念/行业 → ETF·龙头 参考」卡上方（#sectorLeadersCard）；
-     ③ index.html 补 <script src="data/SECTOR_LEADERS.js?v=896ec7bcf8"> 注入。
+     ③ index.html 补 <script src="data/SECTOR_LEADERS.js?v=00aee39123"> 注入。
    口径：主升=5日>3%且20日>5%；启动=5日>1.5%且20日>-8%（与「板块资金趋势」卡/生成器 _phase_of 三处同规则）。
    ⚠️ 护栏：无数据 ⇒ 卡保持 display:none（不产出空壳卡）；body.innerHTML 幂等重渲（重复调用不叠加）。 */
   /* ═══ 🌙 2026-09-19 主人令：隔夜美股强势 → A股/港股 映射 · 填充函数 ═══
@@ -15751,7 +15751,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     // 🚀 V2 增强数据自愈（K线验证分析）
     if(window.STOCK_MOMENTUM_STATE && !window.STOCK_MOMENTUM_ENHANCED && !el.dataset.smeFailed){
       var _smeScript=document.createElement('script');
-      _smeScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE_V2')) || 'data/STOCK_MOMENTUM_STATE_V2.js?v=d7b8bc03db');
+      _smeScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE_V2')) || 'data/STOCK_MOMENTUM_STATE_V2.js?v=526eb8d50a');
       _smeScript.onload=function(){ window.renderUnlisted(); };
       _smeScript.onerror=function(){ el.dataset.smeFailed='1'; };  // V2 缺失不阻塞基础卡
       document.head.appendChild(_smeScript);
@@ -20509,7 +20509,7 @@ window.__renderV8CalToday();
   var BIG=[
     {name:'STOCK_LIST',    url:'data/STOCK_LIST.js?v=0f1c86d255', fallbacks:[A2_CDN+'STOCK_LIST.js']},
     {name:'STOCK_QUOTE',   url:'data/STOCK_QUOTE.js?v=d518ed2063', fallbacks:[A2_CDN+'STOCK_QUOTE.js']},
-    {name:'LHB_HISTORY',   url:'data/LHB_HISTORY.js?v=d35b4b6730', fallbacks:[A2_CDN+'LHB_HISTORY.js']}
+    {name:'LHB_HISTORY',   url:'data/LHB_HISTORY.js?v=18ea6aa139', fallbacks:[A2_CDN+'LHB_HISTORY.js']}
   ];
   function loadOne(item, done){
     var srcs=[item.url].concat(item.fallbacks||[]);
