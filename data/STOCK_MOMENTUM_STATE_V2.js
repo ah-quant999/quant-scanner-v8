@@ -1,6 +1,6 @@
 window.STOCK_MOMENTUM_ENHANCED = {
  "meta": {
-  "generated": "2026-12-04 08:14:22",
+  "generated": "2026-12-04 08:13:05",
   "description": "个股动量状态增强分析 V2：基于「H反推升级算法」(涨幅≥3%+量比≥1.2+突破前高+RS前25%) 每日自选强势突破 + 真实日K线(前复权)计算 T+1~T+10 回测",
   "data_source": "腾讯ifzq K线(日,前复权) + akshare东财日线兜底 + STOCK_QUOTE(涨幅/量比)",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
@@ -9560,14 +9560,14 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "consec_before": 0,
      "stage": "启动",
      "consecutive_up_days": 1,
-     "max_gain_pct": 36.69,
+     "max_gain_pct": 55.66,
      "max_drawdown_pct": 0.0,
      "t1_gain_pct": 10.01,
      "t3_gain_pct": 13.28,
      "t5_gain_pct": 12.3,
-     "t10_gain_pct": 36.69,
-     "last_gain_pct": 36.69,
-     "pattern": "普通",
+     "t10_gain_pct": 55.66,
+     "last_gain_pct": 55.66,
+     "pattern": "强势股",
      "note": "连涨前0天 回撤0.0%",
      "daily_returns": [
       {
@@ -9612,13 +9612,13 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+9",
-       "date": "",
-       "gain": null
+       "date": "2026-11-30",
+       "gain": 50.36
       },
       {
        "T": "T+10",
-       "date": "",
-       "gain": null
+       "date": "2026-12-01",
+       "gain": 55.66
       }
      ],
      "entry_price": 15.29
@@ -14602,14 +14602,14 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "consec_before": 0,
      "stage": "启动",
      "consecutive_up_days": 1,
-     "max_gain_pct": 36.69,
+     "max_gain_pct": 55.66,
      "max_drawdown_pct": 0.0,
      "t1_gain_pct": 10.01,
      "t3_gain_pct": 13.28,
      "t5_gain_pct": 12.3,
-     "t10_gain_pct": 36.69,
-     "last_gain_pct": 36.69,
-     "pattern": "普通",
+     "t10_gain_pct": 55.66,
+     "last_gain_pct": 55.66,
+     "pattern": "强势股",
      "note": "连涨前0天 回撤0.0%",
      "daily_returns": [
       {
@@ -14654,13 +14654,13 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+9",
-       "date": "",
-       "gain": null
+       "date": "2026-11-30",
+       "gain": 50.36
       },
       {
        "T": "T+10",
-       "date": "",
-       "gain": null
+       "date": "2026-12-01",
+       "gain": 55.66
       }
      ],
      "entry_price": 15.29

@@ -1,6 +1,6 @@
 {
  "date": "2026-12-03",
- "generated": "2026-12-04 05:49:28",
+ "generated": "2026-12-04 08:13:34",
  "verdict": {
   "cap_pct": 50,
   "label": "观"
@@ -18,7 +18,7 @@
   "crisis": 33.6,
   "sh_close": 3664.02,
   "sh_chg": -0.1,
-  "zz1000_close": 7945.96,
+  "zz1000_close": 6315.79,
   "flow_in_cnt": 38,
   "top_sectors": [
    "基金减仓",
