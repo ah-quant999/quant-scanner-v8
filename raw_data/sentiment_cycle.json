@@ -1,35 +1,35 @@
 {
-  "update_time": "2026-12-04 12:49:20",
+  "update_time": "2026-12-04 13:47:50",
   "data_date": "2026-12-04",
   "source": "LIMIT_UP_HEATMAP",
   "phase": "退潮",
   "color": "#f97316",
-  "score": 49.0,
-  "delta_pct": -61.36,
+  "score": 46.0,
+  "delta_pct": -64.77,
   "advice": "⚠️ 情绪退潮中：高位股注意回撤，关注高低切换",
   "metrics": {
-    "total_up": 34,
+    "total_up": 31,
     "max_ladder": 3,
     "high_ladder_count": 2,
     "sectors_count": 12
   },
   "ladder_dist": {
     "1": 21,
-    "2": 11,
+    "2": 8,
     "3": 2
   },
   "leaders": [
-    {
-      "code": "600198",
-      "name": "大唐电信",
-      "lbc": 3,
-      "chg": 10.03
-    },
     {
       "code": "603232",
       "name": "格尔软件",
       "lbc": 3,
       "chg": 9.99
+    },
+    {
+      "code": "600198",
+      "name": "大唐电信",
+      "lbc": 3,
+      "chg": 10.03
     },
     {
       "code": "002226",
