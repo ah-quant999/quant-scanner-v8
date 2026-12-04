@@ -1,6 +1,6 @@
 {
  "date": "2026-12-04",
- "generated": "2026-12-04 21:20:20",
+ "generated": "2026-12-04 21:39:43",
  "verdict": {
   "cap_pct": 30,
   "label": "观"
@@ -18,23 +18,23 @@
   "crisis": 33.6,
   "sh_close": 3618.69,
   "sh_chg": -1.24,
-  "zz1000_close": 6315.79,
+  "zz1000_close": 6070.0,
   "flow_in_cnt": 22,
   "top_sectors": [
    "同花顺漂亮100",
-   "高股息精选",
-   "液冷概念"
+   "液冷概念",
+   "同花顺中特估100"
   ],
   "top_stocks": [
-   "海博思创",
-   "传音控股",
-   "广发证券"
+   "君实生物",
+   "正海磁材",
+   "博迁新材"
   ]
  },
  "checks_hit": 3,
  "checks_total": 8,
  "list_gate_ok": false,
- "list_gate_why": "榜单陈旧12-03、validity=degraded、分辩度不足（乘子前最高分=4.6，健康阈值≥10）",
+ "list_gate_why": "validity=degraded、分辩度不足（乘子前最高分=4.3，健康阈值≥10）",
  "forward_ref": {
   "sh_close": 3618.69,
   "date": "2026-12-04"

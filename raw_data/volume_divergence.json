@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-04 21:20:16",
+ "update_time": "2026-12-04 21:39:35",
  "data_date": "2026-11-30",
  "universe": {
   "total": 304,
@@ -11,14 +11,14 @@
    "code": "688596",
    "name": "正帆科技",
    "case": false,
-   "price": 61.42,
+   "price": 58.44,
    "above_ma20": true,
-   "vol_ratio": 0.958,
-   "off_high20": 0.0,
+   "vol_ratio": 0.981,
+   "off_high20": -4.85,
    "hit_now": false,
    "recent": {
     "date": "2026-11-30",
-    "days_ago": 3,
+    "days_ago": 4,
     "vol_ratio": 0.817
    }
   }
@@ -65,10 +65,10 @@
    "code": "688222",
    "name": "成都先导",
    "case": true,
-   "price": 29.81,
+   "price": 28.55,
    "above_ma20": false,
-   "vol_ratio": 0.926,
-   "off_high20": -27.03,
+   "vol_ratio": 0.903,
+   "off_high20": -30.11,
    "hit_now": false,
    "recent": null
   }
