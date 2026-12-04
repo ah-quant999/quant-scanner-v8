@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updated": "2026-12-05 00:22:19",
+  "updated": "2026-12-05 02:16:09",
   "sources": [
     "guanlan"
   ],
@@ -36,17 +36,6 @@
       "market": "深市",
       "institution": "野村",
       "rating": "买入",
-      "source": "外资研投",
-      "added_date": "2026-12-04"
-    },
-    {
-      "name": "美的集团",
-      "code": "000333",
-      "full_code": "sz000333",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "摩根大通",
-      "rating": "未评级",
       "source": "外资研投",
       "added_date": "2026-12-04"
     },
@@ -146,6 +135,17 @@
       "market": "沪市",
       "institution": "摩根大通",
       "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "美的集团",
+      "code": "000333",
+      "full_code": "sz000333",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "未评级",
       "source": "外资研投",
       "added_date": "2026-12-04"
     },

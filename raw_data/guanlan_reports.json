@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-05 00:22:19",
+  "update_time": "2026-12-05 02:16:09",
   "count": 19,
   "date_range": "2026-12-04 ~ 2026-12-04",
   "reports": [
@@ -237,13 +237,6 @@
       "date": "2026-12-04",
       "stocks": [
         {
-          "name": "美的集团",
-          "code": "000333",
-          "full_code": "sz000333",
-          "exchange": "SZ",
-          "market": "深市"
-        },
-        {
           "name": "江西铜业",
           "code": "600362",
           "full_code": "sh600362",
@@ -305,6 +298,13 @@
           "full_code": "sh688200",
           "exchange": "SH",
           "market": "沪市"
+        },
+        {
+          "name": "美的集团",
+          "code": "000333",
+          "full_code": "sz000333",
+          "exchange": "SZ",
+          "market": "深市"
         },
         {
           "name": "北方华创",
