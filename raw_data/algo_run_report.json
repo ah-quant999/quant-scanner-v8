@@ -1,12 +1,20 @@
 {
-  "update_time": "2026-12-04 21:25:02",
-  "run_start": "2026-12-04 18:23:19",
-  "ok": 50,
-  "fail": 1,
+  "update_time": "2026-12-05 00:43:33",
+  "run_start": "2026-12-04 21:54:52",
+  "ok": 48,
+  "fail": 3,
   "failed_scripts": [
     {
       "script": "refresh_kline_freshness.py",
       "reason": "超时 >40min"
+    },
+    {
+      "script": "fetch_orphan_sector_fund_flow.py",
+      "reason": "监督器静默杀(>15min 无输出)"
+    },
+    {
+      "script": "v8/fetch_citic_pe.py",
+      "reason": "退出码 1 | [citic-pe-fetch] ❌ 增量无数据，退出"
     }
   ],
   "skipped_by_time_gate": []
