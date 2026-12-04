@@ -306,10 +306,18 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
     </div>
   </div>
 
-  <!-- 四、别碰 -->
-  <div class="card" id="avoidCard">
-    <h2>⛔ 别碰<span class="rt" id="avoidR"></span></h2>
-    <div class="body" id="avoidBox"></div>
+  <!-- 四、当日机构裁决 + 别碰（2026-12-04 主人令「这个放错位置了，移到今日操作指南的市场温度计下方」：
+       裁决从控制台「最终推荐」页搬到本页，紧接「🌡️ 市场温度计」所在三列区之下，与「别碰」一行两列平分。
+       数据源 MAHARO_INSIGHTS.compare；取不到就出 missBox，不占位、不冒充。） -->
+  <div style="display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;margin-bottom:14px">
+    <div class="card" id="adjCard" style="flex:1 1 320px;min-width:296px;margin:0">
+      <h2>🧭 当日机构裁决<span class="rt" id="adjR"></span></h2>
+      <div class="body" id="adjBox"><div class="miss">裁决数据加载中…</div></div>
+    </div>
+    <div class="card" id="avoidCard" style="flex:1 1 320px;min-width:296px;margin:0">
+      <h2>⛔ 别碰<span class="rt" id="avoidR"></span></h2>
+      <div class="body" id="avoidBox"></div>
+    </div>
   </div>
 
   <footer>
@@ -507,6 +515,7 @@ function run(D, isSnap){
   try{ renderEtf(D.ETF_PACE, D.ETF_DAILY_MONITOR); }catch(e){}
   try{ renderTemp(D.CFFEX_POSITION); }catch(e){}
   try{ renderAvoid(D.V8_VERDICT); }catch(e){}
+  try{ if(!window.__mahoroLoaded){ window.__mahoroLoaded = 1; loadMahoro(); } }catch(e){}
   markFresh(D.V8_VERDICT, isSnap);
   $('boot').style.display = 'none';
   $('main').style.display = 'block';
@@ -800,6 +809,44 @@ function renderAvoid(D){
   rt.innerHTML = av.length
     ? '<span class="pill down">' + av.length + ' 个板块</span>'
     : '<span class="pill">仅个股提示</span>';
+}
+
+/* ══════════ 七之二、当日机构裁决（2026-12-04 主人令：从控制台最终推荐页搬到本页，
+   紧接「🌡️ 市场温度计」之下，与「⛔ 别碰」一行两列平分）══════════ */
+function loadMahoro(){
+  var box = $('adjBox'), rt = $('adjR');
+  var s = document.createElement('script');
+  s.src = BASE_PAGES + 'data/maharo_insights.js?v=' + Date.now();
+  s.onload = function(){
+    if(window.MAHORO_INSIGHTS){ try{ renderAdj(window.MAHORO_INSIGHTS); }catch(e){ if(box) box.innerHTML = missBox('机构裁决'); } }
+    else if(box){ box.innerHTML = missBox('机构裁决'); if(rt) rt.innerHTML = ''; }
+  };
+  s.onerror = function(){ if(box) box.innerHTML = missBox('机构裁决'); if(rt) rt.innerHTML = ''; };
+  document.head.appendChild(s);
+}
+
+function renderAdj(M){
+  var box = $('adjBox'), rt = $('adjR');
+  if(!box) return;
+  var C = (M && M.compare) || {};
+  var S = (C.segments || {}).daily || {};
+  var con = String(C.conclusion || '').replace(/\s+/g, ' ').trim();
+  if(!con){ box.innerHTML = missBox('机构裁决'); if(rt) rt.innerHTML = ''; return; }
+  var h = '<div style="font-size:12.5px;line-height:1.8;background:rgba(255,208,36,.06);'
+        + 'border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:7px 9px">' + md(con) + '</div>';
+  [['张力', 'tension'], ['较上稿', 'delta'], ['对齐', 'align']].forEach(function(p){
+    var v = S[p[1]];
+    if(!v) return;
+    /* 右侧数值紧跟左侧（不撑到行尾）—— 与全站 2026-12-04 紧凑排版一致 */
+    h += '<div style="font-size:11.5px;line-height:1.7;margin-top:6px">'
+       + '<span style="color:var(--gold);font-weight:700">' + p[0] + '</span> '
+       + '<span style="color:var(--sub)">' + esc(v) + '</span></div>';
+  });
+  box.innerHTML = h;
+  if(rt){
+    var t = M.update_time ? String(M.update_time).replace('T', ' ').slice(5, 16) : '';
+    rt.innerHTML = t ? '<span class="pill">' + esc(t) + '</span>' : '';
+  }
 }
 
 /* ══════════ 八、新鲜度 ══════════ */
