@@ -10,11 +10,11 @@
 //    已登记于 PROTECTED_FILES.json，由 guard_protected_files.py 守卫。
 //
 // 生成器：build_sector_cycle_archive.py
-// 最后更新：2026-12-04 12:31:05
+// 最后更新：2026-12-04 12:59:01
 // ═══════════════════════════════════════════════════════════════════════
 
 window.SECTOR_CYCLE_ARCHIVE = {
-  "update_time": "2026-12-04 12:31:05",
+  "update_time": "2026-12-04 12:59:01",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -39,7 +39,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 24,
       "peak": 35,
       "peak_date": "11/30",
-      "total": 291,
+      "total": 272,
       "ongoing": true
     },
     {
@@ -52,7 +52,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 30,
       "peak": 83,
       "peak_date": "11/04",
-      "total": 1502,
+      "total": 1486,
       "ongoing": true
     },
     {
@@ -71,14 +71,14 @@ window.SECTOR_CYCLE_ARCHIVE = {
     {
       "sector": "新能源车",
       "start": "10/26",
-      "end": "12/04",
+      "end": "12/03",
       "start_idx": 0,
-      "end_idx": 29,
-      "days": 30,
-      "hot_days": 27,
+      "end_idx": 28,
+      "days": 29,
+      "hot_days": 26,
       "peak": 30,
       "peak_date": "10/28",
-      "total": 315,
+      "total": 309,
       "ongoing": true
     },
     {
@@ -91,20 +91,20 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 28,
       "peak": 40,
       "peak_date": "11/30",
-      "total": 510,
+      "total": 502,
       "ongoing": true
     },
     {
       "sector": "消费电子",
       "start": "10/26",
-      "end": "12/04",
+      "end": "12/03",
       "start_idx": 0,
-      "end_idx": 29,
-      "days": 30,
-      "hot_days": 29,
+      "end_idx": 28,
+      "days": 29,
+      "hot_days": 28,
       "peak": 28,
       "peak_date": "11/30",
-      "total": 325,
+      "total": 314,
       "ongoing": true
     },
     {
@@ -175,53 +175,53 @@ window.SECTOR_CYCLE_ARCHIVE = {
     {
       "sector": "医药",
       "start": "11/25",
-      "end": "12/04",
+      "end": "12/03",
       "start_idx": 22,
-      "end_idx": 29,
-      "days": 8,
-      "hot_days": 7,
+      "end_idx": 28,
+      "days": 7,
+      "hot_days": 6,
       "peak": 8,
       "peak_date": "12/01",
-      "total": 39,
+      "total": 33,
       "ongoing": true
     },
     {
       "sector": "白酒消费",
       "start": "11/25",
-      "end": "12/04",
+      "end": "12/03",
       "start_idx": 22,
-      "end_idx": 29,
-      "days": 8,
-      "hot_days": 7,
+      "end_idx": 28,
+      "days": 7,
+      "hot_days": 6,
       "peak": 9,
       "peak_date": "12/02",
-      "total": 50,
+      "total": 41,
       "ongoing": true
     },
     {
       "sector": "半导体",
       "start": "11/26",
-      "end": "12/04",
+      "end": "12/03",
       "start_idx": 23,
-      "end_idx": 29,
-      "days": 7,
-      "hot_days": 7,
+      "end_idx": 28,
+      "days": 6,
+      "hot_days": 6,
       "peak": 32,
       "peak_date": "11/30",
-      "total": 117,
+      "total": 107,
       "ongoing": true
     },
     {
       "sector": "地产链",
       "start": "11/27",
-      "end": "12/04",
+      "end": "12/03",
       "start_idx": 24,
-      "end_idx": 29,
-      "days": 6,
-      "hot_days": 6,
+      "end_idx": 28,
+      "days": 5,
+      "hot_days": 5,
       "peak": 6,
       "peak_date": "11/30",
-      "total": 25,
+      "total": 22,
       "ongoing": true
     },
     {
@@ -234,7 +234,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 6,
       "peak": 16,
       "peak_date": "11/30",
-      "total": 65,
+      "total": 62,
       "ongoing": true
     },
     {
@@ -253,14 +253,14 @@ window.SECTOR_CYCLE_ARCHIVE = {
     {
       "sector": "电力",
       "start": "11/30",
-      "end": "12/04",
+      "end": "12/03",
       "start_idx": 25,
-      "end_idx": 29,
-      "days": 5,
-      "hot_days": 5,
+      "end_idx": 28,
+      "days": 4,
+      "hot_days": 4,
       "peak": 6,
       "peak_date": "11/30",
-      "total": 22,
+      "total": 19,
       "ongoing": true
     }
   ]
