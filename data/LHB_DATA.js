@@ -1,6 +1,6 @@
-﻿window.LHB_DATA = {
+window.LHB_DATA = {
   "date": "20261203",
-  "update_time": "2026-12-04 05:53:28",
+  "update_time": "2026-12-04 06:58:16",
   "stocks": [
     {
       "code": "002439",
