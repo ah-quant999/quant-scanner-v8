@@ -1,13 +1,12 @@
 {
-  "update_time": "2026-12-04 17:13:51",
+  "update_time": "2026-12-04 17:42:38",
   "status": "ok",
   "process": {
     "ok": true,
     "listener": true,
-    "worker": true,
+    "worker": false,
     "details": [
-      "runner.listener",
-      "runner.worker"
+      "runner.listener"
     ]
   },
   "service": {
