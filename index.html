@@ -149,6 +149,7 @@ window.__domReadyFns=[];
          仓位 = min(攻防档位, 情绪闸门, 风控系数)；数据落 raw_data/verdict.json，口径见逻辑详解页） -->
     <script src="data/V8_VERDICT.js?v=1ba854f1f4" defer></script>
     <script src="data/SECTOR_FUND_FLOW.js?v=280d05a350" defer></script>
+    <script src="data/SECTOR_NEWS.js?v=3525d563b9" defer></script>
     <script src="data/ETF_NET_SUBSCRIPTION.js?v=cb094e33eb" defer></script>
     <script src="data/ETF_SUBSCRIPTION_TYPE.js?v=aded7c8ae1" defer></script>
 
@@ -9462,6 +9463,17 @@ window.__renderLimitUpHeatmap = renderLimitUpHeatmap;
         c += '<span class="sf-status-card-name">' + s.name + '</span>';
         c += '<span class="sf-status-badge" style="background:rgba(255,255,255,.06);color:' + r.meta.color + ';border:1px solid ' + r.meta.color + '">' + r.st + '</span>';
         c += '</div>';
+        /* 2026-12-04 主人令「选 A：接一个新闻源，按板块匹配关键词，做真催化」——
+           真实消息（东财快讯）标注，解释「钱为什么进/出」。取不到就不显示，绝不填占位。 */
+        try{
+          var _sn = (window.SECTOR_NEWS && window.SECTOR_NEWS.map) ? window.SECTOR_NEWS.map[s.name] : null;
+          if(_sn && _sn.t){
+            var _tt = _sn.t.length > 30 ? _sn.t.slice(0,30) + '\u2026' : _sn.t;
+            c += '<div style="font-size:10.5px;line-height:1.55;color:#94a3b8;margin:2px 0 1px;padding-left:6px;border-left:2px solid rgba(255,208,36,.5)">'
+              + '<span style="color:#ffd024">\ud83d\udcf0</span> ' + _tt
+              + ' <span style="color:#64748b">' + (_sn.tm || '') + '</span></div>';
+          }
+        }catch(e){}
         c += '<div class="sf-status-card-meta"><span class="lbl">今日</span><span class="v" style="color:' + (up ? 'var(--up)' : 'var(--down)') + '">' + (up ? '+' : '') + fmt(s.net) + '亿</span></div>';
         c += '<div class="sf-status-card-meta"><span class="lbl">5日</span><span class="v" style="color:' + (up5 ? 'var(--up)' : 'var(--down)') + ';font-weight:500">' + (up5 ? '+' : '') + fmt(s.net_5d || 0) + '亿</span></div>';
         c += '</div>';
