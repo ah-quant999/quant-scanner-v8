@@ -20007,7 +20007,22 @@ window.__renderV8CalToday();
       //   与 renderFinalCandInner 12015 行 _fb1 行为一致; 不再裸日期, 与全站 _uBadge 对齐。
       //   上次修 _fb1 时漏改这一处, 现在补回。dtStr/tmStr 保留供 b2/b3 / today 计算用。
       var _utRel = (ut && window._fmtAshareRel) ? window._fmtAshareRel(ut) : (dtStr ? dtStr+' '+tmStr : '');
-      var b1='<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:600;color:#fb923c;border:1px solid rgba(251,146,60,.3);white-space:nowrap">🦊 更新于 '+_utRel+' '+(sessionTxt?sessionTxt+' ':'')+(hShort?hShort:'')+'</span>';
+      /* 🔴 2026-12-04 主人令「最终推荐的『更新于』加上全站统一版式」
+         （主人截图样板：🦊 更新于 今日 17:03 · 今日盘后档数据，盘中不刷新）。
+         ── 原状：本卡此处**手搓**了与 _uBadge 同一套 pill 样式（同色同边框），但文案自拼 sessionTxt+horizon，
+            尾巴、口径、时段判据全是第二份副本 ⇒ 与全站胶囊对不上（缺「· X档数据，盘中不刷新」）
+            「统一版式」只在长得像、不在同源，同类分叉在本仓已复发多次。
+         ── 处置：**整段样式副本删除，改为直接委托全站唯一 _uBadge**。
+            slot 传 'auto' ⇒ 时段由 window._slotByTs 按真实 update_time 判（盘前/盘中/盘后/今日盘后/昨日盘后），
+            不再用本地 _hr 钟点猜（原 sessionTxt 只在 15-23 点写死「盘后」，17:00 后本应是「今日盘后」，两者自相矛盾）；
+            口径尾巴「· X档数据，盘中不刷新」由 _uBadge 统一补，颜色/字号/内边距零新增。
+         ── horizon 仍传入：_uBadge 只在实时/盘中态展示 horizon，盘后档不重复刷标签（与全站一致）。
+         ── 兜底：_uBadge 缺失（旧拷贝/被裁剪）时回落原胶囊，绝不出现空徽章。
+         ── ts 传 ut||'' 与本仓既有范式一致（14433 行候选池同写法），不另造空值语义。
+         ── 保留 dtStr/tmStr：b2/b3 的 today 计算仍用（不随本改动失效）。 */
+      var b1 = (typeof window._uBadge === 'function')
+        ? window._uBadge('auto', hShort, ut || '')
+        : '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:600;color:#fb923c;border:1px solid rgba(251,146,60,.3);white-space:nowrap">🦊 更新于 '+_utRel+' '+(sessionTxt?sessionTxt+' ':'')+(hShort?hShort:'')+'</span>';
       var b2='<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:600;color:#22c55e;border:1px solid rgba(34,197,94,.3);white-space:nowrap">✅ '+today+' 已跑</span>';
       var b3='<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:600;color:#41c9ff;border:1px solid rgba(96,165,250,.3);white-space:nowrap">📦 '+today+' 已入库 '+(_tdList.length||(D?D.total_candidates:0)||mainStocks.length)+'</span>';
       sb.innerHTML=b1+b2+b3;
@@ -20153,7 +20168,15 @@ window.__renderV8CalToday();
       }
       var _fcToday=_fcDt.replace(/-/g,'').slice(4)||'';
       var _fcSB=document.getElementById('finalCandBadges'); if(_fcSB) {
-        var _fb1='<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:600;color:#fb923c;border:1px solid rgba(251,146,60,.3);white-space:nowrap">🦊 更新于 '+(_fcRel||_fcUt)+' '+(_fcSes?_fcSes+' ':'')+'</span>';
+        /* 🔴 2026-12-04 主人令「统一版式」同批收口：本处是「🦊 更新于」胶囊的**第二份手搓副本**
+           （与 renderFinalRec 的 b1 逐字同款样式、同样自拼 _fcSes 时段、同样没有口径尾巴）。
+           原注释自称「与全站其它胶囊（_uBadge）保持一致」，实际只做到「长得像」——
+           样式副本一分叉，文案就必然各写各的（缺「· X档数据，盘中不刷新」）。
+           故与 b1 同批改为**直接委托 window._uBadge('auto',…)**，全站只剩 _uBadge 一个真源；
+           _uBadge 缺失时回落原胶囊。_fcRel/_fcSes 仅兜底分支使用，语义不变。 */
+        var _fb1 = (typeof window._uBadge === 'function')
+          ? window._uBadge('auto', '', _fcUt || '')
+          : '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:600;color:#fb923c;border:1px solid rgba(251,146,60,.3);white-space:nowrap">🦊 更新于 '+(_fcRel||_fcUt)+' '+(_fcSes?_fcSes+' ':'')+'</span>';
         var _fb2='<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:600;color:#22c55e;border:1px solid rgba(34,197,94,.3);white-space:nowrap">✅ '+_fcToday+' 已跑</span>';
         var _fb3='<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:600;color:#41c9ff;border:1px solid rgba(96,165,250,.3);white-space:nowrap">📦 '+_fcToday+' 已入库 '+(_candList.length||_tdList.length||(D&&D.all_candidates?D.all_candidates.length:0))+'</span>';
         _fcSB.innerHTML=_fb1+_fb2+_fb3;
