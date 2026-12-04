@@ -1,12 +1,83 @@
 {
- "update_time": "2026-12-05 00:57:16",
- "data_date": "2026-11-30",
+ "update_time": "2026-12-05 02:08:42",
+ "data_date": "2026-12-04",
  "universe": {
-  "total": 304,
-  "scanned": 300
+  "total": 972,
+  "scanned": 966
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
+  {
+   "code": "603939",
+   "name": "益丰药房",
+   "case": false,
+   "price": 26.69,
+   "above_ma20": true,
+   "vol_ratio": 0.696,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-12-04",
+    "days_ago": 0,
+    "vol_ratio": 0.696
+   }
+  },
+  {
+   "code": "002122",
+   "name": "汇洲智能",
+   "case": false,
+   "price": 2.82,
+   "above_ma20": true,
+   "vol_ratio": 0.721,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": null
+  },
+  {
+   "code": "000158",
+   "name": "常山北明",
+   "case": false,
+   "price": 24.19,
+   "above_ma20": true,
+   "vol_ratio": 1.664,
+   "off_high20": 0.0,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-02",
+    "days_ago": 2,
+    "vol_ratio": 0.527
+   }
+  },
+  {
+   "code": "603268",
+   "name": "松发股份",
+   "case": false,
+   "price": 187.0,
+   "above_ma20": true,
+   "vol_ratio": 0.888,
+   "off_high20": -3.45,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-11-30",
+    "days_ago": 4,
+    "vol_ratio": 0.829
+   }
+  },
+  {
+   "code": "601601",
+   "name": "中国太保",
+   "case": false,
+   "price": 32.98,
+   "above_ma20": true,
+   "vol_ratio": 0.955,
+   "off_high20": 0.0,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-11-16",
+    "days_ago": 4,
+    "vol_ratio": 0.806
+   }
+  },
   {
    "code": "688596",
    "name": "正帆科技",
@@ -20,6 +91,36 @@
     "date": "2026-11-30",
     "days_ago": 4,
     "vol_ratio": 0.817
+   }
+  },
+  {
+   "code": "002708",
+   "name": "光洋股份",
+   "case": false,
+   "price": 27.06,
+   "above_ma20": true,
+   "vol_ratio": 1.065,
+   "off_high20": -10.16,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-11-30",
+    "days_ago": 4,
+    "vol_ratio": 0.781
+   }
+  },
+  {
+   "code": "688069",
+   "name": "德林海",
+   "case": false,
+   "price": 36.76,
+   "above_ma20": true,
+   "vol_ratio": 0.58,
+   "off_high20": -4.59,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-09-09",
+    "days_ago": 5,
+    "vol_ratio": 0.819
    }
   }
  ],
