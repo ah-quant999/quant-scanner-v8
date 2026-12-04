@@ -26,7 +26,7 @@
 # ============================================================================
 
 meta:
-  updated: "2026-12-02 21:36"
+  updated: "2026-12-04 08:30"
   updated_by: 阿狸咪的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
@@ -34,7 +34,7 @@ meta:
   #   D 🔴 API 路径（本仓主用）：推单文件前重取该文件 blob sha；与读取时不一致
   #     ⇒ 不是 abort，而是**基于新内容重放**（追加语义天然可重放）
   #   E 推本文件时同一提交同步刷新 docs/ops/HANDOFF.ledger.json（[13/13] 门禁的外部锚）
-  next_id_seq: 197
+  next_id_seq: 198
   # 🔴 2026-11-06 瘦身：done/dropped 共 192 项归档至 docs/ops/HANDOFF.archive.yaml；活跃项仅留 68 项。同提交刷新 ledger.ids。
 items:
   - id: cred-ledger-js-build-race-deleted-1115
@@ -4650,4 +4650,35 @@ items:
       （连续 ≥2 轮）；远端 align_logic_ops.py 名单或 logic.html 能检索到
       v8_longline_pool；数据链产物继续鲜活。
     updated: "2026-12-03 19:35"
+    updated_by: 阿狸咪的工程师
+  - id: algo-gate-frfactor-stale-multiplex-1204
+    owner: 小九
+    priority: P0
+    status: todo
+    created: 2026-12-04
+    title: algo问责闸门08:18首阻断：FR↔因子榜raw归档层错位 + 3产物超红线（周更链v8_backtest_weekly有史2轮全败饿死）
+    note: >-
+      登记方：阿狸咪的工程师（12-04 早巡 08:19-08:4x CST，主人外出期自主处置）。
+      现象：algo run 47206394766（#3355，05:25-08:18 CST，head 70c15265ce）唯一失败步=「🛡 结果问责」
+      exit 1；算法本体跑完、核心产物鲜活（algo_run_report ut 08:08:45 ok=19 fail=1），页面层用户端无感，
+      受阻的是问责闸门与其暴露的真实停更。分项：① [FR↔因子榜] raw 归档层错位：最终推荐前3
+      ['688411','688036','000776'] vs 因子榜前3 ['601318','002729','002533'] 同序/同分均 False
+      ⇒判「疑似被旧/错数据覆盖」；同轮 data 页面层完全一致（唯一口径未破），脱钩仅 raw 归档层
+      ⇒疑 1014 融合器改造后归档层口径未同步，持续将污染回放/复盘口径。② HEALTH_CHECK 全量数据
+      3 FAIL（总体 fail）：ETF_SUBSCRIPTION_EASTMONEY.js 内容停更 11-27 16:53（11-29 20:59 cn fetch
+      提交 634291c064 有触文件但内容未进，疑「增量无数据」族或 category 已退役但巡检仍在查）；
+      RESONANCE_TRACK.js 停更 11-28 01:06（algo 盘后链产物 693844dfcb，此后 6 天链照常跑该步无产出
+      ⇒静默失效）；SHAREHOLDER_INCREASE_BACKTEST.js 停更 11-23 22:17（低频 9 天红线）。
+      ③ 后者根因：v8_backtest_weekly（wf 429830288）有史仅 2 轮全败（11-25 run 45573318763 /
+      11-28 周六 run 46127186571），后者死于「📥 准备持久化工作树」步 20min action timeout
+      （clone/准备挂死）⇒ 结构性饿死重派无效；12-05（周六）09:00 自动第 3 轮，若仍死于同一步按
+      timeout/网络修。④ 顺带记录不单独挂账：refresh_kline_freshness.py 本轮「超时>40min」=
+      盯防族复发第 1 轮（未达连续 3 轮门槛）；CRED_LEDGER WARN qqmail 凭证剩 6 天（需主人换新）。
+      处置边界：未派发/未重试（业务层禁重试+周六自动轮在途）；未补产物（禁占位壳）；未代改任何链。
+      详见 docs/ops/handover/2026-12-04_0827_阿狸咪的工程师给小九_algo问责闸门FR因子榜raw错位与三产物超红线周更链饿死.md
+    verify_how: >-
+      修复后最新 algo 盘后轮「🛡 结果问责」步 EXIT 0（连续 ≥2 轮）；HEALTH_CHECK.js 全量数据
+      3 FAIL 清零；v8_backtest_weekly 首轮 success 且 SHAREHOLDER_INCREASE_BACKTEST.js 内容
+      update_time 进入新周期；raw 归档层 FR↔因子榜前3 同序同分 True。
+    updated: "2026-12-04 08:30"
     updated_by: 阿狸咪的工程师
