@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-04 09:57:10",
+  "update_time": "2026-12-04 10:07:03",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -37,7 +37,7 @@
       "hot_days": 32,
       "peak": 83,
       "peak_date": "11/04",
-      "total": 1563,
+      "total": 1565,
       "ongoing": true
     },
     {
@@ -76,7 +76,7 @@
       "hot_days": 30,
       "peak": 40,
       "peak_date": "11/30",
-      "total": 571,
+      "total": 572,
       "ongoing": true
     },
     {
@@ -180,7 +180,7 @@
       "hot_days": 7,
       "peak": 9,
       "peak_date": "12/02",
-      "total": 44,
+      "total": 47,
       "ongoing": true
     },
     {
@@ -193,20 +193,20 @@
       "hot_days": 7,
       "peak": 32,
       "peak_date": "11/30",
-      "total": 114,
+      "total": 115,
       "ongoing": true
     },
     {
       "sector": "地产链",
       "start": "11/27",
-      "end": "12/03",
+      "end": "12/04",
       "start_idx": 26,
-      "end_idx": 30,
-      "days": 5,
-      "hot_days": 5,
+      "end_idx": 31,
+      "days": 6,
+      "hot_days": 6,
       "peak": 6,
       "peak_date": "11/30",
-      "total": 22,
+      "total": 25,
       "ongoing": true
     },
     {

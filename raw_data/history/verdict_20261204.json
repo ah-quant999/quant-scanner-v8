@@ -1,23 +1,23 @@
 {
- "date": "2026-12-03",
- "generated": "2026-12-04 09:26:01",
+ "date": "2026-12-04",
+ "generated": "2026-12-04 10:04:13",
  "verdict": {
-  "cap_pct": 50,
+  "cap_pct": 30,
   "label": "观"
  },
  "inputs": {
-  "tactic_score": -1,
+  "tactic_score": 1,
   "tactic_exposure": 0.5,
-  "senti_phase": "狂热",
-  "senti_score": 85.0,
-  "zt": 0,
-  "max_ladder": 6,
-  "up": 1331,
-  "down": 924,
-  "breadth": 0.5902439024390244,
+  "senti_phase": "退潮",
+  "senti_score": 48.0,
+  "zt": 111,
+  "max_ladder": 3,
+  "up": 1413,
+  "down": 805,
+  "breadth": 0.6370604147880974,
   "crisis": 33.4,
-  "sh_close": 3653.82,
-  "sh_chg": -0.38,
+  "sh_close": 3674.87,
+  "sh_chg": 0.3,
   "zz1000_close": 6281.69,
   "flow_in_cnt": 40,
   "top_sectors": [
@@ -31,12 +31,12 @@
    "云南锗业"
   ]
  },
- "checks_hit": 4,
+ "checks_hit": 5,
  "checks_total": 8,
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-02、validity=degraded、分辩度不足（乘子前最高分=5.0，健康阈值≥10）",
  "forward_ref": {
-  "sh_close": 3653.82,
-  "date": "2026-12-03"
+  "sh_close": 3674.87,
+  "date": "2026-12-04"
  }
 }
