@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-04 05:51:28",
+  "update_time": "2026-12-04 18:23:19",
   "pool_size": 0,
   "raw_pool_size": 0,
   "selected_size": 0,
@@ -8,58 +8,58 @@
   "by_algo": {},
   "items": [],
   "sentiment_meta": {
-    "phase": "狂热",
-    "score": 85.0,
-    "delta_pct": 3.53,
-    "advice": "🔥 情绪狂热：警惕追高，等待分歧后的二波机会",
+    "phase": "退潮",
+    "score": 52.0,
+    "delta_pct": -57.95,
+    "advice": "⚠️ 情绪退潮中：高位股注意回撤，关注高低切换",
     "source": "LIMIT_UP_HEATMAP"
   },
   "sector_meta": {
     "top_in": [
       {
-        "name": "氟化工概念",
+        "name": "时空大数据",
         "type": "概念",
-        "net": 22.82
+        "net": 32.84
       },
       {
-        "name": "数字货币",
+        "name": "百日新高",
         "type": "概念",
-        "net": 22.41
+        "net": 21.73
       },
       {
-        "name": "工业气体",
+        "name": "参股新三板",
         "type": "概念",
-        "net": 21.99
+        "net": 21.65
       },
       {
-        "name": "氦气概念",
+        "name": "趋势股",
         "type": "概念",
-        "net": 16.18
+        "net": 19.8
       },
       {
-        "name": "量子科技",
+        "name": "智慧政务",
         "type": "概念",
-        "net": 14.73
+        "net": 18.69
       }
     ],
     "top_out": [
       {
-        "name": "影视院线",
-        "type": "行业",
-        "net": -1.86
+        "name": "B股",
+        "type": "概念",
+        "net": -0.03
       },
       {
-        "name": "环保",
-        "type": "行业",
-        "net": -1.86
+        "name": "历史新高",
+        "type": "概念",
+        "net": -0.11
       },
       {
-        "name": "LED",
-        "type": "行业",
-        "net": -1.89
+        "name": "啤酒概念",
+        "type": "概念",
+        "net": -0.13
       }
     ]
   },
   "select_threshold": 8.0,
-  "note": "基于 v8 算法跟踪池 0 只去重 → 0 只；K 批二维精选（板块流入 × 情绪周期 狂热）→ 进精选 0 只；阈值源自专家 track_daily.py analyze()（强势/回调6-12%/见顶/走弱）；2026-09-03 已下线「板块龙头 / 大牛股猎手」已过滤"
+  "note": "基于 v8 算法跟踪池 0 只去重 → 0 只；K 批二维精选（板块流入 × 情绪周期 退潮）→ 进精选 0 只；阈值源自专家 track_daily.py analyze()（强势/回调6-12%/见顶/走弱）；2026-09-03 已下线「板块龙头 / 大牛股猎手」已过滤"
 }

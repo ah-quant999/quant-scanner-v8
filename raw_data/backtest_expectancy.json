@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-04 07:42:30",
+    "generated": "2026-12-04 19:58:00",
     "method": "walk-forward / out-of-sample, shrinkage_k=10",
     "horizons": [
       3,
@@ -14,15 +14,15 @@
     ],
     "coverage": {
       "stocks_total": 2498,
-      "with_kline": 2498,
-      "occ_total": 4620,
+      "with_kline": 2345,
+      "occ_total": 4621,
       "p4_evaluated": 1737,
       "p4_skipped_no_mkt": 0,
       "excluded_garbage": 0
     },
-    "partial": false,
-    "needs_refresh": false,
-    "code_gate": "valid_a_share_reference(5224)",
+    "partial": true,
+    "needs_refresh": true,
+    "code_gate": "none",
     "entry_mode": "next_open",
     "entry_note": "次日开盘成交（T+1 open）：信号由 T 日收盘数据算出，最早只能 T+1 开盘买入；旧版用 T 日收盘价成交属前视偏差，已废弃",
     "cost_round_trip_pct": 0.2,
@@ -43,9 +43,9 @@
     },
     "downrank_basis": "T+5 超额（excess5）阈值 ±0.30pp，样本<30 一律 watch",
     "entry_fallback_stat": {
-      "next_open": 5091,
+      "next_open": 5097,
       "close_fallback": 0,
-      "too_short": 591,
+      "too_short": 590,
       "no_entry": 0
     },
     "note": "P4 版 + 次日开盘/扣成本/IS-OOS/超额判据（2026-09-20 口径改造）：含低波/残差动量因子与漂移门控诊断（sh.000001 市场代理）+ 噪声代码闸门"
@@ -63,16 +63,16 @@
       "ret3_is": -0.687,
       "n3_oos": 187,
       "ret3_oos": -2.043,
-      "n5": 338,
-      "win5": 38.51,
-      "ret5": -2.064,
-      "edge5": -2.064,
-      "exc5": 1.104,
-      "exc_shrunk5": 1.073,
+      "n5": 339,
+      "win5": 38.68,
+      "ret5": -1.964,
+      "edge5": -1.964,
+      "exc5": 1.185,
+      "exc_shrunk5": 1.151,
       "n5_is": 166,
       "ret5_is": -1.531,
-      "n5_oos": 172,
-      "ret5_oos": -2.698,
+      "n5_oos": 173,
+      "ret5_oos": -2.492,
       "n10": 306,
       "win10": 33.86,
       "ret10": -4.329,
@@ -100,8 +100,8 @@
       "win5": 36.36,
       "ret5": -3.703,
       "edge5": -3.703,
-      "exc5": -0.545,
-      "exc_shrunk5": -0.534,
+      "exc5": -0.568,
+      "exc_shrunk5": -0.557,
       "n5_is": 164,
       "ret5_is": -0.181,
       "n5_oos": 354,
@@ -133,8 +133,8 @@
       "win5": 33.08,
       "ret5": -3.234,
       "edge5": -3.234,
-      "exc5": -0.132,
-      "exc_shrunk5": -0.127,
+      "exc5": -0.155,
+      "exc_shrunk5": -0.149,
       "n5_is": 243,
       "ret5_is": -3.339,
       "n5_oos": 10,
@@ -166,8 +166,8 @@
       "win5": 25.0,
       "ret5": -6.146,
       "edge5": -6.146,
-      "exc5": -4.38,
-      "exc_shrunk5": -3.537,
+      "exc5": -4.403,
+      "exc_shrunk5": -3.556,
       "n5_is": 34,
       "ret5_is": -7.427,
       "n5_oos": 8,
@@ -199,8 +199,8 @@
       "win5": 40.98,
       "ret5": -1.147,
       "edge5": -1.147,
-      "exc5": 2.038,
-      "exc_shrunk5": 1.962,
+      "exc5": 2.015,
+      "exc_shrunk5": 1.939,
       "n5_is": 168,
       "ret5_is": -1.598,
       "n5_oos": 88,
@@ -232,8 +232,8 @@
       "win5": 27.78,
       "ret5": -1.956,
       "edge5": -1.956,
-      "exc5": 0.522,
-      "exc_shrunk5": 0.377,
+      "exc5": 0.498,
+      "exc_shrunk5": 0.36,
       "n5_is": 22,
       "ret5_is": -2.363,
       "n5_oos": 4,
@@ -265,8 +265,8 @@
       "win5": 24.39,
       "ret5": -6.289,
       "edge5": -6.289,
-      "exc5": -3.933,
-      "exc_shrunk5": -3.453,
+      "exc5": -3.956,
+      "exc_shrunk5": -3.474,
       "n5_is": 8,
       "ret5_is": -4.461,
       "n5_oos": 64,
@@ -298,8 +298,8 @@
       "win5": 29.03,
       "ret5": -4.743,
       "edge5": -4.743,
-      "exc5": -2.425,
-      "exc_shrunk5": -2.034,
+      "exc5": -2.448,
+      "exc_shrunk5": -2.053,
       "n5_is": 23,
       "ret5_is": -1.981,
       "n5_oos": 29,
@@ -326,12 +326,12 @@
       "win_off3": 34.74,
       "edge3": 0.421,
       "n_on5": 89,
-      "n_off5": 1468,
+      "n_off5": 1469,
       "ret_on5": -3.395,
-      "ret_off5": -3.175,
+      "ret_off5": -3.15,
       "win_on5": 36.36,
-      "win_off5": 34.98,
-      "edge5": -0.22,
+      "win_off5": 35.02,
+      "edge5": -0.245,
       "n_on10": 89,
       "n_off10": 1378,
       "ret_on10": -8.381,
@@ -341,11 +341,11 @@
       "edge10": -4.685,
       "baseline": {
         "3": -2.381,
-        "5": -3.23,
+        "5": -3.206,
         "10": -4.063
       },
       "excess3": 0.425,
-      "excess5": -0.165,
+      "excess5": -0.189,
       "excess10": -4.318,
       "excess_is": {
         "3": 0.176,
@@ -354,11 +354,11 @@
       },
       "excess_oos": {
         "3": -0.105,
-        "5": -0.95,
+        "5": -1.002,
         "10": -7.043
       },
       "verdict": "watch",
-      "verdict_basis": "T+5 超额 (excess5=-0.165, n_on5=89) 阈值 ±0.30pp；样本<30 一律 watch"
+      "verdict_basis": "T+5 超额 (excess5=-0.189, n_on5=89) 阈值 ±0.30pp；样本<30 一律 watch"
     },
     "sector": {
       "n_on3": 373,
@@ -369,12 +369,12 @@
       "win_off3": 35.12,
       "edge3": 0.184,
       "n_on5": 372,
-      "n_off5": 1185,
+      "n_off5": 1186,
       "ret_on5": -3.731,
-      "ret_off5": -3.015,
+      "ret_off5": -2.985,
       "win_on5": 31.68,
-      "win_off5": 36.15,
-      "edge5": -0.715,
+      "win_off5": 36.2,
+      "edge5": -0.745,
       "n_on10": 370,
       "n_off10": 1097,
       "ret_on10": -8.206,
@@ -384,11 +384,11 @@
       "edge10": -5.638,
       "baseline": {
         "3": -2.381,
-        "5": -3.23,
+        "5": -3.206,
         "10": -4.063
       },
       "excess3": 0.17,
-      "excess5": -0.501,
+      "excess5": -0.525,
       "excess10": -4.143,
       "excess_is": {
         "3": 0.835,
@@ -397,11 +397,11 @@
       },
       "excess_oos": {
         "3": -0.837,
-        "5": -1.735,
+        "5": -1.787,
         "10": -7.042
       },
       "verdict": "drop",
-      "verdict_basis": "T+5 超额 (excess5=-0.501, n_on5=372) 阈值 ±0.30pp；样本<30 一律 watch"
+      "verdict_basis": "T+5 超额 (excess5=-0.525, n_on5=372) 阈值 ±0.30pp；样本<30 一律 watch"
     },
     "quality": {
       "n_on3": 809,
@@ -412,12 +412,12 @@
       "win_off3": 37.64,
       "edge3": -0.829,
       "n_on5": 808,
-      "n_off5": 749,
+      "n_off5": 750,
       "ret_on5": -4.206,
-      "ret_off5": -2.092,
+      "ret_off5": -2.046,
       "win_on5": 29.83,
-      "win_off5": 40.71,
-      "edge5": -2.114,
+      "win_off5": 40.79,
+      "edge5": -2.16,
       "n_on10": 803,
       "n_off10": 664,
       "ret_on10": -6.476,
@@ -427,11 +427,11 @@
       "edge10": -5.444,
       "baseline": {
         "3": -2.381,
-        "5": -3.23,
+        "5": -3.206,
         "10": -4.063
       },
       "excess3": -0.379,
-      "excess5": -0.976,
+      "excess5": -1.0,
       "excess10": -2.413,
       "excess_is": {
         "3": -0.64,
@@ -440,11 +440,11 @@
       },
       "excess_oos": {
         "3": -1.095,
-        "5": -2.982,
+        "5": -3.033,
         "10": -8.82
       },
       "verdict": "drop",
-      "verdict_basis": "T+5 超额 (excess5=-0.976, n_on5=808) 阈值 ±0.30pp；样本<30 一律 watch"
+      "verdict_basis": "T+5 超额 (excess5=-1.000, n_on5=808) 阈值 ±0.30pp；样本<30 一律 watch"
     },
     "sig_jinzuan": {
       "n_on3": 591,
@@ -455,12 +455,12 @@
       "win_off3": 36.75,
       "edge3": -2.133,
       "n_on5": 590,
-      "n_off5": 967,
+      "n_off5": 968,
       "ret_on5": -4.118,
-      "ret_off5": -2.618,
+      "ret_off5": -2.582,
       "win_on5": 34.5,
-      "win_off5": 35.41,
-      "edge5": -1.5,
+      "win_off5": 35.48,
+      "edge5": -1.536,
       "n_on10": 588,
       "n_off10": 879,
       "ret_on10": -2.994,
@@ -470,11 +470,11 @@
       "edge10": 1.696,
       "baseline": {
         "3": -2.381,
-        "5": -3.23,
+        "5": -3.206,
         "10": -4.063
       },
       "excess3": -1.31,
-      "excess5": -0.888,
+      "excess5": -0.912,
       "excess10": 1.069,
       "excess_is": {
         "3": -0.038,
@@ -483,11 +483,11 @@
       },
       "excess_oos": {
         "3": -1.397,
-        "5": -1.256,
+        "5": -1.308,
         "10": 0.433
       },
       "verdict": "drop",
-      "verdict_basis": "T+5 超额 (excess5=-0.888, n_on5=590) 阈值 ±0.30pp；样本<30 一律 watch"
+      "verdict_basis": "T+5 超额 (excess5=-0.912, n_on5=590) 阈值 ±0.30pp；样本<30 一律 watch"
     },
     "sig_jigou": {
       "n_on3": 600,
@@ -498,12 +498,12 @@
       "win_off3": 33.0,
       "edge3": 1.222,
       "n_on5": 577,
-      "n_off5": 980,
+      "n_off5": 981,
       "ret_on5": -2.633,
-      "ret_off5": -3.518,
+      "ret_off5": -3.481,
       "win_on5": 34.75,
-      "win_off5": 35.25,
-      "edge5": 0.885,
+      "win_off5": 35.32,
+      "edge5": 0.849,
       "n_on10": 521,
       "n_off10": 946,
       "ret_on10": -4.211,
@@ -513,11 +513,11 @@
       "edge10": -0.315,
       "baseline": {
         "3": -2.381,
-        "5": -3.23,
+        "5": -3.206,
         "10": -4.063
       },
       "excess3": 0.79,
-      "excess5": 0.597,
+      "excess5": 0.573,
       "excess10": -0.148,
       "excess_is": {
         "3": -0.371,
@@ -526,11 +526,11 @@
       },
       "excess_oos": {
         "3": 2.905,
-        "5": 3.033,
+        "5": 2.982,
         "10": -0.063
       },
       "verdict": "keep",
-      "verdict_basis": "T+5 超额 (excess5=0.597, n_on5=577) 阈值 ±0.30pp；样本<30 一律 watch"
+      "verdict_basis": "T+5 超额 (excess5=0.573, n_on5=577) 阈值 ±0.30pp；样本<30 一律 watch"
     },
     "sig_trend": {
       "n_on3": 285,
@@ -541,12 +541,12 @@
       "win_off3": 34.52,
       "edge3": 0.424,
       "n_on5": 279,
-      "n_off5": 1278,
+      "n_off5": 1279,
       "ret_on5": -3.186,
-      "ret_off5": -3.189,
+      "ret_off5": -3.161,
       "win_on5": 31.83,
-      "win_off5": 35.79,
-      "edge5": 0.003,
+      "win_off5": 35.84,
+      "edge5": -0.025,
       "n_on10": 274,
       "n_off10": 1193,
       "ret_on10": -4.009,
@@ -556,11 +556,11 @@
       "edge10": -0.001,
       "baseline": {
         "3": -2.381,
-        "5": -3.23,
+        "5": -3.206,
         "10": -4.063
       },
       "excess3": 0.376,
-      "excess5": 0.044,
+      "excess5": 0.02,
       "excess10": 0.054,
       "excess_is": {
         "3": -0.524,
@@ -569,11 +569,11 @@
       },
       "excess_oos": {
         "3": 1.993,
-        "5": 0.391,
+        "5": 0.34,
         "10": 0.763
       },
       "verdict": "watch",
-      "verdict_basis": "T+5 超额 (excess5=0.044, n_on5=279) 阈值 ±0.30pp；样本<30 一律 watch"
+      "verdict_basis": "T+5 超额 (excess5=0.020, n_on5=279) 阈值 ±0.30pp；样本<30 一律 watch"
     },
     "sig_chan": {
       "n_on3": 870,
@@ -584,12 +584,12 @@
       "win_off3": 36.14,
       "edge3": -1.029,
       "n_on5": 852,
-      "n_off5": 705,
+      "n_off5": 706,
       "ret_on5": -3.045,
-      "ret_off5": -3.362,
+      "ret_off5": -3.312,
       "win_on5": 36.43,
-      "win_off5": 33.43,
-      "edge5": 0.318,
+      "win_off5": 33.52,
+      "edge5": 0.267,
       "n_on10": 798,
       "n_off10": 669,
       "ret_on10": -2.765,
@@ -599,11 +599,11 @@
       "edge10": 2.723,
       "baseline": {
         "3": -2.381,
-        "5": -3.23,
+        "5": -3.206,
         "10": -4.063
       },
       "excess3": -0.439,
-      "excess5": 0.185,
+      "excess5": 0.161,
       "excess10": 1.298,
       "excess_is": {
         "3": 0.259,
@@ -612,11 +612,11 @@
       },
       "excess_oos": {
         "3": -0.781,
-        "5": -0.194,
+        "5": -0.246,
         "10": 0.945
       },
       "verdict": "watch",
-      "verdict_basis": "T+5 超额 (excess5=0.185, n_on5=852) 阈值 ±0.30pp；样本<30 一律 watch"
+      "verdict_basis": "T+5 超额 (excess5=0.161, n_on5=852) 阈值 ±0.30pp；样本<30 一律 watch"
     },
     "p4_lowvol45": {
       "n_on3": 292,
@@ -627,12 +627,12 @@
       "win_off3": 34.25,
       "edge3": 1.057,
       "n_on5": 287,
-      "n_off5": 1270,
+      "n_off5": 1271,
       "ret_on5": -1.401,
-      "ret_off5": -3.603,
+      "ret_off5": -3.575,
       "win_on5": 39.39,
-      "win_off5": 34.06,
-      "edge5": 2.202,
+      "win_off5": 34.11,
+      "edge5": 2.174,
       "n_on10": 268,
       "n_off10": 1199,
       "ret_on10": -2.579,
@@ -642,11 +642,11 @@
       "edge10": 1.758,
       "baseline": {
         "3": -2.381,
-        "5": -3.23,
+        "5": -3.206,
         "10": -4.063
       },
       "excess3": 0.889,
-      "excess5": 1.829,
+      "excess5": 1.805,
       "excess10": 1.484,
       "excess_is": {
         "3": 0.361,
@@ -655,11 +655,11 @@
       },
       "excess_oos": {
         "3": 1.398,
-        "5": 3.386,
+        "5": 3.335,
         "10": 5.639
       },
       "verdict": "keep",
-      "verdict_basis": "T+5 超额 (excess5=1.829, n_on5=287) 阈值 ±0.30pp；样本<30 一律 watch"
+      "verdict_basis": "T+5 超额 (excess5=1.805, n_on5=287) 阈值 ±0.30pp；样本<30 一律 watch"
     },
     "p4_lowvol55": {
       "n_on3": 490,
@@ -670,12 +670,12 @@
       "win_off3": 34.41,
       "edge3": 0.284,
       "n_on5": 483,
-      "n_off5": 1074,
+      "n_off5": 1075,
       "ret_on5": -2.507,
-      "ret_off5": -3.498,
+      "ret_off5": -3.465,
       "win_on5": 36.51,
-      "win_off5": 34.41,
-      "edge5": 0.991,
+      "win_off5": 34.47,
+      "edge5": 0.957,
       "n_on10": 463,
       "n_off10": 1004,
       "ret_on10": -4.076,
@@ -685,11 +685,11 @@
       "edge10": -0.1,
       "baseline": {
         "3": -2.381,
-        "5": -3.23,
+        "5": -3.206,
         "10": -4.063
       },
       "excess3": 0.226,
-      "excess5": 0.723,
+      "excess5": 0.699,
       "excess10": -0.013,
       "excess_is": {
         "3": 0.05,
@@ -698,11 +698,11 @@
       },
       "excess_oos": {
         "3": 0.464,
-        "5": 1.87,
+        "5": 1.818,
         "10": 3.775
       },
       "verdict": "keep",
-      "verdict_basis": "T+5 超额 (excess5=0.723, n_on5=483) 阈值 ±0.30pp；样本<30 一律 watch"
+      "verdict_basis": "T+5 超额 (excess5=0.699, n_on5=483) 阈值 ±0.30pp；样本<30 一律 watch"
     },
     "p4_resid5": {
       "n_on3": 484,
@@ -713,12 +713,12 @@
       "win_off3": 35.74,
       "edge3": 0.265,
       "n_on5": 476,
-      "n_off5": 1081,
+      "n_off5": 1082,
       "ret_on5": -3.295,
-      "ret_off5": -3.141,
+      "ret_off5": -3.108,
       "win_on5": 32.72,
-      "win_off5": 36.11,
-      "edge5": -0.154,
+      "win_off5": 36.17,
+      "edge5": -0.187,
       "n_on10": 451,
       "n_off10": 1016,
       "ret_on10": -4.217,
@@ -728,11 +728,11 @@
       "edge10": -0.303,
       "baseline": {
         "3": -2.381,
-        "5": -3.23,
+        "5": -3.206,
         "10": -4.063
       },
       "excess3": 0.213,
-      "excess5": -0.065,
+      "excess5": -0.089,
       "excess10": -0.154,
       "excess_is": {
         "3": -0.369,
@@ -741,11 +741,11 @@
       },
       "excess_oos": {
         "3": 0.152,
-        "5": 0.701,
+        "5": 0.65,
         "10": 0.247
       },
       "verdict": "watch",
-      "verdict_basis": "T+5 超额 (excess5=-0.065, n_on5=476) 阈值 ±0.30pp；样本<30 一律 watch"
+      "verdict_basis": "T+5 超额 (excess5=-0.089, n_on5=476) 阈值 ±0.30pp；样本<30 一律 watch"
     },
     "p4_resid10": {
       "n_on3": 357,
@@ -756,12 +756,12 @@
       "win_off3": 35.31,
       "edge3": 0.179,
       "n_on5": 352,
-      "n_off5": 1205,
+      "n_off5": 1206,
       "ret_on5": -3.201,
-      "ret_off5": -3.185,
+      "ret_off5": -3.155,
       "win_on5": 31.49,
-      "win_off5": 36.13,
-      "edge5": -0.016,
+      "win_off5": 36.18,
+      "edge5": -0.046,
       "n_on10": 336,
       "n_off10": 1131,
       "ret_on10": -3.792,
@@ -771,11 +771,11 @@
       "edge10": 0.282,
       "baseline": {
         "3": -2.381,
-        "5": -3.23,
+        "5": -3.206,
         "10": -4.063
       },
       "excess3": 0.168,
-      "excess5": 0.029,
+      "excess5": 0.005,
       "excess10": 0.271,
       "excess_is": {
         "3": -0.489,
@@ -784,11 +784,11 @@
       },
       "excess_oos": {
         "3": 0.223,
-        "5": 1.201,
+        "5": 1.15,
         "10": 1.353
       },
       "verdict": "watch",
-      "verdict_basis": "T+5 超额 (excess5=0.029, n_on5=352) 阈值 ±0.30pp；样本<30 一律 watch"
+      "verdict_basis": "T+5 超额 (excess5=0.005, n_on5=352) 阈值 ±0.30pp；样本<30 一律 watch"
     }
   },
   "by_regime": {
@@ -796,9 +796,9 @@
       "n3": 1250,
       "win3": 34.05,
       "ret3": -2.604,
-      "n5": 1215,
-      "win5": 32.24,
-      "ret5": -3.874,
+      "n5": 1216,
+      "win5": 32.3,
+      "ret5": -3.844,
       "n10": 1125,
       "win10": 29.16,
       "ret10": -6.218
@@ -826,8 +826,8 @@
       "0,0,0,0": {
         "n3": 295,
         "edge3": -1.84,
-        "n5": 280,
-        "edge5": -3.145,
+        "n5": 281,
+        "edge5": -3.02,
         "n10": 248,
         "edge10": -6.872
       },
@@ -889,7 +889,7 @@
         "win_open3": 36.81,
         "n_open5": 421,
         "ret_open5": -2.671,
-        "edge_open5": 1.235,
+        "edge_open5": 1.204,
         "win_open5": 33.87,
         "n_open10": 365,
         "ret_open10": -5.013,
@@ -915,7 +915,7 @@
         "win_open3": 31.73,
         "n_open5": 195,
         "ret_open5": -3.464,
-        "edge_open5": 0.442,
+        "edge_open5": 0.412,
         "win_open5": 28.29,
         "n_open10": 190,
         "ret_open10": -4.34,
@@ -941,7 +941,7 @@
         "win_open3": 35.66,
         "n_open5": 259,
         "ret_open5": -1.549,
-        "edge_open5": 2.356,
+        "edge_open5": 2.326,
         "win_open5": 37.92,
         "n_open10": 240,
         "ret_open10": -2.939,
@@ -967,7 +967,7 @@
         "win_open3": 33.92,
         "n_open5": 439,
         "ret_open5": -2.825,
-        "edge_open5": 1.08,
+        "edge_open5": 1.05,
         "win_open5": 34.74,
         "n_open10": 419,
         "ret_open10": -4.515,
@@ -993,7 +993,7 @@
         "win_open3": 30.99,
         "n_open5": 337,
         "ret_open5": -3.95,
-        "edge_open5": -0.044,
+        "edge_open5": -0.075,
         "win_open5": 30.84,
         "n_open10": 312,
         "ret_open10": -6.097,
@@ -1019,7 +1019,7 @@
         "win_open3": 31.73,
         "n_open5": 591,
         "ret_open5": -4.859,
-        "edge_open5": -0.953,
+        "edge_open5": -0.984,
         "win_open5": 25.79,
         "n_open10": 586,
         "ret_open10": -9.535,
@@ -1045,7 +1045,7 @@
         "win_open3": 31.92,
         "n_open5": 245,
         "ret_open5": -3.622,
-        "edge_open5": 0.284,
+        "edge_open5": 0.253,
         "win_open5": 30.2,
         "n_open10": 229,
         "ret_open10": -5.733,
@@ -1071,7 +1071,7 @@
         "win_open3": 34.21,
         "n_open5": 660,
         "ret_open5": -3.512,
-        "edge_open5": 0.393,
+        "edge_open5": 0.363,
         "win_open5": 34.63,
         "n_open10": 606,
         "ret_open10": -5.077,
@@ -1097,7 +1097,7 @@
         "win_open3": 31.57,
         "n_open5": 462,
         "ret_open5": -5.06,
-        "edge_open5": -1.154,
+        "edge_open5": -1.184,
         "win_open5": 30.3,
         "n_open10": 460,
         "ret_open10": -6.04,
@@ -1123,7 +1123,7 @@
         "win_open3": 33.33,
         "n_open5": 77,
         "ret_open5": -3.381,
-        "edge_open5": 0.525,
+        "edge_open5": 0.494,
         "win_open5": 36.78,
         "n_open10": 77,
         "ret_open10": -8.834,
@@ -1149,7 +1149,7 @@
         "win_open3": 33.24,
         "n_open5": 347,
         "ret_open5": -3.874,
-        "edge_open5": 0.031,
+        "edge_open5": 0.001,
         "win_open5": 30.81,
         "n_open10": 345,
         "ret_open10": -8.84,

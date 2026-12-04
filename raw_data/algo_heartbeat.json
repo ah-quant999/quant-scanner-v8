@@ -1,9 +1,9 @@
 {
-  "update_time": "2026-12-04 18:04:30",
+  "update_time": "2026-12-04 21:25:02",
   "script": "(chain-end)",
   "step": "run_algorithms",
   "status": "completed",
-  "ok": 16,
-  "fail": 0,
+  "ok": 50,
+  "fail": 1,
   "note": "算法链本轮执行完毕"
 }
