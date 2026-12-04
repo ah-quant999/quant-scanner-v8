@@ -1,16 +1,16 @@
 {
  "date": "2026-12-03",
- "generated": "2026-12-04 09:09:06",
+ "generated": "2026-12-04 09:26:01",
  "verdict": {
   "cap_pct": 50,
   "label": "观"
  },
  "inputs": {
-  "tactic_score": 0,
+  "tactic_score": -1,
   "tactic_exposure": 0.5,
   "senti_phase": "狂热",
   "senti_score": 85.0,
-  "zt": 136,
+  "zt": 0,
   "max_ladder": 6,
   "up": 1331,
   "down": 924,
@@ -31,7 +31,7 @@
    "云南锗业"
   ]
  },
- "checks_hit": 6,
+ "checks_hit": 4,
  "checks_total": 8,
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-02、validity=degraded、分辩度不足（乘子前最高分=5.0，健康阈值≥10）",
