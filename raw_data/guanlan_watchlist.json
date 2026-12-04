@@ -1,22 +1,11 @@
 {
   "version": "2.0",
-  "updated": "2026-12-04 21:12:28",
+  "updated": "2026-12-04 19:47:06",
   "sources": [
     "guanlan"
   ],
-  "total": 35,
+  "total": 64,
   "stocks": [
-    {
-      "name": "农产品",
-      "code": "000061",
-      "full_code": "sz000061",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "花旗",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-04"
-    },
     {
       "name": "沪电股份",
       "code": "002463",
@@ -78,8 +67,8 @@
       "full_code": "sh600406",
       "exchange": "SH",
       "market": "沪市",
-      "institution": "摩根大通",
-      "rating": "未评级",
+      "institution": "野村",
+      "rating": "买入",
       "source": "外资研投",
       "added_date": "2026-12-04"
     },
@@ -243,7 +232,7 @@
       "full_code": "sh603259",
       "exchange": "SH",
       "market": "沪市",
-      "institution": "摩根大通",
+      "institution": "德意志银行",
       "rating": "买入",
       "source": "外资研投",
       "added_date": "2026-12-04"
@@ -390,6 +379,336 @@
       "rating": "观望",
       "source": "外资研投",
       "added_date": "2026-12-04"
+    },
+    {
+      "name": "信达生物",
+      "code": "1801",
+      "full_code": "1801.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "德意志银行",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "翰森制药",
+      "code": "3692",
+      "full_code": "3692.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "德意志银行",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "药明生物",
+      "code": "2269",
+      "full_code": "2269.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "德意志银行",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "和黄医药",
+      "code": "00013",
+      "full_code": "00013.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "德意志银行",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "香港交易所",
+      "code": "0388",
+      "full_code": "0388.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "摩根士丹利",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "华能水电",
+      "code": "600025",
+      "full_code": "sh600025",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "生益科技",
+      "code": "600183",
+      "full_code": "sh600183",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "万华化学",
+      "code": "600309",
+      "full_code": "sh600309",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "平安银行",
+      "code": "000001",
+      "full_code": "sz000001",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "潍柴动力",
+      "code": "000338",
+      "full_code": "sz000338",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "江苏银行",
+      "code": "600919",
+      "full_code": "sh600919",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "长飞光纤",
+      "code": "601869",
+      "full_code": "sh601869",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "兆易创新",
+      "code": "603986",
+      "full_code": "sh603986",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "澜起科技",
+      "code": "688008",
+      "full_code": "sh688008",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "宁波银行",
+      "code": "002142",
+      "full_code": "sz002142",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "东山精密",
+      "code": "002384",
+      "full_code": "sz002384",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "立讯精密",
+      "code": "002475",
+      "full_code": "sz002475",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "牧原股份",
+      "code": "002714",
+      "full_code": "sz002714",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "阳光电源",
+      "code": "300274",
+      "full_code": "sz300274",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "中际旭创",
+      "code": "300308",
+      "full_code": "sz300308",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "瑞银",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-03"
+    },
+    {
+      "name": "天孚通信",
+      "code": "300394",
+      "full_code": "sz300394",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "胜宏科技",
+      "code": "300476",
+      "full_code": "sz300476",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "迈瑞医疗",
+      "code": "300760",
+      "full_code": "sz300760",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "亨通光电",
+      "code": "600487",
+      "full_code": "sh600487",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "中天科技",
+      "code": "600522",
+      "full_code": "sh600522",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "东方电缆",
+      "code": "603606",
+      "full_code": "sh603606",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "华明装备",
+      "code": "002270",
+      "full_code": "sz002270",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "野村",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "天岳先进",
+      "code": "688234",
+      "full_code": "688234.SH",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "花旗",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-04"
+    },
+    {
+      "name": "寒武纪",
+      "code": "688256",
+      "full_code": "sh688256",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "瑞银",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-03"
+    },
+    {
+      "name": "新易盛",
+      "code": "300502",
+      "full_code": "sz300502",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "瑞银",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-03"
     }
   ]
 }
