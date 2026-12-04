@@ -125,6 +125,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 .lang .n .c{font-style:normal;color:var(--dim);font-size:10.5px;margin-right:5px;font-variant-numeric:tabular-nums;opacity:.9}
 .lang .n em{font-style:normal;color:var(--dim);font-size:10px;margin-left:4px}
 .lang .v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+/* 2026-12-04 主人令「别碰的涨跌要跟在后面，不要靠右侧放」：仅 .flow 生效，买/卖列表保持原状 */
+.lang.flow{display:block;line-height:1.55}
+.lang.flow .v{margin-left:5px}
 
 /* 空态（无指令占位） */
 .nobuy{padding:12px;border-radius:9px;background:var(--card2);border:1px dashed rgba(240,180,41,.28)}
@@ -306,15 +309,15 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
     </div>
   </div>
 
-  <!-- 四、当日机构裁决 + 别碰（2026-12-04 主人令「这个放错位置了，移到今日操作指南的市场温度计下方」：
-       裁决从控制台「最终推荐」页搬到本页，紧接「🌡️ 市场温度计」所在三列区之下，与「别碰」一行两列平分。
+  <!-- 四、当日机构裁决 + 别碰（2026-12-04 主人令「移到今日操作指南的市场温度计下方」；
+       同日再令「别碰占整行宽度的后三分之一，机构的占三分之二」⇒ flex 2:1，basis 0 保证精确比例。
        数据源 MAHARO_INSIGHTS.compare；取不到就出 missBox，不占位、不冒充。） -->
   <div style="display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;margin-bottom:14px">
-    <div class="card" id="adjCard" style="flex:1 1 320px;min-width:296px;margin:0">
+    <div class="card" id="adjCard" style="flex:2 1 0;min-width:300px;margin:0">
       <h2>🧭 当日机构裁决<span class="rt" id="adjR"></span></h2>
       <div class="body" id="adjBox"><div class="miss">裁决数据加载中…</div></div>
     </div>
-    <div class="card" id="avoidCard" style="flex:1 1 320px;min-width:296px;margin:0">
+    <div class="card" id="avoidCard" style="flex:1 1 0;min-width:212px;margin:0">
       <h2>⛔ 别碰<span class="rt" id="avoidR"></span></h2>
       <div class="body" id="avoidBox"></div>
     </div>
@@ -800,9 +803,14 @@ function renderAvoid(D){
   var av = D.avoid || [], note = D.avoid_note || '';
   var h = '';
   av.forEach(function(x){
-    h += '<div class="lang"><span class="n">' + esc(x.name)
-      +  (x.why ? '<em>' + esc(x.why) + '</em>' : '') + '</span>'
-      +  '<span class="v ' + cls(x.chg) + '">' + sgn(x.chg) + '%</span></div>';
+    /* 2026-12-04 主人令「别碰的涨跌你重复了，留红涨绿跌字样，要跟在后面不要靠右」：
+       数据里 why 已含「· 当日 -2.0%」，右侧又渲染 chg -2.03% ⇒ 两处重复且撑到行尾。
+       此处剥掉 why 尾部的「· 当日 X%」，改用带红绿颜色的 chg 内联接在同一行末尾。 */
+    var why = String(x.why || '').replace(/\s*[·・]\s*当日\s*-?\d+(?:\.\d+)?%\s*$/, '');
+    var bad = (x.chg === null || x.chg === undefined || x.chg === '' || isNaN(x.chg));
+    var cg = bad ? '' : '<span class="v ' + cls(x.chg) + '">当日 ' + sgn(x.chg) + '%</span>';
+    h += '<div class="lang flow"><span class="n">' + esc(x.name)
+      +  (why ? '<em>' + esc(why) + '</em>' : '') + cg + '</span></div>';
   });
   if(note) h += '<div class="avoidline" style="margin-top:' + (av.length ? '7px' : '0') + '">' + md(note) + '</div>';
   box.innerHTML = h || '<div class="empty">今日无明确禁区</div>';
