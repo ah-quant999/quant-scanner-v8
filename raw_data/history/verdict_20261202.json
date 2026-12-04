@@ -1,23 +1,23 @@
 {
  "date": "2026-12-02",
- "generated": "2026-12-02 20:58:14",
+ "generated": "2026-12-02 12:12:21",
  "verdict": {
-  "cap_pct": 50,
-  "label": "攻"
+  "cap_pct": 30,
+  "label": "观"
  },
  "inputs": {
-  "tactic_score": 4,
-  "tactic_exposure": 0.95,
-  "senti_phase": "狂热",
-  "senti_score": 85.0,
-  "zt": 226,
-  "max_ladder": 6,
-  "up": 1323,
-  "down": 948,
-  "breadth": 0.582562747688243,
-  "crisis": 33.3,
-  "sh_close": 3662.45,
-  "sh_chg": 0.25,
+  "tactic_score": 1,
+  "tactic_exposure": 0.5,
+  "senti_phase": "退潮",
+  "senti_score": 66.0,
+  "zt": 199,
+  "max_ladder": 5,
+  "up": 1185,
+  "down": 1077,
+  "breadth": 0.5238726790450928,
+  "crisis": 34.2,
+  "sh_close": 3654.08,
+  "sh_chg": 0.02,
   "zz1000_close": 6195.44,
   "flow_in_cnt": 15,
   "top_sectors": [
@@ -31,12 +31,12 @@
    "利通电子"
   ]
  },
- "checks_hit": 7,
+ "checks_hit": 6,
  "checks_total": 8,
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-01",
  "forward_ref": {
-  "sh_close": 3662.45,
+  "sh_close": 3654.08,
   "date": "2026-12-02"
  }
 }

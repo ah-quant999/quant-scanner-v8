@@ -1,6 +1,6 @@
 {
  "date": "2026-12-03",
- "generated": "2026-12-04 09:00:40",
+ "generated": "2026-12-04 09:09:06",
  "verdict": {
   "cap_pct": 50,
   "label": "观"
@@ -10,33 +10,33 @@
   "tactic_exposure": 0.5,
   "senti_phase": "狂热",
   "senti_score": 85.0,
-  "zt": 0,
+  "zt": 136,
   "max_ladder": 6,
-  "up": 1551,
-  "down": 725,
-  "breadth": 0.6814586994727593,
-  "crisis": 33.6,
-  "sh_close": 3664.02,
-  "sh_chg": -0.1,
-  "zz1000_close": 6315.79,
-  "flow_in_cnt": 38,
+  "up": 1331,
+  "down": 924,
+  "breadth": 0.5902439024390244,
+  "crisis": 33.4,
+  "sh_close": 3653.82,
+  "sh_chg": -0.38,
+  "zz1000_close": 6281.69,
+  "flow_in_cnt": 40,
   "top_sectors": [
-   "基金减仓",
-   "2026中报预增",
-   "半导体概念"
+   "同花顺漂亮100",
+   "5G",
+   "数据中心(AIDC)"
   ],
   "top_stocks": [
-   "海博思创",
-   "传音控股",
-   "广发证券"
+   "蓝思科技",
+   "君正股份",
+   "云南锗业"
   ]
  },
- "checks_hit": 5,
+ "checks_hit": 6,
  "checks_total": 8,
  "list_gate_ok": false,
- "list_gate_why": "榜单陈旧12-03、validity=degraded、分辩度不足（乘子前最高分=4.6，健康阈值≥10）",
+ "list_gate_why": "榜单陈旧12-02、validity=degraded、分辩度不足（乘子前最高分=5.0，健康阈值≥10）",
  "forward_ref": {
-  "sh_close": 3664.02,
+  "sh_close": 3653.82,
   "date": "2026-12-03"
  }
 }
