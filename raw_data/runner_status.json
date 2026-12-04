@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-04 20:17:37",
+  "update_time": "2026-12-04 21:12:28",
   "status": "ok",
   "process": {
     "ok": true,
@@ -17,14 +17,14 @@
   "worker_logs": {
     "ok": true,
     "errors": [],
-    "scanned": 2,
+    "scanned": 0,
     "message": "最近日志无错误"
   },
   "github": {
     "ok": true,
     "consecutive_failures": 0,
     "checkout_failures": 0,
-    "latest_run_id": 47282536505,
+    "latest_run_id": 47334463568,
     "latest_failed": false,
     "latest_status": "completed",
     "stuck_min": 0,
