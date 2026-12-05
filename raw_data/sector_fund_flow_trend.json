@@ -1,12 +1,12 @@
 {
-  "update_time": "2026-12-04 20:37",
+  "update_time": "2026-12-05 16:32",
   "data_type": "real",
   "summary": {
     "in_count": 22,
     "out_count": 8,
     "in_text": "超级品牌(25.7亿)、白酒(21.5亿)、证金持股(19.3亿)、白酒概念(17.1亿)、银行(16.5亿)",
     "out_text": "汽车服务及其他(-1.1亿)、高压氧舱(-1.1亿)、共享单车(-1.2亿)、橡胶制品(-1.3亿)、医疗器械(-1.5亿)",
-    "alert": "🔥 22个板块大幅流入；⚠️ 8个板块大幅流出；🚀 超级品牌+25.7亿、白酒+21.5亿(连3天)、证金持股+19.3亿"
+    "alert": "🔥 22个板块大幅流入；⚠️ 8个板块大幅流出；🚀 超级品牌+25.7亿(连2天)、白酒+21.5亿(连4天)、证金持股+19.3亿(连2天)"
   },
   "sectors_in": [
     {
@@ -22,7 +22,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -38,7 +38,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "in"
     },
     {
@@ -54,39 +54,39 @@
       "net_60d_days": 60,
       "source": "东财日K",
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
       "name": "白酒概念",
       "net": 17.12,
-      "net_5d": 55.55,
-      "net_20d": -143.21,
+      "net_5d": 24.12,
+      "net_20d": -153.39,
       "type": "概念",
-      "net_10d": 83.88,
+      "net_10d": 128.81,
       "net_10d_days": 10,
-      "net_60d": -299.35,
-      "net_60d_days": 44,
+      "net_60d": -376.02,
+      "net_60d_days": 45,
       "source": "本地累加",
-      "consecutive_days": 10,
+      "consecutive_days": 11,
       "trend": "in",
-      "net_5d_days": 14,
-      "net_20d_days": 14
+      "net_5d_days": 15,
+      "net_20d_days": 15
     },
     {
       "name": "银行",
       "net": 16.53,
-      "net_5d": 1.99,
-      "net_20d": 4.4,
+      "net_5d": 9.86,
+      "net_20d": 0.6,
       "type": "行业",
       "net_5d_days": 5,
-      "net_10d": 2.57,
+      "net_10d": 6.02,
       "net_10d_days": 10,
       "net_20d_days": 20,
-      "net_60d": 333.68,
+      "net_60d": 322.31,
       "net_60d_days": 60,
       "source": "本地累加",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -95,7 +95,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 19,
+      "consecutive_days": 20,
       "trend": "in"
     },
     {
@@ -104,7 +104,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "in"
     },
     {
@@ -113,7 +113,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -129,7 +129,7 @@
       "net_20d_days": 20,
       "net_60d": -16.44,
       "net_60d_days": 60,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -145,7 +145,7 @@
       "net_20d_days": 20,
       "net_60d": -34.53,
       "net_60d_days": 60,
-      "consecutive_days": 4,
+      "consecutive_days": 5,
       "trend": "in"
     },
     {
@@ -154,7 +154,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -163,7 +163,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "in"
     },
     {
@@ -173,13 +173,13 @@
       "net_20d": 1.01,
       "type": "概念",
       "net_5d_days": 5,
+      "source": "东财日K",
       "net_10d": 0.21,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d": -0.12,
       "net_60d_days": 60,
-      "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -188,7 +188,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "行业",
-      "consecutive_days": 5,
+      "consecutive_days": 6,
       "trend": "in"
     },
     {
@@ -204,7 +204,7 @@
       "net_60d": 1.15,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "in"
     },
     {
@@ -213,7 +213,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 2,
+      "consecutive_days": 3,
       "trend": "in"
     },
     {
@@ -229,7 +229,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 2,
+      "consecutive_days": 3,
       "trend": "in"
     },
     {
@@ -245,7 +245,7 @@
       "net_20d_days": 20,
       "net_60d": -36.15,
       "net_60d_days": 60,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -254,7 +254,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 10,
+      "consecutive_days": 11,
       "trend": "in"
     },
     {
@@ -270,7 +270,7 @@
       "net_20d_days": 20,
       "net_60d": -39.23,
       "net_60d_days": 60,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -286,7 +286,7 @@
       "net_60d_days": 60,
       "source": "东财日K",
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -295,7 +295,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 23,
+      "consecutive_days": 24,
       "trend": "in"
     }
   ],
@@ -306,7 +306,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "行业",
-      "consecutive_days": 5,
+      "consecutive_days": 6,
       "trend": "out"
     },
     {
@@ -315,7 +315,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 4,
+      "consecutive_days": 5,
       "trend": "out"
     },
     {
@@ -324,7 +324,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 7,
+      "consecutive_days": 8,
       "trend": "out"
     },
     {
@@ -333,7 +333,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "行业",
-      "consecutive_days": 2,
+      "consecutive_days": 3,
       "trend": "out"
     },
     {
@@ -349,7 +349,7 @@
       "net_60d": -138.82,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 16,
+      "consecutive_days": 17,
       "trend": "out"
     },
     {
@@ -365,7 +365,7 @@
       "net_60d": -86.3,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -374,7 +374,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "行业",
-      "consecutive_days": 8,
+      "consecutive_days": 9,
       "trend": "out"
     },
     {
@@ -383,7 +383,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     }
   ],
@@ -401,7 +401,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -417,7 +417,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "in"
     },
     {
@@ -433,39 +433,39 @@
       "net_60d_days": 60,
       "source": "东财日K",
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
       "name": "白酒概念",
       "net": 17.12,
-      "net_5d": 55.55,
-      "net_20d": -143.21,
+      "net_5d": 24.12,
+      "net_20d": -153.39,
       "type": "概念",
-      "net_10d": 83.88,
+      "net_10d": 128.81,
       "net_10d_days": 10,
-      "net_60d": -299.35,
-      "net_60d_days": 44,
+      "net_60d": -376.02,
+      "net_60d_days": 45,
       "source": "本地累加",
-      "consecutive_days": 10,
+      "consecutive_days": 11,
       "trend": "in",
-      "net_5d_days": 14,
-      "net_20d_days": 14
+      "net_5d_days": 15,
+      "net_20d_days": 15
     },
     {
       "name": "银行",
       "net": 16.53,
-      "net_5d": 1.99,
-      "net_20d": 4.4,
+      "net_5d": 9.86,
+      "net_20d": 0.6,
       "type": "行业",
       "net_5d_days": 5,
-      "net_10d": 2.57,
+      "net_10d": 6.02,
       "net_10d_days": 10,
       "net_20d_days": 20,
-      "net_60d": 333.68,
+      "net_60d": 322.31,
       "net_60d_days": 60,
       "source": "本地累加",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -474,7 +474,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 19,
+      "consecutive_days": 20,
       "trend": "in"
     },
     {
@@ -483,7 +483,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "in"
     },
     {
@@ -492,7 +492,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -508,7 +508,7 @@
       "net_20d_days": 20,
       "net_60d": -16.44,
       "net_60d_days": 60,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -524,7 +524,7 @@
       "net_20d_days": 20,
       "net_60d": -34.53,
       "net_60d_days": 60,
-      "consecutive_days": 4,
+      "consecutive_days": 5,
       "trend": "in"
     },
     {
@@ -533,7 +533,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -542,7 +542,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "in"
     },
     {
@@ -552,13 +552,13 @@
       "net_20d": 1.01,
       "type": "概念",
       "net_5d_days": 5,
+      "source": "东财日K",
       "net_10d": 0.21,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d": -0.12,
       "net_60d_days": 60,
-      "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -567,7 +567,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "行业",
-      "consecutive_days": 5,
+      "consecutive_days": 6,
       "trend": "in"
     },
     {
@@ -583,7 +583,7 @@
       "net_60d": 1.15,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "in"
     },
     {
@@ -592,7 +592,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 2,
+      "consecutive_days": 3,
       "trend": "in"
     },
     {
@@ -608,7 +608,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 2,
+      "consecutive_days": 3,
       "trend": "in"
     },
     {
@@ -624,7 +624,7 @@
       "net_20d_days": 20,
       "net_60d": -36.15,
       "net_60d_days": 60,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -633,7 +633,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 10,
+      "consecutive_days": 11,
       "trend": "in"
     },
     {
@@ -649,7 +649,7 @@
       "net_20d_days": 20,
       "net_60d": -39.23,
       "net_60d_days": 60,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -665,7 +665,7 @@
       "net_60d_days": 60,
       "source": "东财日K",
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -674,7 +674,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 23,
+      "consecutive_days": 24,
       "trend": "in"
     },
     {
@@ -683,7 +683,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 2,
+      "consecutive_days": 3,
       "trend": "in"
     },
     {
@@ -699,7 +699,7 @@
       "net_20d_days": 20,
       "net_60d": -49.17,
       "net_60d_days": 60,
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "in"
     },
     {
@@ -708,7 +708,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 8,
+      "consecutive_days": 9,
       "trend": "out"
     },
     {
@@ -724,7 +724,7 @@
       "net_60d": -40.21,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -740,7 +740,7 @@
       "net_20d_days": 20,
       "net_60d": -63.32,
       "net_60d_days": 60,
-      "consecutive_days": 6,
+      "consecutive_days": 7,
       "trend": "out"
     },
     {
@@ -756,7 +756,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -769,21 +769,21 @@
       "source": "东财日K",
       "net_10d": -4.05,
       "net_10d_days": 10,
-      "consecutive_days": 4,
+      "consecutive_days": 5,
       "trend": "out"
     },
     {
       "name": "轨交设备",
       "net": -0.68,
-      "net_5d": 17.19,
-      "net_20d": -7.22,
+      "net_5d": 1.75,
+      "net_20d": -34.02,
       "type": "行业",
-      "net_10d": 15.4,
+      "net_10d": 16.72,
       "net_10d_days": 10,
-      "net_60d": -100.91,
-      "net_60d_days": 44,
+      "net_60d": -139.79,
+      "net_60d_days": 45,
       "source": "本地累加",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -792,7 +792,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 2,
+      "consecutive_days": 3,
       "trend": "out"
     },
     {
@@ -801,7 +801,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "行业",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -810,7 +810,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "行业",
-      "consecutive_days": 5,
+      "consecutive_days": 6,
       "trend": "out"
     },
     {
@@ -819,7 +819,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 4,
+      "consecutive_days": 5,
       "trend": "out"
     },
     {
@@ -828,7 +828,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 7,
+      "consecutive_days": 8,
       "trend": "out"
     },
     {
@@ -837,7 +837,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "行业",
-      "consecutive_days": 2,
+      "consecutive_days": 3,
       "trend": "out"
     },
     {
@@ -853,7 +853,7 @@
       "net_60d": -138.82,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 16,
+      "consecutive_days": 17,
       "trend": "out"
     },
     {
@@ -869,7 +869,7 @@
       "net_60d": -86.3,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -878,7 +878,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "行业",
-      "consecutive_days": 8,
+      "consecutive_days": 9,
       "trend": "out"
     },
     {
@@ -887,169 +887,169 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     }
   ],
   "consecutive": {
     "超级品牌": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "白酒": {
-      "days": 3,
+      "days": 4,
       "trend": "in"
     },
     "证金持股": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "白酒概念": {
-      "days": 10,
+      "days": 11,
       "trend": "in"
     },
     "银行": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "跨境支付(CIPS)": {
-      "days": 19,
+      "days": 20,
       "trend": "in"
     },
     "华为海思概念股": {
-      "days": 3,
+      "days": 4,
       "trend": "in"
     },
     "华为数字能源": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "黑色家电": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "华为欧拉": {
-      "days": 4,
+      "days": 5,
       "trend": "in"
     },
     "血氧仪": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "云游戏": {
-      "days": 3,
+      "days": 4,
       "trend": "in"
     },
     "托育服务": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "饮料制造": {
-      "days": 5,
+      "days": 6,
       "trend": "in"
     },
     "举牌": {
-      "days": 3,
+      "days": 4,
       "trend": "in"
     },
     "华为盘古": {
-      "days": 2,
-      "trend": "in"
-    },
-    "白色家电": {
-      "days": 2,
-      "trend": "in"
-    },
-    "乳业": {
-      "days": 1,
-      "trend": "in"
-    },
-    "猪肉": {
-      "days": 10,
-      "trend": "in"
-    },
-    "净水概念": {
-      "days": 1,
-      "trend": "in"
-    },
-    "农产品加工": {
-      "days": 1,
-      "trend": "in"
-    },
-    "高股息精选": {
-      "days": 23,
-      "trend": "in"
-    },
-    "养鸡": {
-      "days": 2,
-      "trend": "in"
-    },
-    "基因测序": {
       "days": 3,
       "trend": "in"
     },
+    "白色家电": {
+      "days": 3,
+      "trend": "in"
+    },
+    "乳业": {
+      "days": 2,
+      "trend": "in"
+    },
+    "猪肉": {
+      "days": 11,
+      "trend": "in"
+    },
+    "净水概念": {
+      "days": 2,
+      "trend": "in"
+    },
+    "农产品加工": {
+      "days": 2,
+      "trend": "in"
+    },
+    "高股息精选": {
+      "days": 24,
+      "trend": "in"
+    },
+    "养鸡": {
+      "days": 3,
+      "trend": "in"
+    },
+    "基因测序": {
+      "days": 4,
+      "trend": "in"
+    },
     "芬太尼": {
-      "days": 8,
+      "days": 9,
       "trend": "out"
     },
     "ERP概念": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "养殖业": {
-      "days": 6,
-      "trend": "out"
-    },
-    "厨卫电器": {
-      "days": 1,
-      "trend": "out"
-    },
-    "禽流感": {
-      "days": 4,
-      "trend": "out"
-    },
-    "轨交设备": {
-      "days": 1,
-      "trend": "out"
-    },
-    "赛马概念": {
-      "days": 2,
-      "trend": "out"
-    },
-    "机场航运": {
-      "days": 1,
-      "trend": "out"
-    },
-    "汽车服务及其他": {
-      "days": 5,
-      "trend": "out"
-    },
-    "高压氧舱": {
-      "days": 4,
-      "trend": "out"
-    },
-    "共享单车": {
       "days": 7,
       "trend": "out"
     },
-    "橡胶制品": {
+    "厨卫电器": {
       "days": 2,
       "trend": "out"
     },
-    "医疗器械": {
-      "days": 16,
+    "禽流感": {
+      "days": 5,
       "trend": "out"
     },
-    "财税数字化": {
-      "days": 1,
+    "轨交设备": {
+      "days": 2,
       "trend": "out"
     },
-    "贸易": {
+    "赛马概念": {
+      "days": 3,
+      "trend": "out"
+    },
+    "机场航运": {
+      "days": 2,
+      "trend": "out"
+    },
+    "汽车服务及其他": {
+      "days": 6,
+      "trend": "out"
+    },
+    "高压氧舱": {
+      "days": 5,
+      "trend": "out"
+    },
+    "共享单车": {
       "days": 8,
       "trend": "out"
     },
+    "橡胶制品": {
+      "days": 3,
+      "trend": "out"
+    },
+    "医疗器械": {
+      "days": 17,
+      "trend": "out"
+    },
+    "财税数字化": {
+      "days": 2,
+      "trend": "out"
+    },
+    "贸易": {
+      "days": 9,
+      "trend": "out"
+    },
     "玉米": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     }
   },
@@ -1117,55 +1117,66 @@
     },
     {
       "name": "华为鲲鹏",
-      "net": 8.74,
-      "net_5d": 102.4,
-      "net_20d": 129.8,
-      "net_60d": 129.8,
+      "net": 7.26,
+      "net_5d": 79.72,
+      "net_20d": 137.06,
+      "net_60d": 137.06,
+      "type": "行业",
+      "consecutive_days": 7,
+      "trend": "in",
+      "net_5d_days": 5,
+      "net_10d": 117.08,
+      "net_10d_days": 10,
+      "net_20d_days": 13,
+      "net_60d_days": 13
+    },
+    {
+      "name": "智慧政务",
+      "net": 18.69,
+      "net_5d": 73.37,
+      "net_20d": 0,
+      "net_60d": null,
       "type": "行业",
       "consecutive_days": 6,
       "trend": "in",
       "net_5d_days": 5,
-      "net_10d": 116.49,
-      "net_10d_days": 10,
-      "net_20d_days": 12,
-      "net_60d_days": 12
+      "net_10d": 105.62,
+      "net_10d_days": 10
+    },
+    {
+      "name": "数字经济",
+      "net": 33.05,
+      "net_5d": 70.6,
+      "net_20d": 0,
+      "net_60d": null,
+      "type": "行业",
+      "consecutive_days": 4,
+      "trend": "in",
+      "net_5d_days": 5
     },
     {
       "name": "华为昇腾",
-      "net": 9.24,
-      "net_5d": 93.52,
+      "net": 6.63,
+      "net_5d": 67.08,
+      "net_20d": 0,
+      "net_60d": null,
+      "type": "行业",
+      "consecutive_days": 11,
+      "trend": "in",
+      "net_5d_days": 5,
+      "net_10d": 128.7,
+      "net_10d_days": 10
+    },
+    {
+      "name": "时空大数据",
+      "net": 32.84,
+      "net_5d": 62.8,
       "net_20d": 0,
       "net_60d": null,
       "type": "行业",
       "consecutive_days": 10,
       "trend": "in",
       "net_5d_days": 5
-    },
-    {
-      "name": "智慧政务",
-      "net": 9.99,
-      "net_5d": 77.35,
-      "net_20d": 0,
-      "net_60d": null,
-      "type": "行业",
-      "consecutive_days": 5,
-      "trend": "in",
-      "net_5d_days": 5,
-      "net_10d": 89.21,
-      "net_10d_days": 10
-    },
-    {
-      "name": "算力租赁",
-      "net": -8.39,
-      "net_5d": 64.99,
-      "net_20d": 0,
-      "net_60d": null,
-      "type": "行业",
-      "consecutive_days": 1,
-      "trend": "out",
-      "net_5d_days": 5,
-      "net_10d": 154.88,
-      "net_10d_days": 10
     },
     {
       "name": "信创",
@@ -1194,33 +1205,18 @@
       "net_5d_days": 5,
       "net_10d": 86.95,
       "net_10d_days": 10
-    },
-    {
-      "name": "IT服务Ⅱ",
-      "net": 7.1,
-      "net_5d": 56.28,
-      "net_20d": 56.65,
-      "net_60d": -73.28,
-      "type": "行业",
-      "consecutive_days": 5,
-      "trend": "in",
-      "net_5d_days": 5,
-      "net_10d": 28.62,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d_days": 60
     }
   ],
   "trend_10d": [
     {
       "name": "通信技术",
-      "net": 39.23,
+      "net": -270.15,
       "net_5d": -383.09,
       "net_20d": -120.18,
       "net_60d": -2373.85,
       "type": "行业",
       "consecutive_days": 1,
-      "trend": "in",
+      "trend": "out",
       "net_5d_days": 5,
       "net_10d": 169.4,
       "net_10d_days": 10,
@@ -1230,29 +1226,13 @@
     },
     {
       "name": "CPO概念",
-      "net": 49.44,
+      "net": -154.2,
       "net_5d": -294.42,
       "net_20d": 34.96,
       "net_60d": -1506.98,
       "type": "概念",
       "consecutive_days": 1,
-      "trend": "in",
-      "net_5d_days": 5,
-      "net_10d": 169.26,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d_days": 60,
-      "source": "东财日K"
-    },
-    {
-      "name": "共封装光学(CPO)",
-      "net": 55.29,
-      "net_5d": -294.42,
-      "net_20d": 34.96,
-      "net_60d": -1506.98,
-      "type": "行业",
-      "consecutive_days": 19,
-      "trend": "in",
+      "trend": "out",
       "net_5d_days": 5,
       "net_10d": 169.26,
       "net_10d_days": 10,
@@ -1262,13 +1242,13 @@
     },
     {
       "name": "电子",
-      "net": 67.46,
+      "net": -209.35,
       "net_5d": -247.19,
       "net_20d": -48.83,
       "net_60d": -2158.6,
       "type": "行业",
       "consecutive_days": 1,
-      "trend": "in",
+      "trend": "out",
       "net_5d_days": 5,
       "net_10d": 156.03,
       "net_10d_days": 10,
@@ -1277,27 +1257,14 @@
       "source": "东财日K"
     },
     {
-      "name": "算力租赁",
-      "net": -8.39,
-      "net_5d": 64.99,
-      "net_20d": 0,
-      "net_60d": null,
-      "type": "行业",
-      "consecutive_days": 1,
-      "trend": "out",
-      "net_5d_days": 5,
-      "net_10d": 154.88,
-      "net_10d_days": 10
-    },
-    {
-      "name": "数据中心(AIDC)",
-      "net": 73.88,
+      "name": "数据中心",
+      "net": -91.92,
       "net_5d": -75.66,
       "net_20d": -54.69,
       "net_60d": -1520.46,
       "type": "行业",
-      "consecutive_days": 17,
-      "trend": "in",
+      "consecutive_days": 1,
+      "trend": "out",
       "net_5d_days": 5,
       "net_10d": 131.28,
       "net_10d_days": 10,
@@ -1306,30 +1273,59 @@
       "source": "东财日K"
     },
     {
-      "name": "5G",
-      "net": 56.96,
-      "net_5d": -396.73,
-      "net_20d": -141.28,
-      "net_60d": -2088.26,
-      "type": "行业",
-      "consecutive_days": 17,
-      "trend": "in",
+      "name": "华为概念",
+      "net": -202.22,
+      "net_5d": -239.9,
+      "net_20d": -338.67,
+      "net_60d": -2324.27,
+      "type": "概念",
+      "consecutive_days": 1,
+      "trend": "out",
       "net_5d_days": 5,
-      "net_10d": 125.37,
+      "net_10d": 129.81,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d_days": 60,
       "source": "东财日K"
     },
     {
+      "name": "白酒概念",
+      "net": 17.12,
+      "net_5d": 24.12,
+      "net_20d": -153.39,
+      "type": "概念",
+      "net_10d": 128.81,
+      "net_10d_days": 10,
+      "net_60d": -376.02,
+      "net_60d_days": 45,
+      "source": "本地累加",
+      "consecutive_days": 11,
+      "trend": "in",
+      "net_5d_days": 15,
+      "net_20d_days": 15
+    },
+    {
+      "name": "华为昇腾",
+      "net": 6.63,
+      "net_5d": 67.08,
+      "net_20d": 0,
+      "net_60d": null,
+      "type": "行业",
+      "consecutive_days": 11,
+      "trend": "in",
+      "net_5d_days": 5,
+      "net_10d": 128.7,
+      "net_10d_days": 10
+    },
+    {
       "name": "5G概念",
-      "net": 29.7,
+      "net": -252.17,
       "net_5d": -396.73,
       "net_20d": -141.28,
       "net_60d": -2088.26,
       "type": "概念",
       "consecutive_days": 1,
-      "trend": "in",
+      "trend": "out",
       "net_5d_days": 5,
       "net_10d": 125.37,
       "net_10d_days": 10,
@@ -1339,18 +1335,47 @@
     },
     {
       "name": "华为鲲鹏",
-      "net": 8.74,
-      "net_5d": 102.4,
-      "net_20d": 129.8,
-      "net_60d": 129.8,
+      "net": 7.26,
+      "net_5d": 79.72,
+      "net_20d": 137.06,
+      "net_60d": 137.06,
+      "type": "行业",
+      "consecutive_days": 7,
+      "trend": "in",
+      "net_5d_days": 5,
+      "net_10d": 117.08,
+      "net_10d_days": 10,
+      "net_20d_days": 13,
+      "net_60d_days": 13
+    },
+    {
+      "name": "专精特新",
+      "net": -141.81,
+      "net_5d": -56.3,
+      "net_20d": -103.42,
+      "net_60d": -1109.46,
+      "type": "行业",
+      "consecutive_days": 1,
+      "trend": "out",
+      "net_5d_days": 5,
+      "net_10d": 111.89,
+      "net_10d_days": 10,
+      "net_20d_days": 20,
+      "net_60d_days": 60,
+      "source": "东财日K"
+    },
+    {
+      "name": "智慧政务",
+      "net": 18.69,
+      "net_5d": 73.37,
+      "net_20d": 0,
+      "net_60d": null,
       "type": "行业",
       "consecutive_days": 6,
       "trend": "in",
       "net_5d_days": 5,
-      "net_10d": 116.49,
-      "net_10d_days": 10,
-      "net_20d_days": 12,
-      "net_60d_days": 12
+      "net_10d": 105.62,
+      "net_10d_days": 10
     },
     {
       "name": "高成长股",
@@ -1364,100 +1389,69 @@
       "net_5d_days": 5,
       "net_10d": 104.31,
       "net_10d_days": 10
-    },
-    {
-      "name": "芯片概念",
-      "net": 87.45,
-      "net_5d": -90.84,
-      "net_20d": -158.17,
-      "net_60d": -2012.72,
-      "type": "概念",
-      "consecutive_days": 1,
-      "trend": "in",
-      "net_5d_days": 5,
-      "net_10d": 103.09,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d_days": 60,
-      "source": "东财日K"
-    },
-    {
-      "name": "国产芯片",
-      "net": 62.6,
-      "net_5d": -90.84,
-      "net_20d": -158.17,
-      "net_60d": -2012.72,
-      "type": "行业",
-      "consecutive_days": 2,
-      "trend": "in",
-      "net_5d_days": 5,
-      "net_10d": 103.09,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d_days": 60,
-      "source": "东财日K"
     }
   ],
   "trend_20d": [
     {
-      "name": "先进封装",
-      "net": 10.12,
-      "net_5d": -23.51,
-      "net_20d": 188.79,
-      "net_60d": 165.54,
+      "name": "华为鲲鹏",
+      "net": 7.26,
+      "net_5d": 79.72,
+      "net_20d": 137.06,
+      "net_60d": 137.06,
       "type": "行业",
-      "consecutive_days": 1,
+      "consecutive_days": 7,
       "trend": "in",
       "net_5d_days": 5,
-      "net_10d": -34.6,
+      "net_10d": 117.08,
+      "net_10d_days": 10,
+      "net_20d_days": 13,
+      "net_60d_days": 13
+    },
+    {
+      "name": "先进封装",
+      "net": -65.51,
+      "net_5d": -103.89,
+      "net_20d": 126.89,
+      "net_60d": 86.82,
+      "type": "行业",
+      "consecutive_days": 1,
+      "trend": "out",
+      "net_5d_days": 5,
+      "net_10d": -62.45,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d_days": 60
     },
     {
       "name": "半导体设备",
-      "net": 7.22,
-      "net_5d": 26.56,
-      "net_20d": 147.42,
-      "net_60d": 144.56,
+      "net": 0.67,
+      "net_5d": 24.04,
+      "net_20d": 93.77,
+      "net_60d": 157.46,
       "type": "行业",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in",
       "net_5d_days": 5,
-      "net_10d": 8.87,
+      "net_10d": 9.56,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d_days": 60
     },
     {
-      "name": "华为鲲鹏",
-      "net": 8.74,
-      "net_5d": 102.4,
-      "net_20d": 129.8,
-      "net_60d": 129.8,
+      "name": "元件",
+      "net": -92.93,
+      "net_5d": -133.43,
+      "net_20d": 61.08,
+      "net_60d": -480.28,
       "type": "行业",
-      "consecutive_days": 6,
-      "trend": "in",
-      "net_5d_days": 5,
-      "net_10d": 116.49,
-      "net_10d_days": 10,
-      "net_20d_days": 12,
-      "net_60d_days": 12
-    },
-    {
-      "name": "DeepSeek概念",
-      "net": -5.38,
-      "net_5d": -3.17,
-      "net_20d": 78.98,
-      "net_60d": 151.72,
-      "type": "概念",
       "consecutive_days": 1,
       "trend": "out",
       "net_5d_days": 5,
-      "net_10d": -55.67,
+      "net_10d": 85.62,
       "net_10d_days": 10,
       "net_20d_days": 20,
-      "net_60d_days": 60
+      "net_60d_days": 60,
+      "source": "东财日K"
     },
     {
       "name": "IT服务Ⅱ",
@@ -1475,61 +1469,31 @@
       "net_60d_days": 60
     },
     {
-      "name": "元件",
-      "net": 7.15,
-      "net_5d": -2.87,
-      "net_20d": 52.65,
-      "net_60d": -373.48,
-      "type": "行业",
-      "consecutive_days": 1,
-      "trend": "in",
-      "net_5d_days": 5,
-      "net_10d": 86.05,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d_days": 60
-    },
-    {
       "name": "生活用纸",
-      "net": 1.03,
-      "net_5d": 6.26,
-      "net_20d": 42.33,
-      "net_60d": 103.28,
+      "net": 3.06,
+      "net_5d": 7.87,
+      "net_20d": 42.22,
+      "net_60d": 105.05,
       "type": "行业",
-      "consecutive_days": 60,
+      "consecutive_days": 61,
       "trend": "in",
       "net_5d_days": 5,
-      "net_10d": 17.22,
+      "net_10d": 17.2,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d_days": 60
     },
     {
       "name": "个护用品",
-      "net": 1.02,
-      "net_5d": 6.21,
-      "net_20d": 41.77,
-      "net_60d": 103.77,
+      "net": 3.12,
+      "net_5d": 7.89,
+      "net_20d": 41.7,
+      "net_60d": 105.58,
       "type": "行业",
-      "consecutive_days": 60,
+      "consecutive_days": 61,
       "trend": "in",
       "net_5d_days": 5,
-      "net_10d": 17.0,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d_days": 60
-    },
-    {
-      "name": "通信设备",
-      "net": 18.44,
-      "net_5d": 18.8,
-      "net_20d": 38.53,
-      "net_60d": -275.64,
-      "type": "行业",
-      "consecutive_days": 1,
-      "trend": "in",
-      "net_5d_days": 5,
-      "net_10d": 16.43,
+      "net_10d": 17.11,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d_days": 60
@@ -1551,13 +1515,13 @@
     },
     {
       "name": "CPO概念",
-      "net": 49.44,
+      "net": -154.2,
       "net_5d": -294.42,
       "net_20d": 34.96,
       "net_60d": -1506.98,
       "type": "概念",
       "consecutive_days": 1,
-      "trend": "in",
+      "trend": "out",
       "net_5d_days": 5,
       "net_10d": 169.26,
       "net_10d_days": 10,
@@ -1566,37 +1530,66 @@
       "source": "东财日K"
     },
     {
-      "name": "共封装光学(CPO)",
-      "net": 55.29,
-      "net_5d": -294.42,
-      "net_20d": 34.96,
-      "net_60d": -1506.98,
+      "name": "美容护理",
+      "net": 2.19,
+      "net_5d": 6.44,
+      "net_20d": 32.21,
+      "net_60d": 85.01,
       "type": "行业",
-      "consecutive_days": 19,
+      "consecutive_days": 11,
       "trend": "in",
       "net_5d_days": 5,
-      "net_10d": 169.26,
+      "net_10d": 15.12,
       "net_10d_days": 10,
       "net_20d_days": 20,
-      "net_60d_days": 60,
-      "source": "东财日K"
+      "net_60d_days": 60
+    },
+    {
+      "name": "分立器件",
+      "net": 6.56,
+      "net_5d": 12.98,
+      "net_20d": 31.28,
+      "net_60d": -20.19,
+      "type": "行业",
+      "consecutive_days": 1,
+      "trend": "in",
+      "net_5d_days": 5,
+      "net_10d": 15.87,
+      "net_10d_days": 10,
+      "net_20d_days": 20,
+      "net_60d_days": 60
+    },
+    {
+      "name": "国有大型银行Ⅲ",
+      "net": 7.0,
+      "net_5d": 5.51,
+      "net_20d": 26.64,
+      "net_60d": -23.64,
+      "type": "行业",
+      "consecutive_days": 1,
+      "trend": "in",
+      "net_5d_days": 5,
+      "net_10d": 12.39,
+      "net_10d_days": 10,
+      "net_20d_days": 20,
+      "net_60d_days": 60
     }
   ],
   "trend_60d": [
     {
       "name": "银行",
       "net": 16.53,
-      "net_5d": 1.99,
-      "net_20d": 4.4,
+      "net_5d": 9.86,
+      "net_20d": 0.6,
       "type": "行业",
       "net_5d_days": 5,
-      "net_10d": 2.57,
+      "net_10d": 6.02,
       "net_10d_days": 10,
       "net_20d_days": 20,
-      "net_60d": 333.68,
+      "net_60d": 322.31,
       "net_60d_days": 60,
       "source": "本地累加",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -1612,106 +1605,105 @@
       "net_60d_days": 5
     },
     {
-      "name": "先进封装",
-      "net": 10.12,
-      "net_5d": -23.51,
-      "net_20d": 188.79,
-      "net_60d": 165.54,
+      "name": "半导体",
+      "net": -43.66,
+      "net_5d": 18.54,
+      "net_20d": -53.25,
+      "net_60d": 285.93,
       "type": "行业",
       "consecutive_days": 1,
-      "trend": "in",
+      "trend": "out",
       "net_5d_days": 5,
-      "net_10d": -34.6,
+      "net_10d": -99.13,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d_days": 60
     },
     {
-      "name": "DeepSeek概念",
-      "net": -5.38,
-      "net_5d": -3.17,
-      "net_20d": 78.98,
-      "net_60d": 151.72,
+      "name": "F5G概念",
+      "net": -58.07,
+      "net_5d": -103.32,
+      "net_20d": 0,
+      "net_60d": 217.58,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out",
       "net_5d_days": 5,
-      "net_10d": -55.67,
+      "net_10d": -14.14,
       "net_10d_days": 10,
-      "net_20d_days": 20,
       "net_60d_days": 60
     },
     {
       "name": "半导体设备",
-      "net": 7.22,
-      "net_5d": 26.56,
-      "net_20d": 147.42,
-      "net_60d": 144.56,
+      "net": 0.67,
+      "net_5d": 24.04,
+      "net_20d": 93.77,
+      "net_60d": 157.46,
       "type": "行业",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in",
       "net_5d_days": 5,
-      "net_10d": 8.87,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d_days": 60
-    },
-    {
-      "name": "专精特新",
-      "net": 14.78,
-      "net_5d": -13.49,
-      "net_20d": -160.41,
-      "net_60d": 133.99,
-      "type": "行业",
-      "consecutive_days": 1,
-      "trend": "in",
-      "net_5d_days": 5,
-      "net_10d": -87.73,
+      "net_10d": 9.56,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d_days": 60
     },
     {
       "name": "华为鲲鹏",
-      "net": 8.74,
-      "net_5d": 102.4,
-      "net_20d": 129.8,
-      "net_60d": 129.8,
+      "net": 7.26,
+      "net_5d": 79.72,
+      "net_20d": 137.06,
+      "net_60d": 137.06,
       "type": "行业",
-      "consecutive_days": 6,
+      "consecutive_days": 7,
       "trend": "in",
       "net_5d_days": 5,
-      "net_10d": 116.49,
+      "net_10d": 117.08,
       "net_10d_days": 10,
-      "net_20d_days": 12,
-      "net_60d_days": 12
+      "net_20d_days": 13,
+      "net_60d_days": 13
     },
     {
       "name": "个护用品",
-      "net": 1.02,
-      "net_5d": 6.21,
-      "net_20d": 41.77,
-      "net_60d": 103.77,
+      "net": 3.12,
+      "net_5d": 7.89,
+      "net_20d": 41.7,
+      "net_60d": 105.58,
       "type": "行业",
-      "consecutive_days": 60,
+      "consecutive_days": 61,
       "trend": "in",
       "net_5d_days": 5,
-      "net_10d": 17.0,
+      "net_10d": 17.11,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d_days": 60
     },
     {
       "name": "生活用纸",
-      "net": 1.03,
-      "net_5d": 6.26,
-      "net_20d": 42.33,
-      "net_60d": 103.28,
+      "net": 3.06,
+      "net_5d": 7.87,
+      "net_20d": 42.22,
+      "net_60d": 105.05,
       "type": "行业",
-      "consecutive_days": 60,
+      "consecutive_days": 61,
       "trend": "in",
       "net_5d_days": 5,
-      "net_10d": 17.22,
+      "net_10d": 17.2,
+      "net_10d_days": 10,
+      "net_20d_days": 20,
+      "net_60d_days": 60
+    },
+    {
+      "name": "DeepSeek概念",
+      "net": -60.01,
+      "net_5d": -66.29,
+      "net_20d": -162.83,
+      "net_60d": 103.15,
+      "type": "概念",
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_5d_days": 5,
+      "net_10d": -68.95,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d_days": 60
@@ -1731,31 +1723,31 @@
       "net_60d_days": 60
     },
     {
-      "name": "医疗服务",
-      "net": 0.81,
-      "net_5d": -1.29,
-      "net_20d": -78.94,
-      "net_60d": 84.48,
+      "name": "先进封装",
+      "net": -65.51,
+      "net_5d": -103.89,
+      "net_20d": 126.89,
+      "net_60d": 86.82,
       "type": "行业",
-      "consecutive_days": 2,
-      "trend": "in",
+      "consecutive_days": 1,
+      "trend": "out",
       "net_5d_days": 5,
-      "net_10d": -16.8,
+      "net_10d": -62.45,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d_days": 60
     },
     {
       "name": "美容护理",
-      "net": 0.8,
-      "net_5d": 5.76,
-      "net_20d": 32.19,
-      "net_60d": 83.02,
+      "net": 2.19,
+      "net_5d": 6.44,
+      "net_20d": 32.21,
+      "net_60d": 85.01,
       "type": "行业",
-      "consecutive_days": 10,
+      "consecutive_days": 11,
       "trend": "in",
       "net_5d_days": 5,
-      "net_10d": 14.42,
+      "net_10d": 15.12,
       "net_10d_days": 10,
       "net_20d_days": 20,
       "net_60d_days": 60
@@ -1764,15 +1756,11 @@
   "semi_gate": {
     "name": "半导体",
     "days": 1,
-    "trend": "in",
-    "today_net": 56.56,
-    "last_date": "2026-12-04",
+    "trend": "out",
+    "today_net": -43.66,
+    "last_date": "2026-12-05",
     "is_today": true,
     "series": [
-      {
-        "date": "2026-11-27",
-        "net": 10.87
-      },
       {
         "date": "2026-11-30",
         "net": 25.05
@@ -1788,6 +1776,10 @@
       {
         "date": "2026-12-04",
         "net": 56.56
+      },
+      {
+        "date": "2026-12-05",
+        "net": -43.66
       }
     ],
     "rule": "连续3日资金净流出 → 减一档",
