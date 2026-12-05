@@ -1,6 +1,6 @@
 {
-  "last_time": "2026-12-05 19:39:26",
-  "status": "ok",
+  "last_time": "2026-12-05 21:12:09",
+  "status": "warn",
   "machine": "lemoncat-cn",
   "source": "v8_runner_guard"
 }
