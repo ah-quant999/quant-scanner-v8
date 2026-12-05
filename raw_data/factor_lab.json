@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-05 15:58:36",
+  "update_time": "2026-12-05 18:52:23",
   "data_date": "2026-12-04",
   "meta": {
     "data_date": "2026-12-04",
@@ -1132,7 +1132,7 @@
     ]
   },
   "yield_rank": {
-    "update_time": "2026-12-05 15:58:36",
+    "update_time": "2026-12-05 18:52:23",
     "meta": {
       "cost_pct_roundtrip": 0.3,
       "entry": "信号日次一交易日开盘",

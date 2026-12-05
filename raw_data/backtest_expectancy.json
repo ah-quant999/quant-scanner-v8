@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-05 15:59:01",
+    "generated": "2026-12-05 18:52:46",
     "method": "walk-forward / out-of-sample, shrinkage_k=10",
     "horizons": [
       3,

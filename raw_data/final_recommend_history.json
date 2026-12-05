@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-05 17:22:13",
-  "update_time": "2026-12-05 17:22:13",
+  "generated": "2026-12-05 20:05:50",
+  "update_time": "2026-12-05 20:05:50",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
@@ -2325,15 +2325,27 @@
     },
     "2026-12-05": {
       "date": "2026-12-05",
-      "update_time": "2026-12-05 17:07:21",
+      "update_time": "2026-12-05 20:01:45",
       "file": "final_recommend_20261205.json",
       "degraded": false,
       "top3": [
         {
           "rank": 1,
-          "code": "002142",
-          "name": "宁波银行",
-          "close": 35.11,
+          "code": "300418",
+          "name": "昆仑万维",
+          "close": 34.23,
+          "close_date": "2026-12-05",
+          "final_score": 7.6,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        },
+        {
+          "rank": 2,
+          "code": "301171",
+          "name": "易点天下",
+          "close": 28.51,
           "close_date": "2026-12-05",
           "final_score": 6.5,
           "resonance": 1,
@@ -2342,24 +2354,12 @@
           ]
         },
         {
-          "rank": 2,
-          "code": "000823",
-          "name": "超声电子",
-          "close": 20.07,
-          "close_date": "2026-12-05",
-          "final_score": 4.0,
-          "resonance": 1,
-          "sources": [
-            "因子榜"
-          ]
-        },
-        {
           "rank": 3,
-          "code": "300613",
-          "name": "富瀚微",
-          "close": 84.88,
+          "code": "000708",
+          "name": "中信特钢",
+          "close": 12.38,
           "close_date": "2026-12-05",
-          "final_score": 3.7,
+          "final_score": 3.9,
           "resonance": 1,
           "sources": [
             "因子榜"
