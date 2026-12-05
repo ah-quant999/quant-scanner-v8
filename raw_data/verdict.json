@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-05 22:53:07",
+ "update_time": "2026-12-06 02:00:22",
  "data_date": "2026-12-04",
  "head": {
   "label": "守 · 3 成",
@@ -175,12 +175,12 @@
   "list_gate": {
    "name": "榜单有效",
    "gate": true,
-   "need": "update_time=2026-12-05 / validity=ok（乘子前最高分≥10、头部有区分、缺失维度<3）",
+   "need": "update_time=2026-12-06 / validity=ok（乘子前最高分≥10、头部有区分、缺失维度<3）",
    "now": "榜单2026-12-04 · validity=degraded · 乘子前最高分=6.4（乘子0.81→5.2）",
    "met": false,
    "why": "榜单陈旧12-04、validity=degraded、分辩度不足（乘子前最高分=6.4，健康阈值≥10）",
    "date": "2026-12-04",
-   "expect_date": "2026-12-05",
+   "expect_date": "2026-12-06",
    "status": "degraded",
    "max_score": 5.2,
    "raw_max_score": 6.4,
@@ -280,12 +280,12 @@
     {
      "name": "榜单有效",
      "gate": true,
-     "need": "update_time=2026-12-05 / validity=ok（乘子前最高分≥10、头部有区分、缺失维度<3）",
+     "need": "update_time=2026-12-06 / validity=ok（乘子前最高分≥10、头部有区分、缺失维度<3）",
      "now": "榜单2026-12-04 · validity=degraded · 乘子前最高分=6.4（乘子0.81→5.2）",
      "met": false,
      "why": "榜单陈旧12-04、validity=degraded、分辩度不足（乘子前最高分=6.4，健康阈值≥10）",
      "date": "2026-12-04",
-     "expect_date": "2026-12-05",
+     "expect_date": "2026-12-06",
      "status": "degraded",
      "max_score": 5.2,
      "raw_max_score": 6.4,
@@ -334,7 +334,7 @@
  },
  "list_check": {
   "date": "2026-12-04",
-  "expect_date": "2026-12-05",
+  "expect_date": "2026-12-06",
   "status": "degraded",
   "max_score": 5.2,
   "data_missing": [],
@@ -344,7 +344,7 @@
  "alpha": {
   "verdict": "FAIL",
   "ir_oos": 0.476,
-  "update_time": "2026-12-05 21:36:45"
+  "update_time": "2026-12-06 00:34:33"
  },
  "evidence": [
   {
@@ -375,10 +375,10 @@
  ],
  "caveat": "本卡是「把已有 9 个信号收敛成一个动作」的纪律工具，**不是**预测模型。其中「情绪周期当仓位闸门」这条规则**还没有样本外验证**（涨停热力历史只有 30 天），从今天起每天留痕，攒够 3-6 个月再回测。在此之前它只约束你别乱来，不代表能提高收益。",
  "sources": {
-  "tactic": "2026-12-05 22:53:07",
-  "verdict": "2026-12-05 22:53:07",
-  "senti": "2026-12-05 22:52:41",
+  "tactic": "2026-12-06 02:00:22",
+  "verdict": "2026-12-06 02:00:22",
+  "senti": "2026-12-06 01:59:55",
   "flow": "2026-12-05 16:12:06",
-  "trend": "2026-12-05 21:58"
+  "trend": "2026-12-06 01:04"
  }
 }
