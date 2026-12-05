@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-05 06:41:16",
-  "generated": "2026-12-05 06:41:16",
+  "update_time": "2026-12-05 08:12:58",
+  "generated": "2026-12-05 08:12:58",
   "period_start": "2026-11-23",
   "period_end": "2026-11-29",
   "stats": {
@@ -23,7 +23,7 @@
       "file": "top10_daily.json",
       "label": "TOP10推荐池",
       "status": "ok",
-      "update_time": "2026-12-04 06:23:40",
+      "update_time": "2026-12-04 07:55:20",
       "size_kb": 40.2
     },
     {
@@ -44,7 +44,7 @@
       "file": "gold_pool.json",
       "label": "黄金池",
       "status": "ok",
-      "update_time": "2026-12-05 06:13:35",
+      "update_time": "2026-12-05 07:49:38",
       "size_kb": 4594.9
     },
     {
