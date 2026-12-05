@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-05 08:18:17",
+ "update_time": "2026-12-05 17:26:35",
  "data_date": "2026-12-04",
  "universe": {
   "total": 972,
@@ -52,14 +52,14 @@
    "code": "603268",
    "name": "松发股份",
    "case": false,
-   "price": 186.18,
+   "price": 187.0,
    "above_ma20": true,
-   "vol_ratio": 0.902,
-   "off_high20": -3.88,
+   "vol_ratio": 0.888,
+   "off_high20": -3.45,
    "hit_now": false,
    "recent": {
     "date": "2026-11-30",
-    "days_ago": 3,
+    "days_ago": 4,
     "vol_ratio": 0.829
    }
   },
