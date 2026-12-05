@@ -1,6 +1,6 @@
 {
   "update_time": "2026-12-05 05:08",
-  "republish_time": "2026-12-05 20:15:41",
+  "republish_time": "2026-12-05 22:41:22",
   "data_date": "2026-12-04",
   "rule_ver": 2,
   "top_n": 5,
@@ -960,6 +960,92 @@
       "match": "norm"
     },
     {
+      "name": "其他电子",
+      "bk": "BK1223",
+      "cons_count": 33,
+      "leaders": [
+        {
+          "code": "300475",
+          "name": "香农芯创",
+          "price": 101.4,
+          "chg": 3.51,
+          "main_net": null
+        },
+        {
+          "code": "000062",
+          "name": "深圳华强",
+          "price": 26.67,
+          "chg": 2.22,
+          "main_net": null
+        },
+        {
+          "code": "000670",
+          "name": "盈方微",
+          "price": 6.29,
+          "chg": 1.45,
+          "main_net": null
+        },
+        {
+          "code": "001287",
+          "name": "中电港",
+          "price": 19.51,
+          "chg": -1.46,
+          "main_net": null
+        },
+        {
+          "code": "001298",
+          "name": "好上好",
+          "price": 15.08,
+          "chg": -1.89,
+          "main_net": null
+        }
+      ],
+      "match": "norm"
+    },
+    {
+      "name": "半导体",
+      "bk": "BK1036",
+      "cons_count": 98,
+      "leaders": [
+        {
+          "code": "688709",
+          "name": "成都华微",
+          "price": 25.24,
+          "chg": 20.02,
+          "main_net": null
+        },
+        {
+          "code": "600171",
+          "name": "上海贝岭",
+          "price": 21.63,
+          "chg": 10.02,
+          "main_net": null
+        },
+        {
+          "code": "688262",
+          "name": "国芯科技",
+          "price": 32.05,
+          "chg": 7.95,
+          "main_net": null
+        },
+        {
+          "code": "688325",
+          "name": "赛微微电",
+          "price": 110.0,
+          "chg": 6.91,
+          "main_net": null
+        },
+        {
+          "code": "688220",
+          "name": "翱捷科技-U",
+          "price": 83.65,
+          "chg": 4.82,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
       "name": "通信设备",
       "bk": "BK0448",
       "cons_count": 88,
@@ -1003,133 +1089,47 @@
       "match": "exact"
     },
     {
-      "name": "金属新材料",
-      "bk": "BK1288",
-      "cons_count": 33,
+      "name": "电子化学品",
+      "bk": "BK1039",
+      "cons_count": 35,
       "leaders": [
         {
-          "code": "300963",
-          "name": "中洲特材",
-          "price": 10.49,
-          "chg": 15.02,
+          "code": "688545",
+          "name": "兴福电子",
+          "price": 67.28,
+          "chg": 5.13,
           "main_net": null
         },
         {
-          "code": "000795",
-          "name": "英洛华",
-          "price": 7.68,
-          "chg": -3.4,
+          "code": "688371",
+          "name": "菲沃泰",
+          "price": 23.3,
+          "chg": 5.0,
           "main_net": null
         },
         {
-          "code": "000969",
-          "name": "安泰科技",
-          "price": 14.13,
-          "chg": -3.48,
+          "code": "688019",
+          "name": "安集科技",
+          "price": 236.1,
+          "chg": -2.13,
           "main_net": null
         },
         {
-          "code": "300224",
-          "name": "正海磁材",
-          "price": 11.95,
-          "chg": -4.02,
+          "code": "300054",
+          "name": "鼎龙股份",
+          "price": 64.9,
+          "chg": -4.14,
           "main_net": null
         },
         {
-          "code": "605158",
-          "name": "华达新材",
-          "price": 5.89,
-          "chg": -4.07,
+          "code": "300429",
+          "name": "强力新材",
+          "price": 8.65,
+          "chg": -4.42,
           "main_net": null
         }
       ],
-      "match": "exact"
-    },
-    {
-      "name": "通用设备",
-      "bk": "BK0545",
-      "cons_count": 93,
-      "leaders": [
-        {
-          "code": "002767",
-          "name": "先锋电子",
-          "price": 16.9,
-          "chg": 2.92,
-          "main_net": null
-        },
-        {
-          "code": "603279",
-          "name": "景津装备",
-          "price": 13.2,
-          "chg": 1.62,
-          "main_net": null
-        },
-        {
-          "code": "002164",
-          "name": "宁波东力",
-          "price": 23.51,
-          "chg": 1.29,
-          "main_net": null
-        },
-        {
-          "code": "688337",
-          "name": "普源精电",
-          "price": 39.15,
-          "chg": 1.16,
-          "main_net": null
-        },
-        {
-          "code": "002884",
-          "name": "凌霄泵业",
-          "price": 16.74,
-          "chg": 1.09,
-          "main_net": null
-        }
-      ],
-      "match": "exact"
-    },
-    {
-      "name": "自动化设备",
-      "bk": "BK1237",
-      "cons_count": 82,
-      "leaders": [
-        {
-          "code": "688845",
-          "name": "C傲拓",
-          "price": 70.75,
-          "chg": 3.86,
-          "main_net": null
-        },
-        {
-          "code": "300124",
-          "name": "汇川技术",
-          "price": 55.05,
-          "chg": 0.77,
-          "main_net": null
-        },
-        {
-          "code": "688215",
-          "name": "瑞晟智能",
-          "price": 35.18,
-          "chg": 0.6,
-          "main_net": null
-        },
-        {
-          "code": "001223",
-          "name": "欧克科技",
-          "price": 33.4,
-          "chg": -0.39,
-          "main_net": null
-        },
-        {
-          "code": "688320",
-          "name": "禾川科技",
-          "price": 31.61,
-          "chg": -0.6,
-          "main_net": null
-        }
-      ],
-      "match": "exact"
+      "match": "norm"
     },
     {
       "name": "小金属",
@@ -1496,5 +1496,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-05 20:05:50 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-05 20:15:41 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-05 22:41:22 跟随 FINAL 重算(一劳永逸)"
 }

@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-05 20:08:54",
-  "update_time": "2026-12-05 20:08:54",
+  "generated": "2026-12-05 22:41:23",
+  "update_time": "2026-12-05 22:41:23",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
@@ -2325,17 +2325,17 @@
     },
     "2026-12-05": {
       "date": "2026-12-05",
-      "update_time": "2026-12-05 20:01:45",
+      "update_time": "2026-12-05 22:37:42",
       "file": "final_recommend_20261205.json",
       "degraded": false,
       "top3": [
         {
           "rank": 1,
-          "code": "300418",
-          "name": "昆仑万维",
-          "close": 34.23,
+          "code": "002311",
+          "name": "海大集团",
+          "close": 49.2,
           "close_date": "2026-12-05",
-          "final_score": 7.6,
+          "final_score": 7.3,
           "resonance": 1,
           "sources": [
             "因子榜"
@@ -2343,11 +2343,11 @@
         },
         {
           "rank": 2,
-          "code": "301171",
-          "name": "易点天下",
-          "close": 28.51,
+          "code": "300413",
+          "name": "芒果超媒",
+          "close": 25.8,
           "close_date": "2026-12-05",
-          "final_score": 6.5,
+          "final_score": 7.1,
           "resonance": 1,
           "sources": [
             "因子榜"
@@ -2355,11 +2355,11 @@
         },
         {
           "rank": 3,
-          "code": "000708",
-          "name": "中信特钢",
-          "close": 12.38,
+          "code": "605488",
+          "name": "福莱新材",
+          "close": 45.5,
           "close_date": "2026-12-05",
-          "final_score": 3.9,
+          "final_score": 7.0,
           "resonance": 1,
           "sources": [
             "因子榜"
