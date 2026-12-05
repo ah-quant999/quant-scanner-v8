@@ -1390,7 +1390,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/OPTIMIZED_STRATEGY.js?v=4ed594040d" defer></script>
 <script src="data/EXPERIMENT.js?v=bf6b8395b4" defer></script>
 <!-- 🆕 2026-12-03 长线池（3 红利ETF + 2 个股）· 每日只更新价格不复排名，gen_longline_pool.py 产出 --><!-- 🔒 持仓数据只在私有控制台加载；公开站不注入（head 闸门判定），避免持仓被公开站直接拉到 -->
-<script>if(window.__V8_OPS__)document.write('<script src="data/LONGLINE_POOL.js?v=a3133918c7" defer><\/script>');</script><!-- 📈 2026-12-03 超额跟踪（周更）：只含聚合口径不含个券，仍只在控制台加载（与持仓同源，不给公开站） --><script>if(window.__V8_OPS__)document.write('<script src="data/ALPHA_TRACK.js?v=8fb9c9bbdb" defer><\/script>');</script><script src="data/FINAL_RECOMMEND_DATA.js?v=210263229f" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=d420bad1f6" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=29ec9394f0" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
+<script>if(window.__V8_OPS__)document.write('<script src="data/LONGLINE_POOL.js?v=a3133918c7" defer><\/script>');</script><!-- 📈 2026-12-03 超额跟踪（周更）：只含聚合口径不含个券，仍只在控制台加载（与持仓同源，不给公开站） --><script>if(window.__V8_OPS__)document.write('<script src="data/ALPHA_TRACK.js?v=8fb9c9bbdb" defer><\/script>');</script><script src="data/FINAL_RECOMMEND_DATA.js?v=210263229f" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=d420bad1f6" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=cbb16c2f69" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
 <script src="data/V8_POOL_TRACKER.js?v=37c402df40" defer></script>
     <script src="data/IMA_STRONG_STOCK.js?v=a293805e47" defer></script>
     <script src="data/NATIONAL_TEAM.js?v=0b1267501a" defer></script>
@@ -1398,7 +1398,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <!-- 🗑 2026-11-08 主人令：盘前预案卡整卡下线，对应数据注入一并移除 -->
     <script src="data/FACTOR_LAB_BACKTEST.js?v=4764bfd444" defer></script>
 <!-- 🧮 2026-09-11 全算法回测汇总（E 批 gen_backtest_all_algos.py 产出；策略回测页总览块用） -->
-<script src="data/BACKTEST_ALL_ALGOS.js?v=db792b4a4b" defer></script>
+<script src="data/BACKTEST_ALL_ALGOS.js?v=2298ac5cc6" defer></script>
 <!-- 🔴 2026-09-14 主人令：「金股池和候选股池是算法的上游水源，不是策略，不需要回测！」
      原 data/CANDIDATE_BACKTEST.js + data/GOLD_POOL_BACKTEST.js（E 批 backtest_pools.py 产出）
      已连同生成器一起删除 —— 池子是策略的输入宇宙，无买卖点，拿 T+1 胜率考核即误导
@@ -1445,8 +1445,8 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
     <script src="data/VALUATION_PERCENTILE.js?v=a280dbb342" defer></script>
     <!-- 🛡 2026-11-21 主人令「哪些卡没更新·一劳永逸修复」：回撤闸/策略跨期验证 生成器已挂 E 批链尾，
          data/*.js 恢复真实日更（下方 defer 标签线上文件会覆盖内联冻结快照；内联仅作文件缺失时兜底） -->
-    <script src="data/RISK_GUARD.js?v=8658e4ecfe" defer></script>
-    <script src="data/STRATEGY_WALKFORWARD.js?v=f6a0c419f4" defer></script>
+    <script src="data/RISK_GUARD.js?v=2115c92cde" defer></script>
+    <script src="data/STRATEGY_WALKFORWARD.js?v=fff43dbfb6" defer></script>
     <!-- 🔴 2026-10-26 主人令·风险闸（回撤/估值/行业）落地：回撤闸 + 策略级 跨期验证 数据【内联本页兜底】
          （2026-10-26~11-20 期间生成器未挂链，data/*.js 被 bot 重建清掉，故内联保活；11-21 起已挂链根治） -->
     <script>
