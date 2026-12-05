@@ -1,9 +1,9 @@
 {
- "update_time": "2026-12-05 22:53:03",
+ "update_time": "2026-12-06 05:46:00",
  "data_date": "2026-12-04",
  "universe": {
-  "total": 972,
-  "scanned": 966
+  "total": 974,
+  "scanned": 968
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
@@ -32,21 +32,6 @@
    "off_high20": 0.0,
    "hit_now": true,
    "recent": null
-  },
-  {
-   "code": "000158",
-   "name": "常山北明",
-   "case": false,
-   "price": 24.19,
-   "above_ma20": true,
-   "vol_ratio": 1.664,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-02",
-    "days_ago": 2,
-    "vol_ratio": 0.527
-   }
   },
   {
    "code": "603268",
