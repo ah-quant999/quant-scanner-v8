@@ -339,10 +339,36 @@ def td_between(cal_dates, d0, d1):
     return len([d for d in cal_dates if d0 < d <= d1])
 
 
+def last_trade_day(fallback: str) -> str:
+    """以 ETF 日线缓存的最后交易日为准，避免周末/节假日跑出「未来」的 as_of。
+
+    2026-12-06（周日）实测：原实现 as_of 直接取 datetime.now()，写出 as_of=12-06，
+    但行情实际停在 12-04 收盘 —— 等于用运行时间冒充数据日期。
+    取 ETFDIR 下各 CSV 末行日期的最大值（max 可容忍个别标的抓取滞后）；
+    全部读不到才回退 fallback。
+    """
+    best = None
+    for p in sorted(ETFDIR.glob("*.csv")):
+        try:
+            with open(p, encoding="utf-8-sig") as f:
+                lines = f.read().strip().splitlines()
+        except Exception:
+            continue
+        if len(lines) >= 2:
+            d = lines[-1].split(",")[0].strip()
+            if len(d) == 10 and d[4] == "-" and d[7] == "-" and (best is None or d > best):
+                best = d
+    return best or fallback
+
+
 def main():
     now = datetime.now()
     today = now.strftime("%Y-%m-%d")
-    print(f"=== 长线池生成 {now:%Y-%m-%d %H:%M} ===")
+    as_of = last_trade_day(today)
+    if as_of != today:
+        print(f"  注意：今日 {today} 无新行情（非交易日或数据未出），数据日取 {as_of}")
+    today = as_of
+    print(f"=== 长线池生成 {now:%Y-%m-%d %H:%M}（数据日 {today}）===")
 
     pool, spot = build_pool()
     state = load_state()

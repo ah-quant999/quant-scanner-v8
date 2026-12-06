@@ -23,13 +23,25 @@
 #   data/LONGLINE_POOL.js        前端注入
 #   raw_data/longline/state.json 持仓状态；不提交则每次 CI 都从空白重建，「持有天数」永远归零
 #
-# 触发：每天 22:20 CST（14:20 UTC）盘后，晚于盘后算法链落库；支持手动兜底。
+# 触发：⚠️ 2026-12-06 起 **cron 已停用**，改为小九机本地任务
+#   E:/v8_local_tasks/longline_daily.py（任务计划 V8_Longline_Daily，工作日 16:30）。
+#
+#   停用原因（实测，非推测）：本链在自托管 runner 上从未成功过。
+#   本机 git ls-remote 秒回（只取 refs），但拉这个仓库的 GB 级对象必卡：
+#     · 全量 clone：4 分钟零推进，git CPU 累计 0.5 秒
+#     · filter: blob:none + sparse-checkout：commit/tree 25 秒拿到，
+#       按需取 blob 时 "Connection timed out after 300025 ms"
+#   partial clone 在本网络下不可靠，换第三、第四种写法也是同一堵墙。
+#   本地任务只依赖东财/新浪（国内快），实测 14 分钟出数，且不 clone 仓库。
+#
+#   本工作流保留 workflow_dispatch 作人工兜底（阿狸咪网络恢复、或换到境外 runner 时可手跑）。
+#   恢复定时：把下面 schedule 的注释去掉即可。
 
 name: "🎯 v8 长线池每日更新"
 
 on:
-  schedule:
-    - cron: "20 14 * * *"
+  # schedule:
+  #   - cron: "20 14 * * *"   # 已改本地任务，见文件头说明
   workflow_dispatch:
 
 permissions:
