@@ -113,7 +113,11 @@ def latest_reports():
 
 
 def mkt(code: str) -> str:
-    return ("sh" if code[0] == "6" else "sz") + code
+    # 2026-12-06 修复：原实现只判 code[0]=="6"，把 512890/515180/563020/515450/515080/515300
+    # 这些上交所 ETF 全拼成 sz（如 sz512890），新浪 fund_etf_hist_sina 返回空表或异形表，
+    # 取列时抛 KeyError('close') —— 该异常被外层 try 吞掉后 d 已非 None，于是继续用坏数据，
+    # 整个 ETF 阶段必挂。5=上交所基金/ETF，6=上交所股票，9=上交所B股；其余走深交所。
+    return ("sh" if code[0] in "569" else "sz") + code
 
 
 def fetch_spot():
