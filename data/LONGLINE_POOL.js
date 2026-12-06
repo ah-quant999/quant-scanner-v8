@@ -1,5 +1,5 @@
 window.LONGLINE_POOL = {
- "update_time": "2026-12-06 21:32",
+ "update_time": "2026-12-06 21:38",
  "as_of": "2026-12-04",
  "pool_size": 283,
  "review_gap": 20,
