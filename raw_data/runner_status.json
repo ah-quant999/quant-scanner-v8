@@ -1,13 +1,12 @@
 {
-  "update_time": "2026-12-06 19:48:35",
+  "update_time": "2026-12-06 21:12:51",
   "status": "ok",
   "process": {
     "ok": true,
     "listener": true,
-    "worker": true,
+    "worker": false,
     "details": [
-      "runner.listener",
-      "runner.worker"
+      "runner.listener"
     ]
   },
   "service": {
@@ -18,14 +17,14 @@
   "worker_logs": {
     "ok": true,
     "errors": [],
-    "scanned": 1,
+    "scanned": 0,
     "message": "最近日志无错误"
   },
   "github": {
     "ok": true,
     "consecutive_failures": 0,
     "checkout_failures": 0,
-    "latest_run_id": 47628025319,
+    "latest_run_id": 47649386809,
     "latest_failed": false,
     "latest_status": "completed",
     "stuck_min": 0,
