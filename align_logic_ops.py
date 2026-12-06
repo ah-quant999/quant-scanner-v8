@@ -210,6 +210,10 @@ MUST_HAVE_CRON = {
     #   跑 algorithms/track_alpha.py → data/ALPHA_TRACK.js + raw_data/alpha_track/*）。
     #   主人令「我要的就是超额」→ 可证伪跟踪：组合 vs 上证红利指数，价格口径，事前定判定档位。
     "v8_alpha_track": "📈 超额跟踪周更(组合vs红利指数·可证伪·每周五16:40)",
+    #   📰 板块催化新闻（cron '20 7 * * 1-5' = 15:20 CST、'10 4 * * 1-5' = 12:10 CST，
+    #   ubuntu-latest，跑 algorithms/fetch_sector_news.py → data/SECTOR_NEWS.js）。
+    #   2026-12-04 建链时漏登记本名单 ⇒ 2026-12-06 Pre-deploy audit 方向2 判红、云端 deploy 全链阻断。
+    "v8_sector_news": "📰 板块催化新闻(东财快讯·板块别名匹配·每日两次)",
 }
 
 # ── 刻意无 cron（仅 workflow_dispatch 应急 / 事件驱动）──────────
