@@ -44,11 +44,15 @@ env:
 
 jobs:
   longline:
-    runs-on: [self-hosted, cn]
+    # 2026-12-06 临时固定小九（xiaojiu）：阿狸咪机（alimi-cn）当前连不上 GitHub，
+    # 实测 Empty reply from server / Could not connect to github.com:443 / Connection reset，
+    # 12-04、12-05 三次 schedule 全部挂在这一步。
+    # ⚠️ 阿狸咪网络恢复后改回 [self-hosted, cn] 恢复双机共享（谁空谁接）。
+    runs-on: [self-hosted, xiaojiu]
     timeout-minutes: 40
     steps:
       # 2026-12-06 一劳永逸修复（三次全失败的根因）：
-      #   ① fetch-depth: 0 每次 unshallow 拉全量历史，配合 .git/config 的 gc.auto=0，
+      #   ① fetch-depth 原为全量历史（0），每次 unshallow 拉全量，配合 .git/config 的 gc.auto=0，
       #      pack 只增不减堆到 66GB（远端仓库仅 3.38GB），最终 fetch 算不过来报
       #      "missing blob object / remote did not send all necessary objects"。
       #      → 改 depth 1：本链只读当前 data/ 与 raw_data/，不需要任何历史。
