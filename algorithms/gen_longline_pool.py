@@ -633,11 +633,18 @@ def main():
     state["holdings"] = new_holdings
     if since >= REVIEW_GAP:
         state["last_review"] = today
-    state.setdefault("history", []).append({
+    # 2026-12-06 修：原实现无条件 append，同日重跑（手动补跑、失败重试）会在
+    # history 里留下同一交易日的多条记录，污染后续统计。改为同日覆盖。
+    hist = state.setdefault("history", [])
+    rec = {
         "date": today, "n_hold": len(items), "n_new": len(added) + len(added_etf),
         "n_exit": len(exits),
-    })
-    state["history"] = state["history"][-120:]
+    }
+    if hist and hist[-1].get("date") == today:
+        hist[-1] = rec
+    else:
+        hist.append(rec)
+    state["history"] = hist[-120:]
     json.dump(state, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"  状态已存 {STATE}")
 
