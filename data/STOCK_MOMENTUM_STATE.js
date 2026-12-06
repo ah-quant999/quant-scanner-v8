@@ -1,176 +1,15 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-06 21:19",
- "generated": "2026-12-06 21:19",
+ "update_time": "2026-12-07 02:30",
+ "generated": "2026-12-07 02:30",
  "meta": {
-  "generated": "2026-12-06 21:19",
+  "generated": "2026-12-07 02:30",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 30,
   "days_with_consensus": 0,
   "total_consensus_stocks": 0
  },
  "days": [
-  {
-   "date": "2026-10-22",
-   "categories": {
-    "突破": [
-     {
-      "code": "300839",
-      "name": "博汇股份",
-      "change_pct": 20.0,
-      "price": 19.92,
-      "category": "突破"
-     },
-     {
-      "code": "601999",
-      "name": "出版传媒",
-      "change_pct": 10.0,
-      "price": 8.58,
-      "category": "突破"
-     },
-     {
-      "code": "002201",
-      "name": "九鼎新材",
-      "change_pct": 4.949,
-      "price": 9.33,
-      "category": "突破"
-     },
-     {
-      "code": "300045",
-      "name": "华力创通",
-      "change_pct": 7.346,
-      "price": 14.32,
-      "category": "突破"
-     },
-     {
-      "code": "600838",
-      "name": "上海九百",
-      "change_pct": 10.011,
-      "price": 10.0,
-      "category": "突破"
-     },
-     {
-      "code": "600698",
-      "name": "湖南天雁",
-      "change_pct": 10.0,
-      "price": 7.59,
-      "category": "突破"
-     },
-     {
-      "code": "600192",
-      "name": "长城电工",
-      "change_pct": 10.04,
-      "price": 8.33,
-      "category": "突破"
-     }
-    ],
-    "加速": [
-     {
-      "code": "300839",
-      "name": "博汇股份",
-      "change_pct": 20.0,
-      "price": 19.92,
-      "category": "加速"
-     },
-     {
-      "code": "601999",
-      "name": "出版传媒",
-      "change_pct": 10.0,
-      "price": 8.58,
-      "category": "加速"
-     },
-     {
-      "code": "002201",
-      "name": "九鼎新材",
-      "change_pct": 4.949,
-      "price": 9.33,
-      "category": "加速"
-     }
-    ],
-    "短线选股": [
-     {
-      "code": "300839",
-      "name": "博汇股份",
-      "change_pct": 20.0,
-      "price": 19.92,
-      "category": "短线选股"
-     },
-     {
-      "code": "601999",
-      "name": "出版传媒",
-      "change_pct": 10.0,
-      "price": 8.58,
-      "category": "短线选股"
-     },
-     {
-      "code": "002201",
-      "name": "九鼎新材",
-      "change_pct": 4.949,
-      "price": 9.33,
-      "category": "短线选股"
-     },
-     {
-      "code": "300045",
-      "name": "华力创通",
-      "change_pct": 7.346,
-      "price": 14.32,
-      "category": "短线选股"
-     },
-     {
-      "code": "600838",
-      "name": "上海九百",
-      "change_pct": 10.011,
-      "price": 10.0,
-      "category": "短线选股"
-     },
-     {
-      "code": "600698",
-      "name": "湖南天雁",
-      "change_pct": 10.0,
-      "price": 7.59,
-      "category": "短线选股"
-     },
-     {
-      "code": "600192",
-      "name": "长城电工",
-      "change_pct": 10.04,
-      "price": 8.33,
-      "category": "短线选股"
-     }
-    ],
-    "强势股": [
-     {
-      "code": "300045",
-      "name": "华力创通",
-      "change_pct": 7.346,
-      "price": 14.32,
-      "category": "强势股"
-     },
-     {
-      "code": "600838",
-      "name": "上海九百",
-      "change_pct": 10.011,
-      "price": 10.0,
-      "category": "强势股"
-     },
-     {
-      "code": "600698",
-      "name": "湖南天雁",
-      "change_pct": 10.0,
-      "price": 7.59,
-      "category": "强势股"
-     },
-     {
-      "code": "600192",
-      "name": "长城电工",
-      "change_pct": 10.04,
-      "price": 8.33,
-      "category": "强势股"
-     }
-    ]
-   },
-   "consensus": []
-  },
   {
    "date": "2026-10-23",
    "categories": {
@@ -19157,6 +18996,144 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "change_pct": 3.97,
       "price": 30.9,
       "category": "强势股"
+     }
+    ]
+   },
+   "consensus": []
+  },
+  {
+   "date": "2026-12-07",
+   "categories": {
+    "突破": [
+     {
+      "code": "600410",
+      "name": "华胜天成",
+      "change_pct": 10.0,
+      "price": 27.5,
+      "category": "突破"
+     },
+     {
+      "code": "688489",
+      "name": "三未信安",
+      "change_pct": 20.005,
+      "price": 49.61,
+      "category": "突破"
+     },
+     {
+      "code": "002642",
+      "name": "荣联科技",
+      "change_pct": 9.286,
+      "price": 13.77,
+      "category": "突破"
+     },
+     {
+      "code": "002197",
+      "name": "证通电子",
+      "change_pct": 4.008,
+      "price": 10.12,
+      "category": "突破"
+     },
+     {
+      "code": "300366",
+      "name": "创意信息",
+      "change_pct": 20.0,
+      "price": 8.28,
+      "category": "突破"
+     },
+     {
+      "code": "002724",
+      "name": "海洋王",
+      "change_pct": 3.313,
+      "price": 10.29,
+      "category": "突破"
+     }
+    ],
+    "加速": [
+     {
+      "code": "600410",
+      "name": "华胜天成",
+      "change_pct": 10.0,
+      "price": 27.5,
+      "category": "加速"
+     },
+     {
+      "code": "688489",
+      "name": "三未信安",
+      "change_pct": 20.005,
+      "price": 49.61,
+      "category": "加速"
+     },
+     {
+      "code": "002642",
+      "name": "荣联科技",
+      "change_pct": 9.286,
+      "price": 13.77,
+      "category": "加速"
+     },
+     {
+      "code": "002197",
+      "name": "证通电子",
+      "change_pct": 4.008,
+      "price": 10.12,
+      "category": "加速"
+     },
+     {
+      "code": "300366",
+      "name": "创意信息",
+      "change_pct": 20.0,
+      "price": 8.28,
+      "category": "加速"
+     },
+     {
+      "code": "002724",
+      "name": "海洋王",
+      "change_pct": 3.313,
+      "price": 10.29,
+      "category": "加速"
+     }
+    ],
+    "短线选股": [
+     {
+      "code": "600410",
+      "name": "华胜天成",
+      "change_pct": 10.0,
+      "price": 27.5,
+      "category": "短线选股"
+     },
+     {
+      "code": "688489",
+      "name": "三未信安",
+      "change_pct": 20.005,
+      "price": 49.61,
+      "category": "短线选股"
+     },
+     {
+      "code": "002642",
+      "name": "荣联科技",
+      "change_pct": 9.286,
+      "price": 13.77,
+      "category": "短线选股"
+     },
+     {
+      "code": "002197",
+      "name": "证通电子",
+      "change_pct": 4.008,
+      "price": 10.12,
+      "category": "短线选股"
+     },
+     {
+      "code": "300366",
+      "name": "创意信息",
+      "change_pct": 20.0,
+      "price": 8.28,
+      "category": "短线选股"
+     },
+     {
+      "code": "002724",
+      "name": "海洋王",
+      "change_pct": 3.313,
+      "price": 10.29,
+      "category": "短线选股"
      }
     ]
    },
