@@ -64,6 +64,16 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
+          # 2026-12-06：仓库 3.4GB，中国网络全量 clone 实测卡死（4 分钟零推进、git CPU 0.5s）。
+          # filter: blob:none 只拉 commit/tree，blob 按需取；sparse-checkout 限定到本链真正
+          # 用到的四个目录，把每次检出从 GB 级降到几十 MB。
+          filter: blob:none
+          sparse-checkout: |
+            algorithms
+            data
+            raw_data/div_quality
+            raw_data/longline
+          sparse-checkout-cone-mode: false
 
       - name: 安装依赖（失败不阻断）
         continue-on-error: true

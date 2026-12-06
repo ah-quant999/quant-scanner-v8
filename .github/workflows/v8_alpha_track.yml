@@ -54,6 +54,13 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
+          # 同 v8_longline_pool：仓库 3.4GB，中国网络全量 clone 会卡死。
+          filter: blob:none
+          sparse-checkout: |
+            algorithms
+            data
+            raw_data/alpha_track
+          sparse-checkout-cone-mode: false
 
       - name: 安装依赖（失败不阻断）
         continue-on-error: true
