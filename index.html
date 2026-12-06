@@ -16741,14 +16741,17 @@ window.__renderComprehensiveSynthesis = function(){
                 按标记切成两段**分行**纵排：做=主色金条，不做=灰蓝虚条；
                 零新增胶囊、零新增数据字段、不改生成器与红线。
                 无标记时原样整段输出（旧数据/别的写法不炸、不丢字）。 */
+             /* ⚠️ 只认「不做什么：」这一个明确标记：曾想兼容「不做：」，实测会把
+                「只看不做：仓位零动」这类句子误切成两行（前置字符是「不看」不是分句），
+                宁可退回整段也不能切错。半角冒号一并兼容。 */
              var _kw = '', _d = -1;
-             var _cand = ['不做什么：', '不做：', '不碰：'];
+             var _cand = ['不做什么：', '不做什么:'];
              for(var _i = 0; _i < _cand.length; _i++){
                var _p = _mhCon.indexOf(_cand[_i]);
                if(_p > 0){ _kw = _cand[_i]; _d = _p; break; }
              }
              if(_d <= 0) return '<div style="font-size:13px;line-height:1.75;color:var(--txt)">' + esc(_mhCon) + '</div>';
-             var _do = _mhCon.slice(0, _d).replace(/^做什么：/, '').replace(/^做：/, '').replace(/[；;、，,\s]+$/, '').trim();
+             var _do = _mhCon.slice(0, _d).replace(/^做什么[：:]/, '').replace(/[；;、，,\s]+$/, '').trim();
              var _no = _mhCon.slice(_d + _kw.length).replace(/[；;、，,\s]+$/, '').trim();
              var _row = function(lbl, txt, col, bd){
                return '<div style="display:flex;gap:9px;align-items:flex-start;padding:7px 10px;border-radius:5px;'
