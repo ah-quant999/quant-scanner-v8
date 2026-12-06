@@ -80,16 +80,34 @@ jobs:
         timeout-minutes: 20
         run: |
           set -e
-          WS=/e/v8data/backtest_ws
+          # 🔴 2026-12-06 主人令「一劳永逸修复」（截图 all_SHAREHOLDER_INCREASE_BACKTEST 连续两周未更新）：
+          #   本步连败 3 次（11-25 / 11-28 / 12-05）的真根因是**判定失真**，不是网络：
+          #   ① `git fetch … | tail -2`、`git clone … | tail -5` 的退出码取的是 **tail** 的（恒 0），
+          #      git 真失败也判成功 ⇒ if 恒真 ⇒ OK=1；随后 `cd "$REPO"` 在 `set -e` 下、
+          #      而目录并不存在时直接 exit 1 —— 整步 fail、后两步 skipped（与 12-05 run 实测一致）。
+          #   ② WS 硬编码 /e/v8data：runner 无 E 盘时 mkdir 先死。
+          #   改法：每个 git 调用**单独判退出码**（日志落盘 + 显式 if），clone 后校验 .git 真存在，
+          #        无 E 盘自动落 $HOME；任何一路失败都打印原因，不再出现"假成功"。
+          if [ -d /e ]; then
+            WS=/e/v8data/backtest_ws
+          elif mkdir -p "$HOME/v8data" 2>/dev/null; then
+            WS="$HOME/v8data/backtest_ws"
+          else
+            WS="${RUNNER_TEMP:-/tmp}/v8ws/backtest_ws"
+          fi
           REPO=$WS/repo
           mkdir -p "$WS"
           OK=0
+          LOG=$WS/prep.log; : > "$LOG"
+          echo "工作目录: $WS"
           # 通道①：复用现成工作树（首跑失败后最常见——目录已建但状态残缺）
           if [ -d "$REPO/.git" ]; then
-            cd "$REPO"
-            if git fetch --depth 1 origin main 2>&1 | tail -2 && git reset --hard FETCH_HEAD 2>&1 | tail -1; then
-              git clean -fdq data/ raw_data/ algorithms/ 2>/dev/null || true
+            echo "== 通道① 复用现成工作树 =="
+            if cd "$REPO" && git fetch --depth 1 origin main >>"$LOG" 2>&1 && git reset --hard FETCH_HEAD >>"$LOG" 2>&1; then
+              git clean -fdq data/ raw_data/ algorithms/ >/dev/null 2>&1 || true
               OK=1; echo "✅ 通道① 复用现成工作树"
+            else
+              echo "⚠️ 通道① 失败（日志尾部）："; tail -6 "$LOG" || true
             fi
           fi
           # 通道②：全新 depth-1 clone（放宽低速限制，避免国内网络抖动被 git 默认 30s 低速杀掉）
@@ -98,7 +116,15 @@ jobs:
             echo "通道②：depth-1 克隆（含 kline_cache）"
             if git -c http.lowSpeedLimit=0 -c http.lowSpeedTime=999999 clone --depth 1 --single-branch --branch main \
                  "https://x-access-token:${GITHUB_TOKEN}@github.com/ah-quant999/quant-scanner-v8.git" \
-                 "$REPO" 2>&1 | tail -5; then OK=1; echo "✅ 通道② clone 成功"; fi
+                 "$REPO" >>"$LOG" 2>&1; then
+              if [ -d "$REPO/.git" ]; then
+                OK=1; echo "✅ 通道② clone 成功"
+              else
+                echo "⚠️ 通道② clone 返回 0 但目录不完整"; tail -6 "$LOG" || true
+              fi
+            else
+              echo "⚠️ 通道② 失败（日志尾部）："; tail -8 "$LOG" || true
+            fi
           fi
           # 通道③：clone 仍失败 → 用 API 拉取生成器+产物最小集合，跳过 git（保底不永久停摆）
           if [ "$OK" != "1" ]; then
@@ -109,10 +135,11 @@ jobs:
               curl -fsSL -m 60 -H "Authorization: Bearer $GITHUB_TOKEN" \
                 "https://raw.githubusercontent.com/ah-quant999/quant-scanner-v8/main/$f" -o "$REPO/$f" || true
             done
-            test -s "$REPO/algorithms/gen_shareholder_increase_backtest.py" || { echo "❌ 三通道全失败"; exit 1; }
+            test -s "$REPO/algorithms/gen_shareholder_increase_backtest.py" || { echo "❌ 三通道全失败"; tail -10 "$LOG" 2>/dev/null || true; exit 1; }
             echo "✅ 通道③ API 最小拉取（仅生成器，产物推送步骤需相应跳过 git）"
             echo "API_ONLY=1" >> "$GITHUB_ENV"
           fi
+          test -d "$REPO" || { echo "❌ 工作目录不存在: $REPO"; exit 1; }
           cd "$REPO"
           if [ -d .git ]; then echo "基线: $(git rev-parse --short HEAD)"; fi
           echo "kline_cache 文件数: $(ls raw_data/kline_cache 2>/dev/null | wc -l)"

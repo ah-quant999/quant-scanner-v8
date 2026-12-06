@@ -12892,33 +12892,20 @@ function drawUpDownChart(){
       h+='</div>';
     });
     h+='</div>';
-    // 📌 三个判断自动解读（2026-09-06 主人令：让卡片自己说话）
-    const have=watch.filter(v=>chgMap[v]!=null);
-    if(have.length===4){
-      const small=(chgMap.IM+chgMap.IC)/2, big=(chgMap.IH+chgMap.IF)/2, diff=small-big;
-      const f1=(x)=>(x>=0?'+':'')+x.toFixed(1);
-      let j1= diff<=-0.8 ? '⚠️ 中小盘期指显著弱于大盘（差 '+f1(diff)+'pp）→ 资金切向大盘价值/红利避险，中小盘持仓注意风险'
-           : diff>=0.8 ? '✅ 中小盘期指显著强于大盘（差 '+f1(diff)+'pp）→ 风格偏向中小盘进攻'
-           : '➖ 大小盘风格均衡（差 '+f1(diff)+'pp），暂无风格切换信号';
-      const vMax=watch.reduce((a,b)=>oiMap[b]>oiMap[a]?b:a);
-      const oiW=(oiMap[vMax]/1e4).toFixed(1);
-      let j2= chgMap[vMax]<-0.3 ? '⚠️ '+_FUT_NAME[vMax]+'('+vMax+') 持仓 '+oiW+'万手全场最大且价跌 → 空头/对冲盘拥挤；「持仓降+价稳=回补反弹」「持仓升+价跌=下行未完」'
-           : chgMap[vMax]>0.3 ? '✅ 最大持仓品种 '+vMax+' 上涨，对冲压力不重'
-           : '➖ 最大持仓品种 '+vMax+'（'+oiW+'万手）窄幅波动，多空对冲均不激进';
-      const nUp=have.filter(v=>chgMap[v]>0).length;
-      const avg=have.reduce((s,v)=>s+chgMap[v],0)/have.length;
-      const f2=(x)=>(x>=0?'+':'')+x.toFixed(2)+'%';
-      let j3= nUp>=3 ? '✅ 偏多（'+nUp+'涨'+(4-nUp)+'跌，均 '+f2(avg)+'）'
-           : nUp<=1 ? '🛡 偏防御（仅'+nUp+'涨，均 '+f2(avg)+'）；极端分化日小盘流动性收缩，次日中小盘接力弱'
-           : '➖ 多空拉锯（2涨2跌，均 '+f2(avg)+'）';
-      h+='<div style="margin-top:10px;padding:9px 12px;background:rgba(255,255,255,.02);border:1px solid var(--border2);border-radius:10px;font-size:12px;line-height:1.8;color:var(--txt)">';
-      h+='<div style="font-weight:700;color:var(--sub);margin-bottom:2px">📌 三个判断（自动解读）</div>';
-      h+='<div>① <b>风格分化</b>：'+j1+'</div>';
-      h+='<div>② <b>空头/对冲压力</b>：'+j2+'</div>';
-      h+='<div>③ <b>情绪方向</b>：'+j3+'</div>';
-      h+='</div>';
-    }
     $b.innerHTML=h;
+    /* 🔴 2026-12-06 主人令（截图）：「📌 三个判断（自动解读）」**迁入**今日操作指南卡，
+       放在该卡已有的「环境综合」折叠内（#futThreeJudgeHost），**不新开折叠、不新开胶囊**。
+       期指卡此后只留行情/基差/持仓；同一结论不再两处各写一份（同族分叉）。
+       回填策略：算好的 HTML 缓存到 window.__futJudgeHTML —— 今日操作指南卡是后渲染的
+       （它的卡身由另一个 pane 函数拼出），等 host 出现后两路幂等回填，谁先到都不会丢。 */
+    try{
+      var _fjHtml = _futThreeJudgeHtml(chgMap, oiMap, watch);
+      if(_fjHtml){
+        window.__futJudgeHTML = _fjHtml;
+        var _fjHost = document.getElementById('futThreeJudgeHost');
+        if(_fjHost) _fjHost.innerHTML = _fjHtml;
+      }
+    }catch(e){}
     // 2026-11-09 一劳永逸（主人令「实时数据页里的期指卡没实时」根因修复）：
     //   本卡位于【实时数据】页，但历史上只读 CFFEX_HOLDINGS（中金所每日收盘后一次性日频结算，盘中无当日值），
     //   故无论怎么标「盘中每30分刷新」都不可能真·实时，2026-11-06 那次只是把标签改成「日更 收盘」并未解决矛盾。
@@ -12929,6 +12916,38 @@ function drawUpDownChart(){
       else $t.innerHTML=_uBadge('日更','收盘',d.update_time, undefined, undefined, 72);
     }
   }
+  /* 📌 期指「三个判断（自动解读）」—— 2026-12-06 主人令：从期指卡迁入今日操作指南卡。
+     纯函数（入参 chgMap/oiMap/watch，返回 HTML 字符串，零 DOM 依赖）：
+     期指渲染与今日操作指南折叠共用这一份计算，禁止任一方再复制一份样式/文案副本。 */
+  function _futThreeJudgeHtml(chgMap, oiMap, watch){
+    if(!chgMap || !oiMap || !Array.isArray(watch)) return '';
+    const have=watch.filter(v=>chgMap[v]!=null);
+    if(have.length!==4) return '';
+    const small=(chgMap.IM+chgMap.IC)/2, big=(chgMap.IH+chgMap.IF)/2, diff=small-big;
+    const f1=(x)=>(x>=0?'+':'')+x.toFixed(1);
+    let j1= diff<=-0.8 ? '⚠️ 中小盘期指显著弱于大盘（差 '+f1(diff)+'pp）→ 资金切向大盘价值/红利避险，中小盘持仓注意风险'
+         : diff>=0.8 ? '✅ 中小盘期指显著强于大盘（差 '+f1(diff)+'pp）→ 风格偏向中小盘进攻'
+         : '➖ 大小盘风格均衡（差 '+f1(diff)+'pp），暂无风格切换信号';
+    const vMax=watch.reduce((a,b)=>oiMap[b]>oiMap[a]?b:a);
+    const oiW=(oiMap[vMax]/1e4).toFixed(1);
+    let j2= chgMap[vMax]<-0.3 ? '⚠️ '+_FUT_NAME[vMax]+'('+vMax+') 持仓 '+oiW+'万手全场最大且价跌 → 空头/对冲盘拥挤；「持仓降+价稳=回补反弹」「持仓升+价跌=下行未完」'
+         : chgMap[vMax]>0.3 ? '✅ 最大持仓品种 '+vMax+' 上涨，对冲压力不重'
+         : '➖ 最大持仓品种 '+vMax+'（'+oiW+'万手）窄幅波动，多空对冲均不激进';
+    const nUp=have.filter(v=>chgMap[v]>0).length;
+    const avg=have.reduce((s,v)=>s+chgMap[v],0)/have.length;
+    const f2=(x)=>(x>=0?'+':'')+x.toFixed(2)+'%';
+    let j3= nUp>=3 ? '✅ 偏多（'+nUp+'涨'+(4-nUp)+'跌，均 '+f2(avg)+'）'
+         : nUp<=1 ? '🛡 偏防御（仅'+nUp+'涨，均 '+f2(avg)+'）；极端分化日小盘流动性收缩，次日中小盘接力弱'
+         : '➖ 多空拉锯（2涨2跌，均 '+f2(avg)+'）';
+    let h='<div style="padding:9px 12px;background:rgba(255,255,255,.02);border:1px solid var(--border2);border-radius:10px;font-size:12px;line-height:1.8;color:var(--txt)">';
+    h+='<div style="font-weight:700;color:var(--sub);margin-bottom:2px">📌 三个判断（自动解读）</div>';
+    h+='<div>① <b>风格分化</b>：'+j1+'</div>';
+    h+='<div>② <b>空头/对冲压力</b>：'+j2+'</div>';
+    h+='<div>③ <b>情绪方向</b>：'+j3+'</div>';
+    h+='</div>';
+    return h;
+  }
+  window._futThreeJudgeHtml = _futThreeJudgeHtml;
   window.renderFuturesMain = renderFuturesMain;
 
   /* ---- 国债期货 · 利率预期罗盘（2026-11-17 主人令，window.BOND_FUTURES） ---- */
@@ -15839,11 +15858,26 @@ h += _foldCmp('档位怎么算 · 三档取小',
       '<div id="stanceBody"><div class="note">档位读取中&#x2026;</div></div>');
 h += _foldCmp('多源交叉验证 · 15 源加权 / 六源快判',
       '<div id="comprehensiveSynthesisBody"><div class="note">综合各卡数据解析中&#x2026;</div></div>');
-h += _foldCmp('环境综合 · 宏观 / 美股 / 技术 / 情绪',
-      '<div id="judgmentCardHeader"></div><div id="judgmentBodyOp" style="font-size:13px;line-height:1.8;color:var(--txt)"></div>');
+h += _foldCmp('环境综合 · 宏观 / 美股 / 技术 / 情绪 / 期指三个判断',
+      '<div id="judgmentCardHeader"></div><div id="judgmentBodyOp" style="font-size:13px;line-height:1.8;color:var(--txt)"></div>'
+      + '<div id="futThreeJudgeHost" style="margin-top:10px"><div style="font-size:11.5px;color:var(--dim)">期指四品种数据未齐，三个判断暂不生成</div></div>');
 h += _foldCmp('L1 市场状态机 · L2 仓位引擎',
       '<div id="marketStateBody"><div class="note">加载中&#x2026;</div></div>');
 h += '</div>'; // /comprehensiveCard;
+
+/* 🔴 2026-12-06 主人令：「期指三个判断」迁入本卡「环境综合」折叠（#futThreeJudgeHost）。
+   期指卡与本卡渲染顺序不定：若 renderFuturesMain 先跑，写入时本卡 host 还没进 DOM，
+   那份 HTML 已缓存到 window.__futJudgeHTML —— 此处等 DOM 落地后幂等回填一次，
+   保证「谁先渲染都不丢」，且不重复计算、不再复制一份判断逻辑。 */
+setTimeout(function(){
+  try{
+    var _fjh = document.getElementById('futThreeJudgeHost');
+    if(_fjh && window.__futJudgeHTML && _fjh.getAttribute('data-filled') !== '1'){
+      _fjh.innerHTML = window.__futJudgeHTML;
+      _fjh.setAttribute('data-filled','1');
+    }
+  }catch(e){}
+}, 0);
 
 // 🆕 2026-11-08 主人令：严重异动雷达 已迁至「盘后数据」页（股东增减持·结构化监控卡下方）；卡 DOM 与 __renderSevereSwing 派发同步迁往 sec-ph（见下方盘后数据 section 与 switchSec('ph') 分支）。
 
@@ -16701,7 +16735,33 @@ window.__renderComprehensiveSynthesis = function(){
          + '<span style="font-size:12.5px;font-weight:700;color:#ffd024">\ud83c\udfaf \u672c\u671f\u88c1\u51b3</span>'
          + '<span style="font-size:10.5px;color:var(--dim)">\u4e00\u53e5\u8bdd\u7ed3\u8bba \u00b7 \u4e09\u6863\u5168\u6587\u5728\u4e0b\u65b9\u6298\u53e0</span>'
          + '</div>'
-         + '<div style="font-size:13px;line-height:1.75;color:var(--txt)">' + esc(_mhCon) + '</div>';
+         + (function(){
+             /* 🔴 2026-12-06 主人令（截图「本期裁决」）：conclusion 原文是
+                「做什么：… 不做什么：…」一整段连排，读起来分不清该做/不该做。
+                按标记切成两段**分行**纵排：做=主色金条，不做=灰蓝虚条；
+                零新增胶囊、零新增数据字段、不改生成器与红线。
+                无标记时原样整段输出（旧数据/别的写法不炸、不丢字）。 */
+             var _kw = '', _d = -1;
+             var _cand = ['不做什么：', '不做：', '不碰：'];
+             for(var _i = 0; _i < _cand.length; _i++){
+               var _p = _mhCon.indexOf(_cand[_i]);
+               if(_p > 0){ _kw = _cand[_i]; _d = _p; break; }
+             }
+             if(_d <= 0) return '<div style="font-size:13px;line-height:1.75;color:var(--txt)">' + esc(_mhCon) + '</div>';
+             var _do = _mhCon.slice(0, _d).replace(/^做什么：/, '').replace(/^做：/, '').replace(/[；;、，,\s]+$/, '').trim();
+             var _no = _mhCon.slice(_d + _kw.length).replace(/[；;、，,\s]+$/, '').trim();
+             var _row = function(lbl, txt, col, bd){
+               return '<div style="display:flex;gap:9px;align-items:flex-start;padding:7px 10px;border-radius:5px;'
+                    + 'border-left:3px solid ' + bd + ';background:rgba(255,255,255,.025)">'
+                    + '<span style="flex:0 0 auto;font-size:12px;font-weight:700;color:' + col + ';white-space:nowrap">' + lbl + '</span>'
+                    + '<span style="flex:1 1 auto;font-size:12.5px;line-height:1.75;color:var(--txt)">' + esc(txt) + '</span>'
+                    + '</div>';
+             };
+             return '<div style="display:flex;flex-direction:column;gap:7px">'
+                  + _row('做什么', _do, '#ffd024', '#ffd024')
+                  + _row('不做什么', _no, '#94a3b8', 'rgba(148,163,184,.55)')
+                  + '</div>';
+           })();
       var _mhPts = [['\u5f20\u529b', '#41c9ff', _mhDS.tension], ['\u53d8\u5316', '#22c55e', _mhDS.delta], ['\u5bf9\u9f50', '#ffd024', _mhDS.align]];
       var _mhBody = '';
       _mhPts.forEach(function(p){

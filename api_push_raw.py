@@ -490,6 +490,12 @@ _RETIRED_ARTIFACTS = {
     #   NOLOST_IGNORE 同步登记，防 nolost_guard 从基线把删掉的产物复活。
     "data/SECTOR_YEAR_FLOW.js",
     "raw_data/sector_year_flow.json",
+    # 🗑 2026-12-06 主人令「一劳永逸修复」：RESONANCE_TRACK 孤儿产物拒绝回推。
+    #   「最强共振·回测跟踪」卡 2026-11-27 已下架（前端注入摘除、track_resonance.py 删除），
+    #   但产物在 2026-12-04 21:34 被 algo 链以 new file 复活成死数据（内容仍 11-28）。
+    #   本表拒回推 + v8_health_check._RETIRED_FILES 放行说真话，双端闭环。
+    "data/RESONANCE_TRACK.js",
+    "raw_data/resonance_track.json",
     # 🗑 2026-09-19 主人令「强势突破全站删除」(commit 07d9690eb4，理由：胜率 14.4% 破红线)。
     #   生产方 algorithms/strong_breakout.py 已从 run_algorithms.py 的 ORDER/STAGES 摘除；
     #   前端 index.html 对 window.STRONG_BREAKOUT / STRONG_BREAKOUT_BACKTEST **0 引用**（实测）。
@@ -767,8 +773,19 @@ def walk_raw():
     return out
 
 
+# 🔴 2026-12-06 主人令「一劳永逸修复」：**新鲜的字段名认不全 ⇒ 防倒退守卫失效 ⇒ 旧版盖新版**。
+#   实证（raw_data/pullback_track.json）：
+#     12-06 04:10 algo 链推 last_update=12-06 03:43（新鲜）
+#     12-06 08:01 cn fetch 推 last_update=12-03 04:53（**倒退 3 天被放行**，因为本元组不含该字段）
+#     后果：data/PULLBACK_TRACK.js 转出旧版 → 健康检查报「停滞」→ 红灯看似是红线问题，
+#           实际是**数据被旧副本回滚**。同族：v8_health_check 早已在判龄时特判 last_update
+#           （注释「PULLBACK_TRACK 的 update_time 陈旧、真值在 last_update」），
+#           但推送侧守卫没同步 —— 两处口径不一致本身就是 bug。
+#   故补 last_update / lastUpdated / generated 三个字段（均为生产者语义的「数据时刻」，
+#   单调前进，不会因构建重戳误触发）。
 _TS_KEYS = ("update_time", "gen_time", "calc_time", "run_time",
-            "fetch_time", "snapshot_time", "last_time", "fetched_at")
+            "fetch_time", "snapshot_time", "last_time", "fetched_at",
+            "last_update", "lastUpdated", "generated")
 
 
 def _blob_sha(content: bytes) -> str:
