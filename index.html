@@ -16753,17 +16753,18 @@ window.__renderComprehensiveSynthesis = function(){
              if(_d <= 0) return '<div style="font-size:13px;line-height:1.75;color:var(--txt)">' + esc(_mhCon) + '</div>';
              var _do = _mhCon.slice(0, _d).replace(/^做什么[：:]/, '').replace(/[；;、，,\s]+$/, '').trim();
              var _no = _mhCon.slice(_d + _kw.length).replace(/[；;、，,\s]+$/, '').trim();
-             var _row = function(lbl, txt, col, bd){
-               return '<div style="display:flex;gap:9px;align-items:flex-start;padding:7px 10px;border-radius:5px;'
-                    + 'border-left:3px solid ' + bd + ';background:rgba(255,255,255,.025)">'
-                    + '<span style="flex:0 0 auto;font-size:12px;font-weight:700;color:' + col + ';white-space:nowrap">' + lbl + '</span>'
-                    + '<span style="flex:1 1 auto;font-size:12.5px;line-height:1.75;color:var(--txt)">' + esc(txt) + '</span>'
+             /* 版式：两行纵排、各有标签，第二行虚线分隔。
+                **不在行内再加色条** —— 外层已有金色左边框，行内再描一道就是重复描边。
+                与今日页 today.html「🧭 当日机构裁决」同款（同一份数据，版式必须一致）。 */
+             var _row = function(lbl, txt, col, sep){
+               return '<div style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.75'
+                    + (sep ? ';margin-top:7px;padding-top:7px;border-top:1px dashed rgba(148,163,184,.28)' : '') + '">'
+                    + '<span style="flex:0 0 auto;font-weight:700;color:' + col + ';white-space:nowrap">' + lbl + '</span>'
+                    + '<span style="flex:1 1 20px;color:var(--txt)">' + esc(txt) + '</span>'
                     + '</div>';
              };
-             return '<div style="display:flex;flex-direction:column;gap:7px">'
-                  + _row('做什么', _do, '#ffd024', '#ffd024')
-                  + _row('不做什么', _no, '#94a3b8', 'rgba(148,163,184,.55)')
-                  + '</div>';
+             return _row('做什么', _do, '#ffd024', false)
+                  + _row('不做什么', _no, '#94a3b8', true);
            })();
       var _mhPts = [['\u5f20\u529b', '#41c9ff', _mhDS.tension], ['\u53d8\u5316', '#22c55e', _mhDS.delta], ['\u5bf9\u9f50', '#ffd024', _mhDS.align]];
       var _mhBody = '';

@@ -840,8 +840,33 @@ function renderAdj(M){
   var S = (C.segments || {}).daily || {};
   var con = String(C.conclusion || '').replace(/\s+/g, ' ').trim();
   if(!con){ box.innerHTML = missBox('机构裁决'); if(rt) rt.innerHTML = ''; return; }
+  /* 🔴 2026-12-06 主人令（截图「当日机构裁决」）：conclusion 是「做什么：… 不做什么：…」
+     一整段连排，读起来分不清该做/不该做。与主站「🎯 本期裁决」是**同一份数据**
+     （MAHORO_INSIGHTS.compare.conclusion），故就地分行、版式与主站同款：
+     两行纵排、各有标签、第二行虚线分隔；零新增胶囊、零新增数据字段。
+     ⚠️ 只认「不做什么：」这一个明确标记（兼容半角冒号）：曾想兼容「不做：」，
+        实测会把「只看不做：仓位零动」误切成两行 —— 宁可退回整段，也不能切错。 */
+  var DN = (function(t){
+    var K = ['不做什么：', '不做什么:'];
+    for(var i = 0; i < K.length; i++){
+      var p = t.indexOf(K[i]);
+      if(p > 0) return { a: t.slice(0, p).replace(/^做什么[：:]/, '').replace(/[；;、，,\s]+$/, '').trim(),
+                         b: t.slice(p + K[i].length).replace(/[；;、，,\s]+$/, '').trim() };
+    }
+    return null;
+  })(con);
+  var DNrow = function(lbl, txt, col, sep){
+    return '<div style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.8'
+         + (sep ? ';margin-top:7px;padding-top:7px;border-top:1px dashed rgba(148,163,184,.28)' : '') + '">'
+         + '<span style="flex:0 0 auto;font-weight:700;color:' + col + ';white-space:nowrap">' + lbl + '</span>'
+         + '<span style="flex:1 1 20px">' + md(txt) + '</span></div>';
+  };
   var h = '<div style="font-size:12.5px;line-height:1.8;background:rgba(255,208,36,.06);'
-        + 'border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:7px 9px">' + md(con) + '</div>';
+        + 'border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:7px 9px">'
+        + (DN ? DNrow('做什么', DN.a, 'var(--gold)', false)
+              + DNrow('不做什么', DN.b, '#94a3b8', true)
+              : md(con))
+        + '</div>';
   [['张力', 'tension'], ['较上稿', 'delta'], ['对齐', 'align']].forEach(function(p){
     var v = S[p[1]];
     if(!v) return;
