@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07 23:19:14",
+ "generated": "2026-12-08 06:48:12",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
  "cost_bps_per_side": 15,
@@ -34,13 +34,13 @@
  "skipped_no_signal_date": 0,
  "signal_days": 56,
  "signal_date_range": "2026-06-09 ~ 2026-12-07",
- "ima_update_time": "2026-12-07 17:14:09",
+ "ima_update_time": "2026-12-08 05:04:31",
  "source_coverage": {
   "rows_parsed": 8,
   "expected": null,
   "source_channel": "full-snapshot",
   "snapshot_fetched_at": "2026-12-07 17:14:01",
-  "snapshot_age_h": 0.0,
+  "snapshot_age_h": 11.84,
   "truncated": false,
   "note": "v2 换代水源「短线情绪选股」主报告全文快照（成员连接器）；introduction 兜底通道受 ~300 字硬墙（如实降级 detail_complete=false）。"
  },
@@ -63,8 +63,8 @@
    "best_return": 28.59,
    "worst_return": -15.06,
    "max_drawdown": -1.38,
-   "bench_avg_return": -0.2042,
-   "bench_win_rate": 44.46,
+   "bench_avg_return": -0.2038,
+   "bench_win_rate": 44.45,
    "bench_days": 55
   },
   "2d": {
@@ -78,8 +78,8 @@
    "best_return": 31.46,
    "worst_return": -22.68,
    "max_drawdown": -2.94,
-   "bench_avg_return": -0.4903,
-   "bench_win_rate": 43.76,
+   "bench_avg_return": -0.4879,
+   "bench_win_rate": 43.77,
    "bench_days": 55
   },
   "3d": {
@@ -93,8 +93,8 @@
    "best_return": 43.7,
    "worst_return": -22.44,
    "max_drawdown": -4.04,
-   "bench_avg_return": -0.7901,
-   "bench_win_rate": 41.65,
+   "bench_avg_return": -0.7856,
+   "bench_win_rate": 41.68,
    "bench_days": 55
   },
   "5d": {
@@ -108,8 +108,8 @@
    "best_return": 51.55,
    "worst_return": -28.42,
    "max_drawdown": -6.82,
-   "bench_avg_return": -1.175,
-   "bench_win_rate": 40.49,
+   "bench_avg_return": -1.1676,
+   "bench_win_rate": 40.54,
    "bench_days": 55
   },
   "10d": {
@@ -123,8 +123,8 @@
    "best_return": 94.32,
    "worst_return": -35.25,
    "max_drawdown": -10.11,
-   "bench_avg_return": -1.8526,
-   "bench_win_rate": 39.04,
+   "bench_avg_return": -1.8396,
+   "bench_win_rate": 39.12,
    "bench_days": 55
   },
   "20d": {
@@ -138,8 +138,8 @@
    "best_return": 128.08,
    "worst_return": -33.53,
    "max_drawdown": -12.55,
-   "bench_avg_return": -2.9117,
-   "bench_win_rate": 38.75,
+   "bench_avg_return": -2.8861,
+   "bench_win_rate": 38.82,
    "bench_days": 55
   },
   "30d": {
@@ -153,8 +153,8 @@
    "best_return": 137.41,
    "worst_return": -30.73,
    "max_drawdown": -15.8,
-   "bench_avg_return": -3.5348,
-   "bench_win_rate": 36.19,
+   "bench_avg_return": -3.4949,
+   "bench_win_rate": 36.34,
    "bench_days": 55
   },
   "45d": {
@@ -168,8 +168,8 @@
    "best_return": 202.43,
    "worst_return": -18.34,
    "max_drawdown": -19.83,
-   "bench_avg_return": -4.6786,
-   "bench_win_rate": 33.23,
+   "bench_avg_return": -4.6364,
+   "bench_win_rate": 33.37,
    "bench_days": 49
   },
   "60d": {
@@ -183,8 +183,8 @@
    "best_return": 104.44,
    "worst_return": -25.49,
    "max_drawdown": -23.54,
-   "bench_avg_return": -7.4491,
-   "bench_win_rate": 26.94,
+   "bench_avg_return": -7.3801,
+   "bench_win_rate": 27.18,
    "bench_days": 44
   },
   "75d": {
@@ -198,8 +198,8 @@
    "best_return": 105.63,
    "worst_return": -27.07,
    "max_drawdown": -25.46,
-   "bench_avg_return": -9.136,
-   "bench_win_rate": 24.6,
+   "bench_avg_return": -9.0515,
+   "bench_win_rate": 24.89,
    "bench_days": 34
   },
   "90d": {
@@ -213,8 +213,8 @@
    "best_return": 71.64,
    "worst_return": -20.1,
    "max_drawdown": -28.16,
-   "bench_avg_return": -11.5366,
-   "bench_win_rate": 22.38,
+   "bench_avg_return": -11.3831,
+   "bench_win_rate": 22.78,
    "bench_days": 24
   },
   "180d": {
@@ -243,7 +243,7 @@
   }
  },
  "oos_segment": {
-  "generated": "2026-12-07 23:19 CST",
+  "generated": "2026-12-08 06:48 CST",
   "method": "信号日次一交易日开盘买入，T+5/T+10/T+20 收盘卖出，扣双边 0.30%",
   "split_rule": "按信号日时间顺序取 60% 分位为切点；first_selected < split = 样本内，>= split = 样本外；不在 OOS 重拟合",
   "min_oos_required": 30,

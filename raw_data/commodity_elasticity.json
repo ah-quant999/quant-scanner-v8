@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-08 05:07:01",
+  "update_time": "2026-12-08 06:47:56",
   "data_date": "2026-12-08",
   "source": "三通道: MACRO_DATA(gold/silver/copper/oil) + Sina免费外盘期货(LME/NYMEX/CBOT共15个，westock-mcp不可用/缓存陈旧时兜底) + eastmoney-push2国内期货(GFEX碳酸锂+ZCE纯碱)",
   "hot_count": 0,
@@ -15,52 +15,52 @@
       "unit": "$/oz",
       "exchange": "COMEX",
       "available": true,
-      "current_price": 3783.792,
+      "current_price": 3802.085,
       "price_date": "2026-12-08",
       "source": "MACRO_DATA",
-      "baseline_30d": 3679.145,
+      "baseline_30d": 3691.853,
       "baseline_label": "30日z-score",
-      "dev_pct": 2.84,
+      "dev_pct": 2.99,
       "is_hot": false,
-      "hot_basis": "z-score=1.393(σ=75.143, μ=3679.145)",
-      "z_score": 1.393,
-      "ma30": 3679.145,
-      "std30": 75.143,
+      "hot_basis": "z-score=1.447(σ=76.158, μ=3691.853)",
+      "z_score": 1.447,
+      "ma30": 3691.853,
+      "std30": 76.158,
       "use_zscore": true,
       "stocks": [
         {
           "code": "600988",
           "name": "赤峰黄金",
           "business_pct": 0.9,
-          "elasticity_pct": 188.06,
+          "elasticity_pct": 195.34,
           "note": "高弹性纯金"
         },
         {
           "code": "600547",
           "name": "山东黄金",
           "business_pct": 0.85,
-          "elasticity_pct": 177.61,
+          "elasticity_pct": 184.49,
           "note": "纯金矿龙头"
         },
         {
           "code": "600489",
           "name": "中金黄金",
           "business_pct": 0.75,
-          "elasticity_pct": 156.71,
+          "elasticity_pct": 162.79,
           "note": "央企金矿"
         },
         {
           "code": "000975",
           "name": "银泰黄金",
           "business_pct": 0.55,
-          "elasticity_pct": 114.92,
+          "elasticity_pct": 119.38,
           "note": "金+银双驱"
         },
         {
           "code": "601899",
           "name": "紫金矿业",
           "business_pct": 0.3,
-          "elasticity_pct": 62.69,
+          "elasticity_pct": 65.11,
           "note": "金+铜综合"
         }
       ]
@@ -71,45 +71,45 @@
       "unit": "$/oz",
       "exchange": "COMEX",
       "available": true,
-      "current_price": 44.964,
+      "current_price": 45.363,
       "price_date": "2026-12-08",
       "source": "MACRO_DATA",
-      "baseline_30d": 44.002,
+      "baseline_30d": 44.252,
       "baseline_label": "30日z-score",
-      "dev_pct": 2.19,
+      "dev_pct": 2.51,
       "is_hot": false,
-      "hot_basis": "z-score=0.62(σ=1.551, μ=44.002)",
-      "z_score": 0.62,
-      "ma30": 44.002,
-      "std30": 1.551,
+      "hot_basis": "z-score=0.804(σ=1.382, μ=44.252)",
+      "z_score": 0.804,
+      "ma30": 44.252,
+      "std30": 1.382,
       "use_zscore": true,
       "stocks": [
         {
           "code": "601020",
           "name": "华钰矿业",
           "business_pct": 0.4,
-          "elasticity_pct": 37.2,
+          "elasticity_pct": 48.24,
           "note": "锑银矿"
         },
         {
           "code": "000603",
           "name": "盛达资源",
           "business_pct": 0.35,
-          "elasticity_pct": 32.55,
+          "elasticity_pct": 42.21,
           "note": "银+铅锌"
         },
         {
           "code": "000975",
           "name": "银泰黄金",
           "business_pct": 0.3,
-          "elasticity_pct": 27.9,
+          "elasticity_pct": 36.18,
           "note": "银副业但量大"
         },
         {
           "code": "000426",
           "name": "兴业银锡",
           "business_pct": 0.25,
-          "elasticity_pct": 23.25,
+          "elasticity_pct": 30.15,
           "note": "银锡矿为主"
         }
       ]
@@ -120,38 +120,38 @@
       "unit": "$/oz",
       "exchange": "NYMEX",
       "available": true,
-      "current_price": 1355.512,
-      "price_date": "2026-12-08 05:06:34",
+      "current_price": 1353.62,
+      "price_date": "2026-12-08 05:59:30",
       "source": "sina-futures(纽约铂金)",
-      "baseline_30d": 1343.541,
+      "baseline_30d": 1344.206,
       "baseline_label": "30日z-score",
-      "dev_pct": 0.89,
+      "dev_pct": 0.7,
       "is_hot": false,
-      "hot_basis": "z-score=0.435(σ=27.496, μ=1343.541)",
-      "z_score": 0.435,
-      "ma30": 1343.541,
-      "std30": 27.496,
+      "hot_basis": "z-score=0.341(σ=27.639, μ=1344.206)",
+      "z_score": 0.341,
+      "ma30": 1344.206,
+      "std30": 27.639,
       "use_zscore": true,
       "stocks": [
         {
           "code": "600459",
           "name": "贵研铂业",
           "business_pct": 0.7,
-          "elasticity_pct": 45.67,
+          "elasticity_pct": 35.8,
           "note": "铂系材料龙头"
         },
         {
           "code": "601168",
           "name": "西部矿业",
           "business_pct": 0.15,
-          "elasticity_pct": 9.79,
+          "elasticity_pct": 7.67,
           "note": "铂族金属伴生"
         },
         {
           "code": "002340",
           "name": "格林美",
           "business_pct": 0.1,
-          "elasticity_pct": 6.53,
+          "elasticity_pct": 5.12,
           "note": "贵金属回收含铂"
         }
       ]
@@ -165,35 +165,35 @@
       "current_price": 1254.1,
       "price_date": "2026-12-08 03:19:58",
       "source": "sina-futures(美国大豆)",
-      "baseline_30d": 1259.836,
+      "baseline_30d": 1259.093,
       "baseline_label": "30日z-score",
-      "dev_pct": -0.46,
+      "dev_pct": -0.4,
       "is_hot": false,
-      "hot_basis": "z-score=-0.764(σ=7.511, μ=1259.836)",
-      "z_score": -0.764,
-      "ma30": 1259.836,
-      "std30": 7.511,
+      "hot_basis": "z-score=-0.724(σ=6.892, μ=1259.093)",
+      "z_score": -0.724,
+      "ma30": 1259.093,
+      "std30": 6.892,
       "use_zscore": true,
       "stocks": [
         {
           "code": "300149",
           "name": "高测生物?不对",
           "business_pct": 0.2,
-          "elasticity_pct": -22.92,
+          "elasticity_pct": -21.72,
           "note": "粮油加工"
         },
         {
           "code": "002124",
           "name": "天邦股份",
           "business_pct": 0.25,
-          "elasticity_pct": -28.65,
+          "elasticity_pct": -27.15,
           "note": "饲料原料成本敏感"
         },
         {
           "code": "000876",
           "name": "新希望",
           "business_pct": 0.3,
-          "elasticity_pct": -34.38,
+          "elasticity_pct": -32.58,
           "note": "饲料用豆粕，大豆成本传导"
         }
       ]
@@ -204,38 +204,38 @@
       "unit": "$/oz",
       "exchange": "NYMEX",
       "available": true,
-      "current_price": 955.555,
-      "price_date": "2026-12-08 05:03:48",
+      "current_price": 955.45,
+      "price_date": "2026-12-08 05:59:55",
       "source": "sina-futures(纽约钯金)",
-      "baseline_30d": 960.449,
+      "baseline_30d": 960.082,
       "baseline_label": "30日z-score",
-      "dev_pct": -0.51,
+      "dev_pct": -0.48,
       "is_hot": false,
-      "hot_basis": "z-score=-0.28(σ=17.478, μ=960.449)",
-      "z_score": -0.28,
-      "ma30": 960.449,
-      "std30": 17.478,
+      "hot_basis": "z-score=-0.265(σ=17.501, μ=960.082)",
+      "z_score": -0.265,
+      "ma30": 960.082,
+      "std30": 17.501,
       "use_zscore": true,
       "stocks": [
         {
           "code": "002340",
           "name": "格林美",
           "business_pct": 0.1,
-          "elasticity_pct": -4.2,
+          "elasticity_pct": -3.98,
           "note": "贵金属回收含钯"
         },
         {
           "code": "601168",
           "name": "西部矿业",
           "business_pct": 0.1,
-          "elasticity_pct": -4.2,
+          "elasticity_pct": -3.98,
           "note": "铂钯族伴生"
         },
         {
           "code": "600459",
           "name": "贵研铂业",
           "business_pct": 0.5,
-          "elasticity_pct": -21.0,
+          "elasticity_pct": -19.88,
           "note": "钯系材料龙头"
         }
       ]
@@ -249,28 +249,28 @@
       "current_price": 1869.0,
       "price_date": "2026-12-08 02:59:00",
       "source": "sina-futures(伦铅)",
-      "baseline_30d": 1879.182,
+      "baseline_30d": 1879.327,
       "baseline_label": "30日z-score",
-      "dev_pct": -0.54,
+      "dev_pct": -0.55,
       "is_hot": false,
-      "hot_basis": "z-score=-1.393(σ=7.308, μ=1879.182)",
-      "z_score": -1.393,
-      "ma30": 1879.182,
-      "std30": 7.308,
+      "hot_basis": "z-score=-1.465(σ=7.047, μ=1879.327)",
+      "z_score": -1.465,
+      "ma30": 1879.327,
+      "std30": 7.047,
       "use_zscore": true,
       "stocks": [
         {
           "code": "000603",
           "name": "盛达资源",
           "business_pct": 0.25,
-          "elasticity_pct": -52.24,
+          "elasticity_pct": -54.94,
           "note": "铅锌银多金属"
         },
         {
           "code": "600497",
           "name": "驰宏锌锗",
           "business_pct": 0.3,
-          "elasticity_pct": -62.69,
+          "elasticity_pct": -65.92,
           "note": "铅锌冶炼"
         }
       ]
@@ -281,52 +281,52 @@
       "unit": "$/吨",
       "exchange": "LME",
       "available": true,
-      "current_price": 556.085,
+      "current_price": 557.52,
       "price_date": "2026-12-08",
       "source": "MACRO_DATA",
-      "baseline_30d": 559.994,
+      "baseline_30d": 560.765,
       "baseline_label": "30日z-score",
-      "dev_pct": -0.7,
+      "dev_pct": -0.58,
       "is_hot": false,
-      "hot_basis": "z-score=-0.478(σ=8.185, μ=559.994)",
-      "z_score": -0.478,
-      "ma30": 559.994,
-      "std30": 8.185,
+      "hot_basis": "z-score=-0.46(σ=7.058, μ=560.765)",
+      "z_score": -0.46,
+      "ma30": 560.765,
+      "std30": 7.058,
       "use_zscore": true,
       "stocks": [
         {
           "code": "601899",
           "name": "紫金矿业",
           "business_pct": 0.3,
-          "elasticity_pct": -21.51,
+          "elasticity_pct": -20.7,
           "note": "全球铜矿巨头"
         },
         {
           "code": "601168",
           "name": "西部矿业",
           "business_pct": 0.35,
-          "elasticity_pct": -25.09,
+          "elasticity_pct": -24.15,
           "note": "铜+铅锌"
         },
         {
           "code": "603993",
           "name": "洛阳钼业",
           "business_pct": 0.4,
-          "elasticity_pct": -28.68,
+          "elasticity_pct": -27.6,
           "note": "刚果（金）铜钴"
         },
         {
           "code": "600362",
           "name": "江西铜业",
           "business_pct": 0.65,
-          "elasticity_pct": -46.61,
+          "elasticity_pct": -44.85,
           "note": "国内冶炼龙头"
         },
         {
           "code": "000630",
           "name": "铜陵有色",
           "business_pct": 0.75,
-          "elasticity_pct": -53.77,
+          "elasticity_pct": -51.75,
           "note": "纯铜冶炼"
         }
       ]
@@ -340,42 +340,42 @@
       "current_price": 2796.145,
       "price_date": "2026-12-08 02:59:48",
       "source": "sina-futures(伦铝)",
-      "baseline_30d": 2822.076,
+      "baseline_30d": 2821.095,
       "baseline_label": "30日z-score",
-      "dev_pct": -0.92,
+      "dev_pct": -0.88,
       "is_hot": false,
-      "hot_basis": "z-score=-1.458(σ=17.78, μ=2822.076)",
-      "z_score": -1.458,
-      "ma30": 2822.076,
-      "std30": 17.78,
+      "hot_basis": "z-score=-1.357(σ=18.382, μ=2821.095)",
+      "z_score": -1.357,
+      "ma30": 2821.095,
+      "std30": 18.382,
       "use_zscore": true,
       "stocks": [
         {
           "code": "600219",
           "name": "南山铝业",
           "business_pct": 0.55,
-          "elasticity_pct": -120.29,
+          "elasticity_pct": -111.95,
           "note": "高端铝加工"
         },
         {
           "code": "000933",
           "name": "神火股份",
           "business_pct": 0.65,
-          "elasticity_pct": -142.16,
+          "elasticity_pct": -132.31,
           "note": "煤电铝一体"
         },
         {
           "code": "601600",
           "name": "中国铝业",
           "business_pct": 0.85,
-          "elasticity_pct": -185.9,
+          "elasticity_pct": -173.02,
           "note": "央企电解铝龙头"
         },
         {
           "code": "000807",
           "name": "云铝股份",
           "business_pct": 0.9,
-          "elasticity_pct": -196.83,
+          "elasticity_pct": -183.19,
           "note": "水电铝低碳"
         }
       ]
@@ -389,35 +389,35 @@
       "current_price": 457.955,
       "price_date": "2026-12-08 03:19:59",
       "source": "sina-futures(美国玉米)",
-      "baseline_30d": 462.977,
+      "baseline_30d": 462.763,
       "baseline_label": "30日z-score",
-      "dev_pct": -1.08,
+      "dev_pct": -1.04,
       "is_hot": false,
-      "hot_basis": "z-score=-2.122(σ=2.367, μ=462.977)",
-      "z_score": -2.122,
-      "ma30": 462.977,
-      "std30": 2.367,
+      "hot_basis": "z-score=-1.907(σ=2.521, μ=462.763)",
+      "z_score": -1.907,
+      "ma30": 462.763,
+      "std30": 2.521,
       "use_zscore": true,
       "stocks": [
         {
           "code": "000876",
           "name": "新希望",
           "business_pct": 0.2,
-          "elasticity_pct": -63.66,
+          "elasticity_pct": -57.21,
           "note": "饲料玉米成本传导"
         },
         {
           "code": "002100",
           "name": "天康农业",
           "business_pct": 0.3,
-          "elasticity_pct": -95.49,
+          "elasticity_pct": -85.81,
           "note": "饲料+养殖"
         },
         {
           "code": "002385",
           "name": "北大荒",
           "business_pct": 0.5,
-          "elasticity_pct": -159.15,
+          "elasticity_pct": -143.02,
           "note": "粮食种植（含玉米）"
         }
       ]
@@ -431,35 +431,35 @@
       "current_price": 971.0,
       "price_date": "",
       "source": "eastmoney-push2(郑商所·纯碱主力)",
-      "baseline_30d": 983.4,
+      "baseline_30d": 983.933,
       "baseline_label": "30日z-score",
-      "dev_pct": -1.26,
+      "dev_pct": -1.31,
       "is_hot": false,
-      "hot_basis": "z-score=-0.702(σ=17.655, μ=983.4)",
-      "z_score": -0.702,
-      "ma30": 983.4,
-      "std30": 17.655,
+      "hot_basis": "z-score=-0.761(σ=16.997, μ=983.933)",
+      "z_score": -0.761,
+      "ma30": 983.933,
+      "std30": 16.997,
       "use_zscore": true,
       "stocks": [
         {
           "code": "000822",
           "name": "山东海化",
           "business_pct": 0.75,
-          "elasticity_pct": -78.98,
+          "elasticity_pct": -85.61,
           "note": "纯碱+小苏打"
         },
         {
           "code": "000683",
           "name": "远兴能源",
           "business_pct": 0.85,
-          "elasticity_pct": -89.5,
+          "elasticity_pct": -97.03,
           "note": "天然碱低成本"
         },
         {
           "code": "000707",
           "name": "双环科技",
           "business_pct": 0.9,
-          "elasticity_pct": -94.77,
+          "elasticity_pct": -102.73,
           "note": "联碱法"
         }
       ]
@@ -473,28 +473,28 @@
       "current_price": 579.163,
       "price_date": "2026-12-08 03:19:59",
       "source": "sina-futures(美国小麦)",
-      "baseline_30d": 588.12,
+      "baseline_30d": 587.54,
       "baseline_label": "30日z-score",
-      "dev_pct": -1.52,
+      "dev_pct": -1.43,
       "is_hot": false,
-      "hot_basis": "z-score=-1.594(σ=5.618, μ=588.12)",
-      "z_score": -1.594,
-      "ma30": 588.12,
-      "std30": 5.618,
+      "hot_basis": "z-score=-1.492(σ=5.614, μ=587.54)",
+      "z_score": -1.492,
+      "ma30": 587.54,
+      "std30": 5.614,
       "use_zscore": true,
       "stocks": [
         {
           "code": "000876",
           "name": "新希望",
           "business_pct": 0.1,
-          "elasticity_pct": -23.91,
+          "elasticity_pct": -22.38,
           "note": "饲料用麦麸"
         },
         {
           "code": "002385",
           "name": "北大荒",
           "business_pct": 0.3,
-          "elasticity_pct": -71.73,
+          "elasticity_pct": -67.14,
           "note": "粮食种植（含小麦）"
         }
       ]
@@ -508,42 +508,42 @@
       "current_price": 15348.95,
       "price_date": "2026-12-08 02:59:00",
       "source": "sina-futures(伦镍)",
-      "baseline_30d": 15639.195,
+      "baseline_30d": 15622.143,
       "baseline_label": "30日z-score",
-      "dev_pct": -1.86,
+      "dev_pct": -1.75,
       "is_hot": false,
-      "hot_basis": "z-score=-1.863(σ=155.773, μ=15639.195)",
-      "z_score": -1.863,
-      "ma30": 15639.195,
-      "std30": 155.773,
+      "hot_basis": "z-score=-1.722(σ=158.684, μ=15622.143)",
+      "z_score": -1.722,
+      "ma30": 15622.143,
+      "std30": 158.684,
       "use_zscore": true,
       "stocks": [
         {
           "code": "601168",
           "name": "西部矿业",
           "business_pct": 0.15,
-          "elasticity_pct": -41.92,
+          "elasticity_pct": -38.74,
           "note": "镍铜伴生"
         },
         {
           "code": "603993",
           "name": "洛阳钼业",
           "business_pct": 0.2,
-          "elasticity_pct": -55.89,
+          "elasticity_pct": -51.66,
           "note": "刚果铜钴镍"
         },
         {
           "code": "002340",
           "name": "格林美",
           "business_pct": 0.25,
-          "elasticity_pct": -69.86,
+          "elasticity_pct": -64.57,
           "note": "回收镍电池前驱体"
         },
         {
           "code": "300208",
           "name": "青岛中程",
           "business_pct": 0.4,
-          "elasticity_pct": -111.78,
+          "elasticity_pct": -103.32,
           "note": "印尼镍铁"
         }
       ]
@@ -557,42 +557,42 @@
       "current_price": 3465.015,
       "price_date": "2026-12-08 02:59:42",
       "source": "sina-futures(伦锌)",
-      "baseline_30d": 3536.325,
+      "baseline_30d": 3533.346,
       "baseline_label": "30日z-score",
-      "dev_pct": -2.02,
+      "dev_pct": -1.93,
       "is_hot": false,
-      "hot_basis": "z-score=-2.994(σ=23.814, μ=3536.325)",
-      "z_score": -2.994,
-      "ma30": 3536.325,
-      "std30": 23.814,
+      "hot_basis": "z-score=-2.543(σ=26.87, μ=3533.346)",
+      "z_score": -2.543,
+      "ma30": 3533.346,
+      "std30": 26.87,
       "use_zscore": true,
       "stocks": [
         {
           "code": "000975",
           "name": "银泰黄金",
           "business_pct": 0.15,
-          "elasticity_pct": -67.36,
+          "elasticity_pct": -57.22,
           "note": "伴生铅锌"
         },
         {
           "code": "601168",
           "name": "西部矿业",
           "business_pct": 0.25,
-          "elasticity_pct": -112.27,
+          "elasticity_pct": -95.36,
           "note": "铅锌铜多金属"
         },
         {
           "code": "000603",
           "name": "盛达资源",
           "business_pct": 0.3,
-          "elasticity_pct": -134.73,
+          "elasticity_pct": -114.44,
           "note": "铅锌银矿"
         },
         {
           "code": "600497",
           "name": "驰宏锌锗",
           "business_pct": 0.7,
-          "elasticity_pct": -314.37,
+          "elasticity_pct": -267.01,
           "note": "锌锗双龙头"
         }
       ]
@@ -606,28 +606,28 @@
       "current_price": 40650.95,
       "price_date": "2026-12-08 03:00:00",
       "source": "sina-futures(伦锡)",
-      "baseline_30d": 41582.942,
+      "baseline_30d": 41541.273,
       "baseline_label": "30日z-score",
-      "dev_pct": -2.24,
+      "dev_pct": -2.14,
       "is_hot": false,
-      "hot_basis": "z-score=-1.27(σ=733.812, μ=41582.942)",
-      "z_score": -1.27,
-      "ma30": 41582.942,
-      "std30": 733.812,
+      "hot_basis": "z-score=-1.186(σ=750.432, μ=41541.273)",
+      "z_score": -1.186,
+      "ma30": 41541.273,
+      "std30": 750.432,
       "use_zscore": true,
       "stocks": [
         {
           "code": "601168",
           "name": "西部矿业",
           "business_pct": 0.1,
-          "elasticity_pct": -19.05,
+          "elasticity_pct": -17.79,
           "note": "锡伴生"
         },
         {
           "code": "000960",
           "name": "锡业股份",
           "business_pct": 0.9,
-          "elasticity_pct": -171.45,
+          "elasticity_pct": -160.11,
           "note": "全球锡龙头"
         }
       ]
@@ -638,15 +638,15 @@
       "unit": "$/MMBtu",
       "exchange": "NYMEX",
       "available": true,
-      "current_price": 3.495,
-      "price_date": "2026-12-08 05:06:34",
+      "current_price": 3.499,
+      "price_date": "2026-12-08 05:59:45",
       "source": "sina-futures(美国天然气)",
       "baseline_30d": 3.583,
       "baseline_label": "30日z-score",
-      "dev_pct": -2.46,
+      "dev_pct": -2.34,
       "is_hot": false,
-      "hot_basis": "z-score=-0.973(σ=0.09, μ=3.583)",
-      "z_score": -0.973,
+      "hot_basis": "z-score=-0.934(σ=0.09, μ=3.583)",
+      "z_score": -0.934,
       "ma30": 3.583,
       "std30": 0.09,
       "use_zscore": true,
@@ -655,28 +655,28 @@
           "code": "601857",
           "name": "中国石油",
           "business_pct": 0.2,
-          "elasticity_pct": -29.19,
+          "elasticity_pct": -28.02,
           "note": "油气一体化"
         },
         {
           "code": "000985",
           "name": "大庆华科",
           "business_pct": 0.3,
-          "elasticity_pct": -43.78,
+          "elasticity_pct": -42.03,
           "note": "石化原料+CNG"
         },
         {
           "code": "600256",
           "name": "广汇能源",
           "business_pct": 0.5,
-          "elasticity_pct": -72.97,
+          "elasticity_pct": -70.05,
           "note": "LNG 接收站+煤制气"
         },
         {
           "code": "603393",
           "name": "新天然气",
           "business_pct": 0.8,
-          "elasticity_pct": -116.76,
+          "elasticity_pct": -112.08,
           "note": "城燃分销"
         }
       ]
@@ -687,45 +687,45 @@
       "unit": "$/bbl",
       "exchange": "NYMEX",
       "available": true,
-      "current_price": 82.151,
+      "current_price": 81.226,
       "price_date": "2026-12-08",
       "source": "MACRO_DATA",
-      "baseline_30d": 85.067,
+      "baseline_30d": 85.117,
       "baseline_label": "30日z-score",
-      "dev_pct": -3.43,
+      "dev_pct": -4.57,
       "is_hot": false,
-      "hot_basis": "z-score=-1.416(σ=2.06, μ=85.067)",
-      "z_score": -1.416,
-      "ma30": 85.067,
-      "std30": 2.06,
+      "hot_basis": "z-score=-1.988(σ=1.957, μ=85.117)",
+      "z_score": -1.988,
+      "ma30": 85.117,
+      "std30": 1.957,
       "use_zscore": true,
       "stocks": [
         {
           "code": "002353",
           "name": "杰瑞股份",
           "business_pct": 0.35,
-          "elasticity_pct": -74.34,
+          "elasticity_pct": -104.37,
           "note": "油服设备弹性"
         },
         {
           "code": "600028",
           "name": "中国石化",
           "business_pct": 0.55,
-          "elasticity_pct": -116.82,
+          "elasticity_pct": -164.01,
           "note": "炼化一体"
         },
         {
           "code": "601857",
           "name": "中国石油",
           "business_pct": 0.7,
-          "elasticity_pct": -148.68,
+          "elasticity_pct": -208.74,
           "note": "上游勘探主"
         },
         {
           "code": "600938",
           "name": "中国海油",
           "business_pct": 0.85,
-          "elasticity_pct": -180.54,
+          "elasticity_pct": -253.47,
           "note": "海上油气龙头"
         }
       ]
