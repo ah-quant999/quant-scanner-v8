@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-07 19:59:17",
-  "update_time": "2026-12-07 19:59:17",
+  "generated": "2026-12-07 22:59:43",
+  "update_time": "2026-12-07 22:59:43",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
@@ -2369,17 +2369,17 @@
     },
     "2026-12-07": {
       "date": "2026-12-07",
-      "update_time": "2026-12-07 19:40:10",
+      "update_time": "2026-12-07 22:55:37",
       "file": "final_recommend_20261207.json",
       "degraded": false,
       "top3": [
         {
           "rank": 1,
-          "code": "601939",
-          "name": "建设银行",
-          "close": 12.25,
+          "code": "002311",
+          "name": "海大集团",
+          "close": 51.09,
           "close_date": "2026-12-07",
-          "final_score": 7.6,
+          "final_score": 8.0,
           "resonance": 1,
           "sources": [
             "因子榜"
@@ -2387,11 +2387,11 @@
         },
         {
           "rank": 2,
-          "code": "601988",
-          "name": "中国银行",
-          "close": 7.24,
+          "code": "601088",
+          "name": "中国神华",
+          "close": 49.9,
           "close_date": "2026-12-07",
-          "final_score": 7.2,
+          "final_score": 7.5,
           "resonance": 1,
           "sources": [
             "因子榜"

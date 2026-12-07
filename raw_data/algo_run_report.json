@@ -1,16 +1,12 @@
 {
-  "update_time": "2026-12-07 19:46:25",
-  "run_start": "2026-12-07 17:13:43",
-  "ok": 49,
-  "fail": 2,
+  "update_time": "2026-12-07 23:02:07",
+  "run_start": "2026-12-07 20:20:04",
+  "ok": 50,
+  "fail": 1,
   "failed_scripts": [
     {
       "script": "refresh_kline_freshness.py",
       "reason": "超时 >40min"
-    },
-    {
-      "script": "fetch_orphan_sector_fund_flow.py",
-      "reason": "监督器静默杀(>15min 无输出)"
     }
   ],
   "skipped_by_time_gate": []
