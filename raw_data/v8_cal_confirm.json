@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-07 08:44:21",
+ "update_time": "2026-12-07 15:11:01",
  "events": {
   "cewc": {
    "label": "中央经济工作会议",
@@ -8,6 +8,15 @@
    "url": "https://finance.eastmoney.com/news/11158,202612073948673492.html",
    "checked": "2026-12-07",
    "date": "2026-12-07"
+  },
+  "poliburo": {
+   "label": "中央政治局会议",
+   "title": "中共中央政治局召开会议 分析研究2027年经济工作",
+   "src_date": "2026-12-07",
+   "url": "https://finance.eastmoney.com/news/1345,202612073948829749.html",
+   "checked": "2026-12-07",
+   "date": "2027-01-11",
+   "end": "2027-01-13"
   }
  }
 }
