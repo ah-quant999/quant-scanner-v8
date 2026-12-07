@@ -1,7 +1,7 @@
 # 九宝量化 v8.0 — 定时任务时序锁定表
 
-**最后更新**: 2026-08-02（4 孤儿原生化进 algo_run，sync_legacy 退役）
-**维护人**: 阿狸咪 + 主人
+**最后更新**: 2026-12-07（补登记长线池本地 16:30 / 超额跟踪周五 16:40 / 板块新闻每日两次 / 板块共振 18:40 / 按铃每小时 :30）
+**维护人**: 阿狸咪 + 小九 + 主人
 **用途**: 防止日后调整 cron 时序时，无意颠倒依赖关系导致数据被覆盖。
 **变更纪律**: 任何 cron / workflow 的时点变更，必须先查本表 → 评估对下游影响 → 经主人拍板。
 
@@ -33,9 +33,20 @@
   云端其它工作流（ubuntu runner，不依赖中国网络）：
   - v8_algo.yml (09:00 / 17:00)：数据体检，写 freshness_status.json
   - v8_safety_net (工作日每 30 分钟)：cn 断线时云端兜底
+  - v8_sector_news (工作日 12:10 / 15:20)：东财快讯 → SECTOR_NEWS.js（板块别名匹配）
+  - v8_sector_resonance (工作日 18:40)：申万一级 31 板块共振度 → SECTOR_RESONANCE.js
+  - v8_bell_cloud (每小时 :30)：双机分时按铃，数据缺口派发（纯标准库 + API）
   - cloud_weekly_cleanup (周六 21:00)：orphan 清理 + 新鲜度体检
   - v8_cleanup (周日 23:00)：缓存/日志修剪
   - v8_sync_legacy.yml：**已退役**（no-op，仅 workflow_dispatch 应急回退；4 孤儿已原生化）
+
+  ⓵ 小九机本地计划任务（Windows 任务计划，非 GitHub cron，故门禁看不到、必须在本表登记）：
+  - V8_Longline_Daily (每日 16:30)：跑 algorithms/gen_longline_pool.py
+    → data/LONGLINE_POOL.js + raw_data/longline/state.json
+    ⚠️ 2026-12-06 起 v8_longline_pool.yml 的 cron('20 14 * * *') 已注释停用，改本地跑；
+       工作流仅保留 workflow_dispatch 人工兜底。**恢复云端定时只需取消 yml 注释，并同步
+       align_logic_ops.py 把本链从 ALLOW_NO_CRON 挪回 MUST_HAVE_CRON**（双向登记铁律）。
+
 ```
 
 ---
@@ -60,17 +71,22 @@
 
 ### 盘中
 - **10:30 / 11:30 / 13:05 / 14:00 / 15:05 CST** `v8_cn_fetch.yml` — 盘中 5 抓：INDEX_QUOTES / ETF_PULSE / ETF_INTRADAY_HEAT / ETF_DAILY_MONITOR / SECTOR_FUND_FLOW / CAPITAL_FLOW_DATA / CONCEPT_RANKING / LIMIT_UP_HEATMAP / CANDIDATE_QUOTES / SH_SZ_HISTORY
+- **12:10 / 15:20 CST（工作日）** `v8_sector_news.yml` — 东财快讯抓取，按板块别名匹配 → `data/SECTOR_NEWS.js`
 - **15:30 CST** `v8_cn_fetch.yml` — 收盘数据抓取（EXPERIMENT）
 
 ### 盘后（关键时序段，18:30 不可动）
+- **16:30 CST（小九机本地计划任务 V8_Longline_Daily）** `algorithms/gen_longline_pool.py` — 长线池 3 ETF + 2 股 → `data/LONGLINE_POOL.js` + `raw_data/longline/state.json`。⚠️ 原云端 cron 22:20 已于 2026-12-06 停用，改本地跑
 - **18:30 CST** `v8_algo_run.yml` — 盘后算法链：fetch_* + calc_* + gen_* + backtest_*，写 raw_data + push main
+- **18:40 CST（工作日）** `v8_sector_resonance.yml` — 申万一级 31 板块共振度（PC1 吸收率 + 60 日 z 分位）→ `data/SECTOR_RESONANCE.js`
 - ~~**19:30 CST** `v8_sync_legacy.yml`~~ — **已退役**（no-op）。4 孤儿已原生化进 `v8_algo_run` 算法链（见 `run_algorithms.py` ORDER 末尾 4 个 `fetch_orphan_*.py`），不再需要独立同步 workflow；如日后 v8 原生 fetcher 集体故障，可 `workflow_dispatch` 手动触发旧同步应急。
 - **21:00 CST（工作日）** `v8_algo.yml` — 数据体检，写 freshness_status.json
 
 ### 周维护
+- **周五 16:40 CST** `v8_alpha_track.yml` — 超额跟踪周更（组合 vs 上证红利指数，价格口径）→ `data/ALPHA_TRACK.js` + `raw_data/alpha_track/*`；跑在 `[self-hosted, xiaojiu]`
 - **周六 14:00** `v8_self_heal.yml` — 云端自愈器（周末检测陈旧模块并补跑）
 - **周六 21:00** `cloud_weekly_cleanup.yml` — orphan 清理 + 新鲜度体检
 - **周日 23:00** `v8_cleanup.yml` — 缓存/日志修剪
+- **每小时 :30** `v8_bell_cloud.yml` — 双机分时按铃（云端·数据缺口派发）
 
 ---
 
@@ -106,5 +122,5 @@
 
 ---
 
-**核对**: 2026-08-02 ✅
+**核对**: 2026-12-07 ✅（门禁 01dc3908 修正：长线池迁 ALLOW_NO_CRON）
 **下次审查**: 每周日 `v8_cleanup.yml` 跑完后

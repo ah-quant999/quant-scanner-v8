@@ -202,10 +202,11 @@ MUST_HAVE_CRON = {
     "v8_bell_cloud": "双机分时按铃(云端·每小时:30·数据缺口派发)",
 
     # 🔴 2026-12-03 阿狸咪的工程师补登记（建链当轮漏双登记·自 18:34 起 build_deploy [4/8] 连红 8 轮）：
-    #   🎯 长线池每日更新（cron '20 14 * * *' = 每日 22:20 CST，[self-hosted, cn]，
-    #   跑 algorithms/gen_longline_pool.py → data/LONGLINE_POOL.js + raw_data/longline/state.json）。
-    #   主人令「每天只推 3-5 只、中长线持有，3 只 ETF + 2 只股票」。建链于 f10eddd49d 时未登记本名单。
-    "v8_longline_pool": "🎯 长线池每日更新(3ETF+2股·持仓表非名次表·每日22:20)",
+    #   ⚠️ 2026-12-07 小九：v8_longline_pool **已移出本名单 → 下方 ALLOW_NO_CRON**。
+    #   原因：2026-12-06 起该链 cron 已停用（改小九机本地计划任务 16:30），yml 里 cron 行被注释；
+    #   而 MUST_HAVE_CRON 的规则是「必须真有未被注释的 cron」，留着必然判「期望有 cron 但实际无」
+    #   ⇒ Pre-deploy audit 方向1 红 ⇒ 20:28 之后 22:01/22:12/22:17/22:52/23:12/07:12 六轮 build_deploy 全红。
+    #   停 cron 而未同步本名单＝周末自己制造的门禁漂移，此处按「文件在、无 cron」正确归档。
     #   📈 超额跟踪周更（cron '40 8 * * 5' = 每周五 16:40 CST，[self-hosted, cn]，
     #   跑 algorithms/track_alpha.py → data/ALPHA_TRACK.js + raw_data/alpha_track/*）。
     #   主人令「我要的就是超额」→ 可证伪跟踪：组合 vs 上证红利指数，价格口径，事前定判定档位。
@@ -232,6 +233,12 @@ ALLOW_NO_CRON = {
     # 2026-11-19 小九：盘中数据链 lemoncat 拆除全部 14 条日间 cron（GitHub schedule 日间失灵
     #   根治），触发权移交 v8_intraday_precise_sched，本链仅 workflow_dispatch + 手动兜底。
     "v8_cn_fetch_intraday_lemoncat": "盘中调度壳(2026-11-27 已退出自动派发·仅手动兜底)",
+    # 🎯 2026-12-07 小九：长线池每日更新从 MUST_HAVE_CRON 迁来本名单。
+    #   2026-12-06 起 cron（原 '20 14 * * *' = 22:20 CST）停用，改由小九机本地计划任务 V8_Longline_Daily
+    #   每日 16:30 跑 algorithms/gen_longline_pool.py → data/LONGLINE_POOL.js + raw_data/longline/state.json。
+    #   血证：停 cron 未同步 MUST_HAVE_CRON ⇒ 门禁方向1 必红（22:01 起六轮 build_deploy 连挂）。
+    #   铁律「闸门双向登记」：改 cron 的一方必须同一天同改本文件，改谁登记谁。
+    "v8_longline_pool": "🎯 长线池每日更新(3ETF+2股·已迁本地任务16:30·停cron·仅dispatch)",
 }
 
 

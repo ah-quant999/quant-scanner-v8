@@ -1,6 +1,7 @@
 # 九宝量化 v8.0 - 禁止删除清单
 
-**最后更新**: 2026-10-07（CN runner2号机·防误删重要文件专项审计：补标 HANDOFF.yaml/HANDOFF.ledger.json/index_protected_markers.txt/PROTECTED_FILES.json 四项运维真源 + 私有目录补标 guard_logic_full.py/open_logic_detail.bat + 修正 data/*.js 数量漂移(48→111) + 降级 v6 历史备份段为可清理（有出）；私有逻辑目录禁删另见 E:/Nutstore/v8_logic_private/DO_NOT_DELETE.md） + v6逻辑详解页永久保护再确认（澄清可清理段不含仓库内 v6_memo.html，与主人令一致）
+**最后更新**: 2026-12-07（小九补登 `data/maharo_wm.js` 活件禁删 + 周清理判孤儿双条件：无映射引用 且 无活跃生产者；同步 `PROTECTED_DATA` 补 MAHARO_WM / STOCK_WINRATE / FRACTAL_CONFLUENCE）
+**上一版**: 2026-10-07（CN runner2号机·防误删重要文件专项审计：补标 HANDOFF.yaml/HANDOFF.ledger.json/index_protected_markers.txt/PROTECTED_FILES.json 四项运维真源 + 私有目录补标 guard_logic_full.py/open_logic_detail.bat + 修正 data/*.js 数量漂移(48→111) + 降级 v6 历史备份段为可清理（有出）；私有逻辑目录禁删另见 E:/Nutstore/v8_logic_private/DO_NOT_DELETE.md） + v6逻辑详解页永久保护再确认（澄清可清理段不含仓库内 v6_memo.html，与主人令一致）
 **维护人**: HH + AI助手
 **用途**: 防止误删核心资产，每次项目瘦身/清理前必须核对此清单
 **继承自**: v6 DO_NOT_DELETE.md（已验证 v6 2026-07-25 版本）
@@ -63,6 +64,8 @@
 > 🟢 豁免 `data/DELISTED.js` + `raw_data/delisted_stocks.json` + `scripts/build_delisted.py`：已于 2026-09-09 主人令整链下线（前端「已下架股票目录」卡从 index.html/logic.html 删除 + data/DELISTED.js 删除 + build_delisted.py 停用 + v8_health_check CARD_DEFS 移除 + v8_rollback_guard 受保护列表移除），允许物理删除、勿复活。注：run_algorithms.py 实际从未挂此链（grep 0 命中），所谓「已挂回 ORDER/STAGES」为文档漂移误判。
 > 🔴 **maharo 机构研究卡活链保护（2026-10-03 CN runner2号机更正）**：`data/maharo_insights.js`（window.MAHORO_INSIGHTS）是「机构研究 · AI 解析建议」卡的唯一数据源，由**家机 WorkBuddy 自动化**每日产出（非脚本，LLM 型直写 data/*.js），**严禁删除**（删则卡恒空）。旧本行称「maharo 全链路已移除、允许物理删除」系 **2026-08-29 文档漂移**——实际 `maharo_refresh.yml` / `monitor_maharo_refresh.py` / `fetch_maharo_signals.py` / `data/MAHORO.js` **均不存在**（真 probe 是 `v8_maharo_probe.yml` 仅推 `maharo_probe_result.txt`，不动 data/*.js）。
 > 🟢 豁免 `data/maharo_macro.js`：**已退役孤儿**（前端 2026-09-13 起零引用，window.MAHORO_MACRO 恒 `{}`；家机 maharo 自动化仍顺带产出，属死数据）。已登记 `v8_health_check._RETIRED_FILES` + `api_push_raw._RETIRED_ARTIFACTS` 防再生回推。**允许物理删除、勿复活**；生产者须停用其 macro 产出（保留 insights 产出）。
+>
+> 🔴 **`data/maharo_wm.js` 活件禁删（2026-12-07 小九补登）**：机构研究侧栏（WM 口径）的数据源，由 `update_v8.py` 每次构建自 `raw_data` 同源重建，属**活跃活件**。此前本清单 0 处收录，导致 2026-12-06 05:08 `cloud_weekly_cleanup` 按「不在映射、不被 `data/XXX.js` 正则引用」判孤儿物理删除 —— 而每次构建又把它重建回来，形成「删了又复活」的每周抖动。已于 `cloud_weekly_cleanup.yml` 的 `PROTECTED_DATA` 同步补入 `MAHARO_WM` / `STOCK_WINRATE` / `FRACTAL_CONFLUENCE` 三项。**判定孤儿必须同时满足「无映射引用」且「无活跃生产者」，两者缺一不可。**
 > 🟢 豁免 `raw_data/kline_cache/*` + `raw_data/backtest_kline_cache/*` + `raw_data/_rps_cache/*` + `raw_data/_tdx_cache/*`：算法运行时行情缓存（RPS / K线 / TDX / 回测K线），纯本地加速用、可随时重建，`.gitignore` 已忽略（严禁入库）。2026-08-29 仓库瘦身：`git rm --cached` 移出版本跟踪，**本地文件全部保留**，仅删除库内副本，不删本地缓存、不影响任何算法运行。本条为通配符豁免，避免「raw_data 下的 json 通配保护规则」（其 `*` 跨 `/`）误伤缓存子目录。
 > 🔴 2026-09-10 CN runner2号机修复本文件一处**静默漏洞**（主人令「全面审计瘦身·千万别删错」）：钩子 `git_hooks/pre-commit` 的豁免解析是「取含『豁免』二字行内**全部**反引号内容」，因此上一行原先在**说明文字**里写了反引号包裹的 raw_data 通配保护规则本身 → 该规则被当成豁免路径抓走，**raw_data 全部 json 的保护实际长期失效**。已改为中文引号表述，保护恢复生效。**后续在本文件写豁免说明时，说明文字里不要用反引号包住想保护的通配符。**
 > 🟢 豁免 `algorithms/__pycache__/*` + `algorithms/_opt_kline_cache/*` + `algorithms/.scanner.lock`：Python 字节码缓存与算法运行时候选池缓存、进程互斥锁，全部为运行时可再生文件，`.gitignore` 已忽略。2026-09-10 仓库瘦身：`git rm --cached` 移出版本跟踪（**本地文件全部保留**），并同步修复 `git add -A` 与 `api_push_raw.py::walk_raw()` 两条回潮路径，防止再次入库。

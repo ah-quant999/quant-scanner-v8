@@ -162,6 +162,17 @@ jobs:
               "FRESHNESS_STATUS",
               "MAHORO_INSIGHTS",
               "MAHORO_MACRO",
+              # 🔴 2026-12-07 小九：**有活跃生产者的活件不许当孤儿删**（血证：删了又复活）。
+              #   2026-12-06 05:08 本链删掉 9 个 data/*.js，其中 3 个当天就被生产者重写回来：
+              #     · MAHARO_WM        ← update_v8 每次构建同源重建（机构研究侧栏依赖）
+              #     · STOCK_WINRATE    ← 算法链 05:41 / 07:17 重写（332KB，每日产出）
+              #     · FRACTAL_CONFLUENCE ← 当日 07:15 仍在产出
+              #   「不在映射/不被引用」不等于孤儿 —— 生成器直写的产物天生两者都不命中。
+              #   判孤儿的正确判据必须是「既无映射引用、又无活跃生产者」，本名单即后者。
+              #   另：MAHARO_WM / STOCK_WINRATE / FRACTAL_CONFLUENCE 已在 DO_NOT_DELETE.md 补登。
+              "MAHARO_WM",
+              "STOCK_WINRATE",
+              "FRACTAL_CONFLUENCE",
           }
           # 保留目录：历史快照、回测产物等整体保护
           PROTECTED_DIRS = {"history", "backtest", "optimize", "v8_cal_archive"}

@@ -496,6 +496,13 @@ _RETIRED_ARTIFACTS = {
     #   本表拒回推 + v8_health_check._RETIRED_FILES 放行说真话，双端闭环。
     "data/RESONANCE_TRACK.js",
     "raw_data/resonance_track.json",
+    # 🗑 2026-12-07 小九：CASHFLOW_QUALITY 全链退役后的最后一块漏口（同一退役只做了半场）。
+    #   依据：2026-11-30 主人令「删除干净」——前端卡已删（零注入）、生成器 gen_cashflow_quality*.py
+    #   已删、红线已摘、v8_health_check._RETIRED_FILES 已登记说真话。
+    #   漏口：本脚本 walk_extra + _EXTRA_FILES 两处仍把产物登记为「该推」⇒ 线上副本停在 11-23
+    #   的旧内容、?v 还被重写，体检却报 ok ⇒ 假新鲜。此处补进拒回推，与 health 侧同源闭环。
+    "data/CASHFLOW_QUALITY.js",
+    "data/CASHFLOW_QUALITY_BACKTEST.js",
     # 🗑 2026-09-19 主人令「强势突破全站删除」(commit 07d9690eb4，理由：胜率 14.4% 破红线)。
     #   生产方 algorithms/strong_breakout.py 已从 run_algorithms.py 的 ORDER/STAGES 摘除；
     #   前端 index.html 对 window.STRONG_BREAKOUT / STRONG_BREAKOUT_BACKTEST **0 引用**（实测）。
@@ -800,7 +807,8 @@ def _blob_sha(content: bytes) -> str:
 #   故用正则扫描头部字节兜底，仍能命中顶层时间戳（v8 所有 raw_data JSON 的
 #   update_time 均在文件头部，截断不影响）。
 _TS_RE = re.compile(
-    rb'"(?:update_time|gen_time|calc_time|run_time|fetch_time|snapshot_time|last_time|fetched_at)"'
+    rb'"(?:update_time|gen_time|calc_time|run_time|fetch_time|snapshot_time|last_time|fetched_at'
+    rb'|last_update|lastUpdated|generated)"'
     rb'\s*:\s*"(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2})')
 
 def _content_ts(content: bytes):
@@ -884,10 +892,12 @@ def walk_extra():
         #      （walk_raw + walk_extra）推不到 ⇒ CITIC 永不刷新。
         "data/CITIC_PE_THERMO.js",      # 中信证券 PE 极值温度计（含分位/极值判定）
         "data/CITIC_PE_BACKTEST.js",    # 中信证券 PE 分位分层历史回测
-        # 🆕 2026-11-23 主人令「全仓零调用方根治」：现金流质量榜（gen_cashflow_quality.py 直写
-        #   data/，不经 update_v8 raw→js 映射表）⇒ 按本函数约定登记，否则「清单不可得」降级路径
-        #   （walk_raw + walk_extra）推不到 ⇒ 永不刷新（同 CITIC_PE 登记先例）。
-        "data/CASHFLOW_QUALITY.js",     # A股现金流质量榜（gen_cashflow_quality.py 产出）
+        # 🗑 2026-12-07 小九：data/CASHFLOW_QUALITY.js 摘除本清单。
+        #   该榜随 2026-11-30 主人令退役（v8_health_check._RETIRED_FILES 已放行），
+        #   但本文件两处（walk_extra + _EXTRA_FILES）仍登记它 ⇒ 旧副本能被回推、
+        #   且 ?v 继续重写 ⇒ 线上出现「11-23 的旧内容 + 体检报 ok」的假新鲜。
+        #   退役产物应在 _RETIRED_ARTIFACTS 里被拒回推，而非留在推送白名单里。
+        # "data/CASHFLOW_QUALITY.js",
         # optimized_strategy.json 在 raw_data/，由 walk_raw() 按算法产物前缀自动排除（不推送，免覆盖）
     ]
     for rel in extra:
@@ -924,9 +934,9 @@ _EXTRA_FILES = (
     #   吐旧副本，最长撑到 reconcile workflow 跑（~15min 窗口）。
     "data/CITIC_PE_THERMO.js",
     "data/CITIC_PE_BACKTEST.js",
-    # 🆕 2026-11-23 现金流质量榜注册进 ?v 重写集（同 CITIC_PE 口径：不登记 ⇒ 推了新内容但
-    #   index.html 的 ?v 仍指旧哈希 ⇒ CDN/浏览器吐旧副本，最长撑到 reconcile ~15min 窗口）。
-    "data/CASHFLOW_QUALITY.js",
+    # 🗑 2026-12-07 小九：现金流质量榜已退役，从 ?v 重写集摘除（同 walk_extra 同批）。
+    #   留在本清单 ⇒ 推旧内容时仍改 index.html 的 ?v，制造「看着新其实旧」的错觉。
+    # "data/CASHFLOW_QUALITY.js",
     # 🛡 2026-08-19 阿狸咪根治孤儿：data/MACRO.js 删除（前端 render 0 处引用 window.MACRO）—节省空间+Actions分钟
 )
 _RE_V = re.compile(r'([\'"])(data/[A-Za-z0-9_]+\.js)(?:\?[^"\'>\s]+)?([\'"])')
