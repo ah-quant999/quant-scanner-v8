@@ -1,23 +1,23 @@
 {
  "date": "2026-12-07",
- "generated": "2026-12-07 14:12:04",
+ "generated": "2026-12-07 15:03:01",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
  },
  "inputs": {
-  "tactic_score": -4,
+  "tactic_score": -3,
   "tactic_exposure": 0.3,
   "senti_phase": "高潮",
-  "senti_score": 64.0,
-  "zt": 127,
+  "senti_score": 68.0,
+  "zt": 133,
   "max_ladder": 4,
-  "up": 648,
-  "down": 1658,
-  "breadth": 0.2810060711188205,
+  "up": 689,
+  "down": 1600,
+  "breadth": 0.3010048055919616,
   "crisis": 34.3,
-  "sh_close": 3587.34,
-  "sh_chg": -0.87,
+  "sh_close": 3589.11,
+  "sh_chg": -0.82,
   "zz1000_close": 6070.0,
   "flow_in_cnt": 14,
   "top_sectors": [
@@ -36,7 +36,7 @@
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-04、validity=degraded、分辩度不足（乘子前最高分=6.4，健康阈值≥10）",
  "forward_ref": {
-  "sh_close": 3587.34,
+  "sh_close": 3589.11,
   "date": "2026-12-07"
  }
 }
