@@ -1,20 +1,20 @@
 {
   "runner": "v8_peer_monitor",
   "host": "LEMONCAT",
-  "run_time": "2026-12-07 06:05:39",
+  "run_time": "2026-12-07 13:12:36",
   "threshold_min": 180,
   "interval_min": 63,
   "xiaoju": {
     "alive": true,
-    "silent_min": 412.4,
-    "last_time": "2026-12-06 23:13:09",
-    "detail": "远端权威 origin/main:data/HB_XIAOJIU.js · last_time=2026-12-06 23:13:09 · machine=lemoncat-cn · 沉默 412min"
+    "silent_min": 120.1,
+    "last_time": "2026-12-07 11:12:23",
+    "detail": "远端权威 origin/main:data/HB_XIAOJIU.js · last_time=2026-12-07 11:12:23 · machine=lemoncat-cn · 沉默 120min"
   },
   "alimi": {
     "alive": true,
-    "silent_min": 502.5,
-    "last_time": "2026-12-06 21:43:09",
-    "detail": "data/HB_ALIMI.js · last_time=2026-12-06 21:43:09 · machine=alimi-cn · 沉默 502min"
+    "silent_min": 433.3,
+    "last_time": "2026-12-07 05:59:17",
+    "detail": "data/HB_ALIMI.js · last_time=2026-12-07 05:59:17 · machine=alimi-cn · 沉默 433min"
   },
   "verdict": "xj=alive/al=alive",
   "note": "本文件由 v8_peer_monitor 每轮运行覆盖写 ⇒ 「没告警」与「监控没在跑」可区分"
