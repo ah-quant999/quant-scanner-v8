@@ -1,6 +1,6 @@
 {
  "month": "2027年1月",
- "update_time": "2026-12-07 22:05",
+ "update_time": "2026-12-08 05:01",
  "legend": [
   {
    "title": "重要政策",
@@ -227,7 +227,7 @@
       {
        "text": "🇨🇳 中国出口",
        "cls": "data",
-       "released": false
+       "released": true
       }
      ]
     },
@@ -270,12 +270,6 @@
        "text": "🇨🇳 CPI/PPI数据",
        "cls": "data2",
        "released": false
-      },
-      {
-       "text": "🇨🇳 中央政治局会议（定调次年经济）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
       }
      ]
     },
@@ -294,12 +288,6 @@
        "text": "🇺🇸 美国CPI",
        "cls": "us",
        "released": false
-      },
-      {
-       "text": "🇨🇳 中央政治局会议（定调次年经济）（第2天）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
       }
      ]
     },
