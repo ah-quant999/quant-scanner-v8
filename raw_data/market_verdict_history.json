@@ -155,6 +155,19 @@
    "pace_hot": 0,
    "pace_cool": 0,
    "res_win": 41.3
+  },
+  {
+   "date": "2026-12-07",
+   "stance": "defense",
+   "score_norm": -0.531,
+   "crisis": 34.5,
+   "zt": 0,
+   "zt_ratio": null,
+   "sh_net5": -996.3,
+   "tactic_score": -2,
+   "pace_hot": 8,
+   "pace_cool": 12,
+   "res_win": 41.3
   }
  ]
 }
