@@ -2863,6 +2863,16 @@ _RETIRED_FILES = {
                                  #    内容仍是 2026-11-28 的旧数据（假刷新：文件新、数据旧）。
                                  #    本次同批：① 删除产物 ② 登记本表（放行+说真话）
                                  #    ③ raw_data/resonance_track.json 仓内本就不存在 ⇒ 无生产者、无消费者（前端零注入）。
+    "MORNING_PLAN",              # 🛑 2026-12-07 小九补登记（同一族「退役只做一半」第三例）：
+                                 #    index.html 第 1398 行原文即 2026-11-08 主人令「盘前预案卡整卡下线，
+                                 #    对应数据注入一并移除」——前端零注入（window.MORNING_PLAN 实测 0 引用）。
+                                 #    但调度侧从未摘除：WorkBuddy 自动化「v8盘前预案派发·08:40」一直 ACTIVE，
+                                 #    每日 08:40 跑 v8/gen_morning_plan.py 并推 data/MORNING_PLAN.js 进 main，
+                                 #    白烧算力 + 每次推仓触发一轮 build_deploy。实证 2026-12-07 08:55 又一次 added。
+                                 #    同批处置：① 2026-12-07 已 PAUSED 该自动化（保留可回滚，未删除）
+                                 #             ② api_push_raw._RETIRED_ARTIFACTS 登记 data/MORNING_PLAN.js 防回推
+                                 #             ③ 本表登记（若被放回即当场说真话「已退役但仍存在」）
+                                 #    ⚠️ 前端若日后要恢复该卡，须先解除 ①②③ 三处，缺一处都会再次变成死数据。
 }
 
 # 🗂 2026-10-16 一劳永逸（小九）：**静态归档产物**子集 —— 与 _RETIRED_FILES（已退役·产物该删）、

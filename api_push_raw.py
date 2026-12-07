@@ -503,6 +503,12 @@ _RETIRED_ARTIFACTS = {
     #   的旧内容、?v 还被重写，体检却报 ok ⇒ 假新鲜。此处补进拒回推，与 health 侧同源闭环。
     "data/CASHFLOW_QUALITY.js",
     "data/CASHFLOW_QUALITY_BACKTEST.js",
+    # 🗑 2026-12-07 小九：MORNING_PLAN 退役封回推（「退役只做一半」第三例）。
+    #   依据：index.html 第 1398 行原文「2026-11-08 主人令：盘前预案卡整卡下线，对应数据注入一并移除」，
+    #   前端实测 window.MORNING_PLAN 零引用。但 WorkBuddy 自动化「v8盘前预案派发·08:40」一直 ACTIVE，
+    #   每日生成并推 main（实证 2026-12-07 08:55 又一次 added）。
+    #   同批：① 自动化已 PAUSED（保留可回滚）② 本表封回推 ③ v8_health_check._RETIRED_FILES 登记。
+    "data/MORNING_PLAN.js",
     # 🗑 2026-09-19 主人令「强势突破全站删除」(commit 07d9690eb4，理由：胜率 14.4% 破红线)。
     #   生产方 algorithms/strong_breakout.py 已从 run_algorithms.py 的 ORDER/STAGES 摘除；
     #   前端 index.html 对 window.STRONG_BREAKOUT / STRONG_BREAKOUT_BACKTEST **0 引用**（实测）。
