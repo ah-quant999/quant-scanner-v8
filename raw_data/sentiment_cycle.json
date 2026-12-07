@@ -1,22 +1,22 @@
 {
-  "update_time": "2026-12-07 10:15:18",
+  "update_time": "2026-12-07 14:11:43",
   "data_date": "2026-12-07",
   "source": "LIMIT_UP_HEATMAP",
-  "phase": "回暖",
-  "color": "#10b981",
-  "score": 58.0,
-  "delta_pct": 2.7,
-  "advice": "🌱 情绪回暖：可适度参与，盯紧最高板扩展",
+  "phase": "高潮",
+  "color": "#f59e0b",
+  "score": 64.0,
+  "delta_pct": 18.92,
+  "advice": "✨ 高潮持续：聚焦核心龙头，注意仓位管理",
   "metrics": {
-    "total_up": 38,
+    "total_up": 44,
     "max_ladder": 4,
-    "high_ladder_count": 4,
+    "high_ladder_count": 5,
     "sectors_count": 12
   },
   "ladder_dist": {
-    "1": 30,
-    "2": 4,
-    "3": 2,
+    "1": 34,
+    "2": 5,
+    "3": 3,
     "4": 2
   },
   "leaders": [
@@ -33,8 +33,8 @@
       "chg": 10.02
     },
     {
-      "code": "001255",
-      "name": "博菲电气",
+      "code": "000555",
+      "name": "神州信息",
       "lbc": 3,
       "chg": 10.0
     }
