@@ -2448,6 +2448,21 @@ def check_data_cards():
         age_min = (now_cst() - dt).total_seconds() / 60
         status = "ok" if age_min <= max_age else "fail"
 
+        # 🔴 2026-12-07 一劳永逸（主人令「为啥会有未来时间？查全站」）：
+        #   未来时间戳必须判红，绝不能当「超新鲜」。血证：FUTURES_REALTIME 在 12-07 10:2x
+        #   被写成 update_time=2026-12-07 15:00:00（生成器把「今天日期 + 上一交易日收盘 tick」
+        #   硬拼）。age_min 因此变成 -278 ⇒ 判 ok，「数据实际停在 12-04、停更 3 天」被伪装成
+        #   超新鲜，自愈链也永不触发，最后靠主人肉眼截图才发现。未来 ≠ 新鲜，属生成器造假。
+        if age_min < -1:
+            _emit(d, {
+                "id": d["id"], "name": d["name"], "page": d["page"], "freq": d["freq"],
+                "status": "fail", "last_update": str(ts), "age_min": round(age_min, 1),
+                "message": (f"时间戳在未来（{fmt_rel_time(ts)}，超前 {-age_min:.0f} 分钟）"
+                            f" → 生成器疑似用「今天日期 + 历史时刻」硬拼；会伪装成超新鲜并掩盖真停更，"
+                            f"须改为取数据自带的真实交易日（如 tradedate）"),
+            })
+            continue
+
         # 🛡 2026-11-26 主人令「因子卡住这么重要的怎么现在才发现」：上游数据日单独守。
         #   旧口径只判 update_time 年龄，而 FACTOR_LAB 被登记为 net_dep 低频源（本机
         #   baostock 遭风控黑名单，须小九中国IP链产出），长阈值 + 无关链刷新时间戳会
@@ -3259,6 +3274,10 @@ def check_all_data_files():
             cap = max(cap, _legit_ceiling_cycle("全量数据", n=_n_now))
         # 已登记 CARD_DEFS 的卡在 check_data_cards 用 d.max_age 判定；未知卡统一走 24h/T+1 红线
         status = "ok" if age_min <= cap else "fail"
+        # 🔴 2026-12-07 一劳永逸：未来时间戳一律判红（未登记卡同口径，见 check_data_cards 注释）
+        _future_min = -age_min if age_min < -1 else 0
+        if _future_min:
+            status = "fail"
         # 🛡 2026-08-19 修：OCR 人工依赖卡（MOMENTUM_FILTER / STOCK_MOMENTUM_STATE / V2）
         #   数据源=盘后选股 PDF OCR，无 PDF 输入自动巡检永远无法刷新 → 陈旧属预期，
         #   降级 warn 不误报 fail（与 self_heal_monitor.py P0-2 方针一致）。
@@ -3269,8 +3288,12 @@ def check_all_data_files():
             ocr_note = "（OCR 人工依赖：需主人提供盘后选股 PDF 刷新，自动巡检无法修复 → 降级 warn）"
         rel = fmt_rel_time(str(ts)[:19])
         msg = f"{p.name} 更新于 {rel}"
+        if _future_min:
+            msg += (f"；⚠️ 时间戳在未来（超前 {_future_min:.0f} 分钟）→ 生成器用「今天日期+历史时刻」硬拼，"
+                    f"会伪装成超新鲜并掩盖真停更")
         if status == "fail":
-            msg += f"；超过通用红线 {cap} 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
+            if not _future_min:
+                msg += f"；超过通用红线 {cap} 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
         elif ocr_note:
             msg += ocr_note
         # 空内容检测（不把空 list 当错误，弱市合法）

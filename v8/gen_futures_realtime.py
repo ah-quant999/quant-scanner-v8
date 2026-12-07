@@ -236,9 +236,14 @@ def load_prev_history():
     return hist
 
 
-def calc_basis_metrics(items, spot, hist):
-    """年化贴水率/分位/日变/三共振；并把今日 ann 累积进 hist。"""
-    today = _bj_now().strftime("%Y-%m-%d")
+def calc_basis_metrics(items, spot, hist, asof_date=None):
+    """年化贴水率/分位/日变/三共振；并把当日 ann 累积进 hist。
+
+    🔴 2026-12-07 一劳永逸：历史键改用**行情真实交易日**(asof_date)，
+       而不是「跑到这一刻的日历日」。盘前档拿到的是上一交易日收盘行情，
+       若仍写今天的键，次年化日变 chg_1d 会拿错基准（隔空比较）。
+    """
+    today = asof_date or _bj_now().strftime("%Y-%m-%d")
     dates = sorted(d for d in hist if re.match(r"^\d{4}-\d{2}-\d{2}$", d))
     prev = {}
     for d in reversed(dates):
@@ -289,6 +294,7 @@ def calc_basis_metrics(items, spot, hist):
 def build_items():
     items = []
     latest_tick = None
+    trade_dates = []
     for var, node in SINA_NODES.items():
         try:
             contracts = fetch_sina_variety(node)
@@ -303,6 +309,11 @@ def build_items():
             tick = main.get("ticktime")
             if tick and (latest_tick is None or tick > latest_tick):
                 latest_tick = tick
+            # 🔴 2026-12-07 一劳永逸：行情自带的真实交易日（新浪该接口有 tradedate）。
+            #   绝不再用「今天日期」去贴历史 tick —— 那是「未来时间」的唯一根因。
+            _td = str(main.get("tradedate") or "").strip()
+            if re.match(r"^\d{4}-\d{2}-\d{2}$", _td):
+                trade_dates.append(_td)
             items.append({
                 "variety": var,
                 "symbol": main.get("symbol"),
@@ -317,15 +328,24 @@ def build_items():
                   (var, main.get("symbol"), trade, pos, chg, tick))
         except Exception as e:
             print("  ⚠️ %s 实时抓取失败: %s" % (var, e), file=sys.stderr)
-    return items, latest_tick
+    return items, latest_tick, trade_dates
 
 
 def main():
     no_write = "--no-write" in sys.argv
-    items, latest_tick = build_items()
+    now_bj = _bj_now()
+    items, latest_tick, trade_dates = build_items()
     if not items:
         print("  ❌ 全部品种实时抓取失败，不写盘（保留上一版，避免空卡）", file=sys.stderr)
         sys.exit(2)
+
+    # 🔴 2026-12-07 一劳永逸（主人令「为啥会有未来时间？查全站」）：
+    #   旧写法 = 「今天日期 + 行情 tick」硬拼。盘前档（09:00/08:XX）新浪返回的是
+    #   **上一交易日收盘**行情（ticktime=15:00:00），拼成「今天 15:00」⇒ 前端
+    #   _fmtAshareRel 判为未来 → 卡头「⚠️ 未来 2026-12-07 15:00」；更严重的是它把
+    #   「数据实际停在 12-04」伪装成「今日 15:00 新鲜」，健康检查照抄 update_time 也报 ok。
+    #   根治：日期一律取行情自带 tradedate；只有接口确实不给 tradedate 才回退今天。
+    quote_date = max(trade_dates) if trade_dates else now_bj.strftime("%Y-%m-%d")
 
     spot = {}
     try:
@@ -334,24 +354,48 @@ def main():
         print("  ⚠️ 现货全部失败（基差行将隐藏）: %s" % e, file=sys.stderr)
 
     hist = load_prev_history()
-    basis_metrics, hist = calc_basis_metrics(items, spot, hist)
+    basis_metrics, hist = calc_basis_metrics(items, spot, hist, quote_date)
 
-    update_time = _bj_now().strftime("%Y-%m-%d %H:%M:%S")
-    if latest_tick:
-        try:
-            update_time = "%s %s" % (_bj_now().strftime("%Y-%m-%d"), latest_tick)
-        except Exception:
-            pass
+    # update_time = 行情真实时点（不是「本进程跑了」的时点），tick 也来自同一交易日
+    if latest_tick and re.match(r"^\d{2}:\d{2}", str(latest_tick)):
+        update_time = "%s %s" % (quote_date, latest_tick)
+    else:
+        update_time = "%s %s" % (quote_date, now_bj.strftime("%H:%M:%S"))
+
+    # 🛡 落盘前硬守卫：update_time 严格不得晚于当前时刻（防任何脏数据再造成「未来」）
+    try:
+        _ut = datetime.datetime.strptime(update_time, "%Y-%m-%d %H:%M:%S")
+        if _ut > now_bj.replace(tzinfo=None) + datetime.timedelta(seconds=60):
+            print("  ⚠️ 守卫触发：推算 update_time=%s 晚于当前 %s → 回退为当前时刻"
+                  % (update_time, now_bj.strftime("%Y-%m-%d %H:%M:%S")), file=sys.stderr)
+            quote_date = now_bj.strftime("%Y-%m-%d")
+            update_time = now_bj.strftime("%Y-%m-%d %H:%M:%S")
+    except Exception:
+        quote_date = now_bj.strftime("%Y-%m-%d")
+        update_time = now_bj.strftime("%Y-%m-%d %H:%M:%S")
+
+    try:
+        lag_days = max((datetime.date.fromisoformat(now_bj.strftime("%Y-%m-%d"))
+                        - datetime.date.fromisoformat(quote_date)).days, 0)
+    except Exception:
+        lag_days = 0
+    # 只有「行情就是今天」才算实时；盘前/停更/周末拿到旧收盘 → realtime=false，
+    # 前端自动落到「日更 收盘」分支，如实显示 12-04 15:00，绝不挂「实时盘中」。
+    is_realtime = (lag_days == 0)
 
     out = {
         "update_time": update_time,
-        "realtime": True,
+        "as_of": update_time,
+        "quote_date": quote_date,
+        "lag_days": lag_days,
+        "stale": (lag_days > 0),
+        "realtime": is_realtime,
         "source": "新浪vip实时期指 + 新浪指数现货(备东财push2) + 贴水量化观测",
         "spot": spot,
         "items": items,
         "basis_metrics": basis_metrics,
         "basis_history": hist,
-        "note": "期指主力合约真实时报价（盘中刷新）；basis_metrics 为贴水观测信号，仅观测不改选股排序；缺失时前端回退 CFFEX_HOLDINGS 日频数据",
+        "note": "期指主力合约真实时报价（盘中刷新）；update_time/as_of 均为行情真实交易日+最后成交时刻，绝不用跑批时刻冒充；basis_metrics 为贴水观测信号，仅观测不改选股排序；缺失时前端回退 CFFEX_HOLDINGS 日频数据",
     }
 
     if no_write:
