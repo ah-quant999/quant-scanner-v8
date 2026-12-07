@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-07 02:11",
+  "update_time": "2026-12-07 09:29",
   "data_date": "2026-12-04",
   "data_date_source": "kline",
   "fetch_date": "2026-12-07",
@@ -375,14 +375,14 @@
       "pct_60d": -11.89,
       "pct_90d": -1.64,
       "pct_180d": -25.68,
-      "pct_52w": -20.13,
+      "pct_52w": null,
       "relative_5d": 1.69,
       "relative_20d": -5.54,
       "relative_30d": -8.92,
       "relative_60d": -11.89,
       "relative_90d": -1.64,
       "relative_180d": -25.68,
-      "relative_52w": -20.13
+      "relative_52w": null
     },
     {
       "name": "港口航运",
@@ -627,14 +627,14 @@
       "pct_60d": -8.32,
       "pct_90d": -0.12,
       "pct_180d": -26.48,
-      "pct_52w": -20.37,
+      "pct_52w": null,
       "relative_5d": 5.5,
       "relative_20d": 0.38,
       "relative_30d": -4.64,
       "relative_60d": -8.32,
       "relative_90d": -0.12,
       "relative_180d": -26.48,
-      "relative_52w": -20.37
+      "relative_52w": null
     },
     {
       "name": "机场航运",
@@ -1347,14 +1347,14 @@
       "pct_60d": -12.26,
       "pct_90d": -2.35,
       "pct_180d": -9.59,
-      "pct_52w": -2.54,
+      "pct_52w": null,
       "relative_5d": -3.92,
       "relative_20d": -12.23,
       "relative_30d": -9.96,
       "relative_60d": -12.26,
       "relative_90d": -2.35,
       "relative_180d": -9.59,
-      "relative_52w": -2.54
+      "relative_52w": null
     },
     {
       "name": "医疗器械",
@@ -1709,14 +1709,14 @@
       "pct_60d": -8.32,
       "pct_90d": -0.12,
       "pct_180d": -26.48,
-      "pct_52w": -20.37,
+      "pct_52w": null,
       "relative_5d": 5.5,
       "relative_20d": 0.38,
       "relative_30d": -4.64,
       "relative_60d": -8.32,
       "relative_90d": -0.12,
       "relative_180d": -26.48,
-      "relative_52w": -20.37
+      "relative_52w": null
     },
     {
       "name": "军工电子",
@@ -1891,14 +1891,14 @@
       "pct_60d": -8.32,
       "pct_90d": -0.12,
       "pct_180d": -26.48,
-      "pct_52w": -20.37,
+      "pct_52w": null,
       "relative_5d": 5.5,
       "relative_20d": 0.38,
       "relative_30d": -4.64,
       "relative_60d": -8.32,
       "relative_90d": -0.12,
       "relative_180d": -26.48,
-      "relative_52w": -20.37
+      "relative_52w": null
     },
     {
       "name": "军工电子",
@@ -2127,14 +2127,14 @@
       "pct_60d": -8.32,
       "pct_90d": -0.12,
       "pct_180d": -26.48,
-      "pct_52w": -20.37,
+      "pct_52w": null,
       "relative_5d": 5.5,
       "relative_20d": 0.38,
       "relative_30d": -4.64,
       "relative_60d": -8.32,
       "relative_90d": -0.12,
       "relative_180d": -26.48,
-      "relative_52w": -20.37
+      "relative_52w": null
     },
     {
       "name": "小家电",
@@ -2309,14 +2309,14 @@
       "pct_60d": -8.32,
       "pct_90d": -0.12,
       "pct_180d": -26.48,
-      "pct_52w": -20.37,
+      "pct_52w": null,
       "relative_5d": 5.5,
       "relative_20d": 0.38,
       "relative_30d": -4.64,
       "relative_60d": -8.32,
       "relative_90d": -0.12,
       "relative_180d": -26.48,
-      "relative_52w": -20.37
+      "relative_52w": null
     },
     {
       "name": "小家电",
@@ -2891,14 +2891,14 @@
       "pct_60d": -8.32,
       "pct_90d": -0.12,
       "pct_180d": -26.48,
-      "pct_52w": -20.37,
+      "pct_52w": null,
       "relative_5d": 5.5,
       "relative_20d": 0.38,
       "relative_30d": -4.64,
       "relative_60d": -8.32,
       "relative_90d": -0.12,
       "relative_180d": -26.48,
-      "relative_52w": -20.37
+      "relative_52w": null
     }
   ],
   "strong_relative_60d": [
@@ -3073,14 +3073,14 @@
       "pct_60d": -8.32,
       "pct_90d": -0.12,
       "pct_180d": -26.48,
-      "pct_52w": -20.37,
+      "pct_52w": null,
       "relative_5d": 5.5,
       "relative_20d": 0.38,
       "relative_30d": -4.64,
       "relative_60d": -8.32,
       "relative_90d": -0.12,
       "relative_180d": -26.48,
-      "relative_52w": -20.37
+      "relative_52w": null
     }
   ],
   "strong_90d": [
@@ -3547,14 +3547,14 @@
       "pct_60d": -12.26,
       "pct_90d": -2.35,
       "pct_180d": -9.59,
-      "pct_52w": -2.54,
+      "pct_52w": null,
       "relative_5d": -3.92,
       "relative_20d": -12.23,
       "relative_30d": -9.96,
       "relative_60d": -12.26,
       "relative_90d": -2.35,
       "relative_180d": -9.59,
-      "relative_52w": -2.54
+      "relative_52w": null
     },
     {
       "name": "港口航运",
@@ -3729,14 +3729,14 @@
       "pct_60d": -12.26,
       "pct_90d": -2.35,
       "pct_180d": -9.59,
-      "pct_52w": -2.54,
+      "pct_52w": null,
       "relative_5d": -3.92,
       "relative_20d": -12.23,
       "relative_30d": -9.96,
       "relative_60d": -12.26,
       "relative_90d": -2.35,
       "relative_180d": -9.59,
-      "relative_52w": -2.54
+      "relative_52w": null
     },
     {
       "name": "港口航运",
@@ -3975,22 +3975,22 @@
       "relative_52w": -2.37
     },
     {
-      "name": "医疗服务",
-      "pct_day": -4.04,
-      "pct_5d": -3.92,
-      "pct_20d": -12.23,
-      "pct_30d": -9.96,
-      "pct_60d": -12.26,
-      "pct_90d": -2.35,
-      "pct_180d": -9.59,
-      "pct_52w": -2.54,
-      "relative_5d": -3.92,
-      "relative_20d": -12.23,
-      "relative_30d": -9.96,
-      "relative_60d": -12.26,
-      "relative_90d": -2.35,
-      "relative_180d": -9.59,
-      "relative_52w": -2.54
+      "name": "其他电子",
+      "pct_day": -4.79,
+      "pct_5d": 3.99,
+      "pct_20d": -3.19,
+      "pct_30d": -11.17,
+      "pct_60d": -22.04,
+      "pct_90d": -13.9,
+      "pct_180d": -17.58,
+      "pct_52w": -2.95,
+      "relative_5d": 3.99,
+      "relative_20d": -3.19,
+      "relative_30d": -11.17,
+      "relative_60d": -22.04,
+      "relative_90d": -13.9,
+      "relative_180d": -17.58,
+      "relative_52w": -2.95
     }
   ],
   "strong_relative_52w": [
@@ -4157,22 +4157,22 @@
       "relative_52w": -2.37
     },
     {
-      "name": "医疗服务",
-      "pct_day": -4.04,
-      "pct_5d": -3.92,
-      "pct_20d": -12.23,
-      "pct_30d": -9.96,
-      "pct_60d": -12.26,
-      "pct_90d": -2.35,
-      "pct_180d": -9.59,
-      "pct_52w": -2.54,
-      "relative_5d": -3.92,
-      "relative_20d": -12.23,
-      "relative_30d": -9.96,
-      "relative_60d": -12.26,
-      "relative_90d": -2.35,
-      "relative_180d": -9.59,
-      "relative_52w": -2.54
+      "name": "其他电子",
+      "pct_day": -4.79,
+      "pct_5d": 3.99,
+      "pct_20d": -3.19,
+      "pct_30d": -11.17,
+      "pct_60d": -22.04,
+      "pct_90d": -13.9,
+      "pct_180d": -17.58,
+      "pct_52w": -2.95,
+      "relative_5d": 3.99,
+      "relative_20d": -3.19,
+      "relative_30d": -11.17,
+      "relative_60d": -22.04,
+      "relative_90d": -13.9,
+      "relative_180d": -17.58,
+      "relative_52w": -2.95
     }
   ],
   "weak_5d": [
@@ -4239,14 +4239,14 @@
       "pct_60d": -12.26,
       "pct_90d": -2.35,
       "pct_180d": -9.59,
-      "pct_52w": -2.54,
+      "pct_52w": null,
       "relative_5d": -3.92,
       "relative_20d": -12.23,
       "relative_30d": -9.96,
       "relative_60d": -12.26,
       "relative_90d": -2.35,
       "relative_180d": -9.59,
-      "relative_52w": -2.54
+      "relative_52w": null
     },
     {
       "name": "汽车整车",
