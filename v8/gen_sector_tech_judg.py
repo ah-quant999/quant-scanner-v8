@@ -550,38 +550,53 @@ def main():
     #   不是 BK 映射错、也不是接口失效）。故改为「两轮抓取」：
     #     第 1 轮全量抓（间隔 0.35s 降命中限流）→ 冷却 6s 并清掉负缓存 → 第 2 轮只补失败项（间隔 1.0s）。
     #   两轮仍失败才计入 coverage.missing，前端如实标注缺口，绝不冒充 31。
-    for _rnd in (1, 2):
+    for _rnd in (1, 2, 3):
         pend = [n for n in targets if n not in done]
         if not pend:
             break
-        if _rnd == 2:
+        # 🔴 2026-12-07 线上实证修正（两处）：
+        #  (a) 旧写法只在第 1 轮清空 missing，第 2 轮继续 append → coverage.missing 同一条行业出现两次
+        #      （实测 12 项 = 7 个真实缺失 + 5 个重复），前端「缺 X、Y…」重复念。改为每轮重置。
+        #  (b) 实测 push2his 限流阈值约 20 次/分钟：第一轮连抓 20 多个即集体 RemoteDisconnected，
+        #      仅靠 0.35s 间隔与一轮补抓只能到 26/31。改为「分批 + 块间冷却」把速率压到 ~13 次/分钟。
+        missing = []
+        if _rnd > 1:
             for _k in [k for k, v in list(_KLINE_CACHE.items()) if not v]:
                 _KLINE_CACHE.pop(_k, None)
-            print("  🔁 第 2 轮补抓 %d 个失败行业（冷却 6s 后）…" % len(pend), file=sys.stderr)
-            time.sleep(6)
-        else:
-            missing = []
-        for name in pend:
-            q = boards.get(name)
-            if not q:
-                missing.append((name, "无板块映射"))
-                print("  ⚠️ %s 未找到东财板块，跳过" % name, file=sys.stderr)
-                continue
-            try:
-                a = analyze(name, q)
-                if a:
-                    items.append(a)
-                    done.add(name)
-                    print("  ✅ %-6s %s %-5s 现价%.1f 涨%s%% 分位%.0f%% 量比%.2f 主力%s亿" %
-                          (name, a["bk"], a["level"], a["price"], a["chg"], a["pos_pct"],
-                           a["vol_ratio5"], a["net_yi"]))
-                else:
-                    missing.append((name, "日K不足25根"))
-                    print("  ⚠️ %s 日K不足25根，跳过" % name, file=sys.stderr)
-            except Exception as e:
-                missing.append((name, str(e)[:80]))
-                print("  ⚠️ %s 分析失败: %s" % (name, e), file=sys.stderr)
-            time.sleep(0.35 if _rnd == 1 else 1.0)
+            _cool = 20 * _rnd
+            print("  🔁 第 %d 轮补抓 %d 个失败行业（冷却 %ds 后）…" % (_rnd, len(pend), _cool),
+                  file=sys.stderr)
+            time.sleep(_cool)
+        _CHUNK = 8
+        for _ci in range(0, len(pend), _CHUNK):
+            for name in pend[_ci:_ci + _CHUNK]:
+                q = boards.get(name)
+                if not q:
+                    missing.append((name, "无板块映射"))
+                    print("  ⚠️ %s 未找到东财板块，跳过" % name, file=sys.stderr)
+                    continue
+                try:
+                    a = analyze(name, q)
+                    if a:
+                        items.append(a)
+                        done.add(name)
+                        print("  ✅ %-6s %s %-5s 现价%.1f 涨%s%% 分位%.0f%% 量比%.2f 主力%s亿" %
+                              (name, a["bk"], a["level"], a["price"], a["chg"], a["pos_pct"],
+                               a["vol_ratio5"], a["net_yi"]))
+                    else:
+                        # 🔴 2026-12-07：区分「抓取失败」与「根数不足」——旧文案一律写「日K不足25根」，
+                        #   实测 7 个缺失全是 RemoteDisconnected（抓取失败），文案误导排查方向。
+                        _rows = _KLINE_CACHE.get(q.get("bk")) or []
+                        _why = "日K抓取失败(限流/断连)" if not _rows else "日K仅%d根" % len(_rows)
+                        missing.append((name, _why))
+                        print("  ⚠️ %s %s，跳过" % (name, _why), file=sys.stderr)
+                except Exception as e:
+                    missing.append((name, str(e)[:80]))
+                    print("  ⚠️ %s 分析失败: %s" % (name, e), file=sys.stderr)
+                time.sleep(2.5)
+            if _ci + _CHUNK < len(pend):
+                print("  ⏳ 分批冷却 20s（防 push2his 限流）…", file=sys.stderr)
+                time.sleep(20)
     if missing:
         print("  🟡 覆盖 %d/%d，缺：%s" % (len(items), len(targets),
               "、".join("%s(%s)" % (n, r) for n, r in missing)), file=sys.stderr)
