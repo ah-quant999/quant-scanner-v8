@@ -1,6 +1,6 @@
 {
  "date": "2026-12-07",
- "generated": "2026-12-07 10:01:29",
+ "generated": "2026-12-07 10:15:36",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
@@ -9,21 +9,21 @@
   "tactic_score": -2,
   "tactic_exposure": 0.3,
   "senti_phase": "回暖",
-  "senti_score": 52.0,
-  "zt": 0,
-  "max_ladder": 3,
-  "up": 0,
-  "down": 0,
-  "breadth": null,
-  "crisis": 34.5,
-  "sh_close": 3618.63,
-  "sh_chg": 0.0,
+  "senti_score": 58.0,
+  "zt": 105,
+  "max_ladder": 4,
+  "up": 1063,
+  "down": 1172,
+  "breadth": 0.4756152125279642,
+  "crisis": 34.3,
+  "sh_close": 3615.92,
+  "sh_chg": -0.08,
   "zz1000_close": 6070.0,
-  "flow_in_cnt": 14,
+  "flow_in_cnt": 22,
   "top_sectors": [
    "同花顺漂亮100",
-   "高股息精选",
-   "液冷概念"
+   "液冷概念",
+   "同花顺中特估100"
   ],
   "top_stocks": [
    "三生国健",
@@ -36,7 +36,7 @@
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-04、validity=degraded、分辩度不足（乘子前最高分=6.4，健康阈值≥10）",
  "forward_ref": {
-  "sh_close": 3618.63,
+  "sh_close": 3615.92,
   "date": "2026-12-07"
  }
 }

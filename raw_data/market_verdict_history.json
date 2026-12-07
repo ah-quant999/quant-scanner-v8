@@ -159,14 +159,14 @@
   {
    "date": "2026-12-07",
    "stance": "defense",
-   "score_norm": -0.448,
-   "crisis": 34.5,
-   "zt": 137,
-   "zt_ratio": 0.99,
+   "score_norm": -0.479,
+   "crisis": 34.3,
+   "zt": 105,
+   "zt_ratio": 0.76,
    "sh_net5": -996.3,
    "tactic_score": -2,
-   "pace_hot": 0,
-   "pace_cool": 0,
+   "pace_hot": 5,
+   "pace_cool": 8,
    "res_win": 41.3
   }
  ]
