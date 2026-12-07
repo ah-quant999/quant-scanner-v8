@@ -308,7 +308,16 @@ window.V8_CAL = {weeks:[],legend:[]};
     var _today0 = _cstNow ? (new Date(Date.UTC(_cstNow.y, _cstNow.m-1, _cstNow.d)).getTime() - 8*3600*1000) : new Date(_now.getFullYear(), _now.getMonth(), _now.getDate()).getTime();
     var _dToday = _d.getTime() >= _today0;
     var _hr = _d.getHours() + _d.getMinutes()/60;
-    if(!_dToday) return {slot:'昨日盘后', horizon:'短线'};
+    /* 🔴 2026-12-07 主人令（截图「怎么都是过期数据」）根因修复：
+       原实现把「任何非今日」一律叫「昨日盘后」 ⇒ 周一看上周五(12-04)、
+       9 天前(11-28)的产物，标签却写「昨日盘后档数据」，主人误判「昨天更新过、今天没更新」。
+       现按**日历日差**分级：1 天=昨日盘后；≥2 天=N天前。
+       ⚠ 不能用 (today0-ts)/24h 直接取整：12-04 21:05 距 12-05 零点仅 2.9h，
+         取整会算成 0 天 ⇒ 仍标「昨日」。故 floor(...)+1 才是日历日差。 */
+    if(!_dToday){
+      var _dayGap = Math.floor((_today0 - _d.getTime()) / 86400000) + 1;
+      return {slot: (_dayGap <= 1 ? '昨日盘后' : (_dayGap + '天前')), horizon:'短线'};
+    }
     if(_hr < 9)  return {slot:'盘前', horizon:''};
     if(_hr < 15.5) return {slot:'盘中', horizon:'短线'}; // 2026-08-15: 9:00-15:30 算盘中
     if(_hr < 17) return {slot:'盘后', horizon:'短线'};
@@ -17066,7 +17075,7 @@ window.__renderComprehensiveSynthesis = function(){
     var phase, phaseColor, phaseDesc, posAdvice;
     // 🛡️ 2026-10-17 审计根因修复：原本地重算相位与权威源 SENTIMENT_CYCLE.phase 矛盾
     //   （如 score=85/狂热 却显示「温和」，卡内自相矛盾）。现优先采用权威源，缺失再回退本地重算。
-    var _phaseMap = {'冰点':['危机雷达高位','空仓'], '降温':['风险累积','≤30%'], '狂热':['涨停泛滥','兑现'], '温和':['情绪偏暖','50%'], '修复':['低位筑底','30%'], '平稳':['情绪平稳','50%']};
+    var _phaseMap = {'冰点':['危机雷达高位','空仓'], '降温':['风险累积','≤30%'], '退潮':['情绪退潮','≤30%'], '狂热':['涨停泛滥','兑现'], '高潮':['情绪高潮','≤30%'], '回暖':['情绪回暖','50%'], '低迷':['情绪低迷','观望'], '温和':['情绪偏暖','50%'], '修复':['低位筑底','30%'], '平稳':['情绪平稳','50%']};
     if(sc && sc.phase && sc.color){
       phase = sc.phase; phaseColor = sc.color;
       var _pm = _phaseMap[sc.phase] || ['', ''];

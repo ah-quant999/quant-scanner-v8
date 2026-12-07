@@ -58,7 +58,12 @@ def calc_phase(total_up, max_ladder, ladder, prev_total):
     # 最高连板（0-25分）：5板封顶
     score_ladder = min(25, max_ladder * 5)
     # 连板梯队广度（0-15分）：≥3 板家数加权
-    high_ladder_count = sum(ladder.get(str(n), 0) for n in range(3, 11))
+    # 🔴 2026-12-07 主人令（截图「高潮 71 分」核查）根因修复：
+    #   调用方 main() 传入的 ladder_dist 已把 key 转成 **int**（第 127 行 {int(k): int(v)}），
+    #   而这里用 **str** 去查 ladder.get(str(n)) ⇒ 永远取不到 ⇒ score_breadth 恒为 0，
+    #   分数系统性偏低 0~15 分（实测 12-07：51+20+0=71，correct 71→78.5）。
+    #   修法：int 优先、str 兜底（两者不会双算，避免历史 str-key 产物漏算）。
+    high_ladder_count = sum((ladder.get(n) or ladder.get(str(n)) or 0) for n in range(3, 11))
     score_breadth = min(15, high_ladder_count * 1.5)
     score = round(score_up + score_ladder + score_breadth, 1)
 
@@ -69,6 +74,12 @@ def calc_phase(total_up, max_ladder, ladder, prev_total):
         delta_pct = 0.0
 
     # 象限判定（先看绝对水平，再看趋势）
+    # 🔴 2026-12-07 主人令（截图「情绪阶段 高潮 过热 71 分」核查）根因修复：
+    #   本文件头部定义「高潮 = 涨停 ≥ 80 且 最高连板 ≥ 5」，但实现一直用 score ≥ 60 就叫高潮，
+    #   与定义**完全脱钩** ⇒ 12-07 实测涨停仅 51 家、最高 4 板（远达不到高潮），却因 score=71 被判「高潮」，
+    #   与同屏「大盘定性·守/仓位 0.30」自相矛盾，主人据此误判可加仓。
+    #   现按定义改为**绝对条件**；「狂热」保留为综合分极高的补充档（score≥80），语义在「高潮」之上。
+    #   「回暖」按定义补足绝对条件（涨停 ≥30 或 最高连板 ≥3），不再只靠分数。
     if total_up < 30 and max_ladder <= 2:
         phase = "冰点"
         color = "#3b82f6"  # 蓝
@@ -77,15 +88,15 @@ def calc_phase(total_up, max_ladder, ladder, prev_total):
         phase = "退潮"
         color = "#f97316"  # 橙
         advice = "⚠️ 情绪退潮中：高位股注意回撤，关注高低切换"
+    elif total_up >= 80 and max_ladder >= 5:
+        phase = "高潮"
+        color = "#f59e0b"  # 黄
+        advice = "✨ 高潮持续：聚焦核心龙头，注意仓位管理"
     elif score >= 80:
         phase = "狂热"
         color = "#ef4444"  # 红
         advice = "🔥 情绪狂热：警惕追高，等待分歧后的二波机会"
-    elif score >= 60:
-        phase = "高潮"
-        color = "#f59e0b"  # 黄
-        advice = "✨ 高潮持续：聚焦核心龙头，注意仓位管理"
-    elif score >= 30:
+    elif total_up >= 30 or max_ladder >= 3:
         phase = "回暖"
         color = "#10b981"  # 绿
         advice = "🌱 情绪回暖：可适度参与，盯紧最高板扩展"
@@ -180,7 +191,7 @@ def main():
         "ladder_dist": ladder_dist,
         "leaders": leaders,
         "prev_total": prev_total,
-        "note": "冰点=涨停<30家且最高板≤2（报复性窗口临近）；高潮=涨停≥80且最高板≥5；退潮=较昨日-30%+",
+        "note": "冰点=涨停<30家且最高板≤2（报复性窗口临近）；回暖=涨停≥30或最高板≥3；高潮=涨停≥80且最高板≥5；狂热=综合分≥80；退潮=较昨日-30%+",
     }
 
     # 写入
