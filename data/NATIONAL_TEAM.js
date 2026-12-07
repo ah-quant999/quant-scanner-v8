@@ -1,11 +1,11 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-12-04",
-  "update_time": "2026-12-07 15:33:12",
-  "source_time": "2026-12-07 15:29:54",
-  "score": 64.6,
+  "update_time": "2026-12-07 15:54:41",
+  "source_time": "2026-12-07 15:54:31",
+  "score": 62.1,
   "verdict": "偏活跃",
   "verdict_color": "#f59e0b",
-  "ready_count": 3,
+  "ready_count": 4,
   "subs": [
     {
       "key": "A",
@@ -24,21 +24,21 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "盘后",
-      "value": -1.12,
+      "value": -1.13,
       "unit": "%",
-      "detail": "大金融 relative_5d 均值 -1.12%（保险/多元金融/银行/证券）",
+      "detail": "大金融 relative_5d 均值 -1.13%（保险/多元金融/银行/证券）",
       "status": "❌弱势"
     },
     {
       "key": "C",
       "name": "大金融资金净流入",
       "weight": 15,
-      "ready": false,
+      "ready": true,
       "freq": "盘后",
-      "value": null,
+      "value": -5.8,
       "unit": "亿",
-      "detail": "SECTOR_FUND_FLOW.js 未就绪",
-      "status": "—未就绪"
+      "detail": "大金融净流入 -5.8 亿（银行 -5.8）",
+      "status": "❌流出"
     },
     {
       "key": "D",
@@ -48,7 +48,7 @@ window.NATIONAL_TEAM = {
       "freq": "盘中",
       "value": 1.36,
       "unit": "×",
-      "detail": "华泰沪深300ETF 当日成交 97.2 亿 = 20日均 1.36×（非下跌日·放量不判护盘），覆盖 4/6 只",
+      "detail": "华泰沪深300ETF 当日成交 97.2 亿 = 20日均 1.36×（非下跌日·放量不判护盘），覆盖 6/6 只",
       "status": "🟡中性"
     }
   ],
@@ -61,5 +61,5 @@ window.NATIONAL_TEAM = {
     "D": "盘中（成交额实时，当日盘后亦可复核）"
   },
   "lag_summary": "盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）",
-  "oneline": "综合 64.6（偏活跃）：宽基ETF净申购 91.6 亿＝国资托盘指纹明确，大金融弱势，非下跌日·放量信号中性 1.36×——国家队托指数、市场缩量轮动，回调低吸优于追高。"
+  "oneline": "综合 62.1（偏活跃）：宽基ETF净申购 91.6 亿＝国资托盘指纹明确，大金融弱势，大金融资金净流出 5.8 亿，非下跌日·放量信号中性 1.36×——国家队托指数、市场缩量轮动，回调低吸优于追高。"
 };
