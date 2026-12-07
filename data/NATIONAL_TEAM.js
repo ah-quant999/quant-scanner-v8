@@ -1,7 +1,7 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-12-04",
-  "update_time": "2026-12-07 17:09:08",
-  "source_time": "2026-12-07 17:09:03",
+  "update_time": "2026-12-07 17:54:45",
+  "source_time": "2026-12-07 17:54:41",
   "score": 62.1,
   "verdict": "偏活跃",
   "verdict_color": "#f59e0b",
@@ -48,7 +48,7 @@ window.NATIONAL_TEAM = {
       "freq": "盘中",
       "value": 1.36,
       "unit": "×",
-      "detail": "华泰沪深300ETF 当日成交 97.2 亿 = 20日均 1.36×（非下跌日·放量不判护盘），覆盖 6/6 只",
+      "detail": "华泰沪深300ETF 当日成交 97.2 亿 = 20日均 1.36×（非下跌日·放量不判护盘），覆盖 5/6 只",
       "status": "🟡中性"
     }
   ],
