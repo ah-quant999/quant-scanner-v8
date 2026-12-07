@@ -1,5 +1,5 @@
 {
-  "check_time": "2026-12-07 15:43:33",
+  "check_time": "2026-12-08 01:42:12",
   "last_trade_close": "2026-12-07 15:30:00",
   "is_trading_day": true,
   "core_stale": [],
@@ -10,19 +10,13 @@
       "category": "post_close"
     }
   ],
-  "frozen_stale": [
-    {
-      "var": "FINAL_RECOMMEND_REPLAY",
-      "reason": "文件缺失",
-      "category": "post_close"
-    }
-  ],
+  "frozen_stale": [],
   "no_update_time": [],
   "summary": {
     "total_checked": 43,
     "core_stale": 0,
     "warn_stale": 1,
-    "frozen_stale": 1,
+    "frozen_stale": 0,
     "no_timestamp": 0
   },
   "category_map": {
