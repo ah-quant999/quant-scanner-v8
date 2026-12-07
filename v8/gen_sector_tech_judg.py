@@ -264,9 +264,23 @@ def analyze(name, q):
     if len(closes) < 25:
         return None
     last = closes[-1]
-    # EMA 多头计数：短周期均线在长周期之上则计多头
+    # 🔴 2026-12-07 主人令「按你建议改动」· 判据订正（原实现是错的，不是口径分歧）：
+    #   旧代码 sum(1 for m in (ma3,ma7,ma20) if m >= closes[-2]) 判的是「EMA 值 ≥ 前一日收盘价」，
+    #   注释却写「短周期均线在长周期之上」—— 二者不是一回事。EMA20 天然滞后于收盘价，
+    #   慢牛/横盘里 EMA20 恒小于前一日收盘，3/3 几乎不可能出现，系统性压低全站档位
+    #   （线上 23 个行业清一色 L1 的直接原因之一）。
+    #   新口径 = 真正的均线多头排列，三项各计 1 分：
+    #     ① EMA3 > EMA7   ② EMA7 > EMA20   ③ EMA20 较前值上行
+    #   与 EMA20 破位否决项（收盘 < EMA20 → 降一档）互为校验，方向不一致时会被否决项兜住。
     ma3 = ema(closes, 3); ma7 = ema(closes, 7); ma20 = ema(closes, 20)
-    bull = sum(1 for m in (ma3, ma7, ma20) if m and m >= closes[-2])
+    ma20_prev = ema(closes[:-1], 20) if len(closes) > 20 else None
+    bull = 0
+    if ma3 and ma7 and ma3 > ma7:
+        bull += 1
+    if ma7 and ma20 and ma7 > ma20:
+        bull += 1
+    if ma20 and ma20_prev and ma20 > ma20_prev:
+        bull += 1
     # 区间分位：现价在近60日[min,max]中的位置
     win = closes[-60:] if len(closes) >= 60 else closes
     lo, hi = min(win), max(win)
@@ -379,7 +393,7 @@ def analyze(name, q):
         "name": name, "bk": bk, "level": level, "level_raw": level_raw, "score": score, "state": state,
         "price": round(price, 2), "chg": round(chg, 2) if chg is not None else None,
         "net_yi": round(net / 1e8, 2) if net is not None else None,
-        "ema_bull": bull, "ema3": round(ma3, 2) if ma3 else None,
+        "ema_bull": bull, "ema_bull_mode": "align_v2", "ema3": round(ma3, 2) if ma3 else None,
         "ema7": round(ma7, 2) if ma7 else None, "ema20": round(ma20, 2) if ma20 else None,
         "pos_pct": pos, "dist60_high": dist60_high,
         "ema20_break": ema20_break, "veto": veto,
@@ -530,26 +544,44 @@ def main():
     targets = SW31[:limit] if limit else SW31
     items = []
     missing = []   # 🔴 2026-12-07：失败清单必须显式留痕（旧版静默 continue → 卡面写31实际只出23）
-    for name in targets:
-        q = boards.get(name)
-        if not q:
-            missing.append((name, "无板块映射"))
-            print("  ⚠️ %s 未找到东财板块，跳过" % name, file=sys.stderr)
-            continue
-        try:
-            a = analyze(name, q)
-            if a:
-                items.append(a)
-                print("  ✅ %-6s %s %-5s 现价%.1f 涨%s%% 分位%.0f%% 量比%.2f 主力%s亿" %
-                      (name, a["bk"], a["level"], a["price"], a["chg"], a["pos_pct"],
-                       a["vol_ratio5"], a["net_yi"]))
-            else:
-                missing.append((name, "日K不足25根"))
-                print("  ⚠️ %s 日K不足25根，跳过" % name, file=sys.stderr)
-        except Exception as e:
-            missing.append((name, str(e)[:80]))
-            print("  ⚠️ %s 分析失败: %s" % (name, e), file=sys.stderr)
-        time.sleep(0.2)
+    done = set()
+    # 🔴 2026-12-07 主人令「按建议改动」· 覆盖率根治：实测 push2his 按 IP 限速，
+    #   单轮连抓 31 个行业跑到第 20 多个后集体 RemoteDisconnected（线上长期 23/31 的真根因，
+    #   不是 BK 映射错、也不是接口失效）。故改为「两轮抓取」：
+    #     第 1 轮全量抓（间隔 0.35s 降命中限流）→ 冷却 6s 并清掉负缓存 → 第 2 轮只补失败项（间隔 1.0s）。
+    #   两轮仍失败才计入 coverage.missing，前端如实标注缺口，绝不冒充 31。
+    for _rnd in (1, 2):
+        pend = [n for n in targets if n not in done]
+        if not pend:
+            break
+        if _rnd == 2:
+            for _k in [k for k, v in list(_KLINE_CACHE.items()) if not v]:
+                _KLINE_CACHE.pop(_k, None)
+            print("  🔁 第 2 轮补抓 %d 个失败行业（冷却 6s 后）…" % len(pend), file=sys.stderr)
+            time.sleep(6)
+        else:
+            missing = []
+        for name in pend:
+            q = boards.get(name)
+            if not q:
+                missing.append((name, "无板块映射"))
+                print("  ⚠️ %s 未找到东财板块，跳过" % name, file=sys.stderr)
+                continue
+            try:
+                a = analyze(name, q)
+                if a:
+                    items.append(a)
+                    done.add(name)
+                    print("  ✅ %-6s %s %-5s 现价%.1f 涨%s%% 分位%.0f%% 量比%.2f 主力%s亿" %
+                          (name, a["bk"], a["level"], a["price"], a["chg"], a["pos_pct"],
+                           a["vol_ratio5"], a["net_yi"]))
+                else:
+                    missing.append((name, "日K不足25根"))
+                    print("  ⚠️ %s 日K不足25根，跳过" % name, file=sys.stderr)
+            except Exception as e:
+                missing.append((name, str(e)[:80]))
+                print("  ⚠️ %s 分析失败: %s" % (name, e), file=sys.stderr)
+            time.sleep(0.35 if _rnd == 1 else 1.0)
     if missing:
         print("  🟡 覆盖 %d/%d，缺：%s" % (len(items), len(targets),
               "、".join("%s(%s)" % (n, r) for n, r in missing)), file=sys.stderr)
@@ -571,6 +603,7 @@ def main():
         "source": "东方财富行业板块日K+资金流日K（90.BKxxxx，云端；clist不可达时静态BK兜底）",
         "universe": "东财行业板块31（映射申万一级），点位为东财 BK 板块指数、非申万一级指数点位",
         "grading": "共振置信度：资金(net>0且涨>0)+趋势(EMA多头>=2)+位置(近60日分位>=70%)+量价(5日量比>=1.1)，4项=L4/3=L3/2=L2/<=1=L1；否决项=收盘跌破EMA20直接降一档（L1不再降）",
+        "ema_bull_rule": "align_v2（2026-12-07 起）：①EMA3>EMA7 ②EMA7>EMA20 ③EMA20较前值上行，各计1分；旧版「EMA≥前一日收盘」已废止（该判据下 EMA20 恒滞后，3/3 几不可能）",
         "level_counts": _cnt,
         # 🔴 2026-12-07：覆盖度显式落盘 —— 不足 31 时前端必须如实标注，禁止冒充全量
         "coverage": {"got": len(items), "expect": len(targets),
@@ -585,6 +618,9 @@ def main():
         "note": ("日频盘后研判，非盘中实时信号。点位为东财行业板块指数（90.BKxxxx），"
                  "非申万一级指数点位，与第三方研报的行业指数点位不可直接比较。"
                  "分级=资金(net>0且涨>0)+趋势(EMA多头≥2)+位置(近60日分位≥70%)+量价(5日量比≥1.1)；"
+                 "EMA多头口径自 2026-12-07 起改为均线多头排列（EMA3>EMA7、EMA7>EMA20、EMA20上行，各1分），"
+                 "旧版「EMA≥前一日收盘」判据已废止 —— 该判据下 3/3 几不可能出现，会系统性压低档位。"
+                 "故 12-07 前后档位分布不具可比性，跨日对比请勿直连。"
                  "否决项=收盘价跌破EMA20直接降一档（L1不再降）。"
                  "压力=斐波61.8%位/161.8%延伸位/近20日高，支撑=38.2%位/EMA20/波段底50%。"
                  "资金验证=东财BK主力净流入5/10/20/60日累计（同源同secid）。"
