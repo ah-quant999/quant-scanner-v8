@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-07 08:59",
- "generated": "2026-12-07 08:59",
+ "update_time": "2026-12-07 15:51",
+ "generated": "2026-12-07 15:51",
  "meta": {
-  "generated": "2026-12-07 08:59",
+  "generated": "2026-12-07 15:51",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 30,
   "days_with_consensus": 0,
@@ -19006,134 +19006,52 @@ window.STOCK_MOMENTUM_STATE = (function() {
    "categories": {
     "突破": [
      {
-      "code": "600410",
-      "name": "华胜天成",
-      "change_pct": 10.0,
-      "price": 27.5,
+      "code": "300741",
+      "name": "华宝股份",
+      "change_pct": 4.727,
+      "price": 17.06,
       "category": "突破"
      },
      {
-      "code": "688489",
-      "name": "三未信安",
-      "change_pct": 20.005,
-      "price": 49.61,
-      "category": "突破"
-     },
-     {
-      "code": "002642",
-      "name": "荣联科技",
-      "change_pct": 9.286,
-      "price": 13.77,
-      "category": "突破"
-     },
-     {
-      "code": "002197",
-      "name": "证通电子",
-      "change_pct": 4.008,
-      "price": 10.12,
-      "category": "突破"
-     },
-     {
-      "code": "300366",
-      "name": "创意信息",
-      "change_pct": 20.0,
-      "price": 8.28,
-      "category": "突破"
-     },
-     {
-      "code": "002724",
-      "name": "海洋王",
-      "change_pct": 3.313,
-      "price": 10.29,
+      "code": "000417",
+      "name": "合百集团",
+      "change_pct": 5.178,
+      "price": 6.5,
       "category": "突破"
      }
     ],
     "加速": [
      {
-      "code": "600410",
-      "name": "华胜天成",
-      "change_pct": 10.0,
-      "price": 27.5,
-      "category": "加速"
-     },
-     {
-      "code": "688489",
-      "name": "三未信安",
-      "change_pct": 20.005,
-      "price": 49.61,
-      "category": "加速"
-     },
-     {
-      "code": "002642",
-      "name": "荣联科技",
-      "change_pct": 9.286,
-      "price": 13.77,
-      "category": "加速"
-     },
-     {
-      "code": "002197",
-      "name": "证通电子",
-      "change_pct": 4.008,
-      "price": 10.12,
-      "category": "加速"
-     },
-     {
-      "code": "300366",
-      "name": "创意信息",
-      "change_pct": 20.0,
-      "price": 8.28,
-      "category": "加速"
-     },
-     {
-      "code": "002724",
-      "name": "海洋王",
-      "change_pct": 3.313,
-      "price": 10.29,
+      "code": "300741",
+      "name": "华宝股份",
+      "change_pct": 4.727,
+      "price": 17.06,
       "category": "加速"
      }
     ],
     "短线选股": [
      {
-      "code": "600410",
-      "name": "华胜天成",
-      "change_pct": 10.0,
-      "price": 27.5,
+      "code": "300741",
+      "name": "华宝股份",
+      "change_pct": 4.727,
+      "price": 17.06,
       "category": "短线选股"
      },
      {
-      "code": "688489",
-      "name": "三未信安",
-      "change_pct": 20.005,
-      "price": 49.61,
+      "code": "000417",
+      "name": "合百集团",
+      "change_pct": 5.178,
+      "price": 6.5,
       "category": "短线选股"
-     },
+     }
+    ],
+    "强势股": [
      {
-      "code": "002642",
-      "name": "荣联科技",
-      "change_pct": 9.286,
-      "price": 13.77,
-      "category": "短线选股"
-     },
-     {
-      "code": "002197",
-      "name": "证通电子",
-      "change_pct": 4.008,
-      "price": 10.12,
-      "category": "短线选股"
-     },
-     {
-      "code": "300366",
-      "name": "创意信息",
-      "change_pct": 20.0,
-      "price": 8.28,
-      "category": "短线选股"
-     },
-     {
-      "code": "002724",
-      "name": "海洋王",
-      "change_pct": 3.313,
-      "price": 10.29,
-      "category": "短线选股"
+      "code": "000417",
+      "name": "合百集团",
+      "change_pct": 5.178,
+      "price": 6.5,
+      "category": "强势股"
      }
     ]
    },
