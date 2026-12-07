@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-07 22:15",
- "generated": "2026-12-07 22:15",
+ "update_time": "2026-12-07 23:19",
+ "generated": "2026-12-07 23:19",
  "meta": {
-  "generated": "2026-12-07 22:15",
+  "generated": "2026-12-07 23:19",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 30,
   "days_with_consensus": 0,
@@ -19104,6 +19104,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "301061",
+      "name": "匠心家居",
+      "change_pct": 19.059,
+      "price": 51.6,
+      "category": "突破"
+     },
+     {
       "code": "002100",
       "name": "天康生物",
       "change_pct": 4.286,
@@ -19115,6 +19122,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "芯能科技",
       "change_pct": 5.115,
       "price": 8.22,
+      "category": "突破"
+     },
+     {
+      "code": "688169",
+      "name": "石头科技",
+      "change_pct": 5.945,
+      "price": 157.71,
       "category": "突破"
      },
      {
@@ -19150,6 +19164,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "永艺股份",
       "change_pct": 6.306,
       "price": 11.8,
+      "category": "突破"
+     },
+     {
+      "code": "300972",
+      "name": "万辰集团",
+      "change_pct": 3.585,
+      "price": 152.54,
       "category": "突破"
      },
      {
@@ -19353,6 +19374,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "301061",
+      "name": "匠心家居",
+      "change_pct": 19.059,
+      "price": 51.6,
+      "category": "短线选股"
+     },
+     {
       "code": "002100",
       "name": "天康生物",
       "change_pct": 4.286,
@@ -19364,6 +19392,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "芯能科技",
       "change_pct": 5.115,
       "price": 8.22,
+      "category": "短线选股"
+     },
+     {
+      "code": "688169",
+      "name": "石头科技",
+      "change_pct": 5.945,
+      "price": 157.71,
       "category": "短线选股"
      },
      {
@@ -19399,6 +19434,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "永艺股份",
       "change_pct": 6.306,
       "price": 11.8,
+      "category": "短线选股"
+     },
+     {
+      "code": "300972",
+      "name": "万辰集团",
+      "change_pct": 3.585,
+      "price": 152.54,
       "category": "短线选股"
      },
      {
@@ -19460,6 +19502,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
+      "code": "301061",
+      "name": "匠心家居",
+      "change_pct": 19.059,
+      "price": 51.6,
+      "category": "强势股"
+     },
+     {
       "code": "002100",
       "name": "天康生物",
       "change_pct": 4.286,
@@ -19471,6 +19520,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "芯能科技",
       "change_pct": 5.115,
       "price": 8.22,
+      "category": "强势股"
+     },
+     {
+      "code": "688169",
+      "name": "石头科技",
+      "change_pct": 5.945,
+      "price": 157.71,
       "category": "强势股"
      },
      {
@@ -19506,6 +19562,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "永艺股份",
       "change_pct": 6.306,
       "price": 11.8,
+      "category": "强势股"
+     },
+     {
+      "code": "300972",
+      "name": "万辰集团",
+      "change_pct": 3.585,
+      "price": 152.54,
       "category": "强势股"
      },
      {

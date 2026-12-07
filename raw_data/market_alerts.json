@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-07 18:52:58",
-  "summary": "上证指数跌0.50%。",
+  "update_time": "2026-12-07 22:14:13",
+  "summary": "上证指数跌0.50%，涨停51只、跌停0只。情绪积极。",
   "indices": [
     {
       "name": "上证指数",
@@ -39,20 +39,26 @@
     {
       "name": "道琼斯",
       "price": 50760.79,
-      "pct": -0.77
+      "pct": 0.0
     },
     {
       "name": "纳斯达克",
       "price": 24186.78,
-      "pct": -2.37
+      "pct": 0.0
     },
     {
       "name": "标普500",
       "price": 7297.07,
-      "pct": -1.47
+      "pct": 0.0
     }
   ],
   "top_sectors": [],
   "bottom_sectors": [],
-  "mood": {}
+  "mood": {
+    "up": 1560,
+    "down": 3593,
+    "flat": 145,
+    "limit_up": 51,
+    "limit_down": 0
+  }
 }
