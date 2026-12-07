@@ -170,23 +170,40 @@ def load_board_quotes():
     return allb
 
 
-def fetch_kline(bk):
-    """东财板块日K → list of {d,o,c,h,l,v}（近90日），进程内缓存避免兜底重复抓。"""
+def fetch_kline(bk, retries=3):
+    """东财板块日K → list of {d,o,c,h,l,v}（近90日），进程内缓存避免兜底重复抓。
+
+    🔴 2026-12-07 修复（线上实测 12-04 只出 23/31 行业）：原实现单次抓取、失败即抛异常，
+    main 里静默 continue —— 缺 8 个行业（传媒/煤炭/环保/石油石化/美容护理/通信/银行/非银金融）
+    卡面却仍写「申万一级31」。现补 3 次重试（含 host 族轮换），仍失败记负缓存并返回 []，
+    由 main 汇总成 coverage 显式标注，绝不冒充全量。
+    """
     if bk in _KLINE_CACHE:
         return _KLINE_CACHE[bk]
-    data = _get_json_data(KLINE.format(bk=bk), "klines")
-    rows = []
-    for line in (data.get("klines") or []):
-        p = line.split(",")
-        if len(p) < 6:
-            continue
+    last = None
+    for i in range(retries):
         try:
-            rows.append({"d": p[0], "o": float(p[1]), "c": float(p[2]),
-                         "h": float(p[3]), "l": float(p[4]), "v": float(p[5])})
-        except (TypeError, ValueError):
-            continue
-    _KLINE_CACHE[bk] = rows
-    return rows
+            data = _get_json_data(KLINE.format(bk=bk), "klines", timeout=10)
+            rows = []
+            for line in (data.get("klines") or []):
+                p = line.split(",")
+                if len(p) < 6:
+                    continue
+                try:
+                    rows.append({"d": p[0], "o": float(p[1]), "c": float(p[2]),
+                                 "h": float(p[3]), "l": float(p[4]), "v": float(p[5])})
+                except (TypeError, ValueError):
+                    continue
+            if rows:
+                _KLINE_CACHE[bk] = rows
+                return rows
+            last = RuntimeError("empty klines")
+        except Exception as e:
+            last = e
+        time.sleep(1.2 * (i + 1))
+    print("  ⚠️ 板块日K %s 重试%d次仍失败: %s" % (bk, retries, last), file=sys.stderr)
+    _KLINE_CACHE[bk] = []
+    return []
 
 
 def fetch_fflow(bk):
@@ -280,7 +297,17 @@ def analyze(name, q):
         score += 1
     if volratio >= 1.1:
         score += 1
-    level = {4: "L4", 3: "L3", 2: "L2"}.get(score, "L1")
+    level_raw = {4: "L4", 3: "L3", 2: "L2"}.get(score, "L1")
+
+    # 🔴 2026-12-07 主人令（合并图1 卡）：EMA20 破位 = 否决项，收盘价跌破 EMA20 直接降一档。
+    #   理由：四项是加分制，均线已破但分位/量比/资金还在时，仍可能挂 L3 —— 典型「追高被套」形态。
+    #   否决项让「技术面破位」拥有一票降档权，宁可低一档；L1 不再降（已是最低档）。
+    ema20_break = bool(ma20 and last < ma20)
+    veto = False
+    level = level_raw
+    if ema20_break and level_raw != "L1":
+        level = {"L4": "L3", "L3": "L2", "L2": "L1"}[level_raw]
+        veto = True
 
     if pos >= 90 and bull >= 2:
         state = "趋势向上"
@@ -292,6 +319,23 @@ def analyze(name, q):
         state = "弱势整理"
     else:
         state = "震荡"
+
+    # 距60日高（2026-12-07 新增：比裸分位更直观 —— 「离前高还有多远」）
+    dist60_high = round((last / r60 - 1) * 100, 1) if r60 else None
+
+    # 量价中文定性（2026-12-07 新增，替代裸量比数字，口径与量比≥1.1 判据同源）
+    if chg is None:
+        vol_text = "量价待定"
+    elif volratio >= 1.1:
+        vol_text = "放量上涨·健康推进" if chg > 0 else ("放量下跌·抛压加重" if chg < 0 else "放量持平")
+    elif volratio <= 0.8:
+        vol_text = "缩量上涨·无量反弹" if chg > 0 else ("缩量下跌·抛压衰减" if chg < 0 else "缩量持平")
+    else:
+        vol_text = "平量上涨" if chg > 0 else ("平量下跌" if chg < 0 else "平量整理")
+    if net is not None and chg is not None:
+        flow_price = "资金与价格同向" if ((net > 0) == (chg > 0)) else "资金与价格背离"
+    else:
+        flow_price = "资金数据缺失"
 
     # 斐波那契（60日窗口）
     fib = fib_levels(rows)
@@ -316,7 +360,7 @@ def analyze(name, q):
     else:
         fund_verdict = "资金偏弱（%d/4 窗口为正）" % pos_n
 
-    # 依据句式（展开项）：四项判定 + 斐波那契压力支撑
+    # 依据句式（展开项）：四项判定 + 斐波那契压力支撑（前缀格式被 judge_points 的 ❌/✅ 匹配依赖，不可改）
     def tick(ok, txt):
         return ("✅" if ok else "❌") + txt
     basis = (
@@ -328,14 +372,18 @@ def analyze(name, q):
         (fib["fib618"], fib["ext1618"], fib["fib382"],
          ("%.2f" % ma20) if ma20 else "—")
     )
+    if veto:
+        basis += "；⚠️否决项：收盘%.2f 跌破 EMA20(%.2f)，%s 降为 %s" % (last, ma20, level_raw, level)
 
     return {
-        "name": name, "bk": bk, "level": level, "score": score, "state": state,
+        "name": name, "bk": bk, "level": level, "level_raw": level_raw, "score": score, "state": state,
         "price": round(price, 2), "chg": round(chg, 2) if chg is not None else None,
         "net_yi": round(net / 1e8, 2) if net is not None else None,
         "ema_bull": bull, "ema3": round(ma3, 2) if ma3 else None,
         "ema7": round(ma7, 2) if ma7 else None, "ema20": round(ma20, 2) if ma20 else None,
-        "pos_pct": pos,
+        "pos_pct": pos, "dist60_high": dist60_high,
+        "ema20_break": ema20_break, "veto": veto,
+        "vol_text": vol_text, "flow_price": flow_price,
         "resist20": round(r20, 2), "resist60": round(r60, 2),
         "support_ema20": round(ma20, 2) if ma20 else None, "support_swing50": swing50,
         "vol_ratio5": volratio,
@@ -437,7 +485,7 @@ def judge_points(items):
         reading = "过半行业在整理或震荡，属于无方向的结构市"
     else:
         reading = "各形态都不占多数，方向分散"
-    pts.append("31 个行业的形态分布：%s —— %s。" % (struct, reading))
+    pts.append("%d 个行业的形态分布：%s —— %s。" % (n, struct, reading))
 
     # ③ 资金面松紧
     inflow = sum(1 for x in items if (x.get("net_yi") or 0) > 0)
@@ -481,9 +529,11 @@ def main():
     boards = load_board_quotes()
     targets = SW31[:limit] if limit else SW31
     items = []
+    missing = []   # 🔴 2026-12-07：失败清单必须显式留痕（旧版静默 continue → 卡面写31实际只出23）
     for name in targets:
         q = boards.get(name)
         if not q:
+            missing.append((name, "无板块映射"))
             print("  ⚠️ %s 未找到东财板块，跳过" % name, file=sys.stderr)
             continue
         try:
@@ -493,9 +543,16 @@ def main():
                 print("  ✅ %-6s %s %-5s 现价%.1f 涨%s%% 分位%.0f%% 量比%.2f 主力%s亿" %
                       (name, a["bk"], a["level"], a["price"], a["chg"], a["pos_pct"],
                        a["vol_ratio5"], a["net_yi"]))
+            else:
+                missing.append((name, "日K不足25根"))
+                print("  ⚠️ %s 日K不足25根，跳过" % name, file=sys.stderr)
         except Exception as e:
+            missing.append((name, str(e)[:80]))
             print("  ⚠️ %s 分析失败: %s" % (name, e), file=sys.stderr)
         time.sleep(0.2)
+    if missing:
+        print("  🟡 覆盖 %d/%d，缺：%s" % (len(items), len(targets),
+              "、".join("%s(%s)" % (n, r) for n, r in missing)), file=sys.stderr)
     if not items:
         print("  ❌ 全部失败，不写盘", file=sys.stderr)
         sys.exit(2)
@@ -503,21 +560,35 @@ def main():
     order = {"L4": 0, "L3": 1, "L2": 2, "L1": 3}
     items.sort(key=lambda x: (order.get(x["level"], 9), -(x["net_yi"] or 0)))
     _data_date = max(x["data_date"] for x in items)
+    _cnt = {"L4": 0, "L3": 0, "L2": 0, "L1": 0}
+    for _x in items:
+        _cnt[_x["level"]] = _cnt.get(_x["level"], 0) + 1
     out = {
         # 🔴 2026-11-18：盘后卡 update_time = 数据日收盘定稿时刻（非脚本运行时刻），
         #    徽章恒显盘后口径（今日/昨日 15:00），盘中误触发亦不污染。
         "update_time": _data_date + " 15:00:00",
         "data_date": _data_date,
         "source": "东方财富行业板块日K+资金流日K（90.BKxxxx，云端；clist不可达时静态BK兜底）",
-        "universe": "申万一级31行业（东财板块名精确映射）",
-        "grading": "共振置信度：资金(net>0且涨>0)+趋势(EMA多头>=2)+位置(分位>=70%)+量价(5日量比>=1.1)，4项=L4/3=L3/2=L2/<=1=L1",
+        "universe": "东财行业板块31（映射申万一级），点位为东财 BK 板块指数、非申万一级指数点位",
+        "grading": "共振置信度：资金(net>0且涨>0)+趋势(EMA多头>=2)+位置(近60日分位>=70%)+量价(5日量比>=1.1)，4项=L4/3=L3/2=L2/<=1=L1；否决项=收盘跌破EMA20直接降一档（L1不再降）",
+        "level_counts": _cnt,
+        # 🔴 2026-12-07：覆盖度显式落盘 —— 不足 31 时前端必须如实标注，禁止冒充全量
+        "coverage": {"got": len(items), "expect": len(targets),
+                     "missing": [n for n, _r in missing],
+                     "reasons": {n: r for n, r in missing}},
         "structure_counts": structure_counts(items),
         "items": items,
         "judgment": judge_text(items),
         # 🗣 2026-11-28 主人令「说人话写清楚」：一句话结论之外，再给 2~3 条分行要点（全部真实字段统计）。
         #    前端 renderSectorTech 优先渲染本字段；旧数据无此键时自动退回单行 judgment。
         "judgment_points": judge_points(items),
-        "note": "日频盘后研判，非盘中实时信号。压力=斐波那契61.8%位/161.8%延伸位与近20/60日高，支撑=38.2%位/EMA20/波段底50%。资金验证=东财BK主力净流入5/10/20/60日累计（同源同secid）。仅供观测，不改选股排序。红涨绿跌由前端按chg处理。",
+        "note": ("日频盘后研判，非盘中实时信号。点位为东财行业板块指数（90.BKxxxx），"
+                 "非申万一级指数点位，与第三方研报的行业指数点位不可直接比较。"
+                 "分级=资金(net>0且涨>0)+趋势(EMA多头≥2)+位置(近60日分位≥70%)+量价(5日量比≥1.1)；"
+                 "否决项=收盘价跌破EMA20直接降一档（L1不再降）。"
+                 "压力=斐波61.8%位/161.8%延伸位/近20日高，支撑=38.2%位/EMA20/波段底50%。"
+                 "资金验证=东财BK主力净流入5/10/20/60日累计（同源同secid）。"
+                 "仅供观测，不改选股排序。红涨绿跌由前端按chg处理。"),
     }
     if no_write:
         print("\n=== 研判 ===")

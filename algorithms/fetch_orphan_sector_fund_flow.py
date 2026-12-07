@@ -890,6 +890,16 @@ def fetch_from_neodata():
     return []
 
 
+# 🛡 2026-12-07 主人令：申万一级 31 行业白名单（与 gen_market_brief._SW_LV1_NAMES 同源，
+#   两处改必同步）。用途：从全量板块池里筛出一级行业，供「行业资金·净额(31)」直接求和。
+SW31_NAMES = {
+    "农林牧渔", "基础化工", "钢铁", "有色金属", "电子", "家用电器", "食品饮料", "纺织服饰",
+    "轻工制造", "医药生物", "公用事业", "交通运输", "房地产", "商贸零售", "社会服务", "综合",
+    "建筑材料", "建筑装饰", "电力设备", "机械设备", "国防军工", "汽车", "美容护理", "石油石化",
+    "煤炭", "环保", "传媒", "计算机", "通信", "银行", "非银金融",
+}
+
+
 def fetch_eastmoney_realtime_fund_flow():
     """🛡 2026-09-20 主人令「一劳永逸」：东财 push2delay 实时主力净额（权威真源，含净流出）。
 
@@ -996,6 +1006,8 @@ def fetch_sector_flow():
     use_mock = False
     em_primary = False
     intraday_mode = False  # 🛡 2026-10-20 一劳永逸：intraday 盘中快照回落标志
+    # 🛡 2026-12-07：31 个申万一级行业的全量净额（从 em_all 全量池直接筛，不受榜单截断影响）
+    sw1_industry_list = []
 
     # ===== 2026-09-20 主人令「一劳永逸」：东财 push2delay 实时主源（权威，含净流出） =====
     # 旧链路（akshare 当日仅~40板块 + 本地稀疏history累加跨13日却标5日 + 已停用同花顺估算）
@@ -1003,6 +1015,12 @@ def fetch_sector_flow():
     # 为主力净额今日/5日/10日/20日/60日（元），方向真实，彻底根治。
     try:
         em_all = fetch_eastmoney_realtime_fund_flow()
+        # 🛡 2026-12-07 主人令（根治「行业资金永远显示流出」）：
+        #   旧 AI速览「净额(行业31)」是从 sectors_in/out 榜单里捞一级行业再求和 —— 榜单被概念条目挤占，
+        #   实测流入榜 100 条里一级行业命中 0 个、流出榜 180 条命中 12 个，求和必然恒 ≤0。
+        #   改为：全量池 em_all（999 板块）里直接筛 31 个一级行业，落盘 sw1_industry_list 给下游求和。
+        sw1_industry_list = [v for v in em_all.values()
+                             if v.get("type") == "行业" and v.get("name") in SW31_NAMES]
         if len(em_all) >= 100:
             def _top_by(key, n):
                 pos = sorted([s for s in em_all.values() if s.get(key, 0) > 0],
@@ -1264,6 +1282,17 @@ def fetch_sector_flow():
     top_list = list(seen.values())
     top_list.sort(key=lambda x: x["net"], reverse=True)
     result["top_list"] = top_list if em_primary else top_list[:40]
+    # 🛡 2026-12-07：31 一级行业全量净额落盘（下游 gen_market_brief 的「行业资金」直接对它求和，
+    #   不再从榜单捞）。覆盖不足 31 时如实记录缺项，绝不补齐/编造。
+    _sw1_sorted = sorted(sw1_industry_list, key=lambda x: x.get("net") or 0, reverse=True)
+    result["sw1_industry_list"] = [
+        {"name": s["name"], "type": s.get("type"), "code": s.get("code"),
+         "net": s.get("net"), "net_5d": s.get("net_5d"), "net_10d": s.get("net_10d"),
+         "net_20d": s.get("net_20d"), "net_60d": s.get("net_60d")}
+        for s in _sw1_sorted
+    ]
+    result["sw1_industry_coverage"] = {"got": len(_sw1_sorted), "expect": len(SW31_NAMES),
+                                       "missing": sorted(SW31_NAMES - {s["name"] for s in _sw1_sorted})}
 
     # 加载历史数据
     history = load_history()
@@ -1579,6 +1608,10 @@ def fetch_sector_flow():
     print(f"   数据类型: {dt_label}")
     print(f"   大幅流入: {len(result['sectors_in'])} 个")
     print(f"   大幅流出: {len(result['sectors_out'])} 个")
+    _sw1c = result.get("sw1_industry_coverage") or {}
+    if _sw1c:
+        print(f"   一级行业覆盖: {_sw1c.get('got')}/{_sw1c.get('expect')}"
+              + (f"  缺: {'、'.join(_sw1c.get('missing') or [])}" if _sw1c.get("missing") else "  （全量）"))
     if result.get("summary", {}).get("alert"):
         print(f"   预警: {result['summary']['alert']}")
     return result

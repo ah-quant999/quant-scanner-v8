@@ -239,12 +239,25 @@ def _sector_list(sectors, key):
     return [s for s in (sectors.get(key) or []) if isinstance(s, dict) and s.get("name")]
 
 
+def sw1_industry_list(sectors):
+    """31 个申万一级行业的全量条目（fetcher 落盘 sw1_industry_list 字段），缺失返回 []"""
+    lst = (sectors or {}).get("sw1_industry_list") or []
+    return [s for s in lst if isinstance(s, dict) and s.get("name")]
+
+
 def sw1_industry_net(sectors):
     """申万一级 31 行业口径的主力净额汇总（流入 - 流出，亿元）。
 
-    与 index.html renderSector() 的 SW1 大数 1:1 对齐：只认 type=='行业' 且在 31 个一级名单内的条目。
-    数据缺失/盘前清空时返回 None（不得用 0 兜底，0 会被误读成「资金平衡」）。
+    🔴 2026-12-07 根因修复（主人问「行业资金好像一直都在流出」）：
+    旧实现从 sectors_in/out **榜单**里捞一级行业再求和 —— 榜单被概念条目挤占（实测今日
+    流入榜 100 条里一级行业命中 **0 个**、流出榜 180 条命中 12 个），正值那半边永远进不了榜，
+    汇总值结构性恒 ≤0，与「资金流时间轴」的全市场口径也不可比（-219.8 亿 vs -711 亿级）。
+    现改为优先用 fetcher 落盘的 sw1_industry_list（全量池 999 板块里直接筛 31 行业）；
+    旧数据（无该字段）才回退原榜单口径，语义保留不兜 0。
     """
+    lst = sw1_industry_list(sectors)
+    if lst:
+        return round(sum(float(s.get("net") or 0) for s in lst), 1)
     ins = [s for s in _sector_list(sectors, "sectors_in")
            if s.get("type") == "行业" and s["name"] in _SW_LV1_NAMES]
     outs = [s for s in _sector_list(sectors, "sectors_out")
@@ -652,9 +665,20 @@ def detect_anomalies(indices, concepts, sectors, etf_heat, etf_daily, capital, l
         [s for s in _sector_list(sectors, "sectors_out") if s.get("type") == "行业"],
         key=lambda s: float(s.get("net") or 0)))[:3]
     sw1_net = sw1_industry_net(sectors)
+    # 🛡 2026-12-07：覆盖不足 31 时不冒充 31，如实写「行业23/31」并单列缺项
+    _sw1_cnt = len(sw1_industry_list(sectors))
+    _sw1_cov = (sectors or {}).get("sw1_industry_coverage") or {}
+    if _sw1_cnt >= 31:
+        _sw1_lab = "净额(行业31)"
+    elif _sw1_cnt > 0:
+        _sw1_lab = f"净额(行业{_sw1_cnt}/31)"
+    else:
+        _sw1_lab = "净额(行业)"
     if sw1_net is not None or ind_in:
         parts = []
-        parts.append(f"净额(行业31)：{amt_b(sw1_net, nd=1)}" if sw1_net is not None else "净额(行业)：待更新")
+        parts.append(f"{_sw1_lab}：{amt_b(sw1_net, nd=1)}" if sw1_net is not None else "净额(行业)：待更新")
+        if _sw1_cov.get("missing"):
+            parts.append("缺：" + "、".join(_sw1_cov["missing"]))
         if ind_in:
             parts.append("流入：" + _fmt_sector_list(ind_in))
         if ind_out:
