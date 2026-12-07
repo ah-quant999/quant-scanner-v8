@@ -1,14 +1,9 @@
 {
-  "check_time": "2026-12-07 08:59:10",
-  "last_trade_close": "2026-12-04 15:30:00",
+  "check_time": "2026-12-07 15:43:33",
+  "last_trade_close": "2026-12-07 15:30:00",
   "is_trading_day": true,
   "core_stale": [],
   "warn_stale": [
-    {
-      "var": "HUIJIN_HOLDINGS",
-      "reason": "文件缺失",
-      "category": "post_close"
-    },
     {
       "var": "HUIJIN_ETF_DRILL",
       "reason": "文件缺失",
@@ -26,7 +21,7 @@
   "summary": {
     "total_checked": 43,
     "core_stale": 0,
-    "warn_stale": 2,
+    "warn_stale": 1,
     "frozen_stale": 1,
     "no_timestamp": 0
   },
