@@ -1,21 +1,20 @@
 {
-"update_time": "2026-12-06 07:16:19",
-"total": 9693,
-"new_listings_count": 2,
-"delisted_count": 4,
+"update_time": "2026-12-07 19:40:01",
+"total": 9696,
+"new_listings_count": 4,
+"delisted_count": 1,
 "new_listings": [
-"02977 中国通商（四千）",
-"03275 微亿智造"
+"01440 应星控股（新）",
+"02976 国浩集团（一千）",
+"03364 袁记食品",
+"03707 贝斯特材"
 ],
 "delisted": [
-"688121 *ST卓然",
-"02951 酷派集团（四千）",
-"02957 洛阳钼业（三千）",
-"02958 紫金矿业（二千）"
+"02956 辉煌明天（旧）"
 ],
 "meta_enriched": 0,
 "guard_tripped": false,
 "guard_reasons": [],
-"old_universe": 9695,
-"fresh_universe": 9693
+"old_universe": 9693,
+"fresh_universe": 9696
 }
