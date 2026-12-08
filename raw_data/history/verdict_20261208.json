@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "generated": "2026-12-08 11:12:22",
+ "generated": "2026-12-08 11:56:50",
  "verdict": {
   "cap_pct": 80,
   "label": "攻"
@@ -10,7 +10,7 @@
   "tactic_exposure": 0.95,
   "senti_phase": "回暖",
   "senti_score": 79.5,
-  "zt": 142,
+  "zt": 149,
   "max_ladder": 3,
   "up": 2110,
   "down": 223,
@@ -27,7 +27,7 @@
    "建设银行"
   ]
  },
- "checks_hit": 6,
+ "checks_hit": 7,
  "checks_total": 8,
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-07、validity=degraded、分辩度不足（乘子前最高分=9.9，健康阈值≥10）",
