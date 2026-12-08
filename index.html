@@ -179,7 +179,7 @@ window.__domReadyFns=[];
 <script src="data/AI_MARKET_BRIEF.js?v=03b90ddd2a" defer></script>
 <script src="data/MARGIN_DATA.js?v=cd91aa3012" defer></script>
 <script src="data/CFFEX_HOLDINGS.js?v=99e790238e" defer></script>
-<script src="data/FUTURES_REALTIME.js?v=b9ae9c263a" defer></script>
+<script src="data/FUTURES_REALTIME.js?v=285c193332" defer></script>
 <script src="data/BOND_FUTURES.js?v=a0a02f89e5" defer></script>
 <script src="data/SECTOR_TECH_JUDG.js?v=fd1e0079cf" defer></script>
 <script src="data/IPO_DATA.js?v=864dbc304d" defer></script>
@@ -15358,7 +15358,9 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
         h += '</div>';
         body.innerHTML = h;
         /* 🔄 2026-10-23 主人令：更新行统一全站 _uBadge 胶囊版式（同盘前预案卡）；派发信息降为胶囊后缀小字 */
-        if(window.setBadge) setBadge('nationalTeamFresh','auto','',D.update_time,'');
+        /* 🆕 2026-12-08 主人令「一劳永逸」：卡头补「数据日」后缀（读 D.data_date）。
+           背景：旧版 data_date 取 A 源 T+1 披露日，与 B/C 盘后源错位一天；现已统一为「最近已收盘交易日」，徽章显式带数据日，肉眼可校验。 */
+        if(window.setBadge) setBadge('nationalTeamFresh','auto','',D.update_time, (D.data_date? ('数据日 '+_e(D.data_date)) : ''));
         else { var _fr = document.getElementById('nationalTeamFresh'); if(_fr) _fr.textContent = '已更新 ' + (window._fmtAshareRel?window._fmtAshareRel(D.update_time):_e((D.update_time||'').slice(5,16))); }
         card.style.display = 'block';
       }catch(e){ console.warn('[renderNationalTeam]', e); }
