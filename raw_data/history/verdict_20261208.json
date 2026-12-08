@@ -1,34 +1,38 @@
 {
- "date": "2026-12-07",
- "generated": "2026-12-08 16:08:17",
+ "date": "2026-12-08",
+ "generated": "2026-12-08 17:20:02",
  "verdict": {
-  "cap_pct": 50,
-  "label": "观"
+  "cap_pct": 80,
+  "label": "攻"
  },
  "inputs": {
-  "tactic_score": -1,
-  "tactic_exposure": 0.5,
+  "tactic_score": 2,
+  "tactic_exposure": 0.95,
   "senti_phase": "回暖",
-  "senti_score": 55.5,
-  "zt": 131,
+  "senti_score": 79.5,
+  "zt": 157,
   "max_ladder": 3,
-  "up": 604,
-  "down": 1704,
-  "breadth": 0.2616984402079723,
+  "up": 2137,
+  "down": 205,
+  "breadth": 0.912467976088813,
   "crisis": 34.7,
-  "sh_close": 3587.69,
-  "sh_chg": -0.86,
-  "zz1000_close": null,
-  "flow_in_cnt": 0,
+  "sh_close": 3632.08,
+  "sh_chg": 0.87,
+  "zz1000_close": 5980.25,
+  "flow_in_cnt": 26,
   "top_sectors": [],
-  "top_stocks": []
+  "top_stocks": [
+   "海大集团",
+   "中国神华",
+   "建设银行"
+  ]
  },
- "checks_hit": 2,
+ "checks_hit": 7,
  "checks_total": 8,
  "list_gate_ok": false,
- "list_gate_why": "榜单日期缺失、validity=缺失",
+ "list_gate_why": "榜单陈旧12-07、validity=degraded、分辩度不足（乘子前最高分=9.9，健康阈值≥10）",
  "forward_ref": {
-  "sh_close": 3587.69,
-  "date": "2026-12-07"
+  "sh_close": 3632.08,
+  "date": "2026-12-08"
  }
 }
