@@ -1,8 +1,8 @@
 {
-"update_time": "2026-12-08 20:16:53",
-"total": 9697,
+"update_time": "2026-12-08 23:41:38",
+"total": 9696,
 "new_listings_count": 6,
-"delisted_count": 2,
+"delisted_count": 3,
 "new_listings": [
 "301661 N猎奇",
 "00977 酷芯",
@@ -12,6 +12,7 @@
 "03707 贝斯特材"
 ],
 "delisted": [
+"00468 纷美包装",
 "02956 辉煌明天（旧）",
 "02975 大洋集团股权"
 ],
@@ -19,5 +20,5 @@
 "guard_tripped": false,
 "guard_reasons": [],
 "old_universe": 9693,
-"fresh_universe": 9697
+"fresh_universe": 9696
 }
