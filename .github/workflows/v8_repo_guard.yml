@@ -1,0 +1,75 @@
+# 九宝量化 v8.0 — 🛡 仓库体积守卫（防膨胀闸门）
+#
+# 主人令 2026-12-08「打上什么标签之类的，免除后患，别再变大」。
+# 背景：删掉 ops/ 只减了 HEAD，Git 历史仍 3.4GB；HEAD 树 621MB（raw_data 占 586MB）。
+#       要保证「不再长回去」，靠人记性不行，得让机器每次体检并亮红叉。
+#
+# 判据（详见 scripts/repo_size_guard.py 与 docs/REPO_SIZE_GUARD.md）：
+#   ① 禁入目录 ops/ _tmp/ node_modules/ .venv/ backup/ dist/ build/ __pycache__/ 被跟踪 ⇒ 红
+#   ② 单文件 > 8MB ⇒ 红
+#   ③ HEAD 树 > 760MB ⇒ 黄；> 900MB ⇒ 红
+#   ④ 相对 docs/repo_size_baseline.json 涨幅 > 5% ⇒ 黄
+#
+# 只报警、不删除（主人「别出错」）。删除一律人工决策，本 workflow 无写权限。
+# 频次：每天 4 次（北京 00:10 / 06:10 / 12:10 / 18:10）+ 手动。
+#   不挂 push 触发：数据链每天数十次提交，逐个触发会白烧 runner 额度；
+#   6 小时内的增长由「禁入目录 + .gitignore」第一时间挡住，体检只做兜底。
+
+name: "🛡 仓库体积守卫(防膨胀)"
+
+on:
+  schedule:
+    - cron: '10 16 * * *'   # 北京 00:10
+    - cron: '10 22 * * *'   # 北京 06:10
+    - cron: '10 4  * * *'   # 北京 12:10
+    - cron: '10 10 * * *'   # 北京 18:10
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v8-repo-size-guard
+  cancel-in-progress: true
+
+# 🔴 铁律⑤ 全站北京时间（UTC+8）
+env:
+  TZ: Asia/Shanghai
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: "📥 检出（浅层，够算体积）"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: "📏 体积体检（禁入目录 / 单文件 / 总量 / 环比基线）"
+        run: |
+          python3 scripts/repo_size_guard.py
+
+      - name: "🗄 Git 历史体积（仓库 API，仅记录不判红）"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          tok = os.environ.get("GH_TOKEN") or ""
+          repo = os.environ.get("GITHUB_REPOSITORY") or "ah-quant999/quant-scanner-v8"
+          try:
+              req = urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}",
+                  headers={"Authorization": f"Bearer {tok}",
+                           "Accept": "application/vnd.github+json",
+                           "User-Agent": "v8-repo-guard"})
+              d = json.load(urllib.request.urlopen(req, timeout=30))
+              mb = d.get("size", 0) / 1024.0
+              print(f"历史体积(size)：{mb:.0f} MB（含全部历史对象，非 HEAD）")
+              if os.environ.get("GITHUB_STEP_SUMMARY"):
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                      fh.write(f"\n- Git 历史体积（API size）：**{mb:.0f} MB**\n")
+          except Exception as exc:
+              print(f"::warning::历史体积查询失败（不判红）：{exc}")
+          PY

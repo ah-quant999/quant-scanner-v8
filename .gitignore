@@ -116,3 +116,27 @@ tools/启动零丢失守护.bat
 #   目的：防双机持久工作树残留的未跟踪副本被任何 `git add -A` 回灌。
 #   本地归档：E:/qs_workspaces/_archive/ops_backup_2026-12-08.tar.gz（6.3MB，代码+文档，不含缓存）
 /ops/
+
+# 🛡 2026-12-08 主人令「打上什么标签之类的，免除后患，别再变大」
+#   四道闸的第二道前置拦截：大件类型一律不入库。
+#   背景：HEAD 树 621MB（raw_data 占 586MB）、Git 历史 3.4GB；一个 ops/ 目录曾 +1.24GB。
+#   说明：忽略只影响「未跟踪」文件；已跟踪的 docs/ops/archive/*.zip（2 个历史归档）保持原状不动。
+#   守护脚本 scripts/repo_size_guard.py + .github/workflows/v8_repo_guard.yml（每日 4 次体检）。
+*.zip
+*.7z
+*.tar
+*.tgz
+*.rar
+*.iso
+*.dmp
+*.mp4
+*.parquet
+*.db
+*.sqlite3
+# 本地虚拟环境 / 构建产物 / 依赖目录（任何层）
+/.venv/
+/venv/
+/dist/
+/build/
+/.pytest_cache/
+/.mypy_cache/
