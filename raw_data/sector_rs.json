@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-08 07:32",
+  "update_time": "2026-12-08 09:25",
   "data_date": "2026-12-07",
   "data_date_source": "kline",
   "fetch_date": "2026-12-08",
@@ -1105,24 +1105,6 @@
       "relative_52w": -6.19
     },
     {
-      "name": "食品加工制造",
-      "pct_day": 1.05,
-      "pct_5d": -0.88,
-      "pct_20d": -5.66,
-      "pct_30d": -4.7,
-      "pct_60d": -9.09,
-      "pct_90d": 4.98,
-      "pct_180d": -15.19,
-      "pct_52w": -16.43,
-      "relative_5d": -0.88,
-      "relative_20d": -5.66,
-      "relative_30d": -4.7,
-      "relative_60d": -9.09,
-      "relative_90d": 4.98,
-      "relative_180d": -15.19,
-      "relative_52w": -16.43
-    },
-    {
       "name": "生物制品",
       "pct_day": -0.6,
       "pct_5d": -4.28,
@@ -1773,24 +1755,6 @@
       "relative_52w": 8.13
     },
     {
-      "name": "食品加工制造",
-      "pct_day": 1.05,
-      "pct_5d": -0.88,
-      "pct_20d": -5.66,
-      "pct_30d": -4.7,
-      "pct_60d": -9.09,
-      "pct_90d": 4.98,
-      "pct_180d": -15.19,
-      "pct_52w": -16.43,
-      "relative_5d": -0.88,
-      "relative_20d": -5.66,
-      "relative_30d": -4.7,
-      "relative_60d": -9.09,
-      "relative_90d": 4.98,
-      "relative_180d": -15.19,
-      "relative_52w": -16.43
-    },
-    {
       "name": "物流",
       "pct_day": -0.04,
       "pct_5d": -1.04,
@@ -1807,6 +1771,24 @@
       "relative_90d": -2.07,
       "relative_180d": -24.3,
       "relative_52w": -19.55
+    },
+    {
+      "name": "计算机设备",
+      "pct_day": -2.04,
+      "pct_5d": -1.35,
+      "pct_20d": -3.2,
+      "pct_30d": -9.16,
+      "pct_60d": -15.34,
+      "pct_90d": -2.53,
+      "pct_180d": -23.47,
+      "pct_52w": -16.15,
+      "relative_5d": -1.35,
+      "relative_20d": -3.2,
+      "relative_30d": -9.16,
+      "relative_60d": -15.34,
+      "relative_90d": -2.53,
+      "relative_180d": -23.47,
+      "relative_52w": -16.15
     }
   ],
   "strong_relative_5d": [
@@ -1955,24 +1937,6 @@
       "relative_52w": 8.13
     },
     {
-      "name": "食品加工制造",
-      "pct_day": 1.05,
-      "pct_5d": -0.88,
-      "pct_20d": -5.66,
-      "pct_30d": -4.7,
-      "pct_60d": -9.09,
-      "pct_90d": 4.98,
-      "pct_180d": -15.19,
-      "pct_52w": -16.43,
-      "relative_5d": -0.88,
-      "relative_20d": -5.66,
-      "relative_30d": -4.7,
-      "relative_60d": -9.09,
-      "relative_90d": 4.98,
-      "relative_180d": -15.19,
-      "relative_52w": -16.43
-    },
-    {
       "name": "物流",
       "pct_day": -0.04,
       "pct_5d": -1.04,
@@ -1989,6 +1953,24 @@
       "relative_90d": -2.07,
       "relative_180d": -24.3,
       "relative_52w": -19.55
+    },
+    {
+      "name": "计算机设备",
+      "pct_day": -2.04,
+      "pct_5d": -1.35,
+      "pct_20d": -3.2,
+      "pct_30d": -9.16,
+      "pct_60d": -15.34,
+      "pct_90d": -2.53,
+      "pct_180d": -23.47,
+      "pct_52w": -16.15,
+      "relative_5d": -1.35,
+      "relative_20d": -3.2,
+      "relative_30d": -9.16,
+      "relative_60d": -15.34,
+      "relative_90d": -2.53,
+      "relative_180d": -23.47,
+      "relative_52w": -16.15
     }
   ],
   "strong_20d": [
@@ -3229,24 +3211,6 @@
       "relative_52w": -11.53
     },
     {
-      "name": "食品加工制造",
-      "pct_day": 1.05,
-      "pct_5d": -0.88,
-      "pct_20d": -5.66,
-      "pct_30d": -4.7,
-      "pct_60d": -9.09,
-      "pct_90d": 4.98,
-      "pct_180d": -15.19,
-      "pct_52w": -16.43,
-      "relative_5d": -0.88,
-      "relative_20d": -5.66,
-      "relative_30d": -4.7,
-      "relative_60d": -9.09,
-      "relative_90d": 4.98,
-      "relative_180d": -15.19,
-      "relative_52w": -16.43
-    },
-    {
       "name": "种植业与林业",
       "pct_day": -0.07,
       "pct_5d": -1.57,
@@ -3263,6 +3227,24 @@
       "relative_90d": 4.42,
       "relative_180d": -27.56,
       "relative_52w": -17.72
+    },
+    {
+      "name": "软件开发",
+      "pct_day": -3.01,
+      "pct_5d": -1.46,
+      "pct_20d": -3.71,
+      "pct_30d": -11.27,
+      "pct_60d": -12.63,
+      "pct_90d": 3.47,
+      "pct_180d": -27.8,
+      "pct_52w": -26.26,
+      "relative_5d": -1.46,
+      "relative_20d": -3.71,
+      "relative_30d": -11.27,
+      "relative_60d": -12.63,
+      "relative_90d": 3.47,
+      "relative_180d": -27.8,
+      "relative_52w": -26.26
     }
   ],
   "strong_relative_90d": [
@@ -3411,24 +3393,6 @@
       "relative_52w": -11.53
     },
     {
-      "name": "食品加工制造",
-      "pct_day": 1.05,
-      "pct_5d": -0.88,
-      "pct_20d": -5.66,
-      "pct_30d": -4.7,
-      "pct_60d": -9.09,
-      "pct_90d": 4.98,
-      "pct_180d": -15.19,
-      "pct_52w": -16.43,
-      "relative_5d": -0.88,
-      "relative_20d": -5.66,
-      "relative_30d": -4.7,
-      "relative_60d": -9.09,
-      "relative_90d": 4.98,
-      "relative_180d": -15.19,
-      "relative_52w": -16.43
-    },
-    {
       "name": "种植业与林业",
       "pct_day": -0.07,
       "pct_5d": -1.57,
@@ -3445,6 +3409,24 @@
       "relative_90d": 4.42,
       "relative_180d": -27.56,
       "relative_52w": -17.72
+    },
+    {
+      "name": "软件开发",
+      "pct_day": -3.01,
+      "pct_5d": -1.46,
+      "pct_20d": -3.71,
+      "pct_30d": -11.27,
+      "pct_60d": -12.63,
+      "pct_90d": 3.47,
+      "pct_180d": -27.8,
+      "pct_52w": -26.26,
+      "relative_5d": -1.46,
+      "relative_20d": -3.71,
+      "relative_30d": -11.27,
+      "relative_60d": -12.63,
+      "relative_90d": 3.47,
+      "relative_180d": -27.8,
+      "relative_52w": -26.26
     }
   ],
   "strong_180d": [
