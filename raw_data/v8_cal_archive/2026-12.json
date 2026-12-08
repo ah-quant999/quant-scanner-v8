@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-08 23:53",
+ "update_time": "2026-12-09 03:48",
  "legend": [
   {
    "title": "重要政策",
@@ -184,7 +184,7 @@
     {
      "num": 8,
      "dim": false,
-     "today": true,
+     "today": false,
      "events": [
       {
        "text": "🇨🇳 中央政治局会议（定调次年经济）",
@@ -203,7 +203,7 @@
     {
      "num": 9,
      "dim": false,
-     "today": false,
+     "today": true,
      "events": [
       {
        "text": "🇺🇸 美国CPI",
