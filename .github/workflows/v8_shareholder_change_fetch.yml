@@ -23,6 +23,17 @@ on:
   schedule:
     # 工作日 20:30 CST（UTC 12:30）。周末不触发（公告极少且非交易口径）。
     - cron: '30 12 * * 1-5'
+  # 🔴 2026-12-08 一劳永逸：本链此前**只靠一条 cron**，2026-12-07（周一）20:30 那次
+  #   GitHub schedule 哑火（实测无 run）⇒ data/SHAREHOLDER_CHANGE.js 停在 12-04 21:05，
+  #   12-08 09:16 主人看到挂了两天（截图2）。国家队卡同日同因，但它有 workflow_run 兜底。
+  #   修法：同样挂「中国数据抓取链」成功事件做兜底 —— 主链盘后 20:55/21:59 实测稳定，
+  #   只要它成功而本卡还没刷新，就会补一次。窗口只放盘后（UTC T13–T15 = 北京 21:00–23:59），
+  #   避免一晚被 5+ 次主链完成重复唤醒；跑一次约几分钟，cn runner 可承受。
+  #   防伪不放松：fetcher 自带交易日闸 + 内容比对（相同不推送），绝不靠刷 update_time 冒充更新。
+  workflow_run:
+    workflows:
+      - "🇨🇳 v8 中国数据抓取(云端)"
+    types: [completed]
   workflow_dispatch:
     inputs:
       skip_trading_day_gate:
@@ -50,6 +61,16 @@ env:
 
 jobs:
   shc-only:
+    # 🔴 2026-12-08：workflow_run 兜底只放行盘后窗（UTC T13–T15 = 北京 21:00–23:59），
+    #   其余时段（盘中/凌晨）一律不跑，省 cn runner。schedule 与手动 dispatch 不受此限。
+    if: |
+      github.event_name != 'workflow_run' || (
+        github.event.workflow_run.conclusion == 'success' && (
+          contains(github.event.workflow_run.created_at, 'T13:') ||
+          contains(github.event.workflow_run.created_at, 'T14:') ||
+          contains(github.event.workflow_run.created_at, 'T15:')
+        )
+      )
     runs-on: [self-hosted, cn]
     # 🔴 safe-delete 批量删除守卫阈值必须显式设 2000（cn runner 为 Windows，不设则吃默认 50）。
     env:
