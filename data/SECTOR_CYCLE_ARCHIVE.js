@@ -10,11 +10,11 @@
 //    已登记于 PROTECTED_FILES.json，由 guard_protected_files.py 守卫。
 //
 // 生成器：build_sector_cycle_archive.py
-// 最后更新：2026-12-08 09:33:42
+// 最后更新：2026-12-08 09:42:45
 // ═══════════════════════════════════════════════════════════════════════
 
 window.SECTOR_CYCLE_ARCHIVE = {
-  "update_time": "2026-12-08 09:33:42",
+  "update_time": "2026-12-08 09:42:45",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -52,7 +52,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 30,
       "peak": 83,
       "peak_date": "11/04",
-      "total": 1513,
+      "total": 1519,
       "ongoing": true
     },
     {
@@ -91,7 +91,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 28,
       "peak": 40,
       "peak_date": "11/30",
-      "total": 470,
+      "total": 472,
       "ongoing": true
     },
     {
@@ -180,9 +180,9 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "end_idx": 29,
       "days": 10,
       "hot_days": 9,
-      "peak": 13,
-      "peak_date": "12/07",
-      "total": 65,
+      "peak": 16,
+      "peak_date": "12/08",
+      "total": 69,
       "ongoing": true
     },
     {
@@ -195,7 +195,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 9,
       "peak": 18,
       "peak_date": "12/07",
-      "total": 83,
+      "total": 85,
       "ongoing": true
     },
     {
@@ -214,14 +214,14 @@ window.SECTOR_CYCLE_ARCHIVE = {
     {
       "sector": "地产链",
       "start": "11/27",
-      "end": "12/07",
+      "end": "12/08",
       "start_idx": 22,
-      "end_idx": 28,
-      "days": 7,
-      "hot_days": 7,
+      "end_idx": 29,
+      "days": 8,
+      "hot_days": 8,
       "peak": 6,
       "peak_date": "11/30",
-      "total": 31,
+      "total": 35,
       "ongoing": true
     },
     {
@@ -260,7 +260,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 7,
       "peak": 6,
       "peak_date": "11/30",
-      "total": 28,
+      "total": 29,
       "ongoing": true
     }
   ]
