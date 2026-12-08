@@ -10,11 +10,11 @@
 //    已登记于 PROTECTED_FILES.json，由 guard_protected_files.py 守卫。
 //
 // 生成器：build_sector_cycle_archive.py
-// 最后更新：2026-12-08 09:53:55
+// 最后更新：2026-12-08 10:18:26
 // ═══════════════════════════════════════════════════════════════════════
 
 window.SECTOR_CYCLE_ARCHIVE = {
-  "update_time": "2026-12-08 09:53:55",
+  "update_time": "2026-12-08 10:18:26",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -52,7 +52,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 30,
       "peak": 83,
       "peak_date": "11/04",
-      "total": 1519,
+      "total": 1521,
       "ongoing": true
     },
     {
@@ -91,7 +91,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 28,
       "peak": 40,
       "peak_date": "11/30",
-      "total": 473,
+      "total": 474,
       "ongoing": true
     },
     {
@@ -104,7 +104,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 29,
       "peak": 28,
       "peak_date": "11/30",
-      "total": 334,
+      "total": 335,
       "ongoing": true
     },
     {
@@ -180,9 +180,9 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "end_idx": 29,
       "days": 10,
       "hot_days": 9,
-      "peak": 16,
+      "peak": 17,
       "peak_date": "12/08",
-      "total": 69,
+      "total": 70,
       "ongoing": true
     },
     {
@@ -195,7 +195,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 9,
       "peak": 18,
       "peak_date": "12/07",
-      "total": 86,
+      "total": 87,
       "ongoing": true
     },
     {
@@ -221,7 +221,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 8,
       "peak": 6,
       "peak_date": "11/30",
-      "total": 35,
+      "total": 36,
       "ongoing": true
     },
     {
