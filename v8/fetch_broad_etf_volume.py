@@ -74,6 +74,22 @@ def main():
         if len(kl) < 22:
             print("[broad_etf] ⚠ %s 数据不足(%d)" % (name, len(kl)), flush=True)
             continue
+        # 🔴 2026-12-08 一劳永逸：**只允许用「已收盘」的 K 线**。
+        #   血证：早盘 09:33 补算档跑本脚本时，push2his 返回的最后一根是「今日盘中未完成 K 线」，
+        #   刚开盘 3 分钟成交额只有 7.01 亿 ⇒ ratio_max=0.052×（荒谬），且 data_date 被写成
+        #   当日 ⇒ 直接覆盖掉上一交易日的真实值（ratio 1.265×），并让「国家队」D 路判过期未就绪。
+        #   修法：今日未收盘（hour<15）时，剔除所有日期 ≥ 今日的 K 线；收盘后再允许用今日这根。
+        _today_s = bj.strftime("%Y-%m-%d")
+        if bj.hour < 15:
+            _drop = 0
+            while kl and kl[-1].split(",")[0] >= _today_s:
+                kl = kl[:-1]
+                _drop += 1
+            if _drop:
+                print("[broad_etf] %s 剔除今日未收盘 K 线 %d 根（盘中/盘前不改写当日）" % (name, _drop), flush=True)
+        if len(kl) < 22:
+            print("[broad_etf] ⚠ %s 剔除今日后数据不足(%d)" % (name, len(kl)), flush=True)
+            continue
         amts = []
         for row in kl:
             parts = row.split(",")
@@ -86,7 +102,7 @@ def main():
         date = kl[-1].split(",")[0]
         last_date = max(last_date, date)
         today_amt = amts[-1]
-        prev20 = amts[-22:-2]  # 前20日均额窗口（不含今日）
+        prev20 = amts[-21:-1]  # 前20个交易日均额窗口（不含当日；原 [-22:-2] 错位一天，已订正）
         avg20 = sum(prev20) / len(prev20)
         ratio = today_amt / avg20 if avg20 > 0 else 0.0
         ratios.append((ratio, name, today_amt))
@@ -99,6 +115,10 @@ def main():
     idx_chg = None
     try:
         ikl = fetch_kline(INDEX[0])
+        # 与 ETF 同口径：今日未收盘 ⇒ 剔除今日那根（否则「今日盘中 vs 昨收」会被当成收盘涨跌）
+        if bj.hour < 15:
+            while ikl and ikl[-1].split(",")[0] >= bj.strftime("%Y-%m-%d"):
+                ikl = ikl[:-1]
         closes = []
         for row in ikl:
             parts = row.split(",")
