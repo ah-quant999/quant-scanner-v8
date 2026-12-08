@@ -1,11 +1,20 @@
 {
- "update_time": "2026-12-08 07:06:29",
+ "update_time": "2026-12-08 08:26:53",
  "events": {
   "poliburo": {
    "label": "中央政治局会议",
    "title": "12月中央政治局会议八处表述变化 如何指引明年经济？",
    "src_date": "2026-12-08",
    "url": "https://money.eastmoney.com/news/11261,202612083949310842.html",
+   "checked": "2026-12-08",
+   "date": "2026-12-08",
+   "date_basis": "通稿发布日（正文未解析出起止日）"
+  },
+  "cewc": {
+   "label": "中央经济工作会议",
+   "title": "“两重”“两新”将进入第四年，下一步怎么走？｜中央经济工作会议前瞻",
+   "src_date": "2026-12-08",
+   "url": "https://finance.eastmoney.com/news/11383,202612083949556574.html",
    "checked": "2026-12-08",
    "date": "2026-12-08"
   }

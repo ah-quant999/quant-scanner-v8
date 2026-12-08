@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-08 07:10",
+ "update_time": "2026-12-08 08:26",
  "legend": [
   {
    "title": "重要政策",
@@ -178,12 +178,6 @@
        "text": "🇨🇳 中国出口",
        "cls": "data",
        "released": true
-      },
-      {
-       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
       }
      ]
     },
@@ -194,6 +188,12 @@
      "events": [
       {
        "text": "🇨🇳 中央政治局会议（定调次年经济）",
+       "cls": "imp",
+       "released": false,
+       "confirmed": true
+      },
+      {
+       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
        "cls": "imp",
        "released": false,
        "confirmed": true
