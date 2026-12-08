@@ -625,11 +625,17 @@ def main():
 
     _per = cap * 100 / 5
     _per_adj = _per * buy["factor"]
-    _sz_rule = ("上限 %d%% ÷ 最多 5 只 = 单票 %.1f%%；%s首批只下一半（%.1f%%），确认走强再补齐"
-                % (round(cap * 100), _per,
-                   ("今天只能试 ⇒ 再打 %.2f 折到 %.1f%%；" % (buy["factor"], _per_adj))
-                   if buy["factor"] < 1.0 else "",
-                   _per_adj / 2))
+    # 🔴 2026-12-08：factor=0 时旧文案印「今天只能试 ⇒ 再打 0.00 折到 0.0%」——
+    #   「只能试」与「0 折」又是同一类自相矛盾（说了能试，额度却是 0）。按 factor 分三种说法。
+    if buy["factor"] <= 0:
+        _sz_rule = ("环境上限 %d%% ÷ 最多 5 只 = 单票 %.1f%%；但今日额度 0%%（被否决）"
+                    "⇒ 今天不建仓，存量仓位仍按 -7%% 止损执行" % (round(cap * 100), _per))
+    else:
+        _sz_rule = ("环境上限 %d%% ÷ 最多 5 只 = 单票 %.1f%%；%s首批只下一半（%.1f%%），确认走强再补齐"
+                    % (round(cap * 100), _per,
+                       ("今天只能试 ⇒ 再打 %.2f 折到 %.1f%%；" % (buy["factor"], _per_adj))
+                       if buy["factor"] < 1.0 else "",
+                       _per_adj / 2))
 
     # ⚠️ 2026-11-28 修正（主人核对时发现「是编的」）：旧版 evidence 把五信号写死成
     #   「趋势 -1、宽度 -1、涨停 0、量能 -1、资金 +1」，与 MARKET_TACTIC.dims 真实值不符
@@ -654,15 +660,35 @@ def main():
     _asof = (_md(idx.get("update_time")) or _md(heat.get("update_time"))
              or _md(tac.get("data_date")) or TODAY)
 
+    # 🔴🔴 2026-12-08 主人令（截图：「不买又仓位突然 80%，你不自相矛盾么？」）
+    #   ── 病灶（呈现层，非计算错）：cap_pct 与 mode/factor 是**两套独立判据**，
+    #      cap_pct = min(攻防档位, 情绪闸门, 风控系数) 是「环境允许的天花板」，与能不能买无关；
+    #      能不能买由「加仓条件 + 第 8 条榜单有效（一票否决）」定。今天 7/7 却被榜单否 ⇒ factor=0。
+    #      但卡面把 cap_pct 叫「仓位上限」，head.label 更派生出「攻 · 8 成」——
+    #      一个「8 成仓」的字面指令紧贴「不买」并列，读起来就是自打嘴巴。
+    #   ── 修法（数据层拆名，前端只能照抄、不许再自己换算）：
+    #      cap_pct   → 环境上限：客观天花板，只作依据标注
+    #      quota_pct → 今日额度：cap_pct × factor，**这才是「今天能动多少」的唯一口径**（归零即不启用）
+    #      head.label 补「上限」二字，杜绝把天花板读成当日仓位指令。
+    _quota_pct = round(cap * 100 * buy["factor"], 1)
+    buy["quota_pct"] = _quota_pct
+    if buy["factor"] <= 0:
+        buy["quota_note"] = ("环境上限 %d%%；今日额度 0%%（被否决，天花板不启用）"
+                             % round(cap * 100))
+    else:
+        buy["quota_note"] = ("环境上限 %d%% × 今日因子 %.2f ⇒ 今日额度 %g%%"
+                             % (round(cap * 100), buy["factor"], _quota_pct))
+
     verdict = {
         "update_time": NOW.strftime("%Y-%m-%d %H:%M:%S"),
         "data_date": _asof,
         "head": {
-            "label": "%s · %d 成" % (tac_lab, round(cap * 10)),
+            "label": "%s · 上限 %d 成" % (tac_lab, round(cap * 10)),
             "stance": tac.get("regime") or "",
             "icon": tac.get("icon") or "🛡️",
             "color": tac.get("color") or "#26a69a",
             "cap_pct": round(cap * 100),
+            "quota_pct": _quota_pct,
         },
         "plain": {"读今天": read, "所以": so, "怎么做": how},
         # 📊 档位明细（2026-11-26 主人令：不在最终推荐页显示，移交「综合研判」卡合并展示）
