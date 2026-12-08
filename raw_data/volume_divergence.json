@@ -1,25 +1,25 @@
 {
- "update_time": "2026-12-08 08:12:59",
- "data_date": "2026-12-07",
+ "update_time": "2026-12-08 10:47:15",
+ "data_date": "2026-12-04",
  "universe": {
-  "total": 942,
-  "scanned": 936
+  "total": 839,
+  "scanned": 833
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
   {
-   "code": "603699",
-   "name": "纽威股份",
+   "code": "603939",
+   "name": "益丰药房",
    "case": false,
-   "price": 40.52,
+   "price": 26.69,
    "above_ma20": true,
-   "vol_ratio": 0.79,
+   "vol_ratio": 0.696,
    "off_high20": 0.0,
    "hit_now": true,
    "recent": {
-    "date": "2026-12-07",
+    "date": "2026-12-04",
     "days_ago": 0,
-    "vol_ratio": 0.79
+    "vol_ratio": 0.696
    }
   },
   {
@@ -38,33 +38,33 @@
    }
   },
   {
-   "code": "603939",
-   "name": "益丰药房",
+   "code": "603268",
+   "name": "松发股份",
    "case": false,
-   "price": 27.65,
+   "price": 187.0,
    "above_ma20": true,
-   "vol_ratio": 0.852,
-   "off_high20": 0.0,
+   "vol_ratio": 0.888,
+   "off_high20": -3.45,
    "hit_now": false,
    "recent": {
-    "date": "2026-12-04",
-    "days_ago": 1,
-    "vol_ratio": 0.696
+    "date": "2026-11-30",
+    "days_ago": 4,
+    "vol_ratio": 0.829
    }
   },
   {
-   "code": "000158",
-   "name": "常山北明",
+   "code": "688596",
+   "name": "正帆科技",
    "case": false,
-   "price": 23.72,
+   "price": 58.44,
    "above_ma20": true,
-   "vol_ratio": 1.984,
-   "off_high20": -1.94,
+   "vol_ratio": 0.981,
+   "off_high20": -4.85,
    "hit_now": false,
    "recent": {
-    "date": "2026-12-02",
-    "days_ago": 3,
-    "vol_ratio": 0.527
+    "date": "2026-11-30",
+    "days_ago": 4,
+    "vol_ratio": 0.817
    }
   },
   {
@@ -80,51 +80,6 @@
     "date": "2026-09-09",
     "days_ago": 5,
     "vol_ratio": 0.819
-   }
-  },
-  {
-   "code": "603268",
-   "name": "松发股份",
-   "case": false,
-   "price": 181.84,
-   "above_ma20": true,
-   "vol_ratio": 0.764,
-   "off_high20": -6.12,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-30",
-    "days_ago": 5,
-    "vol_ratio": 0.829
-   }
-  },
-  {
-   "code": "688596",
-   "name": "正帆科技",
-   "case": false,
-   "price": 56.25,
-   "above_ma20": true,
-   "vol_ratio": 0.9,
-   "off_high20": -8.42,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-30",
-    "days_ago": 5,
-    "vol_ratio": 0.817
-   }
-  },
-  {
-   "code": "002708",
-   "name": "光洋股份",
-   "case": false,
-   "price": 26.92,
-   "above_ma20": true,
-   "vol_ratio": 1.21,
-   "off_high20": -10.62,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-30",
-    "days_ago": 5,
-    "vol_ratio": 0.781
    }
   }
  ],
@@ -170,10 +125,10 @@
    "code": "688222",
    "name": "成都先导",
    "case": true,
-   "price": 27.9,
+   "price": 28.55,
    "above_ma20": false,
-   "vol_ratio": 0.793,
-   "off_high20": -31.7,
+   "vol_ratio": 0.903,
+   "off_high20": -30.11,
    "hit_now": false,
    "recent": null
   }
