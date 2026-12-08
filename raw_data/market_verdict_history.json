@@ -172,14 +172,27 @@
   {
    "date": "2026-12-08",
    "stance": "watch",
-   "score_norm": 0.146,
+   "score_norm": -0.083,
+   "crisis": 34.7,
+   "zt": 157,
+   "zt_ratio": 1.07,
+   "sh_net5": -1859.6,
+   "tactic_score": 2,
+   "pace_hot": 6,
+   "pace_cool": 6,
+   "res_win": 41.3
+  },
+  {
+   "date": "2026-12-09",
+   "stance": "watch",
+   "score_norm": 0.229,
    "crisis": 34.9,
    "zt": 166,
    "zt_ratio": 1.13,
    "sh_net5": -924.6,
-   "tactic_score": 2,
-   "pace_hot": 6,
-   "pace_cool": 8,
+   "tactic_score": 3,
+   "pace_hot": 0,
+   "pace_cool": 0,
    "res_win": 41.3
   }
  ]
