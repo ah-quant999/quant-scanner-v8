@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-09 05:39",
+ "update_time": "2026-12-09 07:49",
  "legend": [
   {
    "title": "重要政策",
@@ -187,12 +187,6 @@
      "today": false,
      "events": [
       {
-       "text": "🇨🇳 中央政治局会议（定调次年经济）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
-      },
-      {
        "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
        "cls": "imp",
        "released": false,
@@ -214,6 +208,12 @@
        "text": "CSP Q4财报",
        "cls": "us_earnings",
        "released": false
+      },
+      {
+       "text": "🇨🇳 中央政治局会议（定调次年经济）",
+       "cls": "imp",
+       "released": false,
+       "confirmed": true
       }
      ]
     },
