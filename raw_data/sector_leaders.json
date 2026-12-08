@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-08 05:07",
-  "republish_time": "2026-12-08 06:51:05",
+  "update_time": "2026-12-08 07:16",
+  "republish_time": "2026-12-08 08:15:49",
   "data_date": "2026-12-07",
   "rule_ver": 2,
   "top_n": 5,
@@ -152,42 +152,42 @@
     {
       "name": "软件开发",
       "bk": "BK0737",
-      "cons_count": 100,
+      "cons_count": 98,
       "leaders": [
         {
           "code": "603232",
           "name": "格尔软件",
           "price": 21.31,
           "chg": 10.02,
-          "main_net": 47812458.0
+          "main_net": null
         },
         {
           "code": "300235",
           "name": "方直科技",
           "price": 10.82,
           "chg": 9.63,
-          "main_net": 12170752.0
+          "main_net": null
         },
         {
           "code": "600570",
           "name": "恒生电子",
           "price": 22.5,
           "chg": 4.75,
-          "main_net": 105142217.0
+          "main_net": null
         },
         {
           "code": "300047",
           "name": "天源迪科",
           "price": 12.0,
           "chg": 3.45,
-          "main_net": 39089259.0
+          "main_net": null
         },
         {
           "code": "603189",
           "name": "*ST网达",
           "price": 8.44,
           "chg": 2.18,
-          "main_net": 790923.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -202,35 +202,35 @@
           "name": "金徽酒",
           "price": 18.92,
           "chg": 10.0,
-          "main_net": 3958509.0
+          "main_net": null
         },
         {
           "code": "600809",
           "name": "山西汾酒",
           "price": 159.83,
           "chg": 8.54,
-          "main_net": 125066416.0
+          "main_net": null
         },
         {
           "code": "000995",
           "name": "皇台酒业",
           "price": 18.2,
           "chg": 7.44,
-          "main_net": -5238975.0
+          "main_net": null
         },
         {
           "code": "000860",
           "name": "顺鑫农业",
           "price": 12.6,
           "chg": 5.09,
-          "main_net": 5309491.0
+          "main_net": null
         },
         {
           "code": "600702",
           "name": "舍得酒业",
           "price": 31.31,
           "chg": 4.58,
-          "main_net": 36770790.0
+          "main_net": null
         }
       ],
       "match": "norm"
@@ -453,42 +453,42 @@
     {
       "name": "半导体",
       "bk": "BK1036",
-      "cons_count": 98,
+      "cons_count": 100,
       "leaders": [
         {
           "code": "688802",
           "name": "沐曦股份-U",
           "price": 435.55,
           "chg": 9.99,
-          "main_net": null
+          "main_net": -37450016.0
         },
         {
           "code": "300077",
           "name": "国民技术",
           "price": 18.92,
           "chg": 7.74,
-          "main_net": null
+          "main_net": 99872092.0
         },
         {
-          "code": "688262",
-          "name": "国芯科技",
-          "price": 33.11,
-          "chg": 3.31,
-          "main_net": null
+          "code": "688279",
+          "name": "峰岹科技",
+          "price": 170.35,
+          "chg": 6.24,
+          "main_net": 29557229.0
         },
         {
-          "code": "688809",
-          "name": "强一股份",
-          "price": 307.0,
-          "chg": 2.99,
-          "main_net": null
+          "code": "688801",
+          "name": "燧原科技-U",
+          "price": 440.33,
+          "chg": 6.1,
+          "main_net": 46274032.0
         },
         {
-          "code": "688361",
-          "name": "中科飞测",
-          "price": 294.18,
-          "chg": 2.5,
-          "main_net": null
+          "code": "688795",
+          "name": "摩尔线程-U",
+          "price": 285.05,
+          "chg": 4.58,
+          "main_net": -872510336.0
         }
       ],
       "match": "exact"
@@ -672,7 +672,7 @@
       "name": "AI算力",
       "today": 19,
       "sum5": 134,
-      "cons_count": 291,
+      "cons_count": 290,
       "leaders": [
         {
           "code": "002195",
@@ -682,16 +682,16 @@
           "main_net": null
         },
         {
-          "code": "603232",
-          "name": "格尔软件",
-          "price": 21.31,
+          "code": "003010",
+          "name": "若羽臣",
+          "price": 29.32,
           "chg": 10.02,
           "main_net": null
         },
         {
-          "code": "003010",
-          "name": "若羽臣",
-          "price": 29.32,
+          "code": "603232",
+          "name": "格尔软件",
+          "price": 21.31,
           "chg": 10.02,
           "main_net": null
         },
@@ -711,7 +711,7 @@
         }
       ],
       "board_count": 4,
-      "bk": "BK0735"
+      "bk": "BK1268"
     },
     {
       "name": "白酒消费",
@@ -817,16 +817,16 @@
           "main_net": null
         },
         {
-          "code": "002900",
-          "name": "哈三联",
-          "price": 11.76,
+          "code": "002173",
+          "name": "创新医疗",
+          "price": 17.25,
           "chg": 10.01,
           "main_net": null
         },
         {
-          "code": "002173",
-          "name": "创新医疗",
-          "price": 17.25,
+          "code": "002900",
+          "name": "哈三联",
+          "price": 11.76,
           "chg": 10.01,
           "main_net": null
         },
@@ -909,5 +909,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-08 06:51:05 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-08 08:15:49 跟随 FINAL 重算(一劳永逸)"
 }

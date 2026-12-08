@@ -1,9 +1,9 @@
 {
- "update_time": "2026-12-07 23:19:29",
+ "update_time": "2026-12-08 08:12:59",
  "data_date": "2026-12-07",
  "universe": {
-  "total": 914,
-  "scanned": 908
+  "total": 942,
+  "scanned": 936
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
@@ -23,15 +23,19 @@
    }
   },
   {
-   "code": "002122",
-   "name": "汇洲智能",
+   "code": "688309",
+   "name": "恒誉科技",
    "case": false,
-   "price": 2.82,
+   "price": 81.65,
    "above_ma20": true,
-   "vol_ratio": 0.721,
+   "vol_ratio": 0.833,
    "off_high20": 0.0,
    "hit_now": true,
-   "recent": null
+   "recent": {
+    "date": "2026-09-08",
+    "days_ago": 0,
+    "vol_ratio": 0.833
+   }
   },
   {
    "code": "603939",
@@ -64,21 +68,6 @@
    }
   },
   {
-   "code": "601601",
-   "name": "中国太保",
-   "case": false,
-   "price": 32.98,
-   "above_ma20": true,
-   "vol_ratio": 0.955,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-16",
-    "days_ago": 4,
-    "vol_ratio": 0.806
-   }
-  },
-  {
    "code": "688069",
    "name": "德林海",
    "case": false,
@@ -91,6 +80,21 @@
     "date": "2026-09-09",
     "days_ago": 5,
     "vol_ratio": 0.819
+   }
+  },
+  {
+   "code": "603268",
+   "name": "松发股份",
+   "case": false,
+   "price": 181.84,
+   "above_ma20": true,
+   "vol_ratio": 0.764,
+   "off_high20": -6.12,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-11-30",
+    "days_ago": 5,
+    "vol_ratio": 0.829
    }
   },
   {
