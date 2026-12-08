@@ -265,7 +265,8 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
     </div>
   </header>
 
-  <!-- 一、今日动作 + 仓位上限 -->
+  <!-- 一、今日动作 + 今日额度（🔴 2026-12-08：右卡标题由「仓位上限」改「今日额度」——
+       上限是环境天花板，额度才是今天能动多少；旧标题让「不买」与「80%」并列像自打嘴巴） -->
   <section id="hero">
     <div class="heroL">
       <div class="act" id="heroAct">—</div>
@@ -273,11 +274,11 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
       <div class="pills" id="heroPills"></div>
     </div>
     <div class="capbox">
-      <div class="ct">仓位上限</div>
+      <div class="ct">今日额度</div>
       <div class="capbig" id="heroCap">—</div>
       <div class="capsub" id="heroCapSub">取以下三项的最小值</div>
       <div id="heroCapRows"></div>
-      <div class="capfoot">档位是「能到多少」，闸门是「今天只批多少」，风控再打折。三者取最小，任一否决即生效。</div>
+      <div class="capfoot">上限＝环境「能给」多少（不是让你买多少）；额度＝上限 × 今日因子，才是「今天能动」多少。任一闸门否决 ⇒ 额度归零，上限不启用。</div>
     </div>
   </section>
 
@@ -524,7 +525,7 @@ function run(D, isSnap){
   $('main').style.display = 'block';
 }
 
-/* ══════════ 一、今日动作 + 仓位上限 ══════════ */
+/* ══════════ 一、今日动作 + 今日额度 ══════════ */
 function actOf(buy){
   var mode = (buy || {}).mode || 'none';
   if(mode === 'none') return { t:'不买', c:'var(--gold)' };
@@ -548,7 +549,21 @@ function renderHero(D){
   $('heroSay').innerHTML = say ? md(say) : '—';
 
   var cap = (pos.cap_pct != null) ? Number(pos.cap_pct) : null;
-  $('heroCap').innerHTML = (cap == null ? '—' : Math.round(cap) + '<span>%</span>');
+  /* 🔴🔴 2026-12-08 主人令（截图：「不买又仓位突然 80%，你不自相矛盾么？」）
+     ── 真因：cap_pct 与 factor 是两套独立判据 ——
+          cap_pct（环境上限）= min(攻防档位, 情绪闸门, 风控系数)：客观天花板，与买不买无关；
+          factor（今日因子）由「加仓条件 + 第 8 条榜单有效（一票否决）」决定，今天 7/7 却被榜单否 ⇒ 0。
+        旧版把天花板当「仓位上限」挂大字、还并列「不买」，字面就是自打嘴巴。
+     ── 修法：大字只显示「今日额度 = 上限 × 因子」，上限降为小字依据；额度为 0 时明确写「不启用」。
+        数据层已由 gen_verdict.py 给出 buy.quota_pct，这里只照抄，不自行换算（防两处口径漂移）。 */
+  var fac = (buy.factor != null) ? Number(buy.factor) : (buy.mode === 'none' ? 0 : 1);
+  if(!isFinite(fac)) fac = 1;
+  var quota = (buy.quota_pct != null) ? Number(buy.quota_pct)
+            : (cap == null ? null : Math.round(cap * fac * 10) / 10);
+  function _n(x){ var v = Number(x); if(!isFinite(v)) return '—';
+    return (Math.abs(v - Math.round(v)) < 0.05) ? String(Math.round(v)) : v.toFixed(1); }
+  $('heroCap').innerHTML = (quota == null ? '—' : _n(quota) + '<span>%</span>');
+  $('heroCap').style.color = (quota == null) ? 'var(--sub)' : (quota > 0 ? 'var(--gold)' : 'var(--down)');
 
   var parts = pos.parts || [];
   var capRaw = cap == null ? null : cap / 100, decided = null;
@@ -565,18 +580,26 @@ function renderHero(D){
          +  '<span class="v">' + esc(q.v || '') + '</span></div>';
   }
   $('heroCapRows').innerHTML = rows || '';
-  $('heroCapSub').textContent = (decided != null && parts[decided])
-    ? '三项取最小 · 压上限的是「' + parts[decided].k + '」'
-    : '取以下三项的最小值';
+  var lc0 = D.list_check || {};
+  if(cap == null){
+    $('heroCapSub').textContent = '上限数据未到位';
+  } else if(fac <= 0){
+    $('heroCapSub').textContent = '环境上限 ' + _n(cap) + '% 今日不启用 ⇒ 额度归零（'
+      + (lc0.met === false ? '第 8 条榜单无效' : '加仓条件不足') + '）';
+  } else {
+    $('heroCapSub').textContent = (decided != null && parts[decided])
+      ? '环境上限 ' + _n(cap) + '% · 压它的是「' + parts[decided].k + '」（三项取最小）'
+      : '环境上限 ' + _n(cap) + '% · 取以下三项的最小值';
+  }
 
   var pills = '<span class="pill">' + esc((head.icon || '') + ' ' + (head.label || '—')) + '</span>';
-  if(cap != null) pills += '<span class="pill gold">仓位上限 ' + Math.round(cap) + '%</span>';
+  if(quota != null) pills += '<span class="pill ' + (quota > 0 ? 'gold' : 'down') + '">今日额度 ' + _n(quota) + '%</span>';
   var hit = Number(add.hit) || 0, tot = Number(add.total) || 0, need = Number(add.need) || 0;
   if(tot > 0){
     pills += '<span class="pill ' + (hit >= need ? 'up' : 'gold') + '">加仓条件 ' + hit + '/' + tot
           +  (need ? ' · 需 ' + need : '') + '</span>';
   }
-  var lc = D.list_check || {};
+  var lc = lc0;
   if(lc.met === false) pills += '<span class="pill down">第8条·榜单无效</span>';
   else if(lc.met === true) pills += '<span class="pill up">第8条·榜单有效</span>';
   $('heroPills').innerHTML = pills;
@@ -644,7 +667,7 @@ function renderBuy(D){
     var facTxt = factor == null ? '—' : factor.toFixed(2);
     h += '<div class="nobuy">'
       +  '<div class="nt">今日无买入指令</div>'
-      +  '<div class="nd">可买额度 <b>0%</b>（仓位上限 ' + esc(capTxt) + ' × 因子 ' + esc(facTxt) + '）。'
+      +  '<div class="nd">可买额度 <b>0%</b>（环境上限 ' + esc(capTxt) + ' × 今日因子 ' + esc(facTxt) + '）。'
       +  '<b>这一栏今天不列个股</b> —— 没有指令还挂票，容易被当成买点。</div>'
       +  '</div>';
     h += '<div class="slotph">位置保留 · 额度恢复当日，这里会直接列出候选票（含止损 / 目标 / 盈亏比）</div>';
