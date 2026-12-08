@@ -1,11 +1,55 @@
 {
   "version": "2.0",
-  "updated": "2026-12-08 19:39:27",
+  "updated": "2026-12-08 20:29:21",
   "sources": [
     "guanlan"
   ],
-  "total": 8,
+  "total": 11,
   "stocks": [
+    {
+      "name": "宁德时代",
+      "code": "300750",
+      "full_code": "sz300750",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "德意志银行",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-08"
+    },
+    {
+      "name": "宇树科技",
+      "code": "688836",
+      "full_code": "sh688836",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "摩根士丹利",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-08"
+    },
+    {
+      "name": "立讯精密",
+      "code": "002475",
+      "full_code": "sz002475",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根士丹利",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-08"
+    },
+    {
+      "name": "机器人",
+      "code": "300024",
+      "full_code": "sz300024",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根士丹利",
+      "rating": "增持",
+      "source": "外资研投",
+      "added_date": "2026-12-07"
+    },
     {
       "name": "渝农商行",
       "code": "601077",
@@ -71,17 +115,6 @@
       "rating": "未评级",
       "source": "外资研投",
       "added_date": "2026-12-08"
-    },
-    {
-      "name": "机器人",
-      "code": "300024",
-      "full_code": "sz300024",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "摩根士丹利",
-      "rating": "增持",
-      "source": "外资研投",
-      "added_date": "2026-12-07"
     },
     {
       "name": "农产品",

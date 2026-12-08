@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-08 19:36",
+  "update_time": "2026-12-08 20:25",
   "data_date": "2026-12-07",
   "data_date_source": "kline",
   "fetch_date": "2026-12-08",
@@ -167,24 +167,6 @@
       "relative_90d": -10.59,
       "relative_180d": -23.13,
       "relative_52w": -5.16
-    },
-    {
-      "name": "电网设备",
-      "pct_day": -1.71,
-      "pct_5d": -4.49,
-      "pct_20d": -9.89,
-      "pct_30d": -12.27,
-      "pct_60d": -21.98,
-      "pct_90d": -14.01,
-      "pct_180d": -36.28,
-      "pct_52w": -12.3,
-      "relative_5d": -4.49,
-      "relative_20d": -9.89,
-      "relative_30d": -12.27,
-      "relative_60d": -21.98,
-      "relative_90d": -14.01,
-      "relative_180d": -36.28,
-      "relative_52w": -12.3
     },
     {
       "name": "多元金融",
@@ -421,24 +403,6 @@
       "relative_52w": -9.66
     },
     {
-      "name": "钢铁",
-      "pct_day": -0.3,
-      "pct_5d": -3.02,
-      "pct_20d": -9.14,
-      "pct_30d": -11.26,
-      "pct_60d": -18.84,
-      "pct_90d": -13.64,
-      "pct_180d": -38.71,
-      "pct_52w": -27.98,
-      "relative_5d": -3.02,
-      "relative_20d": -9.14,
-      "relative_30d": -11.26,
-      "relative_60d": -18.84,
-      "relative_90d": -13.64,
-      "relative_180d": -38.71,
-      "relative_52w": -27.98
-    },
-    {
       "name": "光学光电子",
       "pct_day": -3.21,
       "pct_5d": -6.64,
@@ -455,24 +419,6 @@
       "relative_90d": -7.93,
       "relative_180d": -21.81,
       "relative_52w": -4.75
-    },
-    {
-      "name": "工业金属",
-      "pct_day": 0.16,
-      "pct_5d": -3.15,
-      "pct_20d": -11.91,
-      "pct_30d": -12.75,
-      "pct_60d": -26.64,
-      "pct_90d": -15.55,
-      "pct_180d": -33.17,
-      "pct_52w": -13.17,
-      "relative_5d": -3.15,
-      "relative_20d": -11.91,
-      "relative_30d": -12.75,
-      "relative_60d": -26.64,
-      "relative_90d": -15.55,
-      "relative_180d": -33.17,
-      "relative_52w": -13.17
     },
     {
       "name": "环保设备",
@@ -1321,24 +1267,6 @@
       "relative_52w": -31.17
     },
     {
-      "name": "元件",
-      "pct_day": -4.79,
-      "pct_5d": -10.05,
-      "pct_20d": -1.67,
-      "pct_30d": -11.64,
-      "pct_60d": -17.22,
-      "pct_90d": -3.29,
-      "pct_180d": 10.02,
-      "pct_52w": 42.8,
-      "relative_5d": -10.05,
-      "relative_20d": -1.67,
-      "relative_30d": -11.64,
-      "relative_60d": -17.22,
-      "relative_90d": -3.29,
-      "relative_180d": 10.02,
-      "relative_52w": 42.8
-    },
-    {
       "name": "医疗服务",
       "pct_day": -0.15,
       "pct_5d": -6.55,
@@ -2083,24 +2011,6 @@
       "relative_52w": -13.37
     },
     {
-      "name": "元件",
-      "pct_day": -4.79,
-      "pct_5d": -10.05,
-      "pct_20d": -1.67,
-      "pct_30d": -11.64,
-      "pct_60d": -17.22,
-      "pct_90d": -3.29,
-      "pct_180d": 10.02,
-      "pct_52w": 42.8,
-      "relative_5d": -10.05,
-      "relative_20d": -1.67,
-      "relative_30d": -11.64,
-      "relative_60d": -17.22,
-      "relative_90d": -3.29,
-      "relative_180d": 10.02,
-      "relative_52w": 42.8
-    },
-    {
       "name": "IT服务",
       "pct_day": -2.34,
       "pct_5d": -2.4,
@@ -2171,6 +2081,24 @@
       "relative_90d": -20.08,
       "relative_180d": -5.45,
       "relative_52w": 17.43
+    },
+    {
+      "name": "通信服务",
+      "pct_day": -2.82,
+      "pct_5d": -5.31,
+      "pct_20d": -2.97,
+      "pct_30d": -6.09,
+      "pct_60d": -14.81,
+      "pct_90d": -4.48,
+      "pct_180d": -26.5,
+      "pct_52w": -18.63,
+      "relative_5d": -5.31,
+      "relative_20d": -2.97,
+      "relative_30d": -6.09,
+      "relative_60d": -14.81,
+      "relative_90d": -4.48,
+      "relative_180d": -26.5,
+      "relative_52w": -18.63
     }
   ],
   "strong_relative_20d": [
@@ -2265,24 +2193,6 @@
       "relative_52w": -13.37
     },
     {
-      "name": "元件",
-      "pct_day": -4.79,
-      "pct_5d": -10.05,
-      "pct_20d": -1.67,
-      "pct_30d": -11.64,
-      "pct_60d": -17.22,
-      "pct_90d": -3.29,
-      "pct_180d": 10.02,
-      "pct_52w": 42.8,
-      "relative_5d": -10.05,
-      "relative_20d": -1.67,
-      "relative_30d": -11.64,
-      "relative_60d": -17.22,
-      "relative_90d": -3.29,
-      "relative_180d": 10.02,
-      "relative_52w": 42.8
-    },
-    {
       "name": "IT服务",
       "pct_day": -2.34,
       "pct_5d": -2.4,
@@ -2353,6 +2263,24 @@
       "relative_90d": -20.08,
       "relative_180d": -5.45,
       "relative_52w": 17.43
+    },
+    {
+      "name": "通信服务",
+      "pct_day": -2.82,
+      "pct_5d": -5.31,
+      "pct_20d": -2.97,
+      "pct_30d": -6.09,
+      "pct_60d": -14.81,
+      "pct_90d": -4.48,
+      "pct_180d": -26.5,
+      "pct_52w": -18.63,
+      "relative_5d": -5.31,
+      "relative_20d": -2.97,
+      "relative_30d": -6.09,
+      "relative_60d": -14.81,
+      "relative_90d": -4.48,
+      "relative_180d": -26.5,
+      "relative_52w": -18.63
     }
   ],
   "strong_30d": [
@@ -3449,24 +3377,6 @@
   ],
   "strong_180d": [
     {
-      "name": "元件",
-      "pct_day": -4.79,
-      "pct_5d": -10.05,
-      "pct_20d": -1.67,
-      "pct_30d": -11.64,
-      "pct_60d": -17.22,
-      "pct_90d": -3.29,
-      "pct_180d": 10.02,
-      "pct_52w": 42.8,
-      "relative_5d": -10.05,
-      "relative_20d": -1.67,
-      "relative_30d": -11.64,
-      "relative_60d": -17.22,
-      "relative_90d": -3.29,
-      "relative_180d": 10.02,
-      "relative_52w": 42.8
-    },
-    {
       "name": "银行",
       "pct_day": -0.14,
       "pct_5d": 0.03,
@@ -3627,28 +3537,28 @@
       "relative_90d": 8.18,
       "relative_180d": -11.79,
       "relative_52w": -11.53
+    },
+    {
+      "name": "公路铁路运输",
+      "pct_day": -0.02,
+      "pct_5d": -1.8,
+      "pct_20d": -5.29,
+      "pct_30d": -2.57,
+      "pct_60d": -4.22,
+      "pct_90d": 2.52,
+      "pct_180d": -11.96,
+      "pct_52w": -9.66,
+      "relative_5d": -1.8,
+      "relative_20d": -5.29,
+      "relative_30d": -2.57,
+      "relative_60d": -4.22,
+      "relative_90d": 2.52,
+      "relative_180d": -11.96,
+      "relative_52w": -9.66
     }
   ],
   "strong_relative_180d": [
     {
-      "name": "元件",
-      "pct_day": -4.79,
-      "pct_5d": -10.05,
-      "pct_20d": -1.67,
-      "pct_30d": -11.64,
-      "pct_60d": -17.22,
-      "pct_90d": -3.29,
-      "pct_180d": 10.02,
-      "pct_52w": 42.8,
-      "relative_5d": -10.05,
-      "relative_20d": -1.67,
-      "relative_30d": -11.64,
-      "relative_60d": -17.22,
-      "relative_90d": -3.29,
-      "relative_180d": 10.02,
-      "relative_52w": 42.8
-    },
-    {
       "name": "银行",
       "pct_day": -0.14,
       "pct_5d": 0.03,
@@ -3809,28 +3719,28 @@
       "relative_90d": 8.18,
       "relative_180d": -11.79,
       "relative_52w": -11.53
+    },
+    {
+      "name": "公路铁路运输",
+      "pct_day": -0.02,
+      "pct_5d": -1.8,
+      "pct_20d": -5.29,
+      "pct_30d": -2.57,
+      "pct_60d": -4.22,
+      "pct_90d": 2.52,
+      "pct_180d": -11.96,
+      "pct_52w": -9.66,
+      "relative_5d": -1.8,
+      "relative_20d": -5.29,
+      "relative_30d": -2.57,
+      "relative_60d": -4.22,
+      "relative_90d": 2.52,
+      "relative_180d": -11.96,
+      "relative_52w": -9.66
     }
   ],
   "strong_52w": [
     {
-      "name": "元件",
-      "pct_day": -4.79,
-      "pct_5d": -10.05,
-      "pct_20d": -1.67,
-      "pct_30d": -11.64,
-      "pct_60d": -17.22,
-      "pct_90d": -3.29,
-      "pct_180d": 10.02,
-      "pct_52w": 42.8,
-      "relative_5d": -10.05,
-      "relative_20d": -1.67,
-      "relative_30d": -11.64,
-      "relative_60d": -17.22,
-      "relative_90d": -3.29,
-      "relative_180d": 10.02,
-      "relative_52w": 42.8
-    },
-    {
       "name": "电子化学品",
       "pct_day": -5.55,
       "pct_5d": -8.99,
@@ -3991,28 +3901,28 @@
       "relative_90d": 1.12,
       "relative_180d": -9.56,
       "relative_52w": 1.32
+    },
+    {
+      "name": "油气开采及服务",
+      "pct_day": 0.61,
+      "pct_5d": -1.8,
+      "pct_20d": -9.07,
+      "pct_30d": -13.98,
+      "pct_60d": -18.46,
+      "pct_90d": -14.82,
+      "pct_180d": -38.34,
+      "pct_52w": -0.25,
+      "relative_5d": -1.8,
+      "relative_20d": -9.07,
+      "relative_30d": -13.98,
+      "relative_60d": -18.46,
+      "relative_90d": -14.82,
+      "relative_180d": -38.34,
+      "relative_52w": -0.25
     }
   ],
   "strong_relative_52w": [
     {
-      "name": "元件",
-      "pct_day": -4.79,
-      "pct_5d": -10.05,
-      "pct_20d": -1.67,
-      "pct_30d": -11.64,
-      "pct_60d": -17.22,
-      "pct_90d": -3.29,
-      "pct_180d": 10.02,
-      "pct_52w": 42.8,
-      "relative_5d": -10.05,
-      "relative_20d": -1.67,
-      "relative_30d": -11.64,
-      "relative_60d": -17.22,
-      "relative_90d": -3.29,
-      "relative_180d": 10.02,
-      "relative_52w": 42.8
-    },
-    {
       "name": "电子化学品",
       "pct_day": -5.55,
       "pct_5d": -8.99,
@@ -4173,6 +4083,24 @@
       "relative_90d": 1.12,
       "relative_180d": -9.56,
       "relative_52w": 1.32
+    },
+    {
+      "name": "油气开采及服务",
+      "pct_day": 0.61,
+      "pct_5d": -1.8,
+      "pct_20d": -9.07,
+      "pct_30d": -13.98,
+      "pct_60d": -18.46,
+      "pct_90d": -14.82,
+      "pct_180d": -38.34,
+      "pct_52w": -0.25,
+      "relative_5d": -1.8,
+      "relative_20d": -9.07,
+      "relative_30d": -13.98,
+      "relative_60d": -18.46,
+      "relative_90d": -14.82,
+      "relative_180d": -38.34,
+      "relative_52w": -0.25
     }
   ],
   "weak_5d": [
@@ -4193,24 +4121,6 @@
       "relative_90d": 18.07,
       "relative_180d": -14.56,
       "relative_52w": -16.25
-    },
-    {
-      "name": "元件",
-      "pct_day": -4.79,
-      "pct_5d": -10.05,
-      "pct_20d": -1.67,
-      "pct_30d": -11.64,
-      "pct_60d": -17.22,
-      "pct_90d": -3.29,
-      "pct_180d": 10.02,
-      "pct_52w": 42.8,
-      "relative_5d": -10.05,
-      "relative_20d": -1.67,
-      "relative_30d": -11.64,
-      "relative_60d": -17.22,
-      "relative_90d": -3.29,
-      "relative_180d": 10.02,
-      "relative_52w": 42.8
     },
     {
       "name": "自动化设备",
@@ -4355,6 +4265,24 @@
       "relative_90d": -13.38,
       "relative_180d": -36.29,
       "relative_52w": -24.77
+    },
+    {
+      "name": "光伏设备",
+      "pct_day": -1.99,
+      "pct_5d": -7.57,
+      "pct_20d": -19.58,
+      "pct_30d": -13.49,
+      "pct_60d": -22.44,
+      "pct_90d": -17.57,
+      "pct_180d": -45.73,
+      "pct_52w": -27.21,
+      "relative_5d": -7.57,
+      "relative_20d": -19.58,
+      "relative_30d": -13.49,
+      "relative_60d": -22.44,
+      "relative_90d": -17.57,
+      "relative_180d": -45.73,
+      "relative_52w": -27.21
     }
   ],
   "anti_drop": [
@@ -4375,24 +4303,6 @@
       "relative_90d": 13.73,
       "relative_180d": -14.03,
       "relative_52w": -13.37
-    },
-    {
-      "name": "元件",
-      "pct_day": -4.79,
-      "pct_5d": -10.05,
-      "pct_20d": -1.67,
-      "pct_30d": -11.64,
-      "pct_60d": -17.22,
-      "pct_90d": -3.29,
-      "pct_180d": 10.02,
-      "pct_52w": 42.8,
-      "relative_5d": -10.05,
-      "relative_20d": -1.67,
-      "relative_30d": -11.64,
-      "relative_60d": -17.22,
-      "relative_90d": -3.29,
-      "relative_180d": 10.02,
-      "relative_52w": 42.8
     },
     {
       "name": "IT服务",
@@ -4537,6 +4447,24 @@
       "relative_90d": -3.0,
       "relative_180d": -20.92,
       "relative_52w": -26.88
+    },
+    {
+      "name": "软件开发",
+      "pct_day": -3.01,
+      "pct_5d": -1.46,
+      "pct_20d": -3.71,
+      "pct_30d": -11.27,
+      "pct_60d": -12.63,
+      "pct_90d": 3.47,
+      "pct_180d": -27.8,
+      "pct_52w": -26.26,
+      "relative_5d": -1.46,
+      "relative_20d": -3.71,
+      "relative_30d": -11.27,
+      "relative_60d": -12.63,
+      "relative_90d": 3.47,
+      "relative_180d": -27.8,
+      "relative_52w": -26.26
     }
   ],
   "index": {
