@@ -32,7 +32,7 @@
 配套两条前置拦截（在闸之前就挡住，不用等 CI）：
 
 - `.gitignore` 已锚定 `/ops/`，并忽略 `*.zip *.7z *.tar *.tgz *.rar *.iso *.dmp *.mp4`、`/node_modules/`、`/.venv/`、`/backup/`、`__pycache__/` 等大件，防任何 `git add -A` 类工作流回灌。
-- `docs/ops/NOLOST_IGNORE.json` 与 nolost 守卫只自愈 `algorithms/ docs/ .github/ tools/` 四个前缀，`ops/` 不会被自愈复活。
+- `docs/ops/NOLOST_IGNORE.json` 与 nolost 守卫只自愈 `algorithms/ docs/ .github/ tools/ scripts/` 五个前缀，`ops/` 不会被自愈复活（`scripts/` 于 2026-12-08 纳入，本守卫脚本因此也受零丢失保护）。
 
 实现位置：
 

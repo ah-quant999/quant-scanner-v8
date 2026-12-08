@@ -98,7 +98,8 @@
 
 **保护范围**（只保护「人写、bot 不重算」的源）：`index.html` `logic.html` `v6_memo*.html`
 `AGENTS.md` `DO_NOT_DELETE.md` `requirements.txt` `update_v8.py` `guard_*.py` `v8_verify_layer_parity.py`
-+ 目录 `algorithms/` `docs/` `.github/` `tools/`。
++ 目录 `algorithms/` `docs/` `.github/` `tools/` `scripts/`（`scripts/` 于 2026-12-08 主人令纳入：
+61 文件 / 0.6MB，同属「人写不重算」；被旧树覆盖砸掉时是静默的，故纳入守护）。
 **明确排除**：`data/` `raw_data/` `backup/` 与凭证类（`*token*` `*cookie*` `*secret*` `.env` `.pem` `.key`）
 —— 构建产物每日重算，纳入保护只会把陈旧数据强塞回线上；凭证绝不入快照、不入仓。
 

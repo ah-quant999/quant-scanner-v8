@@ -89,6 +89,17 @@ PROTECTED_PREFIXES = (
     "docs/",
     ".github/",
     "tools/",
+    # 🔓 2026-12-08 主人令「确定是不是真的需要保护，是的话就纳入」→ 纳入 scripts/
+    #   ① 属性相符：61 个文件 / 0.6MB，全是「人写、bot 不重算」的源（构建、守卫、体检脚本），
+    #      正是本元组注释所写的设计对象；data/raw_data 那种每日重算的产物才该排除。
+    #   ② 风险是**静默**的：旧树覆盖（stale base_tree）一次性砸掉一批刚推的文件，且
+    #      git 历史里连删除提交都没有（2026-10-26 实证 api-push-stale-base-index-clobber）。
+    #      scripts/ 平时无人盯，被砸了不会像数据卡那样当场暴露 —— 恰是零丢失该管的对象。
+    #      （CI 唯一调用点 scripts/repo_size_guard.py 缺失会 fail loud，但它只是 61 个里的 1 个。）
+    #   ③ 成本可忽略：基线 +61 条（≈+8KB）、快照 ≤0.6MB（gz 后更小）、每轮多扫 61 个文件。
+    #   ④ 副作用受控：今后删 scripts/ 下任何脚本须先 `ignore` 登记，否则按协议自动捞回；
+    #      `unignore` 可撤销，远端仍在册时豁免自动失效（无误登记盲区）。
+    "scripts/",
 )
 PROTECTED_ROOT_FILES = (
     "index.html",
