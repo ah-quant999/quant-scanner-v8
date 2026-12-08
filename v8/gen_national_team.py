@@ -152,33 +152,59 @@ if bv and bv.get('ratio_max') and bv.get('data_date') == _d_today:
         d_detail += '，覆盖 %d/6 只' % int(bv['ok_count'])
     d_ready = True
 
-# ── 🛡️ 盘后新鲜度闸门（防假新鲜·主人令 09-23，2026-12-08 改相对时效） ──────
+# ── 🛡️ 盘后新鲜度闸门（防假新鲜·主人令 09-23，2026-12-08 改「数据归属日」判据） ──
 # 目的不变：上游未就绪时保留上版不写盘（宁缺勿错）。
 # 🔴 2026-12-08 一劳永逸修法（血证见上方基准日注释）：原判据「C 源 update_time 必须是
 #   『今日』且 hour ≥ 15」有两个硬伤：
 #     ① 数据落盘时刻 ≠ 数据所属交易日 —— 12-07 的盘后资金流实测 12-08 04:56 才落盘
 #        （push2his 限速+重试），旧判据在 20:50 与次日早盘两个时点都会把它判成「未就绪」；
 #     ② 早盘补算（唯一能拿 T-1 份额的时段）被 hour<15 全时段封死。
-#   改为「相对时效」：C 源 update_time 距今 0~20h 即视为盘后已落盘（容忍 1h 未来时钟偏差）。
-#   20h 覆盖「昨夜盘后 → 今早补算」，又能在真正断更 >20h 时拒绝写盘；同为防伪，不放松。
+#   更严重的是「反向污染」（2026-12-08 09:40 实测）：盘中 09:32 的 SECTOR_FUND_FLOW
+#   被盘前/实时档写入后，旧判据只看到「今日且…」便放行 ⇒ C 路拿**盘中资金流**充当盘后值
+#   （银行 +1.88 亿 = 开盘 2 分钟数据），整卡分数从 -5.8 翻成 +1.7，属口径错误。
+#   现改为「先还原数据归属日，再与基准日比对」：
+#     落盘时刻 <07:00 ⇒ 跨零点补跑 = 前一工作日盘后数据（周末回退到周五）；
+#     ≥15:00        ⇒ 当日盘后数据；
+#     07:00–15:00   ⇒ 盘前/盘中实时数据，**一律不用于盘后卡**（data_day=None）。
+#   归属日 == 基准日才放行/计分，否则 C 标未就绪、权重重分（宁可少一路，不混时点）。
 _nt_now = bj_now()
 _sf_ut = (sf or {}).get('update_time') or ''
 _sf_ok = False
+_sf_data_day = None
 _sf_age_h = None
 if _sf_ut:
     try:
         _sf_dt = datetime.datetime.strptime(_sf_ut[:16], '%Y-%m-%d %H:%M')
         _sf_dt = _sf_dt.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=8)))
         _sf_age_h = (bj_now() - _sf_dt).total_seconds() / 3600.0
-        _sf_ok = (-1.0 <= _sf_age_h <= 20.0)
+        _h = _sf_dt.hour
+        if _h < 7:                                   # 跨零点补跑 ⇒ 前一工作日盘后
+            _d = _sf_dt.date() - datetime.timedelta(days=1)
+            while _d.weekday() >= 5:
+                _d = _d - datetime.timedelta(days=1)
+            _sf_data_day = _d.strftime('%Y-%m-%d')
+        elif _h >= 15:                               # 当日盘后
+            _sf_data_day = _sf_dt.strftime('%Y-%m-%d')
+        else:                                        # 07:00–15:00 = 盘前/盘中实时，不可用于盘后卡
+            _sf_data_day = None
+        _sf_ok = (_sf_data_day == _d_today) and (-1.0 <= _sf_age_h <= 20.0)
     except ValueError:
         _sf_ok = False
 if not _sf_ok and os.environ.get('NT_FORCE') != '1':
-    print('⏸️ NATIONAL_TEAM: 盘后资金流未就绪（SECTOR_FUND_FLOW.update_time=%r, age=%s h），'
-          '保留上版不写盘（宁缺勿错）' % (_sf_ut, ('%.1f' % _sf_age_h) if _sf_age_h is not None else 'n/a'))
+    print('⏸️ NATIONAL_TEAM: 盘后资金流未就绪（SECTOR_FUND_FLOW.update_time=%r, 归属日=%s, 基准日=%s, age=%s h），'
+          '保留上版不写盘（宁缺勿错）'
+          % (_sf_ut, _sf_data_day, _d_today, ('%.1f' % _sf_age_h) if _sf_age_h is not None else 'n/a'))
     sys.exit(0)
 if not _sf_ok:
     print('⚠️ NATIONAL_TEAM: NT_FORCE=1 强制写盘（盘后资金流仍未就绪：%r）' % _sf_ut)
+if _sf_data_day != _d_today:
+    # C 路（大金融净流入）单独降级：时点不对就不用它的值，标未就绪让权重重分。
+    # 仅在 NT_FORCE=1 强制写盘时走到这里（否则上面已 exit）；此时也不许拿错时点数据计分。
+    c_ready = False
+    c_val = None
+    c_detail = ('大金融资金流为%s数据（归属日 %s ≠ 基准日 %s），不用于盘后卡'
+                % ('盘前/盘中实时' if _sf_data_day is None else '旧',
+                   _sf_data_day or '—', _d_today))
 
 # ── 权重重分 + 计分 ─────────────────────────────────────────────────
 W = {'A':30, 'B':30, 'C':15, 'D':25}
