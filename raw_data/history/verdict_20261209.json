@@ -1,12 +1,12 @@
 {
  "date": "2026-12-08",
- "generated": "2026-12-09 02:53:14",
+ "generated": "2026-12-09 07:09:11",
  "verdict": {
   "cap_pct": 50,
   "label": "攻"
  },
  "inputs": {
-  "tactic_score": 3,
+  "tactic_score": 2,
   "tactic_exposure": 0.95,
   "senti_phase": "狂热",
   "senti_score": 86.0,
@@ -23,8 +23,8 @@
   "top_sectors": [],
   "top_stocks": [
    "海大集团",
-   "乐鑫科技",
-   "建设银行"
+   "建设银行",
+   "乐鑫科技"
   ]
  },
  "checks_hit": 7,
