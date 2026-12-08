@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "generated": "2026-12-09 00:05:04",
+ "generated": "2026-12-09 02:53:14",
  "verdict": {
   "cap_pct": 50,
   "label": "攻"
@@ -15,16 +15,16 @@
   "up": 2166,
   "down": 171,
   "breadth": 0.926829268292683,
-  "crisis": 34.9,
+  "crisis": 34.5,
   "sh_close": 3641.73,
   "sh_chg": 1.14,
-  "zz1000_close": 7945.96,
-  "flow_in_cnt": 26,
+  "zz1000_close": 6175.06,
+  "flow_in_cnt": 40,
   "top_sectors": [],
   "top_stocks": [
    "海大集团",
-   "建设银行",
-   "乐鑫科技"
+   "乐鑫科技",
+   "建设银行"
   ]
  },
  "checks_hit": 7,
