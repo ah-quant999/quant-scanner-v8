@@ -118,9 +118,28 @@ if sf:
 #   非下跌日按中性 50 计（放量不判护盘，不编造语义）；数据缺失/过期 ⇒ 未就绪重分权。
 d_val = None; d_detail = None; d_ready = False; d_base = None; d_down = None
 bv = load('raw_data/broad_etf_volume.json')
-# 跨零点口径与下方盘后闸门一致（GitHub schedule 拖过零点时按「昨日」判定，见闸门注释）
+
+# ── 🎯 2026-12-08 一劳永逸：「最近一个已收盘交易日」统一基准日 ──────────
+# 血证（2026-12-08 主人报「实时数据盘前没更新」）：
+#   12-07（周一）盘后 20:50 档 cron 哑火 → 当日未重算；12-08 08:37 A 源（上交所份额）
+#   才把 12-07 份额推上 main，而 workflow_run 兜底被旧窗口 UTC T07–T15（北京 15:00–23:59）
+#   挡掉 ⇒ 早上 08:44 主链完成后生不成新卡，卡面 data_date 卡在 12-04 长达两个交易日。
+# 根因二层：
+#   ① 口径错位：旧 data_date 直接取 A 源（T+1 份额披露日），天然比 B/C 盘后源落后一天，
+#      于是「20:50 正常跑」也总是显示前一天，用户无法分辨「正常滞后」与「真断更」；
+#   ② 调度错位：唯一能拿到 T-1 份额的早晨时段被窗口排除。
+# 现统一以「最近一个已收盘交易日」为基准日（盘前/盘中取昨日，收盘后取今日，周末回退），
+#   A 源披露日单列 a_data_date，卡面不再因 T+1 滞后而误显陈旧。
+def _last_closed_day(now):
+    d = now.date()
+    if now.hour < 15:                      # 今日尚未收盘（盘前/盘中）
+        d = d - datetime.timedelta(days=1)
+    while d.weekday() >= 5:                # 周六/周日回退到周五
+        d = d - datetime.timedelta(days=1)
+    return d.strftime('%Y-%m-%d')
+
 _nt_dt0 = bj_now()
-_d_today = (_nt_dt0 - datetime.timedelta(days=1)).strftime('%Y-%m-%d') if _nt_dt0.hour < 7 else _nt_dt0.strftime('%Y-%m-%d')
+_d_today = _last_closed_day(_nt_dt0)       # D 路（收盘定稿口径）与 data_date 同基准
 if bv and bv.get('ratio_max') and bv.get('data_date') == _d_today:
     d_val = round(float(bv['ratio_max']), 2)
     d_down = bool(bv.get('down_day'))
@@ -133,26 +152,30 @@ if bv and bv.get('ratio_max') and bv.get('data_date') == _d_today:
         d_detail += '，覆盖 %d/6 只' % int(bv['ok_count'])
     d_ready = True
 
-# ── 🛡️ 盘后新鲜度闸门（防假新鲜·主人令 09-23） ──────────────────────
-# C 源 SECTOR_FUND_FLOW.js 必须为「今日收盘后（hour ≥ 15）」的盘后数据，否则整卡保留上版不写盘。
-# 阈值说明：A 股 15:00 收盘，盘后资金流管线固定在 ~15:45 落戳，故以 ≥15（收盘后）判定，
-#   原 ≥16 会把每天 15:45 的有效盘后数据误判为「未就绪」→ 卡永久停在旧版（实测卡在 10-20）。
-# 手工急救可用 NT_FORCE=1 跳过闸门（会留下 source_time 审计痕迹）。
-# GitHub schedule 可能拖数小时跨过北京零点（实测 2026-10-22 拖 5h 落到次日 01:39 CST），
-# 跨零点时段（0-7 点）按「昨日」判定，否则盘后闸门永远过不了、卡永久停更。
+# ── 🛡️ 盘后新鲜度闸门（防假新鲜·主人令 09-23，2026-12-08 改相对时效） ──────
+# 目的不变：上游未就绪时保留上版不写盘（宁缺勿错）。
+# 🔴 2026-12-08 一劳永逸修法（血证见上方基准日注释）：原判据「C 源 update_time 必须是
+#   『今日』且 hour ≥ 15」有两个硬伤：
+#     ① 数据落盘时刻 ≠ 数据所属交易日 —— 12-07 的盘后资金流实测 12-08 04:56 才落盘
+#        （push2his 限速+重试），旧判据在 20:50 与次日早盘两个时点都会把它判成「未就绪」；
+#     ② 早盘补算（唯一能拿 T-1 份额的时段）被 hour<15 全时段封死。
+#   改为「相对时效」：C 源 update_time 距今 0~20h 即视为盘后已落盘（容忍 1h 未来时钟偏差）。
+#   20h 覆盖「昨夜盘后 → 今早补算」，又能在真正断更 >20h 时拒绝写盘；同为防伪，不放松。
 _nt_now = bj_now()
-_nt_today = (_nt_now - datetime.timedelta(days=1)).strftime('%Y-%m-%d') if _nt_now.hour < 7 else _nt_now.strftime('%Y-%m-%d')
 _sf_ut = (sf or {}).get('update_time') or ''
 _sf_ok = False
+_sf_age_h = None
 if _sf_ut:
     try:
         _sf_dt = datetime.datetime.strptime(_sf_ut[:16], '%Y-%m-%d %H:%M')
-        _sf_ok = (_sf_dt.strftime('%Y-%m-%d') == _nt_today and _sf_dt.hour >= 15)
+        _sf_dt = _sf_dt.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=8)))
+        _sf_age_h = (bj_now() - _sf_dt).total_seconds() / 3600.0
+        _sf_ok = (-1.0 <= _sf_age_h <= 20.0)
     except ValueError:
         _sf_ok = False
 if not _sf_ok and os.environ.get('NT_FORCE') != '1':
-    print('⏸️ NATIONAL_TEAM: 盘后资金流未就绪（SECTOR_FUND_FLOW.update_time=%r），'
-          '保留上版不写盘（宁缺勿错）' % _sf_ut)
+    print('⏸️ NATIONAL_TEAM: 盘后资金流未就绪（SECTOR_FUND_FLOW.update_time=%r, age=%s h），'
+          '保留上版不写盘（宁缺勿错）' % (_sf_ut, ('%.1f' % _sf_age_h) if _sf_age_h is not None else 'n/a'))
     sys.exit(0)
 if not _sf_ok:
     print('⚠️ NATIONAL_TEAM: NT_FORCE=1 强制写盘（盘后资金流仍未就绪：%r）' % _sf_ut)
@@ -247,8 +270,16 @@ subs.append({
               if (d_ready and d_val is not None) else '—未就绪')
 })
 
+import re as _re
+_rs_dd = str((rs or {}).get('data_date') or '')
+_a_dd = str((e or {}).get('data_date') or '')
+if not _re.match(r'^\d{4}-\d{2}-\d{2}$', _rs_dd):
+    _rs_dd = ''      # B 源缺失/无 data_date ⇒ 不冒充，回落基准日
 out = {
-    'data_date': (e.get('data_date') if e else None) or bj_now().strftime('%Y-%m-%d'),
+    # 🎯 2026-12-08：卡面数据日 = 盘后定稿源（B 源 SECTOR_RS.data_date，与 D 路同基准）。
+    # 旧版直接取 A 源披露日 ⇒ T+1 滞后被误读成「整卡断更」。A 源披露日单列 a_data_date。
+    'data_date': _rs_dd or _d_today,
+    'a_data_date': _a_dd or None,
     'update_time': bj_now().strftime('%Y-%m-%d %H:%M:%S'),
     'source_time': max(x for x in [(e or {}).get('update_time') or '',
                                    (rs or {}).get('update_time') or '',
@@ -266,7 +297,8 @@ out = {
                   '盘中实时可得的只有 D 路（成交额口径），A 路须等次日份额披露——两者不同时点，勿混读。不构成交易建议。',
     'lag_note': {'A': 'T+1（上交所份额次日披露）', 'B': '盘后（当日收盘后）',
                  'C': '盘后（当日收盘后）', 'D': '盘中（成交额实时，当日盘后亦可复核）'},
-    'lag_summary': '盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）',
+    'lag_summary': ('盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）'
+                    + ('' if (not _a_dd or _a_dd == (_rs_dd or _d_today)) else ('（A 路份额披露日 %s，落后卡面数据日）' % _a_dd))),
     'oneline': _oneline()
 }
 
