@@ -269,7 +269,11 @@ def build(window_days: int = DEFAULT_WINDOW_DAYS, today: _dt.date | None = None,
               ind_agg[0]["inc_cnt"] if ind_agg else 0))
 
     return {
-        "update_time": _dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
+        # 🔴 2026-12-08 一劳永逸（铁律⑤ 北京时间）：原 _dt.datetime.now() 在 cn runner（Windows）
+        #   取的是机器本地时区，实测写成 UTC —— 09:33 落盘却显示「01:33」，卡面「更新于 01:33」
+        #   比真实早 8 小时，与「盘后档」语境直接冲突（用户会判成凌晨跑的旧数据）。
+        #   显式 +08:00，任何机器/云端都写北京时间。
+        "update_time": _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M"),
         "data_type": "real",
         "source": "东方财富数据中心·股东增减持（RPT_SHARE_HOLDER_INCREASE）",
         "caliber": "全市场法定披露增减持明细（去除未来时戳），按金额聚合增持榜/减持榜与行业板块聚焦",
