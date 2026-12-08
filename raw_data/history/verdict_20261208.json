@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "generated": "2026-12-08 19:39:54",
+ "generated": "2026-12-08 20:46:01",
  "verdict": {
   "cap_pct": 50,
   "label": "攻"
@@ -15,22 +15,26 @@
   "up": 2166,
   "down": 171,
   "breadth": 0.926829268292683,
-  "crisis": 34.5,
+  "crisis": 34.9,
   "sh_close": 3641.73,
   "sh_chg": 1.14,
-  "zz1000_close": 5980.25,
-  "flow_in_cnt": 26,
-  "top_sectors": [],
+  "zz1000_close": 7945.96,
+  "flow_in_cnt": 40,
+  "top_sectors": [
+   "同花顺漂亮100",
+   "高股息精选",
+   "液冷概念"
+  ],
   "top_stocks": [
    "海大集团",
-   "中国神华",
-   "建设银行"
+   "建设银行",
+   "乐鑫科技"
   ]
  },
  "checks_hit": 7,
  "checks_total": 8,
- "list_gate_ok": false,
- "list_gate_why": "榜单陈旧12-07、validity=degraded、分辩度不足（乘子前最高分=9.9，健康阈值≥10）",
+ "list_gate_ok": true,
+ "list_gate_why": "榜单有效",
  "forward_ref": {
   "sh_close": 3641.73,
   "date": "2026-12-08"

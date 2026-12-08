@@ -1,9 +1,9 @@
 {
- "update_time": "2026-12-08 19:02:22",
+ "update_time": "2026-12-08 20:45:59",
  "data_date": null,
  "universe": {
-  "total": 4,
-  "scanned": 4
+  "total": 320,
+  "scanned": 318
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [],
@@ -12,21 +12,25 @@
    "code": "688758",
    "name": "赛分科技",
    "case": true,
-   "price": 20.37,
+   "price": 29.06,
    "above_ma20": false,
-   "vol_ratio": 0.759,
-   "off_high20": -14.7,
+   "vol_ratio": 1.203,
+   "off_high20": -14.43,
    "hit_now": false,
-   "recent": null
+   "recent": {
+    "date": "2026-09-16",
+    "days_ago": 11,
+    "vol_ratio": 0.773
+   }
   },
   {
    "code": "688690",
    "name": "纳微科技",
    "case": true,
-   "price": 38.23,
-   "above_ma20": true,
-   "vol_ratio": 0.817,
-   "off_high20": -2.87,
+   "price": 35.73,
+   "above_ma20": false,
+   "vol_ratio": 0.824,
+   "off_high20": -12.85,
    "hit_now": false,
    "recent": null
   },
@@ -34,16 +38,12 @@
    "code": "688046",
    "name": "药康生物",
    "case": true,
-   "price": 28.79,
+   "price": 28.24,
    "above_ma20": false,
-   "vol_ratio": 0.939,
-   "off_high20": -16.55,
+   "vol_ratio": 0.669,
+   "off_high20": -26.61,
    "hit_now": false,
-   "recent": {
-    "date": "2026-11-12",
-    "days_ago": 18,
-    "vol_ratio": 0.808
-   }
+   "recent": null
   },
   {
    "code": "688222",
