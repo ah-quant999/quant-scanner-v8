@@ -65,6 +65,31 @@ def main():
     ratios, max_ratio, max_etf, max_amt = [], 0.0, "", 0.0
     ok = 0
     last_date = ""
+
+    # 🔴 2026-12-08 一劳永逸：**幂等 + 覆盖率闸门**（防「每次重抓都把好数据换成残数据」）
+    #   血证：同日 09:40 那次 6/6 覆盖、下跌日 -0.50%、ratio 1.265 是正确值；
+    #   09:47 再跑时 push2his 按 IP 限速掉 2 只 ⇒ 4/6、指数判定翻成「非下跌日」，
+    #   把 D 路从「下跌日略放量」改判成「中性」——同一份已收盘数据被重抓搅乱。
+    #   两道保护：
+    #     ① 已有文件的数据日 == 最近已收盘交易日 且 6/6 覆盖 ⇒ 直接复用，不重抓（省 IP、保稳定）；
+    #     ② 本次抓取覆盖不足 6/6 ⇒ 不写盘，保留上版（残缺样本宁可不用）。
+    _today_s0 = bj.strftime("%Y-%m-%d")
+    _tgt = _today_s0
+    if bj.hour < 15:
+        _d0 = bj.date() - datetime.timedelta(days=1)
+        while _d0.weekday() >= 5:
+            _d0 = _d0 - datetime.timedelta(days=1)
+        _tgt = _d0.strftime("%Y-%m-%d")
+    try:
+        _prev = json.load(open(OUT, encoding="utf-8"))
+        if (_prev.get("data_date") == _tgt and _prev.get("ratio_max")
+                and int(_prev.get("ok_count") or 0) >= len(ETFS)):
+            print("[broad_etf] SKIP 已有 %s 的完整数据（ratio_max=%s, 覆盖%s/%d），不重抓"
+                  % (_tgt, _prev.get("ratio_max"), _prev.get("ok_count"), len(ETFS)), flush=True)
+            return 0
+    except Exception:  # noqa
+        pass
+
     for secid, code, name in ETFS:
         try:
             kl = fetch_kline(secid)
@@ -134,6 +159,10 @@ def main():
 
     if ok == 0 or max_ratio <= 0:
         print("[broad_etf] ⚠ 无有效宽基ETF数据，不写文件（gen 侧判 D 未就绪）", flush=True)
+        return 1
+    # 覆盖率闸门：不足 6/6 视为残缺样本（IP 限速常见），不覆盖上版可用数据
+    if ok < len(ETFS):
+        print("[broad_etf] ⚠ 覆盖仅 %d/%d（限速/断连），不写文件 —— 保留上版完整数据" % (ok, len(ETFS)), flush=True)
         return 1
 
     payload = {
