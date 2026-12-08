@@ -1,1 +1,1 @@
-window.HB_ALIMI = {"last_time":"2026-12-08 13:13:35","status":"ok","machine":"alimi-cn","source":"alimi_heartbeat","mail_channel":"down","mail_channel_detail":"no_config (两处标准路径均无 v8_smtp_config.json，亦无通道旗标)","update_time":"2026-12-08 13:13:35","republish_time":"2026-12-08 13:32:05"};
+window.HB_ALIMI = {"last_time":"2026-12-09 02:47:20","status":"ok","machine":"alimi-cn","source":"alimi_heartbeat","mail_channel":"down","mail_channel_detail":"no_config (两处标准路径均无 v8_smtp_config.json，亦无通道旗标)","update_time":"2026-12-09 02:47:20","republish_time":"2026-12-09 03:58:06"};

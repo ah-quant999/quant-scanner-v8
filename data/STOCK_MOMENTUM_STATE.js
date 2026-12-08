@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-09 02:50",
- "generated": "2026-12-09 02:50",
+ "update_time": "2026-12-09 03:59",
+ "generated": "2026-12-09 03:59",
  "meta": {
-  "generated": "2026-12-09 02:50",
+  "generated": "2026-12-09 03:59",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 1,
   "days_with_consensus": 0,
@@ -372,13 +372,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
-      "code": "002086",
-      "name": "东方海洋",
-      "change_pct": 9.981,
-      "price": 5.84,
-      "category": "突破"
-     },
-     {
       "code": "300972",
       "name": "万辰集团",
       "change_pct": 3.973,
@@ -670,6 +663,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "冀东装备",
       "change_pct": 4.609,
       "price": 8.17,
+      "category": "突破"
+     },
+     {
+      "code": "603161",
+      "name": "科华控股",
+      "change_pct": 3.467,
+      "price": 11.64,
       "category": "突破"
      }
     ],
@@ -1328,13 +1328,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
-      "code": "002086",
-      "name": "东方海洋",
-      "change_pct": 9.981,
-      "price": 5.84,
-      "category": "短线选股"
-     },
-     {
       "code": "300972",
       "name": "万辰集团",
       "change_pct": 3.973,
@@ -1626,6 +1619,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "冀东装备",
       "change_pct": 4.609,
       "price": 8.17,
+      "category": "短线选股"
+     },
+     {
+      "code": "603161",
+      "name": "科华控股",
+      "change_pct": 3.467,
+      "price": 11.64,
       "category": "短线选股"
      }
     ],
@@ -1694,13 +1694,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
-      "code": "002086",
-      "name": "东方海洋",
-      "change_pct": 9.981,
-      "price": 5.84,
-      "category": "强势股"
-     },
-     {
       "code": "300972",
       "name": "万辰集团",
       "change_pct": 3.973,
@@ -1992,6 +1985,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "冀东装备",
       "change_pct": 4.609,
       "price": 8.17,
+      "category": "强势股"
+     },
+     {
+      "code": "603161",
+      "name": "科华控股",
+      "change_pct": 3.467,
+      "price": 11.64,
       "category": "强势股"
      }
     ]
