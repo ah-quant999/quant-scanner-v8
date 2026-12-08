@@ -1,9 +1,9 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-12-07",
   "a_data_date": "2026-12-07",
-  "update_time": "2026-12-08 09:34:04",
-  "source_time": "2026-12-08 09:33:57",
-  "score": 51.3,
+  "update_time": "2026-12-08 09:37:27",
+  "source_time": "2026-12-08 09:36:10",
+  "score": 54.0,
   "verdict": "中性",
   "verdict_color": "#38bdf8",
   "ready_count": 3,
@@ -34,23 +34,23 @@ window.NATIONAL_TEAM = {
       "key": "C",
       "name": "大金融资金净流入",
       "weight": 15,
-      "ready": true,
+      "ready": false,
       "freq": "盘后",
-      "value": -5.8,
+      "value": null,
       "unit": "亿",
-      "detail": "大金融净流入 -5.8 亿（银行 -5.8）",
-      "status": "❌流出"
+      "detail": "SECTOR_FUND_FLOW.js 未就绪",
+      "status": "—未就绪"
     },
     {
       "key": "D",
       "name": "宽基ETF放量异动",
       "weight": 25,
-      "ready": false,
+      "ready": true,
       "freq": "盘中",
-      "value": null,
+      "value": 1.26,
       "unit": "×",
-      "detail": "broad_etf_volume.json 缺失/过期（post_close 档未落盘）",
-      "status": "—未就绪"
+      "detail": "华泰沪深300ETF 当日成交 97.2 亿 = 20日均 1.26×（大盘跌 -0.50%），覆盖 6/6 只",
+      "status": "🟡略放量"
     }
   ],
   "method": "4 子信号加权（缺失项权重重分）；宽基ETF净申购30%（T+1·上交所份额日环比） + 大金融相对强度30%（盘后） + 大金融资金净流入15%（盘后） + 宽基ETF放量异动25%（盘中·头部宽基成交额/20日均额，护盘公开指纹）。2026-11-05 主人令新接入 D 路；2026-11-27 主人令权重科学化 A40→30 / D15→25（滞后单点源降权、不可停源升权，历史分不可横向对比）。汇金持仓环比胶囊已于 2026-11-04 移除（季报滞后约2年、权重0%、无增量信息）。",
@@ -62,5 +62,5 @@ window.NATIONAL_TEAM = {
     "D": "盘中（成交额实时，当日盘后亦可复核）"
   },
   "lag_summary": "盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）",
-  "oneline": "综合 51.3（中性）：宽基ETF净申购 24.6 亿＝托盘力度中性，大金融弱势，大金融资金净流出 5.8 亿。"
+  "oneline": "综合 54.0（中性）：宽基ETF净申购 24.6 亿＝托盘力度中性，大金融弱势，下跌日宽基ETF未显著放量 1.26×。"
 };
