@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-08 21:02:39",
+  "update_time": "2026-12-09 00:24:30",
   "pool_size": 0,
   "raw_pool_size": 0,
   "selected_size": 0,
@@ -9,8 +9,8 @@
   "items": [],
   "sentiment_meta": {
     "phase": "回暖",
-    "score": 79.5,
-    "delta_pct": 74.51,
+    "score": 55.5,
+    "delta_pct": -29.41,
     "advice": "🌱 情绪回暖：可适度参与，盯紧最高板扩展",
     "source": "LIMIT_UP_HEATMAP"
   },

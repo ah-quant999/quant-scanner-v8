@@ -1,39 +1,39 @@
 {
-  "calc_time": "2026-12-08",
-  "update_time": "2026-12-08",
+  "calc_time": "2026-12-09",
+  "update_time": "2026-12-09",
   "method": "①持仓周期≤10d + ②≥3信号共振 + ③市场regime门控(grind/panic)",
   "backtest_sample": {
     "stocks_analyzed": 1246,
     "gold_pool_size": 1246,
     "survivor_bias_warning": true,
     "entry_caliber_ver": 3,
-    "signal_window": "2023-08-14~2026-12-04"
+    "signal_window": "2023-08-16~2026-12-04"
   },
   "optimized": {
     "label": "🎯 优化策略(≥3共振+regime+5~10d)",
-    "total_signals": 31542,
+    "total_signals": 32908,
     "periods": {
       "T+5": {
-        "win_rate_pct": 48.8,
-        "avg_return_pct": 0.04
+        "win_rate_pct": 49.0,
+        "avg_return_pct": 0.06
       },
       "T+10": {
-        "win_rate_pct": 48.5,
-        "avg_return_pct": 0.15
+        "win_rate_pct": 49.0,
+        "avg_return_pct": 0.21
       }
     },
     "data_ok": true
   },
   "baseline_ge3": {
     "T+5": {
-      "win_rate_pct": 47.0,
-      "avg_return_pct": -0.26
+      "win_rate_pct": 47.1,
+      "avg_return_pct": -0.24
     },
     "T+10": {
-      "win_rate_pct": 48.2,
-      "avg_return_pct": -0.15
+      "win_rate_pct": 48.4,
+      "avg_return_pct": -0.12
     },
-    "total_signals": 86455
+    "total_signals": 91981
   },
   "config": {
     "enabled": true,

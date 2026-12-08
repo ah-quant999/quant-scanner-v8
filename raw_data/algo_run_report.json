@@ -1,24 +1,12 @@
 {
-  "update_time": "2026-12-08 23:48:52",
-  "run_start": "2026-12-08 21:02:39",
-  "ok": 47,
-  "fail": 4,
+  "update_time": "2026-12-09 02:34:42",
+  "run_start": "2026-12-09 00:24:30",
+  "ok": 50,
+  "fail": 1,
   "failed_scripts": [
     {
       "script": "refresh_kline_freshness.py",
       "reason": "超时 >40min"
-    },
-    {
-      "script": "v8/factor_lab_gen.py",
-      "reason": "退出码 1 | logout failed!"
-    },
-    {
-      "script": "fetch_orphan_sector_fund_flow.py",
-      "reason": "超时 >30min"
-    },
-    {
-      "script": "v8/fetch_citic_pe.py",
-      "reason": "退出码 1 | [citic-pe-fetch] ❌ 增量无数据，退出"
     }
   ],
   "skipped_by_time_gate": []

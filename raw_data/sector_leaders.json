@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-08 17:38",
-  "republish_time": "2026-12-09 00:07:59",
+  "update_time": "2026-12-08 19:13",
+  "republish_time": "2026-12-09 02:32:18",
   "data_date": "2026-12-07",
   "rule_ver": 2,
   "top_n": 5,
@@ -21,35 +21,35 @@
           "name": "高斯贝尔",
           "price": 13.43,
           "chg": 9.81,
-          "main_net": null
+          "main_net": 11024440.0
         },
         {
           "code": "000801",
           "name": "四川九洲",
           "price": 10.24,
           "chg": 4.92,
-          "main_net": null
-        },
-        {
-          "code": "688609",
-          "name": "九联科技",
-          "price": 8.1,
-          "chg": 4.79,
-          "main_net": null
+          "main_net": 5474505.0
         },
         {
           "code": "000810",
           "name": "创维数字",
           "price": 9.85,
           "chg": 4.79,
-          "main_net": null
+          "main_net": 3047625.0
+        },
+        {
+          "code": "688609",
+          "name": "九联科技",
+          "price": 8.1,
+          "chg": 4.79,
+          "main_net": -6767756.0
         },
         {
           "code": "301578",
           "name": "辰奕智能",
           "price": 29.55,
           "chg": 4.6,
-          "main_net": null
+          "main_net": -2776180.0
         }
       ],
       "match": "exact"
@@ -67,35 +67,35 @@
           "name": "金徽酒",
           "price": 19.59,
           "chg": 3.54,
-          "main_net": null
+          "main_net": -28870264.0
         },
         {
           "code": "600197",
           "name": "伊力特",
           "price": 9.18,
           "chg": 3.38,
-          "main_net": null
+          "main_net": -3520375.0
         },
         {
           "code": "002646",
           "name": "天佑德酒",
           "price": 6.46,
           "chg": 1.25,
-          "main_net": null
+          "main_net": -5959330.0
         },
         {
           "code": "600702",
           "name": "舍得酒业",
           "price": 31.6,
           "chg": 0.93,
-          "main_net": null
+          "main_net": 3787382.0
         },
         {
           "code": "002304",
           "name": "洋河股份",
           "price": 36.79,
           "chg": 0.55,
-          "main_net": null
+          "main_net": 3097522.0
         }
       ],
       "match": "norm"
@@ -169,16 +169,16 @@
           "main_net": null
         },
         {
-          "code": "688609",
-          "name": "九联科技",
-          "price": 8.1,
+          "code": "000810",
+          "name": "创维数字",
+          "price": 9.85,
           "chg": 4.79,
           "main_net": null
         },
         {
-          "code": "000810",
-          "name": "创维数字",
-          "price": 9.85,
+          "code": "688609",
+          "name": "九联科技",
+          "price": 8.1,
           "chg": 4.79,
           "main_net": null
         },
@@ -866,5 +866,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-08 23:46:37 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-09 00:07:59 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-09 02:32:18 跟随 FINAL 重算(一劳永逸)"
 }
