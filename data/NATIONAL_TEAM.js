@@ -1,11 +1,12 @@
 window.NATIONAL_TEAM = {
-  "data_date": "2026-12-04",
-  "update_time": "2026-12-07 17:54:45",
-  "source_time": "2026-12-07 17:54:41",
-  "score": 62.1,
-  "verdict": "偏活跃",
-  "verdict_color": "#f59e0b",
-  "ready_count": 4,
+  "data_date": "2026-12-07",
+  "a_data_date": "2026-12-07",
+  "update_time": "2026-12-08 09:34:04",
+  "source_time": "2026-12-08 09:33:57",
+  "score": 51.3,
+  "verdict": "中性",
+  "verdict_color": "#38bdf8",
+  "ready_count": 3,
   "subs": [
     {
       "key": "A",
@@ -13,10 +14,10 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "T+1",
-      "value": 91.6,
+      "value": 24.6,
       "unit": "亿",
-      "detail": "宽基净申购 91.6 亿（4 只宽基ETF·主源五分类）",
-      "status": "✅活跃"
+      "detail": "宽基净申购 24.6 亿（3 只宽基ETF·主源五分类）",
+      "status": "🟡中性"
     },
     {
       "key": "B",
@@ -24,9 +25,9 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "盘后",
-      "value": -1.13,
+      "value": -2.02,
       "unit": "%",
-      "detail": "大金融 relative_5d 均值 -1.13%（保险/多元金融/银行/证券）",
+      "detail": "大金融 relative_5d 均值 -2.02%（保险/多元金融/银行/证券）",
       "status": "❌弱势"
     },
     {
@@ -44,12 +45,12 @@ window.NATIONAL_TEAM = {
       "key": "D",
       "name": "宽基ETF放量异动",
       "weight": 25,
-      "ready": true,
+      "ready": false,
       "freq": "盘中",
-      "value": 1.36,
+      "value": null,
       "unit": "×",
-      "detail": "华泰沪深300ETF 当日成交 97.2 亿 = 20日均 1.36×（非下跌日·放量不判护盘），覆盖 5/6 只",
-      "status": "🟡中性"
+      "detail": "broad_etf_volume.json 缺失/过期（post_close 档未落盘）",
+      "status": "—未就绪"
     }
   ],
   "method": "4 子信号加权（缺失项权重重分）；宽基ETF净申购30%（T+1·上交所份额日环比） + 大金融相对强度30%（盘后） + 大金融资金净流入15%（盘后） + 宽基ETF放量异动25%（盘中·头部宽基成交额/20日均额，护盘公开指纹）。2026-11-05 主人令新接入 D 路；2026-11-27 主人令权重科学化 A40→30 / D15→25（滞后单点源降权、不可停源升权，历史分不可横向对比）。汇金持仓环比胶囊已于 2026-11-04 移除（季报滞后约2年、权重0%、无增量信息）。",
@@ -61,5 +62,5 @@ window.NATIONAL_TEAM = {
     "D": "盘中（成交额实时，当日盘后亦可复核）"
   },
   "lag_summary": "盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）",
-  "oneline": "综合 62.1（偏活跃）：宽基ETF净申购 91.6 亿＝国资托盘指纹明确，大金融弱势，大金融资金净流出 5.8 亿，非下跌日·放量信号中性 1.36×——国家队托指数、市场缩量轮动，回调低吸优于追高。"
+  "oneline": "综合 51.3（中性）：宽基ETF净申购 24.6 亿＝托盘力度中性，大金融弱势，大金融资金净流出 5.8 亿。"
 };
