@@ -108,3 +108,11 @@ backup/
 .nolost_daemon_state.json
 tools/nolost_autostart.vbs
 tools/启动零丢失守护.bat
+
+# 🗑 2026-12-08 主人令「都安全的清掉」：ops/ 是整仓嵌套旧拷贝
+#   （20370 文件 / 1.24GB 工作树；96% = handover 二层拷贝 620MB + raw_data 缓存 584MB，真代码仅 5.7MB）
+#   CI 零引用：.github/workflows 与根级/algorithms/scripts/v8 全域无裸 ops/ 命中。
+#   锚定只拦根目录，**不影响 docs/ops/**（正式交接与运维文档）。
+#   目的：防双机持久工作树残留的未跟踪副本被任何 `git add -A` 回灌。
+#   本地归档：E:/qs_workspaces/_archive/ops_backup_2026-12-08.tar.gz（6.3MB，代码+文档，不含缓存）
+/ops/
