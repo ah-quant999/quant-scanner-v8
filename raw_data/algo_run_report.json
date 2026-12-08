@@ -1,8 +1,21 @@
 {
-  "update_time": "2026-12-08 09:38:09",
-  "run_start": "2026-12-08 09:17:54",
-  "ok": 16,
-  "fail": 0,
-  "failed_scripts": [],
+  "update_time": "2026-12-08 20:23:33",
+  "run_start": "2026-12-08 17:48:30",
+  "ok": 48,
+  "fail": 3,
+  "failed_scripts": [
+    {
+      "script": "refresh_kline_freshness.py",
+      "reason": "超时 >40min"
+    },
+    {
+      "script": "v8/factor_lab_gen.py",
+      "reason": "退出码 1 | logout failed!"
+    },
+    {
+      "script": "v8/fetch_citic_pe.py",
+      "reason": "退出码 1 | [citic-pe-fetch] ❌ 增量无数据，退出"
+    }
+  ],
   "skipped_by_time_gate": []
 }
