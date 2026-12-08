@@ -3,20 +3,20 @@
   "V8_OUT_DIR": "out",
   "guanlan_watchlist": {
     "exists": true,
-    "stocks": 40
+    "stocks": 8
   },
   "guanlan_reports": {
     "exists": true,
-    "reports": 20,
-    "stocks_in_reports": 41
+    "reports": 19,
+    "stocks_in_reports": 8
   },
   "source_dist": {
-    "主板成交前100": 146,
-    "外资研投": 281,
-    "创业板成交前100": 134,
-    "全市场流动性溢出": 337,
+    "主板成交前100": 147,
+    "外资研投": 262,
+    "创业板成交前100": 132,
+    "全市场流动性溢出": 335,
     "科创板成交前100": 100,
-    "港股成交前50": 81,
-    "因子优选": 123
+    "港股成交前50": 75,
+    "因子优选": 124
   }
 }
