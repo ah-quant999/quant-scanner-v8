@@ -28,6 +28,13 @@ name: "🏛️ v8 国家队活跃度 生成器 (云端)"
 on:
   schedule:
     - cron: '50 12 * * 1-5'   # 北京 20:50 工作日（UTC 12:50，同日不错位）
+    # 🔴 2026-12-08 一劳永逸：早盘补算档（北京 08:50 = UTC 00:50）。
+    #   血证：A 路（上交所宽基ETF份额）是 T+1 披露，实测 12-08 08:37 才把 12-07 份额推上 main。
+    #   旧链只有 20:50 一档 —— 那个时点永远拿不到「当日收盘后披露的份额」，卡面 data_date 天然落后一天；
+    #   而真正能拿到的次日早晨时段又没有档位 ⇒ 12-08 09:16 主人看到卡面停在 12-04，判为「盘前没更新」。
+    #   本档只做「补算对齐」，生成器内闸门（C 源相对时效 ≤20h）+ 同源去重（source_time 未变不写盘）
+    #   会拦住任何伪造：上游没新数据就不写盘，绝不会拿旧值刷新鲜戳。
+    - cron: '50 0 * * 1-5'    # 北京 08:50 工作日（UTC 00:50）
   # 🔴 2026-11-19 schedule 实测哑火（11-19 无 run，卡停在 11-18）：挂主抓取链做可靠兜底。
   #   生成器自带新鲜度闸门，上游未就绪/同源无变化会拒绝写盘，不会伪造新鲜。
   workflow_run:
@@ -64,11 +71,17 @@ jobs:
   national-team:
     # ⏰ 2026-11-26 主人令「盘后链不许在盘前/盘中浪费资源」：国家队活跃度是季报十大股东口径，
     #   一天之内不可能变 ⇒ 盘中触发纯浪费。原实现 cn 抓取链每次 completed 都触发（今日 09:05 就跑了一次）。
-    #   修法：workflow_run 只在 **北京时间 15:00–23:59（盘后窗）** 放行；自有 cron(20:50) 与手动 dispatch 不受影响。
-    #   ⚠️ 铁律⑤：结论用北京时间表述；下方 'T07:'-'T15:' 是 UTC 字面量（= 北京时间 15:00–23:59）。
+    #   🔴 2026-12-08 一劳永逸修正「盘前空窗」：原窗口只放行 UTC T07–T15（北京 15:00–23:59），
+    #     把唯一能拿到 T-1 份额的早晨时段（北京 08:00–11:00 = UTC T00–T02）整个排除 ——
+    #     血证：12-08 08:44 主链跑完（UTC T00）触发了本链却被 skip，卡面停在 12-04 一整天。
+    #     现放行「早盘 T00–T02」+「盘后 T07–T15」，其余（北京 11:00–15:00 盘中）仍不放行，省 runner 分钟。
+    #   ⚠️ 铁律⑤：结论用北京时间表述；下方 'T00:'-'T15:' 是 UTC 字面量。
     if: |
       github.event_name != 'workflow_run' || (
         github.event.workflow_run.conclusion == 'success' && (
+          contains(github.event.workflow_run.created_at, 'T00:') ||
+          contains(github.event.workflow_run.created_at, 'T01:') ||
+          contains(github.event.workflow_run.created_at, 'T02:') ||
           contains(github.event.workflow_run.created_at, 'T07:') ||
           contains(github.event.workflow_run.created_at, 'T08:') ||
           contains(github.event.workflow_run.created_at, 'T09:') ||
