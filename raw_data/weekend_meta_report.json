@@ -1,24 +1,13 @@
 {
-"update_time": "2026-12-09 02:30:02",
+"update_time": "2026-12-09 06:54:25",
 "total": 9696,
-"new_listings_count": 6,
-"delisted_count": 3,
-"new_listings": [
-"301661 N猎奇",
-"00977 酷芯",
-"01440 应星控股（新）",
-"02976 国浩集团（一千）",
-"03364 袁记食品",
-"03707 贝斯特材"
-],
-"delisted": [
-"00468 纷美包装",
-"02956 辉煌明天（旧）",
-"02975 大洋集团股权"
-],
-"meta_enriched": 1,
+"new_listings_count": 0,
+"delisted_count": 0,
+"new_listings": [],
+"delisted": [],
+"meta_enriched": 0,
 "guard_tripped": false,
 "guard_reasons": [],
-"old_universe": 9693,
+"old_universe": 9696,
 "fresh_universe": 9696
 }

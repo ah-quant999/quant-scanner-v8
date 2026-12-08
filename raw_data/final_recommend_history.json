@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-09 02:44:10",
-  "update_time": "2026-12-09 02:44:10",
+  "generated": "2026-12-09 06:56:46",
+  "update_time": "2026-12-09 06:56:46",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
@@ -2401,17 +2401,17 @@
     },
     "2026-12-08": {
       "date": "2026-12-08",
-      "update_time": "2026-12-09 02:30:12",
+      "update_time": "2026-12-09 06:54:36",
       "file": "final_recommend_20261209.json",
       "degraded": false,
       "top3": [
         {
           "rank": 1,
-          "code": "002311",
-          "name": "海大集团",
-          "close": null,
-          "close_date": null,
-          "final_score": 8.6,
+          "code": "688549",
+          "name": "中巨芯",
+          "close": 16.76,
+          "close_date": "2026-12-09",
+          "final_score": 2.6,
           "resonance": 1,
           "sources": [
             "因子榜"
@@ -2419,11 +2419,11 @@
         },
         {
           "rank": 2,
-          "code": "688018",
-          "name": "乐鑫科技",
-          "close": null,
-          "close_date": null,
-          "final_score": 8.1,
+          "code": "600885",
+          "name": "宏发股份",
+          "close": 33.78,
+          "close_date": "2026-12-09",
+          "final_score": 2.5,
           "resonance": 1,
           "sources": [
             "因子榜"
@@ -2431,11 +2431,11 @@
         },
         {
           "rank": 3,
-          "code": "601939",
-          "name": "建设银行",
-          "close": null,
-          "close_date": null,
-          "final_score": 8.0,
+          "code": "688158",
+          "name": "优刻得",
+          "close": 26.96,
+          "close_date": "2026-12-09",
+          "final_score": 2.3,
           "resonance": 1,
           "sources": [
             "因子榜"
