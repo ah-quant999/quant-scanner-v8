@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-09 19:51",
+ "update_time": "2026-12-09 23:22",
  "legend": [
   {
    "title": "重要政策",
@@ -102,7 +102,13 @@
      "num": 30,
      "dim": true,
      "today": false,
-     "events": []
+     "events": [
+      {
+       "text": "🇨🇳 官方制造业PMI",
+       "cls": "data",
+       "released": false
+      }
+     ]
     },
     {
      "num": 1,
@@ -113,6 +119,11 @@
        "text": "🇨🇳 财新制造业PMI",
        "cls": "caixin",
        "released": true
+      },
+      {
+       "text": "读懂中国国际会议（广州·12/1-3）",
+       "cls": "imp",
+       "released": false
       }
      ]
     },
@@ -190,6 +201,12 @@
        "text": "CSP Q4财报",
        "cls": "us_earnings",
        "released": false
+      },
+      {
+       "text": "🇨🇳 中央政治局会议（定调次年经济）",
+       "cls": "imp",
+       "released": false,
+       "confirmed": true
       }
      ]
     },
@@ -202,6 +219,12 @@
        "text": "🇨🇳 CPI/PPI数据",
        "cls": "data2",
        "released": false
+      },
+      {
+       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
+       "cls": "imp",
+       "released": false,
+       "est": true
       }
      ]
     },
@@ -353,7 +376,14 @@
      "num": 22,
      "dim": false,
      "today": false,
-     "events": []
+     "events": [
+      {
+       "text": "🇨🇳 中央农村工作会议",
+       "cls": "imp",
+       "released": false,
+       "est": true
+      }
+     ]
     },
     {
      "num": 23,
@@ -402,6 +432,12 @@
        "text": "🇸🇬 SG公假（圣诞节）",
        "cls": "sg",
        "released": false
+      },
+      {
+       "text": "🇨🇳 全国财政工作会议",
+       "cls": "cb",
+       "released": false,
+       "est": true
       }
      ]
     },
@@ -467,6 +503,11 @@
       {
        "text": "🇨🇳 官方制造业PMI",
        "cls": "data",
+       "released": false
+      },
+      {
+       "text": "🇨🇳 年末收官 · 跨年资金面考核",
+       "cls": "data2",
        "released": false
       }
      ]
