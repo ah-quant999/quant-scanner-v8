@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-09 09:20:43",
-  "update_time": "2026-12-09 09:20:43",
+  "generated": "2026-12-09 19:00:33",
+  "update_time": "2026-12-09 19:00:33",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
@@ -2445,17 +2445,17 @@
     },
     "2026-12-09": {
       "date": "2026-12-09",
-      "update_time": "2026-12-09 09:16:10",
+      "update_time": "2026-12-09 18:58:11",
       "file": "final_recommend_20261209.json",
-      "degraded": true,
+      "degraded": false,
       "top3": [
         {
           "rank": 1,
-          "code": "688549",
-          "name": "中巨芯",
-          "close": 16.76,
+          "code": "688018",
+          "name": "乐鑫科技",
+          "close": 152.65,
           "close_date": "2026-12-09",
-          "final_score": 2.6,
+          "final_score": 9.4,
           "resonance": 1,
           "sources": [
             "因子榜"
@@ -2463,11 +2463,11 @@
         },
         {
           "rank": 2,
-          "code": "600885",
-          "name": "宏发股份",
-          "close": 33.78,
+          "code": "000333",
+          "name": "美的集团",
+          "close": 92.6,
           "close_date": "2026-12-09",
-          "final_score": 2.5,
+          "final_score": 9.4,
           "resonance": 1,
           "sources": [
             "因子榜"
@@ -2475,11 +2475,11 @@
         },
         {
           "rank": 3,
-          "code": "688158",
-          "name": "优刻得",
-          "close": 26.96,
+          "code": "688036",
+          "name": "传音控股",
+          "close": 58.2,
           "close_date": "2026-12-09",
-          "final_score": 2.3,
+          "final_score": 9.3,
           "resonance": 1,
           "sources": [
             "因子榜"
