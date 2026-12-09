@@ -4714,3 +4714,28 @@ items:
       数据链产物继续鲜活无回退。
     updated: "2026-12-04 19:24"
     updated_by: 阿狸咪的工程师
+  - id: sector-news-doc-block-1209
+    owner: 小九（双登记+文档源落码）+ 阿狸咪（盯 Gate 恢复）
+    priority: P0
+    status: todo
+    created: 2026-12-09
+    title: 板块催化新闻 v8_sector_news 有 cron 未双登记 ⇒ Pre-deploy audit [4/8] 阻断 build_deploy
+    note: >
+      2026-12-09 16:00 CST 起 build_deploy 连败 9 轮（16:00/16:05/16:33/16:56×2/16:57×2/
+      17:20/17:22/17:23），实测唯一硬阻断 = [4/8] align_logic_ops：📰 板块催化新闻
+      （东财快讯·板块别名匹配·每日两次）（v8_sector_news）实际有 cron 调度，但文档源
+      （逻辑详解页/运维页）未文档化。14:41 head 61dfaf91c 同审计仍 success；14:41→16:00
+      之间 main 仅数据推送、无代码/workflow 提交 ⇒ 判定既有未登记项宽限期升级
+      （12-06 巡检时尚为 WARN 不阻断），与 jinzuan-1109/longline-1203/alpha_track-1204b
+      同族第 4 实例。其余审计项（ALPHA_TRACK 12-03 19:46 在册 1204b、
+      SHAREHOLDER_INCREASE_BACKTEST 11-23 在册 1204 族）均 INFO FAIL 不阻断；
+      HEAL✓ 已防并发跳过派发。影响面：build_deploy 停摆（cache-busting/重发布不执行），
+      实时链与 raw 数据链独立未断（主站 Last-Modified 17:41、experiment 17:20 仍鲜）。
+      阿狸咪不代改（受 logic-page-section-protocol-1026 约束，双登记落码为小九职责面）。
+      交接件 docs/ops/handover/2026-12-09_1747_阿狸咪的工程师给小九_板块新闻cron未双登记阻断deploy审计.md
+    verify_how: >-
+      ① v8_sector_news 登入 MUST/ALLOW 名单且文档源补齐后，build_deploy 下一轮真 build
+      [4/8] align_logic_ops EXIT 0（只看 step 级，run conclusion 不可信）；
+      ② 核 run head_sha ≥ 登记提交 sha；③ 逻辑详解页按第四方铁律同变更集更新。
+    updated: "2026-12-09 17:47"
+    updated_by: 阿狸咪的工程师
