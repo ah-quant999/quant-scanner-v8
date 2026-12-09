@@ -1,112 +1,32 @@
 {
- "update_time": "2026-12-09 19:20:49",
- "data_date": "2026-12-09",
+ "update_time": "2026-12-09 19:30:18",
+ "data_date": null,
  "universe": {
-  "total": 290,
-  "scanned": 289
+  "total": 4,
+  "scanned": 4
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
- "hits": [
-  {
-   "code": "600312",
-   "name": "平高电气",
-   "case": false,
-   "price": 23.9,
-   "above_ma20": true,
-   "vol_ratio": 0.832,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-12-09",
-    "days_ago": 0,
-    "vol_ratio": 0.832
-   }
-  },
-  {
-   "code": "300119",
-   "name": "瑞普生物",
-   "case": false,
-   "price": 16.2,
-   "above_ma20": true,
-   "vol_ratio": 0.804,
-   "off_high20": -2.64,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-08",
-    "days_ago": 1,
-    "vol_ratio": 0.832
-   }
-  },
-  {
-   "code": "600428",
-   "name": "中远海特",
-   "case": false,
-   "price": 11.95,
-   "above_ma20": true,
-   "vol_ratio": 0.843,
-   "off_high20": -0.25,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-08",
-    "days_ago": 1,
-    "vol_ratio": 0.828
-   }
-  },
-  {
-   "code": "603699",
-   "name": "纽威股份",
-   "case": false,
-   "price": 43.74,
-   "above_ma20": true,
-   "vol_ratio": 1.103,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-07",
-    "days_ago": 2,
-    "vol_ratio": 0.79
-   }
-  },
-  {
-   "code": "603939",
-   "name": "益丰药房",
-   "case": false,
-   "price": 27.96,
-   "above_ma20": true,
-   "vol_ratio": 1.09,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-04",
-    "days_ago": 3,
-    "vol_ratio": 0.696
-   }
-  }
- ],
+ "hits": [],
  "cases_now": [
   {
    "code": "688758",
    "name": "赛分科技",
    "case": true,
-   "price": 29.06,
+   "price": 20.69,
    "above_ma20": false,
-   "vol_ratio": 1.203,
-   "off_high20": -14.43,
+   "vol_ratio": 0.753,
+   "off_high20": -13.21,
    "hit_now": false,
-   "recent": {
-    "date": "2026-09-16",
-    "days_ago": 11,
-    "vol_ratio": 0.773
-   }
+   "recent": null
   },
   {
    "code": "688690",
    "name": "纳微科技",
    "case": true,
-   "price": 35.73,
-   "above_ma20": false,
-   "vol_ratio": 0.824,
-   "off_high20": -12.85,
+   "price": 37.0,
+   "above_ma20": true,
+   "vol_ratio": 0.735,
+   "off_high20": -6.0,
    "hit_now": false,
    "recent": null
   },
@@ -114,21 +34,25 @@
    "code": "688046",
    "name": "药康生物",
    "case": true,
-   "price": 28.24,
+   "price": 28.79,
    "above_ma20": false,
-   "vol_ratio": 0.669,
-   "off_high20": -26.61,
+   "vol_ratio": 0.93,
+   "off_high20": -16.55,
    "hit_now": false,
-   "recent": null
+   "recent": {
+    "date": "2026-11-12",
+    "days_ago": 19,
+    "vol_ratio": 0.808
+   }
   },
   {
    "code": "688222",
    "name": "成都先导",
    "case": true,
-   "price": 30.08,
+   "price": 30.15,
    "above_ma20": false,
-   "vol_ratio": 0.733,
-   "off_high20": -26.36,
+   "vol_ratio": 0.698,
+   "off_high20": -26.19,
    "hit_now": false,
    "recent": null
   }

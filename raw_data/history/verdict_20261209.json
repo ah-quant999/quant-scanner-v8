@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "generated": "2026-12-09 19:20:52",
+ "generated": "2026-12-09 19:30:20",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
@@ -10,7 +10,7 @@
   "tactic_exposure": 0.3,
   "senti_phase": "退潮",
   "senti_score": 85.5,
-  "zt": 136,
+  "zt": 124,
   "max_ladder": 5,
   "up": 519,
   "down": 1798,
@@ -18,19 +18,19 @@
   "crisis": 34.5,
   "sh_close": 3635.07,
   "sh_chg": -0.12,
-  "zz1000_close": 6115.92,
-  "flow_in_cnt": 26,
+  "zz1000_close": 6175.06,
+  "flow_in_cnt": 40,
   "top_sectors": [],
   "top_stocks": [
-   "乐鑫科技",
-   "美的集团",
-   "传音控股"
+   "海大集团",
+   "建设银行",
+   "乐鑫科技"
   ]
  },
  "checks_hit": 2,
  "checks_total": 8,
- "list_gate_ok": true,
- "list_gate_why": "榜单有效",
+ "list_gate_ok": false,
+ "list_gate_why": "榜单陈旧12-08",
  "forward_ref": {
   "sh_close": 3635.07,
   "date": "2026-12-09"
