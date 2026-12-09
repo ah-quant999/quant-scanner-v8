@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-09 07:50",
+  "update_time": "2026-12-09 17:28",
   "data_date": "2026-12-08",
   "data_date_source": "kline",
   "fetch_date": "2026-12-09",
@@ -59,24 +59,6 @@
       "relative_90d": -3.64,
       "relative_180d": -15.78,
       "relative_52w": -11.82
-    },
-    {
-      "name": "保险",
-      "pct_day": 0.76,
-      "pct_5d": -1.01,
-      "pct_20d": 3.66,
-      "pct_30d": 5.92,
-      "pct_60d": -3.58,
-      "pct_90d": -0.87,
-      "pct_180d": -10.88,
-      "pct_52w": -5.81,
-      "relative_5d": -1.01,
-      "relative_20d": 3.66,
-      "relative_30d": 5.92,
-      "relative_60d": -3.58,
-      "relative_90d": -0.87,
-      "relative_180d": -10.88,
-      "relative_52w": -5.81
     },
     {
       "name": "包装印刷",
@@ -2011,24 +1993,6 @@
       "relative_52w": 10.5
     },
     {
-      "name": "保险",
-      "pct_day": 0.76,
-      "pct_5d": -1.01,
-      "pct_20d": 3.66,
-      "pct_30d": 5.92,
-      "pct_60d": -3.58,
-      "pct_90d": -0.87,
-      "pct_180d": -10.88,
-      "pct_52w": -5.81,
-      "relative_5d": -1.01,
-      "relative_20d": 3.66,
-      "relative_30d": 5.92,
-      "relative_60d": -3.58,
-      "relative_90d": -0.87,
-      "relative_180d": -10.88,
-      "relative_52w": -5.81
-    },
-    {
       "name": "白酒",
       "pct_day": -0.67,
       "pct_5d": 7.89,
@@ -2171,6 +2135,24 @@
       "relative_90d": 9.68,
       "relative_180d": -9.35,
       "relative_52w": -9.06
+    },
+    {
+      "name": "IT服务",
+      "pct_day": 2.84,
+      "pct_5d": 3.17,
+      "pct_20d": -1.6,
+      "pct_30d": -0.02,
+      "pct_60d": -8.19,
+      "pct_90d": 1.76,
+      "pct_180d": -24.56,
+      "pct_52w": -20.54,
+      "relative_5d": 3.17,
+      "relative_20d": -1.6,
+      "relative_30d": -0.02,
+      "relative_60d": -8.19,
+      "relative_90d": 1.76,
+      "relative_180d": -24.56,
+      "relative_52w": -20.54
     }
   ],
   "strong_relative_20d": [
@@ -2193,24 +2175,6 @@
       "relative_52w": 10.5
     },
     {
-      "name": "保险",
-      "pct_day": 0.76,
-      "pct_5d": -1.01,
-      "pct_20d": 3.66,
-      "pct_30d": 5.92,
-      "pct_60d": -3.58,
-      "pct_90d": -0.87,
-      "pct_180d": -10.88,
-      "pct_52w": -5.81,
-      "relative_5d": -1.01,
-      "relative_20d": 3.66,
-      "relative_30d": 5.92,
-      "relative_60d": -3.58,
-      "relative_90d": -0.87,
-      "relative_180d": -10.88,
-      "relative_52w": -5.81
-    },
-    {
       "name": "白酒",
       "pct_day": -0.67,
       "pct_5d": 7.89,
@@ -2353,6 +2317,24 @@
       "relative_90d": 9.68,
       "relative_180d": -9.35,
       "relative_52w": -9.06
+    },
+    {
+      "name": "IT服务",
+      "pct_day": 2.84,
+      "pct_5d": 3.17,
+      "pct_20d": -1.6,
+      "pct_30d": -0.02,
+      "pct_60d": -8.19,
+      "pct_90d": 1.76,
+      "pct_180d": -24.56,
+      "pct_52w": -20.54,
+      "relative_5d": 3.17,
+      "relative_20d": -1.6,
+      "relative_30d": -0.02,
+      "relative_60d": -8.19,
+      "relative_90d": 1.76,
+      "relative_180d": -24.56,
+      "relative_52w": -20.54
     }
   ],
   "strong_30d": [
@@ -2393,24 +2375,6 @@
       "relative_52w": -26.38
     },
     {
-      "name": "保险",
-      "pct_day": 0.76,
-      "pct_5d": -1.01,
-      "pct_20d": 3.66,
-      "pct_30d": 5.92,
-      "pct_60d": -3.58,
-      "pct_90d": -0.87,
-      "pct_180d": -10.88,
-      "pct_52w": -5.81,
-      "relative_5d": -1.01,
-      "relative_20d": 3.66,
-      "relative_30d": 5.92,
-      "relative_60d": -3.58,
-      "relative_90d": -0.87,
-      "relative_180d": -10.88,
-      "relative_52w": -5.81
-    },
-    {
       "name": "小家电",
       "pct_day": 2.98,
       "pct_5d": 2.96,
@@ -2535,6 +2499,24 @@
       "relative_90d": 6.67,
       "relative_180d": -13.27,
       "relative_52w": -13.95
+    },
+    {
+      "name": "贵金属",
+      "pct_day": 6.23,
+      "pct_5d": 6.25,
+      "pct_20d": -5.1,
+      "pct_30d": 0.2,
+      "pct_60d": -24.68,
+      "pct_90d": -6.79,
+      "pct_180d": -31.23,
+      "pct_52w": 15.15,
+      "relative_5d": 6.25,
+      "relative_20d": -5.1,
+      "relative_30d": 0.2,
+      "relative_60d": -24.68,
+      "relative_90d": -6.79,
+      "relative_180d": -31.23,
+      "relative_52w": 15.15
     }
   ],
   "strong_relative_30d": [
@@ -2575,24 +2557,6 @@
       "relative_52w": -26.38
     },
     {
-      "name": "保险",
-      "pct_day": 0.76,
-      "pct_5d": -1.01,
-      "pct_20d": 3.66,
-      "pct_30d": 5.92,
-      "pct_60d": -3.58,
-      "pct_90d": -0.87,
-      "pct_180d": -10.88,
-      "pct_52w": -5.81,
-      "relative_5d": -1.01,
-      "relative_20d": 3.66,
-      "relative_30d": 5.92,
-      "relative_60d": -3.58,
-      "relative_90d": -0.87,
-      "relative_180d": -10.88,
-      "relative_52w": -5.81
-    },
-    {
       "name": "小家电",
       "pct_day": 2.98,
       "pct_5d": 2.96,
@@ -2717,6 +2681,24 @@
       "relative_90d": 6.67,
       "relative_180d": -13.27,
       "relative_52w": -13.95
+    },
+    {
+      "name": "贵金属",
+      "pct_day": 6.23,
+      "pct_5d": 6.25,
+      "pct_20d": -5.1,
+      "pct_30d": 0.2,
+      "pct_60d": -24.68,
+      "pct_90d": -6.79,
+      "pct_180d": -31.23,
+      "pct_52w": 15.15,
+      "relative_5d": 6.25,
+      "relative_20d": -5.1,
+      "relative_30d": 0.2,
+      "relative_60d": -24.68,
+      "relative_90d": -6.79,
+      "relative_180d": -31.23,
+      "relative_52w": 15.15
     }
   ],
   "strong_60d": [
@@ -2847,24 +2829,6 @@
       "relative_52w": -25.26
     },
     {
-      "name": "保险",
-      "pct_day": 0.76,
-      "pct_5d": -1.01,
-      "pct_20d": 3.66,
-      "pct_30d": 5.92,
-      "pct_60d": -3.58,
-      "pct_90d": -0.87,
-      "pct_180d": -10.88,
-      "pct_52w": -5.81,
-      "relative_5d": -1.01,
-      "relative_20d": 3.66,
-      "relative_30d": 5.92,
-      "relative_60d": -3.58,
-      "relative_90d": -0.87,
-      "relative_180d": -10.88,
-      "relative_52w": -5.81
-    },
-    {
       "name": "文化传媒",
       "pct_day": 3.66,
       "pct_5d": -1.95,
@@ -2899,6 +2863,24 @@
       "relative_90d": 9.68,
       "relative_180d": -9.35,
       "relative_52w": -9.06
+    },
+    {
+      "name": "港口航运",
+      "pct_day": 1.7,
+      "pct_5d": 0.97,
+      "pct_20d": 0.04,
+      "pct_30d": -0.81,
+      "pct_60d": -6.81,
+      "pct_90d": 1.63,
+      "pct_180d": -9.72,
+      "pct_52w": 3.41,
+      "relative_5d": 0.97,
+      "relative_20d": 0.04,
+      "relative_30d": -0.81,
+      "relative_60d": -6.81,
+      "relative_90d": 1.63,
+      "relative_180d": -9.72,
+      "relative_52w": 3.41
     }
   ],
   "strong_relative_60d": [
@@ -3029,24 +3011,6 @@
       "relative_52w": -25.26
     },
     {
-      "name": "保险",
-      "pct_day": 0.76,
-      "pct_5d": -1.01,
-      "pct_20d": 3.66,
-      "pct_30d": 5.92,
-      "pct_60d": -3.58,
-      "pct_90d": -0.87,
-      "pct_180d": -10.88,
-      "pct_52w": -5.81,
-      "relative_5d": -1.01,
-      "relative_20d": 3.66,
-      "relative_30d": 5.92,
-      "relative_60d": -3.58,
-      "relative_90d": -0.87,
-      "relative_180d": -10.88,
-      "relative_52w": -5.81
-    },
-    {
       "name": "文化传媒",
       "pct_day": 3.66,
       "pct_5d": -1.95,
@@ -3081,6 +3045,24 @@
       "relative_90d": 9.68,
       "relative_180d": -9.35,
       "relative_52w": -9.06
+    },
+    {
+      "name": "港口航运",
+      "pct_day": 1.7,
+      "pct_5d": 0.97,
+      "pct_20d": 0.04,
+      "pct_30d": -0.81,
+      "pct_60d": -6.81,
+      "pct_90d": 1.63,
+      "pct_180d": -9.72,
+      "pct_52w": 3.41,
+      "relative_5d": 0.97,
+      "relative_20d": 0.04,
+      "relative_30d": -0.81,
+      "relative_60d": -6.81,
+      "relative_90d": 1.63,
+      "relative_180d": -9.72,
+      "relative_52w": 3.41
     }
   ],
   "strong_90d": [
@@ -3611,22 +3593,22 @@
       "relative_52w": -8.49
     },
     {
-      "name": "保险",
-      "pct_day": 0.76,
-      "pct_5d": -1.01,
-      "pct_20d": 3.66,
-      "pct_30d": 5.92,
-      "pct_60d": -3.58,
-      "pct_90d": -0.87,
-      "pct_180d": -10.88,
-      "pct_52w": -5.81,
-      "relative_5d": -1.01,
-      "relative_20d": 3.66,
-      "relative_30d": 5.92,
-      "relative_60d": -3.58,
-      "relative_90d": -0.87,
-      "relative_180d": -10.88,
-      "relative_52w": -5.81
+      "name": "小家电",
+      "pct_day": 2.98,
+      "pct_5d": 2.96,
+      "pct_20d": 0.01,
+      "pct_30d": 5.89,
+      "pct_60d": 2.41,
+      "pct_90d": 12.55,
+      "pct_180d": -11.22,
+      "pct_52w": -11.47,
+      "relative_5d": 2.96,
+      "relative_20d": 0.01,
+      "relative_30d": 5.89,
+      "relative_60d": 2.41,
+      "relative_90d": 12.55,
+      "relative_180d": -11.22,
+      "relative_52w": -11.47
     }
   ],
   "strong_relative_180d": [
@@ -3793,22 +3775,22 @@
       "relative_52w": -8.49
     },
     {
-      "name": "保险",
-      "pct_day": 0.76,
-      "pct_5d": -1.01,
-      "pct_20d": 3.66,
-      "pct_30d": 5.92,
-      "pct_60d": -3.58,
-      "pct_90d": -0.87,
-      "pct_180d": -10.88,
-      "pct_52w": -5.81,
-      "relative_5d": -1.01,
-      "relative_20d": 3.66,
-      "relative_30d": 5.92,
-      "relative_60d": -3.58,
-      "relative_90d": -0.87,
-      "relative_180d": -10.88,
-      "relative_52w": -5.81
+      "name": "小家电",
+      "pct_day": 2.98,
+      "pct_5d": 2.96,
+      "pct_20d": 0.01,
+      "pct_30d": 5.89,
+      "pct_60d": 2.41,
+      "pct_90d": 12.55,
+      "pct_180d": -11.22,
+      "pct_52w": -11.47,
+      "relative_5d": 2.96,
+      "relative_20d": 0.01,
+      "relative_30d": 5.89,
+      "relative_60d": 2.41,
+      "relative_90d": 12.55,
+      "relative_180d": -11.22,
+      "relative_52w": -11.47
     }
   ],
   "strong_52w": [
