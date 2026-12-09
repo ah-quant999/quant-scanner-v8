@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-09 23:22",
+ "update_time": "2026-12-10 06:44",
  "legend": [
   {
    "title": "重要政策",
@@ -190,17 +190,17 @@
     {
      "num": 9,
      "dim": false,
-     "today": true,
+     "today": false,
      "events": [
       {
        "text": "🇺🇸 美国CPI",
        "cls": "us",
-       "released": false
+       "released": true
       },
       {
        "text": "CSP Q4财报",
        "cls": "us_earnings",
-       "released": false
+       "released": true
       },
       {
        "text": "🇨🇳 中央政治局会议（定调次年经济）",
@@ -213,7 +213,7 @@
     {
      "num": 10,
      "dim": false,
-     "today": false,
+     "today": true,
      "events": [
       {
        "text": "🇨🇳 CPI/PPI数据",
