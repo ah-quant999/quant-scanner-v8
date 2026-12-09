@@ -1,69 +1,69 @@
 {
- "update_time": "2026-12-09 20:05:37",
- "data_date": "2026-12-08",
+ "update_time": "2026-12-09 22:14:50",
+ "data_date": "2026-12-09",
  "universe": {
-  "total": 844,
-  "scanned": 840
+  "total": 290,
+  "scanned": 289
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
   {
-   "code": "600428",
-   "name": "中远海特",
+   "code": "600312",
+   "name": "平高电气",
    "case": false,
-   "price": 11.98,
+   "price": 23.9,
    "above_ma20": true,
-   "vol_ratio": 0.828,
+   "vol_ratio": 0.832,
    "off_high20": 0.0,
    "hit_now": true,
    "recent": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "days_ago": 0,
-    "vol_ratio": 0.828
+    "vol_ratio": 0.832
    }
   },
   {
    "code": "300119",
    "name": "瑞普生物",
    "case": false,
-   "price": 16.64,
+   "price": 16.2,
    "above_ma20": true,
-   "vol_ratio": 0.832,
-   "off_high20": 0.0,
-   "hit_now": true,
+   "vol_ratio": 0.804,
+   "off_high20": -2.64,
+   "hit_now": false,
    "recent": {
     "date": "2026-12-08",
-    "days_ago": 0,
+    "days_ago": 1,
     "vol_ratio": 0.832
    }
   },
   {
-   "code": "688309",
-   "name": "恒誉科技",
+   "code": "600428",
+   "name": "中远海特",
    "case": false,
-   "price": 81.65,
+   "price": 11.95,
    "above_ma20": true,
-   "vol_ratio": 0.833,
-   "off_high20": 0.0,
-   "hit_now": true,
+   "vol_ratio": 0.843,
+   "off_high20": -0.25,
+   "hit_now": false,
    "recent": {
-    "date": "2026-09-08",
-    "days_ago": 0,
-    "vol_ratio": 0.833
+    "date": "2026-12-08",
+    "days_ago": 1,
+    "vol_ratio": 0.828
    }
   },
   {
    "code": "603699",
    "name": "纽威股份",
    "case": false,
-   "price": 40.58,
+   "price": 43.74,
    "above_ma20": true,
-   "vol_ratio": 0.88,
+   "vol_ratio": 1.103,
    "off_high20": 0.0,
    "hit_now": false,
    "recent": {
     "date": "2026-12-07",
-    "days_ago": 1,
+    "days_ago": 2,
     "vol_ratio": 0.79
    }
   },
@@ -71,45 +71,15 @@
    "code": "603939",
    "name": "益丰药房",
    "case": false,
-   "price": 27.56,
+   "price": 27.96,
    "above_ma20": true,
-   "vol_ratio": 0.984,
-   "off_high20": -0.33,
+   "vol_ratio": 1.09,
+   "off_high20": 0.0,
    "hit_now": false,
    "recent": {
     "date": "2026-12-04",
-    "days_ago": 2,
-    "vol_ratio": 0.696
-   }
-  },
-  {
-   "code": "000158",
-   "name": "常山北明",
-   "case": false,
-   "price": 23.72,
-   "above_ma20": true,
-   "vol_ratio": 1.984,
-   "off_high20": -1.94,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-02",
     "days_ago": 3,
-    "vol_ratio": 0.527
-   }
-  },
-  {
-   "code": "688069",
-   "name": "德林海",
-   "case": false,
-   "price": 36.76,
-   "above_ma20": true,
-   "vol_ratio": 0.58,
-   "off_high20": -4.59,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-09-09",
-    "days_ago": 5,
-    "vol_ratio": 0.819
+    "vol_ratio": 0.696
    }
   }
  ],
