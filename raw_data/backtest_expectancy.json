@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-09 05:57:21",
+    "generated": "2026-12-09 08:23:18",
     "method": "walk-forward / out-of-sample, shrinkage_k=10",
     "horizons": [
       3,
@@ -210,7 +210,7 @@
       "ret10": -1.911,
       "edge10": -1.911,
       "exc10": 1.688,
-      "exc_shrunk10": 1.621,
+      "exc_shrunk10": 1.622,
       "n10_is": 169,
       "ret10_is": -2.824,
       "n10_oos": 74,
@@ -507,7 +507,7 @@
       "n_on10": 561,
       "n_off10": 964,
       "ret_on10": -3.505,
-      "ret_off10": -3.704,
+      "ret_off10": -3.705,
       "win_on10": 35.55,
       "win_off10": 37.68,
       "edge10": 0.2,
@@ -937,7 +937,7 @@
       "sig_trend": {
         "n_open3": 181,
         "ret_open3": -2.463,
-        "edge_open3": 0.127,
+        "edge_open3": 0.126,
         "win_open3": 28.8,
         "n_open5": 178,
         "ret_open5": -3.971,

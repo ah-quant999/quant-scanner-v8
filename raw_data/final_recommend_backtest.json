@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-09 06:58:55",
- "update_time": "2026-12-09 06:58:55",
+ "generated": "2026-12-09 09:19:55",
+ "update_time": "2026-12-09 09:19:55",
  "card": "最终推荐 · Top5",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
@@ -46,7 +46,7 @@
    "worst_return": -9.25,
    "max_drawdown": -1.28,
    "bench_avg_return": 0.3836,
-   "bench_win_rate": 47.68,
+   "bench_win_rate": 47.67,
    "bench_days": 15
   },
   "2d": {
@@ -60,8 +60,8 @@
    "best_return": 34.03,
    "worst_return": -18.35,
    "max_drawdown": -3.35,
-   "bench_avg_return": 0.9357,
-   "bench_win_rate": 53.12,
+   "bench_avg_return": 0.9363,
+   "bench_win_rate": 53.1,
    "bench_days": 14
   },
   "3d": {
@@ -75,8 +75,8 @@
    "best_return": 32.04,
    "worst_return": -13.14,
    "max_drawdown": -4.69,
-   "bench_avg_return": 1.4334,
-   "bench_win_rate": 51.34,
+   "bench_avg_return": 1.4358,
+   "bench_win_rate": 51.33,
    "bench_days": 13
   },
   "5d": {
@@ -90,8 +90,8 @@
    "best_return": 55.17,
    "worst_return": -15.3,
    "max_drawdown": -6.62,
-   "bench_avg_return": 2.6458,
-   "bench_win_rate": 56.13,
+   "bench_avg_return": 2.6498,
+   "bench_win_rate": 56.11,
    "bench_days": 12
   },
   "10d": {
@@ -105,8 +105,8 @@
    "best_return": 30.54,
    "worst_return": -32.41,
    "max_drawdown": -14.84,
-   "bench_avg_return": 1.997,
-   "bench_win_rate": 48.95,
+   "bench_avg_return": 2.008,
+   "bench_win_rate": 48.96,
    "bench_days": 8
   },
   "20d": {

@@ -1,14 +1,14 @@
 /* 最终推荐 · 每日 Top3 历史 — gen_final_recommend_history.py 产出 */
 window.FINAL_RECOMMEND_HISTORY = {
-  "generated": "2026-12-09 08:39:32",
-  "update_time": "2026-12-09 08:39:32",
+  "generated": "2026-12-09 09:18:08",
+  "update_time": "2026-12-09 09:18:08",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
   "n_top": 3,
-  "days": 57,
+  "days": 58,
   "date_from": "2026-09-03",
-  "date_to": "2026-12-08",
+  "date_to": "2026-12-09",
   "by_date": {
     "2026-09-03": {
       "date": "2026-09-03",
@@ -2402,9 +2402,53 @@ window.FINAL_RECOMMEND_HISTORY = {
     },
     "2026-12-08": {
       "date": "2026-12-08",
-      "update_time": "2026-12-09 06:54:36",
+      "update_time": "2026-12-08 23:42:47",
+      "file": "final_recommend_20261208.json",
+      "degraded": true,
+      "top3": [
+        {
+          "rank": 1,
+          "code": "002311",
+          "name": "海大集团",
+          "close": 50.8,
+          "close_date": "2026-12-08",
+          "final_score": 10.0,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        },
+        {
+          "rank": 2,
+          "code": "601939",
+          "name": "建设银行",
+          "close": 12.04,
+          "close_date": "2026-12-08",
+          "final_score": 9.4,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        },
+        {
+          "rank": 3,
+          "code": "688018",
+          "name": "乐鑫科技",
+          "close": 159.16,
+          "close_date": "2026-12-08",
+          "final_score": 9.3,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        }
+      ]
+    },
+    "2026-12-09": {
+      "date": "2026-12-09",
+      "update_time": "2026-12-09 09:16:10",
       "file": "final_recommend_20261209.json",
-      "degraded": false,
+      "degraded": true,
       "top3": [
         {
           "rank": 1,
