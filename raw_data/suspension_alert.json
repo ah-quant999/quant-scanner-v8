@@ -1,28 +1,22 @@
 {
-  "update_time": "2026-12-09 21:25:32",
+  "update_time": "2026-12-10 00:16:52",
   "suspended": [
     {
       "code": "688496",
       "name": "*ST清越",
-      "days": 89,
+      "days": 90,
       "reason": "刊登重要公告"
     },
     {
       "code": "002717",
       "name": "*ST岭南",
-      "days": 57,
+      "days": 58,
       "reason": "刊登重要公告"
     },
     {
       "code": "603213",
       "name": "镇洋发展",
-      "days": 5,
-      "reason": "刊登重要公告"
-    },
-    {
-      "code": "603778",
-      "name": "ST国晟",
-      "days": 1,
+      "days": 6,
       "reason": "刊登重要公告"
     }
   ],

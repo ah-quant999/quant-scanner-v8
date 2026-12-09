@@ -1,16 +1,12 @@
 {
-  "update_time": "2026-12-09 22:03:49",
-  "run_start": "2026-12-09 19:39:07",
-  "ok": 48,
-  "fail": 3,
+  "update_time": "2026-12-10 00:49:26",
+  "run_start": "2026-12-09 22:29:54",
+  "ok": 49,
+  "fail": 2,
   "failed_scripts": [
     {
       "script": "refresh_kline_freshness.py",
       "reason": "超时 >40min"
-    },
-    {
-      "script": "v8/factor_lab_gen.py",
-      "reason": "退出码 1 | logout failed!"
     },
     {
       "script": "v8/fetch_citic_pe.py",
