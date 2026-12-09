@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09 22:14:29",
+ "generated": "2026-12-10 01:05:48",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
  "cost_bps_per_side": 15,
@@ -168,7 +168,7 @@
    "best_return": 202.43,
    "worst_return": -31.31,
    "max_drawdown": -20.62,
-   "bench_avg_return": -4.8266,
+   "bench_avg_return": -4.8267,
    "bench_win_rate": 33.05,
    "bench_days": 51
   },
@@ -198,7 +198,7 @@
    "best_return": 105.63,
    "worst_return": -27.07,
    "max_drawdown": -25.46,
-   "bench_avg_return": -9.2515,
+   "bench_avg_return": -9.2516,
    "bench_win_rate": 24.65,
    "bench_days": 36
   },
@@ -213,7 +213,7 @@
    "best_return": 71.64,
    "worst_return": -20.1,
    "max_drawdown": -28.16,
-   "bench_avg_return": -10.9087,
+   "bench_avg_return": -10.9088,
    "bench_win_rate": 23.1,
    "bench_days": 26
   },
@@ -243,7 +243,7 @@
   }
  },
  "oos_segment": {
-  "generated": "2026-12-09 22:14 CST",
+  "generated": "2026-12-10 01:05 CST",
   "method": "信号日次一交易日开盘买入，T+5/T+10/T+20 收盘卖出，扣双边 0.30%",
   "split_rule": "按信号日时间顺序取 60% 分位为切点；first_selected < split = 样本内，>= split = 样本外；不在 OOS 重拟合",
   "min_oos_required": 30,

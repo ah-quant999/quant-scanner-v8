@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-09",
+ "generated": "2026-12-10 01:05:57",
+ "verdict": {
+  "cap_pct": 30,
+  "label": "守"
+ },
+ "inputs": {
+  "tactic_score": -2,
+  "tactic_exposure": 0.3,
+  "senti_phase": "退潮",
+  "senti_score": 85.5,
+  "zt": 136,
+  "max_ladder": 5,
+  "up": 519,
+  "down": 1798,
+  "breadth": 0.22399654725938714,
+  "crisis": 34.5,
+  "sh_close": 3635.07,
+  "sh_chg": -0.12,
+  "zz1000_close": 6115.92,
+  "flow_in_cnt": 26,
+  "top_sectors": [],
+  "top_stocks": [
+   "华锐精密",
+   "中巨芯",
+   "宏发股份"
+  ]
+ },
+ "checks_hit": 2,
+ "checks_total": 8,
+ "list_gate_ok": false,
+ "list_gate_why": "榜单陈旧12-09、validity=degraded、分辩度不足（乘子前最高分=4.5，健康阈值≥10）",
+ "forward_ref": {
+  "sh_close": 3635.07,
+  "date": "2026-12-09"
+ }
+}
