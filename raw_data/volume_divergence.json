@@ -1,9 +1,9 @@
 {
- "update_time": "2026-12-09 13:08:03",
+ "update_time": "2026-12-09 14:18:49",
  "data_date": "2026-12-08",
  "universe": {
-  "total": 842,
-  "scanned": 836
+  "total": 766,
+  "scanned": 760
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
@@ -38,21 +38,6 @@
    }
   },
   {
-   "code": "688309",
-   "name": "恒誉科技",
-   "case": false,
-   "price": 81.65,
-   "above_ma20": true,
-   "vol_ratio": 0.833,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-09-08",
-    "days_ago": 0,
-    "vol_ratio": 0.833
-   }
-  },
-  {
    "code": "603699",
    "name": "纽威股份",
    "case": false,
@@ -80,6 +65,21 @@
     "date": "2026-12-04",
     "days_ago": 2,
     "vol_ratio": 0.696
+   }
+  },
+  {
+   "code": "000158",
+   "name": "常山北明",
+   "case": false,
+   "price": 23.72,
+   "above_ma20": true,
+   "vol_ratio": 1.984,
+   "off_high20": -1.94,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-02",
+    "days_ago": 3,
+    "vol_ratio": 0.527
    }
   },
   {
