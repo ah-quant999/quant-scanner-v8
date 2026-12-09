@@ -1,19 +1,19 @@
 window.STOCK_MOMENTUM_ENHANCED = {
  "meta": {
-  "generated": "2026-12-09 20:49:24",
+  "generated": "2026-12-09 22:17:50",
   "description": "个股动量状态增强分析 V2：基于「H反推升级算法」(涨幅≥3%+量比≥1.2+突破前高+RS前25%) 每日自选强势突破 + 真实日K线(前复权)计算 T+1~T+10 回测",
   "data_source": "腾讯ifzq K线(日,前复权) + akshare东财日线兜底 + STOCK_QUOTE(涨幅/量比)",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "method": "涨幅≥3.0% + 量比≥1.2(4日均量) + 突破98%20日高 + RS前25%",
-  "total_unique_stocks": 228,
-  "total_appearances": 1038,
-  "kline_available": 228,
+  "total_unique_stocks": 230,
+  "total_appearances": 954,
+  "kline_available": 230,
   "kline_unavailable": 0,
   "kline_ratio": 1.0
  },
  "periods": {
   "2026-10": {
-   "count": 392,
+   "count": 369,
    "leaders": [
     {
      "code": "600977",
@@ -420,7 +420,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002702",
      "name": "海欣食品",
      "date": "2026-10-26",
-     "count": 8,
+     "count": 7,
      "categories": [
       "加速",
       "短线选股",
@@ -500,7 +500,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000056",
      "name": "*ST皇庭",
      "date": "2026-10-26",
-     "count": 9,
+     "count": 8,
      "categories": [
       "加速",
       "短线选股",
@@ -902,7 +902,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002702",
      "name": "海欣食品",
      "date": "2026-10-26",
-     "count": 8,
+     "count": 7,
      "categories": [
       "加速",
       "短线选股",
@@ -982,7 +982,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000056",
      "name": "*ST皇庭",
      "date": "2026-10-26",
-     "count": 9,
+     "count": 8,
      "categories": [
       "加速",
       "短线选股",
@@ -2502,7 +2502,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz301046",
      "name": "能辉科技",
      "date": "2026-10-28",
-     "count": 14,
+     "count": 13,
      "categories": [
       "加速",
       "短线选股",
@@ -2582,7 +2582,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300464",
      "name": "星徽股份",
      "date": "2026-10-28",
-     "count": 9,
+     "count": 8,
      "categories": [
       "加速",
       "短线选股",
@@ -2902,7 +2902,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh603757",
      "name": "大元泵业",
      "date": "2026-10-28",
-     "count": 11,
+     "count": 10,
      "categories": [
       "加速",
       "短线选股",
@@ -2982,7 +2982,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz301086",
      "name": "鸿富瀚",
      "date": "2026-10-28",
-     "count": 11,
+     "count": 10,
      "categories": [
       "加速",
       "短线选股",
@@ -3062,7 +3062,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300943",
      "name": "春晖智控",
      "date": "2026-10-28",
-     "count": 11,
+     "count": 10,
      "categories": [
       "加速",
       "短线选股",
@@ -3302,7 +3302,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh920690",
      "name": "捷众科技",
      "date": "2026-10-28",
-     "count": 13,
+     "count": 12,
      "categories": [
       "加速",
       "短线选股",
@@ -3382,7 +3382,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300553",
      "name": "集智股份",
      "date": "2026-10-28",
-     "count": 11,
+     "count": 10,
      "categories": [
       "加速",
       "短线选股",
@@ -3462,7 +3462,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh605168",
      "name": "三人行",
      "date": "2026-10-28",
-     "count": 11,
+     "count": 10,
      "categories": [
       "加速",
       "短线选股",
@@ -3542,7 +3542,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz001326",
      "name": "联域股份",
      "date": "2026-10-28",
-     "count": 9,
+     "count": 8,
      "categories": [
       "加速",
       "短线选股",
@@ -3622,7 +3622,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh603303",
      "name": "得邦照明",
      "date": "2026-10-28",
-     "count": 6,
+     "count": 5,
      "categories": [
       "加速",
       "短线选股",
@@ -3702,7 +3702,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz301133",
      "name": "金钟股份",
      "date": "2026-10-28",
-     "count": 14,
+     "count": 13,
      "categories": [
       "加速",
       "短线选股",
@@ -3864,85 +3864,86 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "date": "2026-10-28",
      "count": 11,
      "categories": [
+      "加速",
       "强势股",
       "短线选股",
       "突破"
      ],
-     "change_pct": 4.84,
-     "sel_change_pct": 4.84,
+     "change_pct": 13.81,
+     "sel_change_pct": 13.81,
      "data_available": true,
-     "consec_before": 1,
-     "stage": "启动",
+     "consec_before": 0,
+     "stage": "退潮",
      "consecutive_up_days": 0,
-     "max_gain_pct": 0.0,
-     "max_drawdown_pct": 0.0,
-     "t1_gain_pct": 0.0,
-     "t3_gain_pct": 0.0,
-     "t5_gain_pct": 0.0,
-     "t10_gain_pct": 0.0,
-     "last_gain_pct": 0.0,
+     "max_gain_pct": 26.83,
+     "max_drawdown_pct": 12.67,
+     "t1_gain_pct": -8.5,
+     "t3_gain_pct": -5.56,
+     "t5_gain_pct": -3.13,
+     "t10_gain_pct": 26.83,
+     "last_gain_pct": 26.83,
      "pattern": "普通",
-     "note": "连涨前1天 回撤0.0%",
+     "note": "连涨前0天 回撤12.67%",
      "daily_returns": [
       {
        "T": "T+1",
-       "date": "",
-       "gain": null
+       "date": "2026-10-29",
+       "gain": -8.5
       },
       {
        "T": "T+2",
-       "date": "",
-       "gain": null
+       "date": "2026-10-30",
+       "gain": -4.14
       },
       {
        "T": "T+3",
-       "date": "",
-       "gain": null
+       "date": "2026-11-02",
+       "gain": -5.56
       },
       {
        "T": "T+4",
-       "date": "",
-       "gain": null
+       "date": "2026-11-03",
+       "gain": -12.67
       },
       {
        "T": "T+5",
-       "date": "",
-       "gain": null
+       "date": "2026-11-04",
+       "gain": -3.13
       },
       {
        "T": "T+6",
-       "date": "",
-       "gain": null
+       "date": "2026-11-05",
+       "gain": -0.32
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-11-06",
+       "gain": -2.88
       },
       {
        "T": "T+8",
-       "date": "",
-       "gain": null
+       "date": "2026-11-09",
+       "gain": 6.89
       },
       {
        "T": "T+9",
-       "date": "",
-       "gain": null
+       "date": "2026-11-10",
+       "gain": 19.79
       },
       {
        "T": "T+10",
-       "date": "",
-       "gain": null
+       "date": "2026-11-11",
+       "gain": 26.83
       }
      ],
-     "entry_price": 37.5
+     "entry_price": 31.64
     },
     {
      "code": "688719",
      "symbol": "sh688719",
      "name": "爱科赛博",
      "date": "2026-10-28",
-     "count": 11,
+     "count": 10,
      "categories": [
       "强势股",
       "短线选股",
@@ -4102,7 +4103,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh603721",
      "name": "中广天择",
      "date": "2026-10-28",
-     "count": 11,
+     "count": 10,
      "categories": [
       "强势股",
       "短线选股",
@@ -4262,7 +4263,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300992",
      "name": "泰福泵业",
      "date": "2026-10-28",
-     "count": 10,
+     "count": 9,
      "categories": [
       "强势股",
       "短线选股",
@@ -4422,7 +4423,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000816",
      "name": "智慧农业",
      "date": "2026-10-28",
-     "count": 7,
+     "count": 6,
      "categories": [
       "强势股",
       "短线选股",
@@ -4502,7 +4503,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz301305",
      "name": "朗坤科技",
      "date": "2026-10-28",
-     "count": 7,
+     "count": 6,
      "categories": [
       "强势股",
       "短线选股",
@@ -4582,7 +4583,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh605277",
      "name": "新亚电子",
      "date": "2026-10-28",
-     "count": 7,
+     "count": 6,
      "categories": [
       "强势股",
       "短线选股",
@@ -4662,7 +4663,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh688620",
      "name": "安凯微",
      "date": "2026-10-28",
-     "count": 11,
+     "count": 10,
      "categories": [
       "强势股",
       "短线选股",
@@ -4822,7 +4823,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz301337",
      "name": "亚华电子",
      "date": "2026-10-28",
-     "count": 6,
+     "count": 5,
      "categories": [
       "强势股",
       "短线选股",
@@ -4902,7 +4903,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300237",
      "name": "美晨科技",
      "date": "2026-10-29",
-     "count": 11,
+     "count": 10,
      "categories": [
       "强势股",
       "短线选股",
@@ -5062,7 +5063,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002300",
      "name": "太阳电缆",
      "date": "2026-10-29",
-     "count": 9,
+     "count": 8,
      "categories": [
       "强势股",
       "短线选股",
@@ -5460,7 +5461,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
    ]
   },
   "2026-11": {
-   "count": 617,
+   "count": 560,
    "leaders": [
     {
      "code": "600410",
@@ -5565,8 +5566,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -4.48,
      "t3_gain_pct": 4.03,
      "t5_gain_pct": 9.89,
-     "t10_gain_pct": 9.66,
-     "last_gain_pct": 9.66,
+     "t10_gain_pct": 8.7,
+     "last_gain_pct": 8.7,
      "pattern": "普通",
      "note": "连涨前2天 回撤4.48%",
      "daily_returns": [
@@ -5602,8 +5603,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 8.7
       },
       {
        "T": "T+8",
@@ -5645,8 +5646,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -1.48,
      "t3_gain_pct": 7.26,
      "t5_gain_pct": 4.9,
-     "t10_gain_pct": 7.84,
-     "last_gain_pct": 7.84,
+     "t10_gain_pct": 4.57,
+     "last_gain_pct": 4.57,
      "pattern": "普通",
      "note": "连涨前2天 回撤1.48%",
      "daily_returns": [
@@ -5682,8 +5683,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 4.57
       },
       {
        "T": "T+8",
@@ -5885,8 +5886,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -1.88,
      "t3_gain_pct": -0.45,
      "t5_gain_pct": 1.99,
-     "t10_gain_pct": 2.63,
-     "last_gain_pct": 2.63,
+     "t10_gain_pct": 0.27,
+     "last_gain_pct": 0.27,
      "pattern": "普通",
      "note": "连涨前2天 回撤1.88%",
      "daily_returns": [
@@ -5922,8 +5923,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 0.27
       },
       {
        "T": "T+8",
@@ -6108,7 +6109,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002811",
      "name": "郑中设计",
      "date": "2026-11-02",
-     "count": 9,
+     "count": 8,
      "categories": [
       "加速",
       "短线选股",
@@ -6188,7 +6189,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300741",
      "name": "华宝股份",
      "date": "2026-11-02",
-     "count": 8,
+     "count": 7,
      "categories": [
       "加速",
       "短线选股",
@@ -6430,7 +6431,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002811",
      "name": "郑中设计",
      "date": "2026-11-02",
-     "count": 9,
+     "count": 8,
      "categories": [
       "加速",
       "短线选股",
@@ -6510,7 +6511,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300741",
      "name": "华宝股份",
      "date": "2026-11-02",
-     "count": 8,
+     "count": 7,
      "categories": [
       "加速",
       "短线选股",
@@ -6590,7 +6591,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000993",
      "name": "闽东电力",
      "date": "2026-11-02",
-     "count": 8,
+     "count": 7,
      "categories": [
       "加速",
       "短线选股",
@@ -6750,7 +6751,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh920075",
      "name": "柏星龙",
      "date": "2026-11-02",
-     "count": 10,
+     "count": 9,
      "categories": [
       "加速",
       "短线选股",
@@ -6830,7 +6831,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000523",
      "name": "红棉股份",
      "date": "2026-11-02",
-     "count": 5,
+     "count": 4,
      "categories": [
       "加速",
       "短线选股",
@@ -6910,7 +6911,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh603421",
      "name": "鼎信通讯",
      "date": "2026-11-02",
-     "count": 7,
+     "count": 6,
      "categories": [
       "加速",
       "短线选股",
@@ -7070,7 +7071,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300808",
      "name": "久量股份",
      "date": "2026-11-02",
-     "count": 6,
+     "count": 5,
      "categories": [
       "加速",
       "短线选股",
@@ -7150,7 +7151,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002201",
      "name": "九鼎新材",
      "date": "2026-11-02",
-     "count": 7,
+     "count": 6,
      "categories": [
       "加速",
       "短线选股",
@@ -7230,7 +7231,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh688656",
      "name": "浩欧博",
      "date": "2026-11-02",
-     "count": 10,
+     "count": 9,
      "categories": [
       "加速",
       "短线选股",
@@ -7310,7 +7311,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300691",
      "name": "联合光电",
      "date": "2026-11-02",
-     "count": 10,
+     "count": 9,
      "categories": [
       "加速",
       "短线选股",
@@ -7390,7 +7391,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh600712",
      "name": "南宁百货",
      "date": "2026-11-02",
-     "count": 5,
+     "count": 4,
      "categories": [
       "强势股",
       "短线选股",
@@ -7470,7 +7471,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh600318",
      "name": "新力金融",
      "date": "2026-11-02",
-     "count": 6,
+     "count": 5,
      "categories": [
       "强势股",
       "短线选股",
@@ -7630,7 +7631,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000020",
      "name": "深华发Ａ",
      "date": "2026-11-02",
-     "count": 7,
+     "count": 6,
      "categories": [
       "强势股",
       "短线选股",
@@ -7790,7 +7791,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002902",
      "name": "铭普光磁",
      "date": "2026-11-02",
-     "count": 10,
+     "count": 9,
      "categories": [
       "强势股",
       "短线选股",
@@ -8030,7 +8031,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz301016",
      "name": "雷尔伟",
      "date": "2026-11-02",
-     "count": 7,
+     "count": 6,
      "categories": [
       "强势股",
       "短线选股",
@@ -8350,7 +8351,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300830",
      "name": "金现代",
      "date": "2026-11-02",
-     "count": 7,
+     "count": 6,
      "categories": [
       "强势股",
       "短线选股",
@@ -8430,7 +8431,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000679",
      "name": "大连友谊",
      "date": "2026-11-02",
-     "count": 5,
+     "count": 4,
      "categories": [
       "强势股",
       "短线选股",
@@ -8510,7 +8511,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002819",
      "name": "东方中科",
      "date": "2026-11-02",
-     "count": 8,
+     "count": 7,
      "categories": [
       "强势股",
       "短线选股",
@@ -8590,7 +8591,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002264",
      "name": "新 华 都",
      "date": "2026-11-02",
-     "count": 6,
+     "count": 5,
      "categories": [
       "强势股",
       "短线选股",
@@ -9230,7 +9231,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh600698",
      "name": "湖南天雁",
      "date": "2026-11-03",
-     "count": 8,
+     "count": 7,
      "categories": [
       "强势股",
       "短线选股",
@@ -9310,7 +9311,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh605008",
      "name": "长鸿高科",
      "date": "2026-11-03",
-     "count": 7,
+     "count": 6,
      "categories": [
       "强势股",
       "短线选股",
@@ -9390,7 +9391,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002652",
      "name": "扬子新材",
      "date": "2026-11-03",
-     "count": 6,
+     "count": 5,
      "categories": [
       "强势股",
       "短线选股",
@@ -9470,7 +9471,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002328",
      "name": "新朋股份",
      "date": "2026-11-04",
-     "count": 7,
+     "count": 6,
      "categories": [
       "加速",
       "短线选股",
@@ -9550,7 +9551,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002988",
      "name": "豪美新材",
      "date": "2026-11-04",
-     "count": 9,
+     "count": 8,
      "categories": [
       "加速",
       "短线选股",
@@ -9630,7 +9631,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002403",
      "name": "爱仕达",
      "date": "2026-11-04",
-     "count": 7,
+     "count": 6,
      "categories": [
       "加速",
       "短线选股",
@@ -9710,7 +9711,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002357",
      "name": "富临运业",
      "date": "2026-11-04",
-     "count": 7,
+     "count": 6,
      "categories": [
       "加速",
       "短线选股",
@@ -9870,7 +9871,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh605580",
      "name": "恒盛能源",
      "date": "2026-11-04",
-     "count": 7,
+     "count": 6,
      "categories": [
       "加速",
       "短线选股",
@@ -9950,7 +9951,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh605258",
      "name": "协和电子",
      "date": "2026-11-04",
-     "count": 9,
+     "count": 8,
      "categories": [
       "加速",
       "短线选股",
@@ -10030,7 +10031,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002272",
      "name": "川润股份",
      "date": "2026-11-04",
-     "count": 11,
+     "count": 10,
      "categories": [
       "强势股",
       "短线选股",
@@ -10270,7 +10271,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh600876",
      "name": "凯盛新能",
      "date": "2026-11-05",
-     "count": 7,
+     "count": 6,
      "categories": [
       "强势股",
       "短线选股",
@@ -10430,7 +10431,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh603668",
      "name": "天马科技",
      "date": "2026-11-05",
-     "count": 5,
+     "count": 4,
      "categories": [
       "强势股",
       "短线选股",
@@ -10510,7 +10511,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002285",
      "name": "世联行",
      "date": "2026-11-05",
-     "count": 6,
+     "count": 5,
      "categories": [
       "强势股",
       "短线选股",
@@ -10670,7 +10671,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300128",
      "name": "锦富技术",
      "date": "2026-11-05",
-     "count": 5,
+     "count": 4,
      "categories": [
       "强势股",
       "短线选股",
@@ -10910,7 +10911,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh603161",
      "name": "科华控股",
      "date": "2026-11-05",
-     "count": 5,
+     "count": 4,
      "categories": [
       "强势股",
       "短线选股",
@@ -11310,7 +11311,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh600540",
      "name": "新赛股份",
      "date": "2026-11-06",
-     "count": 5,
+     "count": 4,
      "categories": [
       "加速",
       "短线选股",
@@ -11470,7 +11471,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh600857",
      "name": "宁波中百",
      "date": "2026-11-10",
-     "count": 8,
+     "count": 7,
      "categories": [
       "加速",
       "短线选股",
@@ -11710,7 +11711,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh603321",
      "name": "梅轮电梯",
      "date": "2026-11-11",
-     "count": 5,
+     "count": 4,
      "categories": [
       "强势股",
       "短线选股",
@@ -11950,7 +11951,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002548",
      "name": "金新农",
      "date": "2026-11-13",
-     "count": 6,
+     "count": 5,
      "categories": [
       "强势股",
       "短线选股",
@@ -12430,7 +12431,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz301149",
      "name": "隆华新材",
      "date": "2026-11-17",
-     "count": 6,
+     "count": 5,
      "categories": [
       "强势股",
       "短线选股",
@@ -12510,7 +12511,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz003004",
      "name": "声迅股份",
      "date": "2026-11-17",
-     "count": 5,
+     "count": 4,
      "categories": [
       "强势股",
       "短线选股",
@@ -12590,7 +12591,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300727",
      "name": "润禾材料",
      "date": "2026-11-17",
-     "count": 5,
+     "count": 4,
      "categories": [
       "强势股",
       "短线选股",
@@ -12831,7 +12832,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002724",
      "name": "海洋王",
      "date": "2026-11-23",
-     "count": 3,
+     "count": 4,
      "categories": [
       "加速",
       "短线选股",
@@ -12911,7 +12912,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh600792",
      "name": "云煤能源",
      "date": "2026-11-23",
-     "count": 3,
+     "count": 2,
      "categories": [
       "加速",
       "短线选股",
@@ -12991,7 +12992,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000702",
      "name": "正虹科技",
      "date": "2026-11-23",
-     "count": 4,
+     "count": 3,
      "categories": [
       "强势股",
       "短线选股",
@@ -13151,7 +13152,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002383",
      "name": "合众思壮",
      "date": "2026-11-23",
-     "count": 6,
+     "count": 5,
      "categories": [
       "强势股",
       "短线选股",
@@ -13231,7 +13232,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300517",
      "name": "海波重科",
      "date": "2026-11-23",
-     "count": 5,
+     "count": 4,
      "categories": [
       "强势股",
       "短线选股",
@@ -13311,7 +13312,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002306",
      "name": "ST云网",
      "date": "2026-11-24",
-     "count": 5,
+     "count": 4,
      "categories": [
       "加速",
       "短线选股",
@@ -13471,7 +13472,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh600470",
      "name": "六国化工",
      "date": "2026-11-27",
-     "count": 4,
+     "count": 3,
      "categories": [
       "强势股",
       "短线选股",
@@ -13648,8 +13649,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -1.48,
      "t3_gain_pct": 7.26,
      "t5_gain_pct": 4.9,
-     "t10_gain_pct": 7.84,
-     "last_gain_pct": 7.84,
+     "t10_gain_pct": 4.57,
+     "last_gain_pct": 4.57,
      "pattern": "普通",
      "note": "连涨前2天 回撤1.48%",
      "daily_returns": [
@@ -13685,8 +13686,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 4.57
       },
       {
        "T": "T+8",
@@ -13728,8 +13729,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": 3.17,
      "t3_gain_pct": 2.82,
      "t5_gain_pct": -3.94,
-     "t10_gain_pct": 7.77,
-     "last_gain_pct": 7.77,
+     "t10_gain_pct": 6.9,
+     "last_gain_pct": 6.9,
      "pattern": "普通",
      "note": "连涨前2天 回撤3.94%",
      "daily_returns": [
@@ -13765,8 +13766,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 6.9
       },
       {
        "T": "T+8",
@@ -13808,8 +13809,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": 5.92,
      "t3_gain_pct": -3.74,
      "t5_gain_pct": -15.61,
-     "t10_gain_pct": -11.4,
-     "last_gain_pct": -11.4,
+     "t10_gain_pct": -8.74,
+     "last_gain_pct": -8.74,
      "pattern": "波动大",
      "note": "连涨前2天 回撤15.61%",
      "daily_returns": [
@@ -13845,8 +13846,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -8.74
       },
       {
        "T": "T+8",
@@ -13888,8 +13889,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -4.43,
      "t3_gain_pct": -2.73,
      "t5_gain_pct": -9.57,
-     "t10_gain_pct": -5.4,
-     "last_gain_pct": -5.4,
+     "t10_gain_pct": -6.7,
+     "last_gain_pct": -6.7,
      "pattern": "普通",
      "note": "连涨前2天 回撤9.57%",
      "daily_returns": [
@@ -13925,8 +13926,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -6.7
       },
       {
        "T": "T+8",
@@ -13963,13 +13964,13 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "consec_before": 1,
      "stage": "主升",
      "consecutive_up_days": 0,
-     "max_gain_pct": -5.43,
+     "max_gain_pct": -3.64,
      "max_drawdown_pct": 9.79,
      "t1_gain_pct": -7.91,
      "t3_gain_pct": -8.94,
      "t5_gain_pct": -9.79,
-     "t10_gain_pct": -5.43,
-     "last_gain_pct": -5.43,
+     "t10_gain_pct": -3.64,
+     "last_gain_pct": -3.64,
      "pattern": "普通",
      "note": "连涨前1天 回撤9.79%",
      "daily_returns": [
@@ -14005,8 +14006,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -3.64
       },
       {
        "T": "T+8",
@@ -14043,13 +14044,13 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "consec_before": 2,
      "stage": "主升",
      "consecutive_up_days": 0,
-     "max_gain_pct": -3.38,
+     "max_gain_pct": 0.24,
      "max_drawdown_pct": 6.65,
      "t1_gain_pct": -5.63,
      "t3_gain_pct": -6.65,
      "t5_gain_pct": -6.63,
-     "t10_gain_pct": -6.22,
-     "last_gain_pct": -6.22,
+     "t10_gain_pct": 0.24,
+     "last_gain_pct": 0.24,
      "pattern": "普通",
      "note": "连涨前2天 回撤6.65%",
      "daily_returns": [
@@ -14085,8 +14086,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 0.24
       },
       {
        "T": "T+8",
@@ -14123,13 +14124,13 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "consec_before": 1,
      "stage": "启动",
      "consecutive_up_days": 0,
-     "max_gain_pct": -1.92,
+     "max_gain_pct": -1.15,
      "max_drawdown_pct": 7.28,
      "t1_gain_pct": -3.46,
      "t3_gain_pct": -1.93,
      "t5_gain_pct": -7.28,
-     "t10_gain_pct": -1.92,
-     "last_gain_pct": -1.92,
+     "t10_gain_pct": -1.15,
+     "last_gain_pct": -1.15,
      "pattern": "普通",
      "note": "连涨前1天 回撤7.28%",
      "daily_returns": [
@@ -14165,8 +14166,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -1.15
       },
       {
        "T": "T+8",
@@ -14208,8 +14209,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -3.45,
      "t3_gain_pct": -4.19,
      "t5_gain_pct": -6.19,
-     "t10_gain_pct": -5.0,
-     "last_gain_pct": -5.0,
+     "t10_gain_pct": -3.82,
+     "last_gain_pct": -3.82,
      "pattern": "普通",
      "note": "连涨前1天 回撤6.19%",
      "daily_returns": [
@@ -14245,8 +14246,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -3.82
       },
       {
        "T": "T+8",
@@ -14363,13 +14364,13 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "consec_before": 1,
      "stage": "启动",
      "consecutive_up_days": 0,
-     "max_gain_pct": 2.3,
+     "max_gain_pct": 2.64,
      "max_drawdown_pct": 4.73,
      "t1_gain_pct": -3.32,
      "t3_gain_pct": -2.3,
      "t5_gain_pct": -4.73,
-     "t10_gain_pct": 2.3,
-     "last_gain_pct": 2.3,
+     "t10_gain_pct": 2.64,
+     "last_gain_pct": 2.64,
      "pattern": "普通",
      "note": "连涨前1天 回撤4.73%",
      "daily_returns": [
@@ -14405,8 +14406,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 2.64
       },
       {
        "T": "T+8",
@@ -14448,8 +14449,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -3.07,
      "t3_gain_pct": -1.32,
      "t5_gain_pct": -1.22,
-     "t10_gain_pct": 3.3,
-     "last_gain_pct": 3.3,
+     "t10_gain_pct": 2.64,
+     "last_gain_pct": 2.64,
      "pattern": "普通",
      "note": "连涨前1天 回撤3.14%",
      "daily_returns": [
@@ -14485,8 +14486,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 2.64
       },
       {
        "T": "T+8",
@@ -14524,14 +14525,14 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "stage": "主升",
      "consecutive_up_days": 0,
      "max_gain_pct": -16.12,
-     "max_drawdown_pct": 20.0,
+     "max_drawdown_pct": 21.28,
      "t1_gain_pct": -20.0,
-     "t3_gain_pct": -16.12,
-     "t5_gain_pct": -16.12,
-     "t10_gain_pct": -16.12,
-     "last_gain_pct": -16.12,
+     "t3_gain_pct": -21.28,
+     "t5_gain_pct": -21.28,
+     "t10_gain_pct": -21.28,
+     "last_gain_pct": -21.28,
      "pattern": "波动大",
-     "note": "连涨前2天 回撤20.0%",
+     "note": "连涨前2天 回撤21.28%",
      "daily_returns": [
       {
        "T": "T+1",
@@ -14545,8 +14546,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+3",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -21.28
       },
       {
        "T": "T+4",
@@ -14591,7 +14592,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000626",
      "name": "远大控股",
      "date": "2026-11-30",
-     "count": 4,
+     "count": 3,
      "categories": [
       "加速",
       "短线选股",
@@ -14671,7 +14672,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000565",
      "name": "渝三峡Ａ",
      "date": "2026-11-30",
-     "count": 5,
+     "count": 4,
      "categories": [
       "加速",
       "短线选股",
@@ -14768,8 +14769,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -4.48,
      "t3_gain_pct": 4.03,
      "t5_gain_pct": 9.89,
-     "t10_gain_pct": 9.66,
-     "last_gain_pct": 9.66,
+     "t10_gain_pct": 8.7,
+     "last_gain_pct": 8.7,
      "pattern": "普通",
      "note": "连涨前2天 回撤4.48%",
      "daily_returns": [
@@ -14805,8 +14806,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 8.7
       },
       {
        "T": "T+8",
@@ -14848,8 +14849,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -10.46,
      "t3_gain_pct": -14.14,
      "t5_gain_pct": -18.53,
-     "t10_gain_pct": -12.56,
-     "last_gain_pct": -12.56,
+     "t10_gain_pct": -9.6,
+     "last_gain_pct": -9.6,
      "pattern": "波动大",
      "note": "连涨前1天 回撤18.53%",
      "daily_returns": [
@@ -14885,8 +14886,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -9.6
       },
       {
        "T": "T+8",
@@ -15008,8 +15009,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -6.79,
      "t3_gain_pct": -9.53,
      "t5_gain_pct": -12.23,
-     "t10_gain_pct": -12.35,
-     "last_gain_pct": -12.35,
+     "t10_gain_pct": -9.69,
+     "last_gain_pct": -9.69,
      "pattern": "普通",
      "note": "连涨前2天 回撤12.35%",
      "daily_returns": [
@@ -15045,8 +15046,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -9.69
       },
       {
        "T": "T+8",
@@ -15071,7 +15072,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz301287",
      "name": "康力源",
      "date": "2026-11-30",
-     "count": 4,
+     "count": 3,
      "categories": [
       "加速",
       "短线选股",
@@ -15164,14 +15165,14 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "stage": "启动",
      "consecutive_up_days": 0,
      "max_gain_pct": -1.76,
-     "max_drawdown_pct": 5.25,
+     "max_drawdown_pct": 6.48,
      "t1_gain_pct": -3.53,
      "t3_gain_pct": -3.5,
      "t5_gain_pct": -4.9,
-     "t10_gain_pct": -5.25,
-     "last_gain_pct": -5.25,
+     "t10_gain_pct": -6.48,
+     "last_gain_pct": -6.48,
      "pattern": "普通",
-     "note": "连涨前1天 回撤5.25%",
+     "note": "连涨前1天 回撤6.48%",
      "daily_returns": [
       {
        "T": "T+1",
@@ -15205,8 +15206,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -6.48
       },
       {
        "T": "T+8",
@@ -15248,8 +15249,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -2.45,
      "t3_gain_pct": -4.8,
      "t5_gain_pct": -12.59,
-     "t10_gain_pct": -11.07,
-     "last_gain_pct": -11.07,
+     "t10_gain_pct": -8.36,
+     "last_gain_pct": -8.36,
      "pattern": "普通",
      "note": "连涨前1天 回撤12.59%",
      "daily_returns": [
@@ -15285,8 +15286,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -8.36
       },
       {
        "T": "T+8",
@@ -15328,8 +15329,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -8.04,
      "t3_gain_pct": -8.13,
      "t5_gain_pct": -13.55,
-     "t10_gain_pct": -8.84,
-     "last_gain_pct": -8.84,
+     "t10_gain_pct": -11.66,
+     "last_gain_pct": -11.66,
      "pattern": "普通",
      "note": "连涨前1天 回撤13.55%",
      "daily_returns": [
@@ -15365,8 +15366,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -11.66
       },
       {
        "T": "T+8",
@@ -15711,7 +15712,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002564",
      "name": "天沃科技",
      "date": "2026-11-30",
-     "count": 4,
+     "count": 3,
      "categories": [
       "强势股",
       "短线选股",
@@ -15791,7 +15792,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002098",
      "name": "浔兴股份",
      "date": "2026-11-30",
-     "count": 4,
+     "count": 3,
      "categories": [
       "强势股",
       "短线选股",
@@ -15871,7 +15872,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh601996",
      "name": "丰林集团",
      "date": "2026-11-30",
-     "count": 4,
+     "count": 3,
      "categories": [
       "强势股",
       "短线选股",
@@ -16044,14 +16045,14 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "stage": "启动",
      "consecutive_up_days": 0,
      "max_gain_pct": -3.3,
-     "max_drawdown_pct": 10.38,
+     "max_drawdown_pct": 10.62,
      "t1_gain_pct": -6.74,
      "t3_gain_pct": -5.74,
      "t5_gain_pct": -10.38,
-     "t10_gain_pct": -10.13,
-     "last_gain_pct": -10.13,
+     "t10_gain_pct": -10.62,
+     "last_gain_pct": -10.62,
      "pattern": "普通",
-     "note": "连涨前2天 回撤10.38%",
+     "note": "连涨前2天 回撤10.62%",
      "daily_returns": [
       {
        "T": "T+1",
@@ -16085,8 +16086,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -10.62
       },
       {
        "T": "T+8",
@@ -16191,7 +16192,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh600192",
      "name": "长城电工",
      "date": "2026-11-30",
-     "count": 4,
+     "count": 3,
      "categories": [
       "强势股",
       "短线选股",
@@ -16271,7 +16272,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300363",
      "name": "博腾股份",
      "date": "2026-11-30",
-     "count": 4,
+     "count": 3,
      "categories": [
       "强势股",
       "短线选股",
@@ -16351,7 +16352,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002848",
      "name": "高斯贝尔",
      "date": "2026-11-30",
-     "count": 4,
+     "count": 3,
      "categories": [
       "强势股",
       "短线选股",
@@ -16528,8 +16529,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -1.88,
      "t3_gain_pct": -0.45,
      "t5_gain_pct": 1.99,
-     "t10_gain_pct": 2.63,
-     "last_gain_pct": 2.63,
+     "t10_gain_pct": 0.27,
+     "last_gain_pct": 0.27,
      "pattern": "普通",
      "note": "连涨前2天 回撤1.88%",
      "daily_returns": [
@@ -16565,8 +16566,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 0.27
       },
       {
        "T": "T+8",
@@ -16671,7 +16672,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000923",
      "name": "河钢资源",
      "date": "2026-11-30",
-     "count": 4,
+     "count": 3,
      "categories": [
       "强势股",
       "短线选股",
@@ -16844,14 +16845,14 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "stage": "启动",
      "consecutive_up_days": 0,
      "max_gain_pct": -7.66,
-     "max_drawdown_pct": 24.86,
+     "max_drawdown_pct": 26.21,
      "t1_gain_pct": -8.1,
      "t3_gain_pct": -10.92,
      "t5_gain_pct": -24.86,
-     "t10_gain_pct": -22.96,
-     "last_gain_pct": -22.96,
+     "t10_gain_pct": -26.21,
+     "last_gain_pct": -26.21,
      "pattern": "波动大",
-     "note": "连涨前3天 回撤24.86%",
+     "note": "连涨前3天 回撤26.21%",
      "daily_returns": [
       {
        "T": "T+1",
@@ -16885,8 +16886,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -26.21
       },
       {
        "T": "T+8",
@@ -16911,7 +16912,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000856",
      "name": "冀东装备",
      "date": "2026-11-30",
-     "count": 4,
+     "count": 3,
      "categories": [
       "强势股",
       "短线选股",
@@ -18208,8 +18209,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "t1_gain_pct": -0.32,
      "t3_gain_pct": -1.81,
      "t5_gain_pct": -1.58,
-     "t10_gain_pct": -3.01,
-     "last_gain_pct": -3.01,
+     "t10_gain_pct": -2.35,
+     "last_gain_pct": -2.35,
      "pattern": "普通",
      "note": "连涨前1天 回撤3.01%",
      "daily_returns": [
@@ -18245,8 +18246,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+7",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -2.35
       },
       {
        "T": "T+8",
@@ -18429,14 +18430,14 @@ window.STOCK_MOMENTUM_ENHANCED = {
    ]
   },
   "2026-12": {
-   "count": 29,
+   "count": 25,
    "leaders": [
     {
      "code": "002197",
      "symbol": "sz002197",
      "name": "证通电子",
      "date": "2026-12-03",
-     "count": 4,
+     "count": 3,
      "categories": [
       "加速",
       "短线选股",
@@ -18527,14 +18528,14 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "data_available": true,
      "consec_before": 2,
      "stage": "主升",
-     "consecutive_up_days": 2,
-     "max_gain_pct": 4.18,
+     "consecutive_up_days": 3,
+     "max_gain_pct": 7.24,
      "max_drawdown_pct": 0.0,
      "t1_gain_pct": 3.31,
-     "t3_gain_pct": 4.18,
-     "t5_gain_pct": 4.18,
-     "t10_gain_pct": 4.18,
-     "last_gain_pct": 4.18,
+     "t3_gain_pct": 7.24,
+     "t5_gain_pct": 7.24,
+     "t10_gain_pct": 7.24,
+     "last_gain_pct": 7.24,
      "pattern": "普通",
      "note": "连涨前2天 回撤0.0%",
      "daily_returns": [
@@ -18550,8 +18551,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+3",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 7.24
       },
       {
        "T": "T+4",
@@ -18608,13 +18609,13 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "consec_before": 5,
      "stage": "主升",
      "consecutive_up_days": 0,
-     "max_gain_pct": 1.63,
+     "max_gain_pct": 2.7,
      "max_drawdown_pct": 10.05,
      "t1_gain_pct": -4.09,
      "t3_gain_pct": 1.63,
-     "t5_gain_pct": 1.63,
-     "t10_gain_pct": 1.63,
-     "last_gain_pct": 1.63,
+     "t5_gain_pct": 2.7,
+     "t10_gain_pct": 2.7,
+     "last_gain_pct": 2.7,
      "pattern": "普通",
      "note": "连涨前5天 回撤10.05%",
      "daily_returns": [
@@ -18635,8 +18636,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+4",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 2.7
       },
       {
        "T": "T+5",
@@ -18692,9 +18693,9 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "max_drawdown_pct": 3.06,
      "t1_gain_pct": -3.06,
      "t3_gain_pct": 1.46,
-     "t5_gain_pct": 1.46,
-     "t10_gain_pct": 1.46,
-     "last_gain_pct": 1.46,
+     "t5_gain_pct": 0.94,
+     "t10_gain_pct": 0.94,
+     "last_gain_pct": 0.94,
      "pattern": "普通",
      "note": "连涨前1天 回撤3.06%",
      "daily_returns": [
@@ -18715,8 +18716,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+4",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 0.94
       },
       {
        "T": "T+5",
@@ -18756,7 +18757,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300287",
      "name": "飞利信",
      "date": "2026-12-03",
-     "count": 3,
+     "count": 2,
      "categories": [
       "加速",
       "短线选股",
@@ -18836,7 +18837,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300520",
      "name": "科大国创",
      "date": "2026-12-04",
-     "count": 1,
+     "count": 2,
      "categories": [
       "强势股",
       "短线选股",
@@ -18996,7 +18997,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000731",
      "name": "四川美丰",
      "date": "2026-12-08",
-     "count": 2,
+     "count": 1,
      "categories": [
       "加速",
       "短线选股",
@@ -19076,7 +19077,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh603080",
      "name": "新疆火炬",
      "date": "2026-12-08",
-     "count": 2,
+     "count": 1,
      "categories": [
       "加速",
       "短线选股",
@@ -19156,7 +19157,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002661",
      "name": "克明食品",
      "date": "2026-12-08",
-     "count": 2,
+     "count": 1,
      "categories": [
       "强势股",
       "短线选股",
@@ -19238,7 +19239,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002197",
      "name": "证通电子",
      "date": "2026-12-03",
-     "count": 4,
+     "count": 3,
      "categories": [
       "加速",
       "短线选股",
@@ -19334,9 +19335,9 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "max_drawdown_pct": 3.06,
      "t1_gain_pct": -3.06,
      "t3_gain_pct": 1.46,
-     "t5_gain_pct": 1.46,
-     "t10_gain_pct": 1.46,
-     "last_gain_pct": 1.46,
+     "t5_gain_pct": 0.94,
+     "t10_gain_pct": 0.94,
+     "last_gain_pct": 0.94,
      "pattern": "普通",
      "note": "连涨前1天 回撤3.06%",
      "daily_returns": [
@@ -19357,8 +19358,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+4",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 0.94
       },
       {
        "T": "T+5",
@@ -19398,7 +19399,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300287",
      "name": "飞利信",
      "date": "2026-12-03",
-     "count": 3,
+     "count": 2,
      "categories": [
       "加速",
       "短线选股",
@@ -19490,13 +19491,13 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "consec_before": 5,
      "stage": "主升",
      "consecutive_up_days": 0,
-     "max_gain_pct": 1.63,
+     "max_gain_pct": 2.7,
      "max_drawdown_pct": 10.05,
      "t1_gain_pct": -4.09,
      "t3_gain_pct": 1.63,
-     "t5_gain_pct": 1.63,
-     "t10_gain_pct": 1.63,
-     "last_gain_pct": 1.63,
+     "t5_gain_pct": 2.7,
+     "t10_gain_pct": 2.7,
+     "last_gain_pct": 2.7,
      "pattern": "普通",
      "note": "连涨前5天 回撤10.05%",
      "daily_returns": [
@@ -19517,8 +19518,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+4",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 2.7
       },
       {
        "T": "T+5",
@@ -19653,10 +19654,10 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "max_gain_pct": -5.06,
      "max_drawdown_pct": 11.85,
      "t1_gain_pct": -5.06,
-     "t3_gain_pct": -11.85,
-     "t5_gain_pct": -11.85,
-     "t10_gain_pct": -11.85,
-     "last_gain_pct": -11.85,
+     "t3_gain_pct": -6.97,
+     "t5_gain_pct": -6.97,
+     "t10_gain_pct": -6.97,
+     "last_gain_pct": -6.97,
      "pattern": "普通",
      "note": "连涨前6天 回撤11.85%",
      "daily_returns": [
@@ -19672,8 +19673,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+3",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -6.97
       },
       {
        "T": "T+4",
@@ -19730,13 +19731,13 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "consec_before": 5,
      "stage": "主升",
      "consecutive_up_days": 0,
-     "max_gain_pct": -15.61,
+     "max_gain_pct": -11.39,
      "max_drawdown_pct": 17.06,
      "t1_gain_pct": -17.06,
-     "t3_gain_pct": -15.61,
-     "t5_gain_pct": -15.61,
-     "t10_gain_pct": -15.61,
-     "last_gain_pct": -15.61,
+     "t3_gain_pct": -11.39,
+     "t5_gain_pct": -11.39,
+     "t10_gain_pct": -11.39,
+     "last_gain_pct": -11.39,
      "pattern": "波动大",
      "note": "连涨前5天 回撤17.06%",
      "daily_returns": [
@@ -19752,8 +19753,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+3",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -11.39
       },
       {
        "T": "T+4",
@@ -19809,14 +19810,14 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "data_available": true,
      "consec_before": 2,
      "stage": "主升",
-     "consecutive_up_days": 2,
-     "max_gain_pct": 4.18,
+     "consecutive_up_days": 3,
+     "max_gain_pct": 7.24,
      "max_drawdown_pct": 0.0,
      "t1_gain_pct": 3.31,
-     "t3_gain_pct": 4.18,
-     "t5_gain_pct": 4.18,
-     "t10_gain_pct": 4.18,
-     "last_gain_pct": 4.18,
+     "t3_gain_pct": 7.24,
+     "t5_gain_pct": 7.24,
+     "t10_gain_pct": 7.24,
+     "last_gain_pct": 7.24,
      "pattern": "普通",
      "note": "连涨前2天 回撤0.0%",
      "daily_returns": [
@@ -19832,8 +19833,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+3",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": 7.24
       },
       {
        "T": "T+4",
@@ -19891,14 +19892,14 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "stage": "启动",
      "consecutive_up_days": 0,
      "max_gain_pct": -5.59,
-     "max_drawdown_pct": 7.74,
+     "max_drawdown_pct": 8.25,
      "t1_gain_pct": -7.74,
-     "t3_gain_pct": -5.59,
-     "t5_gain_pct": -5.59,
-     "t10_gain_pct": -5.59,
-     "last_gain_pct": -5.59,
+     "t3_gain_pct": -8.25,
+     "t5_gain_pct": -8.25,
+     "t10_gain_pct": -8.25,
+     "last_gain_pct": -8.25,
      "pattern": "普通",
-     "note": "连涨前2天 回撤7.74%",
+     "note": "连涨前2天 回撤8.25%",
      "daily_returns": [
       {
        "T": "T+1",
@@ -19912,8 +19913,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+3",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -8.25
       },
       {
        "T": "T+4",
@@ -19958,7 +19959,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300520",
      "name": "科大国创",
      "date": "2026-12-04",
-     "count": 1,
+     "count": 2,
      "categories": [
       "强势股",
       "短线选股",
@@ -20053,10 +20054,10 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "max_gain_pct": -4.42,
      "max_drawdown_pct": 9.89,
      "t1_gain_pct": -9.89,
-     "t3_gain_pct": -4.42,
-     "t5_gain_pct": -4.42,
-     "t10_gain_pct": -4.42,
-     "last_gain_pct": -4.42,
+     "t3_gain_pct": -4.81,
+     "t5_gain_pct": -4.81,
+     "t10_gain_pct": -4.81,
+     "last_gain_pct": -4.81,
      "pattern": "普通",
      "note": "连涨前2天 回撤9.89%",
      "daily_returns": [
@@ -20072,8 +20073,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+3",
-       "date": "",
-       "gain": null
+       "date": "2026-12-09",
+       "gain": -4.81
       },
       {
        "T": "T+4",
@@ -20278,7 +20279,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz000731",
      "name": "四川美丰",
      "date": "2026-12-08",
-     "count": 2,
+     "count": 1,
      "categories": [
       "加速",
       "短线选股",
@@ -20358,7 +20359,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sh603080",
      "name": "新疆火炬",
      "date": "2026-12-08",
-     "count": 2,
+     "count": 1,
      "categories": [
       "加速",
       "短线选股",
@@ -20438,7 +20439,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002661",
      "name": "克明食品",
      "date": "2026-12-08",
-     "count": 2,
+     "count": 1,
      "categories": [
       "强势股",
       "短线选股",
@@ -20518,7 +20519,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz002349",
      "name": "精华制药",
      "date": "2026-12-08",
-     "count": 2,
+     "count": 1,
      "categories": [
       "强势股",
       "短线选股",
@@ -20598,7 +20599,7 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "symbol": "sz300972",
      "name": "万辰集团",
      "date": "2026-12-08",
-     "count": 2,
+     "count": 1,
      "categories": [
       "强势股",
       "短线选股",
@@ -20609,6 +20610,86 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "data_available": true,
      "consec_before": 3,
      "stage": "启动",
+     "consecutive_up_days": 0,
+     "max_gain_pct": -2.98,
+     "max_drawdown_pct": 2.98,
+     "t1_gain_pct": -2.98,
+     "t3_gain_pct": -2.98,
+     "t5_gain_pct": -2.98,
+     "t10_gain_pct": -2.98,
+     "last_gain_pct": -2.98,
+     "pattern": "普通",
+     "note": "连涨前3天 回撤2.98%",
+     "daily_returns": [
+      {
+       "T": "T+1",
+       "date": "2026-12-09",
+       "gain": -2.98
+      },
+      {
+       "T": "T+2",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+3",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+4",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+5",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+6",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+7",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+8",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+9",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+10",
+       "date": "",
+       "gain": null
+      }
+     ],
+     "entry_price": 158.6
+    },
+    {
+     "code": "000521",
+     "symbol": "sz000521",
+     "name": "长虹美菱",
+     "date": "2026-12-09",
+     "count": 1,
+     "categories": [
+      "加速",
+      "短线选股",
+      "突破"
+     ],
+     "change_pct": 10.05,
+     "sel_change_pct": 10.05,
+     "data_available": true,
+     "consec_before": 3,
+     "stage": "主升",
      "consecutive_up_days": 0,
      "max_gain_pct": 0.0,
      "max_drawdown_pct": 0.0,
@@ -20671,7 +20752,87 @@ window.STOCK_MOMENTUM_ENHANCED = {
        "gain": null
       }
      ],
-     "entry_price": 158.6
+     "entry_price": 6.68
+    },
+    {
+     "code": "688729",
+     "symbol": "sh688729",
+     "name": "屹唐股份",
+     "date": "2026-12-09",
+     "count": 1,
+     "categories": [
+      "加速",
+      "短线选股",
+      "突破"
+     ],
+     "change_pct": 5.49,
+     "sel_change_pct": 5.49,
+     "data_available": true,
+     "consec_before": 1,
+     "stage": "启动",
+     "consecutive_up_days": 0,
+     "max_gain_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "t1_gain_pct": 0.0,
+     "t3_gain_pct": 0.0,
+     "t5_gain_pct": 0.0,
+     "t10_gain_pct": 0.0,
+     "last_gain_pct": 0.0,
+     "pattern": "普通",
+     "note": "连涨前1天 回撤0.0%",
+     "daily_returns": [
+      {
+       "T": "T+1",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+2",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+3",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+4",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+5",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+6",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+7",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+8",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+9",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+10",
+       "date": "",
+       "gain": null
+      }
+     ],
+     "entry_price": 26.88
     }
    ]
   }
