@@ -11943,8 +11943,27 @@ function drawUpDownChart(){
         // 字段兼容：RUNNER_STATUS_HEALTH 用 checked_at_bj（非 update_time），
         // 其余卡用 update_time/last_update/run_time/updated（2026-08-06 红叉审计修复）
         // 🛡 2026-08-19 主人令修复：westock-mcp PORTFOLIO 用 updated_at 键（实网数据），原代码未读 → renderTaskSchedule 一律"无"+"X"
-        const _tsRaw = data.update_time || data.last_update || data.run_time || data.updated
+        // 🛡 2026-12-09 主人令「一劳永逸修复」（截图：个股查询 / 做T空间「最近 无」+ 今日 ✗1，审计摘要也报它）：
+        //   2026-11-29 轻量化把 DO_T_SPACE 改成**按需加载**（页面加载时根本不注入 window），
+        //   而本表用 window[src] 取 update_time ⇒ 取不到 ⇒ lastTs=null ⇒「最近 无」+ 全部时段红叉；
+        //   可同一时刻后端 v8_health_check 判它 status=ok（实测 12-09 20:02:38 更新）。
+        //   修法：window 里没有该产物时，回退用 HEALTH_CHECK 对应条目的 last_update
+        //   （后端算的就是这个文件的新鲜度）—— 两处判据回到同一口径，不再造结构性假红。
+        const _hcItems = (window.HEALTH_CHECK && window.HEALTH_CHECK.items) || [];
+        function _hcItemOf(src){
+          if(!src) return null;
+          for(var _hi=0;_hi<_hcItems.length;_hi++){
+            var _hit=_hcItems[_hi];
+            if(_hit && (_hit.id===src || _hit.id==='all_'+src || _hit.name===c.name)) return _hit;
+          }
+          return null;
+        }
+        var _hcIt = _hcItemOf(String(c.source||'').split('/')[0].trim());
+        var _tsRaw = data.update_time || data.last_update || data.run_time || data.updated
           || data.updated_at || data.checked_at_bj || data.checked_at_utc;
+        if(!_tsRaw && !dataFound && _hcIt && _hcIt.last_update && _hcIt.last_update !== '--'){
+          _tsRaw = _hcIt.last_update;
+        }
 
         const lastTs = parseTs(_tsRaw);
 
@@ -11957,16 +11976,7 @@ function drawUpDownChart(){
            的卡，本表不再亮红叉；仅当后端判 fail 或查无此项时才走原有时间轴判定。
            仅对「日频/低频产物」生效（freq 含 盘后/收盘后/每日/日频/每周 或 slots<=1），
            盘中高频卡仍走原严格时间轴，保留 45min 敏感度。真 fail 一律仍红，不掩盖故障。 */
-        const _hcItems = (window.HEALTH_CHECK && window.HEALTH_CHECK.items) || [];
-        function _hcStatusOf(src){
-          if(!src) return null;
-          for(var _i=0;_i<_hcItems.length;_i++){
-            var _it=_hcItems[_i];
-            if(_it && (_it.id===src || _it.id==='all_'+src || _it.name===c.name)) return _it.status;
-          }
-          return null;
-        }
-        const _hcStatus = _hcStatusOf(String(c.source||'').split('/')[0].trim());
+        const _hcStatus = _hcIt ? _hcIt.status : null;
         const _healthAccepts = _hcStatus && _hcStatus!=='fail';   // ok/warn/limited/info 均为后端已认可
         const _isLowFreqCard = /(盘后|收盘后|每日|日频|每周|月频|延迟|挂链)/i.test(c.freq||'') || (c.slots||[]).length<=1;
 
@@ -15558,6 +15568,14 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
       var sg = function(v,d){ if(v==null||isNaN(+v)) return '—'; return (v>0?'+':'')+Number(v).toFixed(d==null?1:d); };
       var S=D.sample||{}, B=D.bottom||{}, G=D.groups||{};
       var h = '';
+      // 🔴 2026-12-09 主人令「一劳永逸修复」：这条回测链的生成器
+      //   algorithms/gen_shareholder_increase_backtest.py **从未提交进仓库**
+      //   （git 全历史/本机全盘/v6/v9/账号 5 个仓库都没有）⇒ 周更链每次必死在"文件不存在"，
+      //   9 天红线永远不可能转绿。处置：产物按静态归档保留（下面数字是真实结果，不删不编），
+      //   引用它的 v8_backtest_weekly.yml 删除，卡头如实写明"已暂停"，补齐生成器后即恢复。
+      h += '<div style="background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.35);border-radius:6px;padding:7px 10px;margin-bottom:10px;font-size:11.5px;line-height:1.7;color:#fbbf24">'
+         + '<b>⚠️ 回测已暂停（2026-12-09）</b>：生成器 <code>algorithms/gen_shareholder_increase_backtest.py</code> 从未入库，周更链无法执行 ⇒ '
+         + '以下数字是 <b>' + (D.update_time || '2026-11-23 22:17') + '</b> 那一次的<b>真实</b>回测结果，不是最新盘面；补齐生成器后自动恢复周更。</div>';
       h += '<div style="background:#ef535010;border:1px solid #ef535033;border-radius:6px;padding:8px 11px;margin-bottom:10px;font-size:11.5px;line-height:1.7;color:'+DIM+'">'
          + '<b style="color:'+RED+'">口径</b>：'+S.announcements+' 条增持公告 / '+S.unique_codes+' 只股票（来源：'+(S.source||'—')+'）。'
          + '公告后首日开盘买入、扣双边0.30%，T+N 收盘卖出；超额=净收益−上证同期。'

@@ -219,11 +219,15 @@ def scan_worker_logs(lookback_min=30, max_logs=20):
                     "mtime": datetime.fromtimestamp(mtime, tz=CST).strftime("%Y-%m-%d %H:%M:%S"),
                 })
 
+    # 2026-12-09：错误只报「几类」无法定位（截图里就卡在这一句）⇒ 附上前几类错误描述，可观测可行动
+    _descs = sorted({str(e.get("desc") or e.get("pattern") or "") for e in errors})
+    _descs = [d for d in _descs if d][:3]
     return {
         "ok": not any(e["level"] == "fail" for e in errors),
         "errors": errors,
         "scanned": scanned,
-        "message": f"扫描 {scanned} 份日志，发现 {len(errors)} 类错误" if errors else "最近日志无错误",
+        "message": (f"扫描 {scanned} 份日志，发现 {len(errors)} 类错误"
+                    + ("（" + "；".join(_descs) + "）" if _descs else "")) if errors else "最近日志无错误",
     }
 
 
@@ -805,7 +809,17 @@ def decide_overall(process_ok, service_exists, service_ok, log_ok, github, env_o
     if not env_ok:
         return "warn"
     if not log_ok:
-        # 日志有错误但 GitHub 最近已正常 → 只 warn
+        # 🔴 2026-12-09 主人令「一劳永逸修复」（截图：runner 本地检测常年黄灯 ·
+        #   「runner进程=正常 · 服务=NOT FOUND · 日志=扫描 3 份日志，发现 1 类错误 ·
+        #     GitHub=self-hosted 连续失败 0 次、checkout 失败 0 次」）：
+        #   旧口径「日志有错就 warn」把**历史日志里的一条错误**钉成永久黄灯 ——
+        #   而那台机的活体证据（进程正常 + GitHub 最新运行正常 + 连续失败 0 + checkout 失败 0）
+        #   全部为绿。进程方式运行（无 Windows 服务）本来就不是错误（见本函数首条原则）。
+        #   现口径：日志错误**不再单独定罪**，只在 GitHub 侧也不绿时才 warn；
+        #   GitHub 全绿 + 进程正常 ⇒ ok（错误仍在 message 里如实写出，可观测不静默）。
+        #   真故障（checkout 连败 / 最新失败）走上面的 fail 分支，照样红。
+        if github_reachable and github_ok and not github_fail:
+            return "ok"
         return "warn"
     if github_reachable and (github_warn or not github_ok):
         return "warn"

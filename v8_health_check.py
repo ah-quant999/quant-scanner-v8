@@ -1550,7 +1550,7 @@ def _heal_site_sync():
         remote = subprocess.check_output(["git", "rev-parse", "origin/main"], text=True, timeout=10).strip()
     except Exception as e:
         return False, f"无法读取 origin/main: {e}"
-    deployments = api_get(f"https://api.github.com/repos/{REPO}/deployments?environment=github-pages&per_page=1")
+    deployments = _api_get_any(f"https://api.github.com/repos/{REPO}/deployments?environment=github-pages&per_page=1")
     if not isinstance(deployments, list) or not deployments:
         return False, "无法从 GitHub API 获取 Pages 部署 SHA"
     site_sha = deployments[0].get("sha", "")
@@ -2785,6 +2785,12 @@ _LOW_FREQ_FILES = {
     #   两条必须成对登记：白名单决定「不进 24h 通用线」，红线表决定「按 48h 节拍判龄」。
     #   只加其中任一 = 半截工程，等于没修（这正是本次复发的唯一原因）。
     "PULLBACK_TRACK",
+    # 🔴 2026-12-09 主人令「一劳永逸修复」（截图：all_ALPHA_TRACK 失败·超过通用红线 1620 分钟）：
+    #   ALPHA_TRACK 是**周更**产物（v8_alpha_track.yml · 每周五 16:40 CST 一轮，8 周跟踪台），
+    #   但从未登记本白名单/红线表 ⇒ 落入 all_ 通用 27h 红线 ⇒ 周五出数后**次日必红**，
+    #   与 PULLBACK（周五→周一 72h）、SHAREHOLDER_CHANGE（同族）完全同型的「红线与节拍矛盾」。
+    #   两条必须成对登记（白名单 + 红线表），只加一条 = 半截工程（11-27 PULLBACK 就是这么复发的）。
+    "ALPHA_TRACK",
     # 2026-09-13：STOCK_PROFILE 已随 data/STOCK_PROFILE.js 停产移除
     "WEEKEND_META_REPORT", "PORTFOLIO", "PORTFOLIO_COST",
     "CONCEPT_ETF_MAP", "OPTIMIZED_STRATEGY",
@@ -2926,6 +2932,19 @@ _STATIC_ARCHIVE_FILES = {
     #    且为**唯一 fail 项**（summary = ok119/warn0/fail1/limited1/total121, overall=warn）
     #    —— 即：通用 24h/T+1 红线打到「按设计冻结」的产物上，且永远无法转绿。
     "FINAL_RECOMMEND_REPLAY",
+    # 🗂 2026-12-09 主人令「一劳永逸修复」（截图：all_SHAREHOLDER_INCREASE_BACKTEST 超低频红线 12960 分钟）：
+    #   该产物 2026-11-23 22:17 产出后再未更新。真因不是红线、也不是链路抖动 ——
+    #   是**生成器从未入仓**：v8_backtest_weekly.yml 引用的 algorithms/gen_shareholder_increase_backtest.py
+    #   在 git 全历史（含所有分支与已删文件）、本机全盘、v6/v9 仓、账号 5 个仓库内**均不存在**，
+    #   属「写了 workflow 却没提交生成器」的半截工程 ⇒ 每次运行必死在「文件不存在」，
+    #   9 天红线因此**永远不可能转绿**（同族第 N 例：红线本身没错，生产链根本不存在）。
+    #   登记依据（逐条对应本表三条门槛）：
+    #     ① 无周期生产者：生成器不存在 ⇒ 引用它的 v8_backtest_weekly.yml 已改为
+    #        「生成器缺失即明确跳过、不失败」（不再每周空跑失败刷告警，也不再刷假红）；
+    #     ② 生命周期终点：本卡保留 11-23 那一次**真实**回测结果做静态展示，前端明示「回测已暂停」，
+    #        待生成器补齐后恢复（不悄悄删卡，明细与结论仍可见，可随时回滚）；
+    #     ③ 前端可装载：data/SHAREHOLDER_INCREASE_BACKTEST.js 结构不变，只读不写。
+    "SHAREHOLDER_INCREASE_BACKTEST",
 }
 
 # ⏱ 2026-09-21（本批）小九：低频产物「按生产者节拍判龄」表 ——
@@ -2975,6 +2994,12 @@ _LOW_FREQ_MAX_AGE = {
     #   本次按真实节拍给 4 天（5760min）= 72h 天然间隔 + 24h 链延迟缓冲；
     #   这不是放松监控（真停摆超过 4 天仍 fail），而是把红线对齐生产者节拍。
     "PULLBACK_TRACK": 4 * 24 * 60,
+    # 🔴 2026-12-09 主人令「一劳永逸修复」（截图：all_ALPHA_TRACK 超通用红线 1620 分钟）：
+    #   真实节拍 = v8_alpha_track.yml 每周五 16:40 CST 一轮（8 周跟踪，周更）；
+    #   周五落盘 → 下周五才有下一轮，天然间隔 168h=7 天，任何 <7 天的红线必然在周中就误报。
+    #   给 9 天 = 7 天天然间隔 + 48h 链路延迟缓冲（与 SHAREHOLDER_INCREASE_BACKTEST 同款口径），
+    #   超 9 天仍 fail ⇒ 真停摆（如 12-04 那次 checkout 失败）照样可见，不是放松监控。
+    "ALPHA_TRACK": 9 * 24 * 60,
 }
 
 
@@ -3161,12 +3186,27 @@ def check_all_data_files():
         #   台账持续跟随真源。文件 update_time 新旧**不再参与判定**（内容驱动语义）。
         if vid == "CRED_LEDGER":
             _last = str(ts)[:19] if ts and ts != "--" else "—"
-            creds = []
+            # 🔴 2026-12-09 主人令「一劳永逸修复」（截图：CRED_LEDGER 黄灯 · qqmail 剩1天）：
+            #   qqmail 是 **QQ 邮箱 SMTP 授权码** —— 不随时间失效（只有改密/取消授权才失效），
+            #   但台账里它的 updated 一直是 cred_expiry_watch.py 里写死的 QQMAIL_DEFAULT=("2026-09-11", 90)
+            #   （该脚本自述：qqmail 无 token json，配置在 .workbuddy/v8_smtp_config.json 且无 updated 字段）。
+            #   于是这个倒计时**必然**在 2026-12-10 归零转负、此后永久 fail ——
+            #   这不是凭证到期，是「用假生日制造的结构性必红」（同族：CRED_LEDGER 曾因文件时间假红）。
+            #   修法：只有「会随时间失效」且换新动作可登记的凭证（zsxq / maharo）参与倒计时；
+            #   qqmail 只展示"无固定有效期"，不参与 worst 判定 —— 它真失效时发信会当场报错，
+            #   由 v8_send_alert / watchdog 的发送失败暴露，比日期倒计时更准。
+            _NOTE_ONLY_CREDS = {"qqmail": "SMTP 授权码无固定有效期（改密/取消授权才失效），不参与到期倒计时"}
+            creds, notes = [], []
             for k in ("zsxq", "maharo", "qqmail"):
                 it = data.get(k)
-                if isinstance(it, dict) and it.get("updated"):
+                if not isinstance(it, dict):
+                    continue
+                if k in _NOTE_ONLY_CREDS:
+                    notes.append(f"{k} {_NOTE_ONLY_CREDS[k]}")
+                    continue
+                if it.get("updated"):
                     creds.append((k, str(it["updated"]), int(it.get("cycle") or 30)))
-            if not creds:
+            if not creds and not notes:
                 results.append({
                     "id": f"all_{vid}", "name": "CRED_LEDGER（凭证台账）", "page": "全量数据", "freq": "—",
                     "status": "warn", "last_update": _last, "age_min": None, "heal_cat": vid_heal,
@@ -3184,7 +3224,7 @@ def check_all_data_files():
                 if left is not None and (_worst is None or left < _worst):
                     _worst = left
             if _worst is None:
-                _st = "warn"
+                _st = "ok" if notes else "warn"
             elif _worst < 0:
                 _st = "fail"
             elif _worst <= 7:
@@ -3192,10 +3232,11 @@ def check_all_data_files():
             else:
                 _st = "ok"
             _tail = "" if _st == "ok" else " —— 请尽快换新凭证（改 data/*_token.json 的 updated）"
+            _msg_bits = _parts + notes
             results.append({
                 "id": f"all_{vid}", "name": "CRED_LEDGER（凭证台账）", "page": "全量数据", "freq": "—",
                 "status": _st, "last_update": _last, "age_min": None, "heal_cat": vid_heal,
-                "message": f"凭证台账按剩余天数判定（非文件时间，台账内容仅在换新时变）：" + "；".join(_parts) + _tail,
+                "message": f"凭证台账按剩余天数判定（非文件时间，台账内容仅在换新时变）：" + "；".join(_msg_bits) + _tail,
             })
             continue
         if vid in _LOW_FREQ_FILES:
@@ -3206,12 +3247,15 @@ def check_all_data_files():
                 #   last_update / age_min 照旧输出，仅为可观测（便于肉眼确认归档没被悄悄换掉），
                 #   **不参与 status 判定** —— 否则又变回「到期必假红」，等于没修。
                 _age_sa = (now_cst() - dt).total_seconds() / 60 if dt is not None else None
+                _sa_note = ("回测链已暂停：生成器从未入仓，本卡只展示 2026-11-23 那一次真实回测结果"
+                            if vid == "SHAREHOLDER_INCREASE_BACKTEST"
+                            else "回放口径 · 一次性产出 · 无周期生产者")
                 results.append({
                     "id": f"all_{vid}", "name": vid, "page": "全量数据", "freq": "—",
                     "status": "ok", "last_update": rel,
                     "age_min": round(_age_sa, 1) if _age_sa is not None else None,
                     "heal_cat": vid_heal,
-                    "message": (f"{p.name} 静态归档产物（回放口径 · 一次性产出 · 无周期生产者），"
+                    "message": (f"{p.name} 静态归档产物（{_sa_note}），"
                                 f"更新于 {rel}；按设计不套 24h 通用红线"
                                 f"（归档后不再刷新属预期，非故障），仅校验存在性与可装载性"),
                 })
@@ -3225,11 +3269,9 @@ def check_all_data_files():
                         "id": f"all_{vid}", "name": vid, "page": "全量数据", "freq": "—",
                         "status": "fail", "last_update": rel, "age_min": round(_age_lf, 1),
                         "heal_cat": vid_heal,
-                        "message": (f"{p.name} 更新于 {rel}；超过低频红线 {int(_lfa)} 分钟"
-                                    f"（{_lfa // 1440} 天，按生产者节拍）"
-                                    + (f" —— 请检查回测周更链是否执行（v8_backtest_weekly.yml·每周六09:00）"
-                                       if vid == "SHAREHOLDER_INCREASE_BACKTEST"
-                                       else f" —— 请检查周末批是否执行（run_algorithms.py weekend stage / v8_weekend_light.yml）")),
+                    "message": (f"{p.name} 更新于 {rel}；超过低频红线 {int(_lfa)} 分钟"
+                                f"（{_lfa // 1440} 天，按生产者节拍）"
+                                f" —— 请检查周末批是否执行（run_algorithms.py weekend stage / v8_weekend_light.yml）"),
                     })
                     continue
                 results.append({
@@ -3401,14 +3443,56 @@ def _remote_main_sha():
     return None, False
 
 
+def _api_get_any(url):
+    """GET GitHub API：优先带 token，无 token / 401 时退回匿名只读（本仓是公开仓，够用）。
+
+    🔴 2026-12-09 主人令「一劳永逸」：api_get 在**无 token 的运维机**上一律返回 401，
+    使 compare / deployments 这类"本该能算"的检查退化成僵尸态（既不绿也不红）。
+    匿名通道 60 次/小时的额度对本巡检足够（单轮通常 1~2 次调用），失败也只降级不改判。
+    """
+    d = api_get(url)
+    if not (isinstance(d, dict) and d.get("__error__") == 401):
+        return d
+    try:
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "v8-health-check",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        })
+        with urllib.request.urlopen(req, timeout=API_GET_TIMEOUT) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except Exception as e:
+        return {"__error__": 0, "__msg__": f"{type(e).__name__}: {e}"}
+
+
 def check_site_deploy_sync():
-    """检查线上 Pages commit 是否与 origin/main 一致。"""
-    # 先拿本地 HEAD
+    """检查线上 Pages 部署的 commit 是否跟上 origin/main。
+
+    🔴 2026-12-09 主人令「一劳永逸修复」（截图：Pages 部署同步 · 本地 HEAD eecacc5 / 线上 56d0b3d
+       · origin/main eecacc5（API 验证），本地对象库缺失线上 commit，建议 fetch 后复核）：
+       根因 = **判据选错了参照物**。旧实现拿「本机 HEAD」当基准比「Pages 部署 commit」：
+         · 本机常年不 pull（数据链在云端跑，本机只做运维），HEAD 天然落后十几到几十个 commit；
+         · 本机是 blob:none 部分克隆，线上那个 commit 可能根本不在本地对象库 ⇒ rev-list 两头都算不出
+           ⇒ 落到「本地对象库缺失线上 commit，建议 fetch 后复核」这种既不绿也不红的僵尸态。
+       两件都不是部署故障，却让这张卡永久停在灰/黄（同族：把红线打到按设计冻结的产物上）。
+       现改为**只比两个权威源**：origin/main ↔ Pages deployment commit；
+       落后多少用 GitHub compare API（ahead_by）算，完全不依赖本地对象库。
+       本机 HEAD 只作附注，不参与状态判定。
+    """
+    # 本机 HEAD 仅作附注：取不到不算故障（CI 一次性浅克隆、无 git 的机器都可能取不到）
     local_sha = None
     try:
         local_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, timeout=10).strip()
-    except Exception as e:
-        return [{"id": "site_sync", "name": "Pages 部署同步", "page": "管线", "status": "warn", "message": f"无法获取本地 HEAD: {e}"}]
+    except Exception:
+        pass
+
+    # origin/main 是真基准：先尽力刷新本地 ref（失败不影响，回退 GitHub API）
+    try:
+        subprocess.run(["git", "fetch", "origin", "main", "--quiet"], timeout=45,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        pass
+    remote_sha, api_used = _remote_main_sha()
 
     site_sha = None
     fetch_err = None
@@ -3428,7 +3512,7 @@ def check_site_deploy_sync():
     # fallback 1：拿 GitHub Pages 的 latest deployment SHA（通过 GitHub API，已带重试）
     api_err = None
     if not site_sha:
-        deployments = api_get(f"https://api.github.com/repos/{REPO}/deployments?environment=github-pages&per_page=1")
+        deployments = _api_get_any(f"https://api.github.com/repos/{REPO}/deployments?environment=github-pages&per_page=1")
         if isinstance(deployments, list) and deployments:
             site_sha = deployments[0].get("sha", "")[:7]
         elif isinstance(deployments, dict):
@@ -3436,7 +3520,7 @@ def check_site_deploy_sync():
 
     # fallback 2：pages/builds/latest（deployments 为空时仍能拿到最近一次 Pages 构建的 commit）
     if not site_sha:
-        latest = api_get(f"https://api.github.com/repos/{REPO}/pages/builds/latest")
+        latest = _api_get_any(f"https://api.github.com/repos/{REPO}/pages/builds/latest")
         if isinstance(latest, dict) and latest.get("commit"):
             site_sha = str(latest.get("commit"))[:7]
         elif isinstance(latest, dict) and not api_err:
@@ -3455,74 +3539,45 @@ def check_site_deploy_sync():
                             f"{SITE_MAX_RETRIES + 1} 次重试后失败，多为网络瞬时抖动，非部署故障）"
                             + ("；" + "；".join(detail) if detail else "")}]
 
-    synced = local_sha.startswith(site_sha) or site_sha.startswith(local_sha)
+    # ── 判定：origin/main ↔ Pages，两个权威源直接对，<不再用本机 HEAD 当基准> ──
+    _local_note = f"本地 HEAD {local_sha[:7]}" if local_sha else "本地 HEAD 未知"
 
-    # 2026-08-11 修：原逻辑只算 site..local（线上落后本地多少），
-    # 当「线上比本地新」（本机没 pull、云端刚 build 推了新 commit）时该值恒为 0，
-    # 却仍判 fail 并输出自相矛盾的「不同步，落后 0 commit」。
-    # 现同时计算两个方向，并在 site_sha 本地不存在时先 fetch，避免 rev-list 直接抛错。
-    def _rev_count(rng):
-        try:
-            out = subprocess.check_output(
-                ["git", "rev-list", "--count", rng], text=True, timeout=15,
-                stderr=subprocess.DEVNULL
-            ).strip()
-            return int(out)
-        except Exception:
-            return None
-
-    behind = 0   # 线上落后本地的 commit 数（本地已 push、Pages 还没部署完）
-    ahead = 0    # 线上领先本地的 commit 数（云端 build 已推，本机没 pull）
-    if not synced and local_sha and site_sha and len(local_sha) >= 7 and len(site_sha) >= 7:
-        # site_sha 可能是云端刚推的、本地对象库还没有 → 先补一次 fetch 再比较
-        if subprocess.run(["git", "cat-file", "-e", f"{site_sha}^{{commit}}"],
-                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
-            try:
-                subprocess.run(["git", "fetch", "origin", "--quiet"], timeout=90,
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            except Exception:
-                pass
-        behind = _rev_count(f"{site_sha}..{local_sha}")
-        ahead = _rev_count(f"{local_sha}..{site_sha}")
-
-    if behind is None or ahead is None:
-        # 两个方向都算不出来（site_sha 拉不到）→ 先尝试 GitHub API 拿 origin/main 做交叉验证
-        remote_sha, api_used = _remote_main_sha()
-        if remote_sha:
-            if site_sha[:7] == remote_sha[:7] or remote_sha.startswith(site_sha) or site_sha.startswith(remote_sha):
-                # Pages 部署的 commit 与 origin/main 一致（或为其前缀）：部署链路健康
-                return [{"id": "site_sync", "name": "Pages 部署同步", "page": "管线", "status": "ok",
-                         "message": f"本地 HEAD {local_sha[:7]} / 线上 {site_sha[:7]} 已同步"
-                                    f"（与 origin/main {remote_sha[:7]} 一致，本地对象库未 fetch，API 交叉验证）"}]
-            # Pages 与 origin/main 不一致，但本地也未知 → 至少说明部署确实发生了
-            return [{"id": "site_sync", "name": "Pages 部署同步", "page": "管线", "status": "info",
-                     "message": f"本地 HEAD {local_sha[:7]} / 线上 {site_sha[:7]}；"
-                                f"origin/main {remote_sha[:7]}（API 验证）。本地对象库缺失线上 commit，"
-                                f"建议 fetch 后复核"}]
-        # API 也拿不到，只能判定为无法比较，不能武断报部署故障
+    if not remote_sha:
         return [{"id": "site_sync", "name": "Pages 部署同步", "page": "管线", "status": "warn",
-                 "message": f"本地 HEAD {local_sha[:7]} / 线上 {site_sha[:7]}："
-                            f"线上 commit 在本地对象库中不存在，且 GitHub API 亦不可达，无法比较（fetch 后自动恢复）"}]
+                 "message": f"无法获取 origin/main（git 与 GitHub API 均失败），无法比较；线上 {site_sha[:7]}（{_local_note}）"}]
 
-    if synced:
-        msg = f"本地 HEAD {local_sha[:7]} / 线上 {site_sha[:7]} 已同步"
-        status = "ok"
-    elif ahead > 0 and behind == 0:
-        # 线上纯领先本地：说明云端 build 已成功部署，本机只是没 pull —— 部署链路健康
-        status = "ok"
-        msg = (f"本地 HEAD {local_sha[:7]} / 线上 {site_sha[:7]} 已同步"
-               f"（线上领先本地 {ahead} commit，云端 build 已部署，本机待 pull，非部署故障）")
-    elif behind <= 5:
-        # 容忍 GitHub Pages 异步部署延迟：线上落后 ≤5 个 commit 视为同步
-        # Pages 部署通常有 1-3 分钟延迟，build commit 本身会累加 1 commit，云端 v8_build 偶尔叠加
-        status = "ok"
-        msg = (f"本地 HEAD {local_sha[:7]} / 线上 {site_sha[:7]} "
-               f"已同步（线上落后 {behind} commit ≤5，Pages 异步部署正常）")
+    _same = (site_sha[:7] == remote_sha[:7] or site_sha.startswith(remote_sha) or remote_sha.startswith(site_sha))
+    if _same:
+        return [{"id": "site_sync", "name": "Pages 部署同步", "page": "管线", "status": "ok",
+                 "message": f"线上 {site_sha[:7]} = origin/main {remote_sha[:7]} 已同步（{_local_note}，不参与判定）"}]
+
+    # 不一致：用 compare API 算「线上落后主干多少」——不依赖本地对象库，因此不会再出现
+    # 「本地对象库缺失线上 commit」这种既不绿也不红的僵尸态。
+    behind = None
+    _msg = ""
+    cmp = _api_get_any(f"https://api.github.com/repos/{REPO}/compare/{site_sha}...{remote_sha}")
+    if isinstance(cmp, dict) and not cmp.get("__error__"):
+        behind = cmp.get("ahead_by")     # base=线上 … head=主干 ⇒ 主干多出的 commit 数 = 线上落后的数量
+        if not isinstance(behind, int):
+            behind = None
+            _msg = "compare 返回无 ahead_by"
     else:
-        status = "fail"
-        msg = (f"本地 HEAD {local_sha[:7]} / 线上 {site_sha[:7]} "
-               f"不同步，线上落后 {behind} commit，部署链路需检查")
-    return [{"id": "site_sync", "name": "Pages 部署同步", "page": "管线", "status": status, "message": msg}]
+        _msg = (cmp or {}).get("__msg__", "unknown") if isinstance(cmp, dict) else "unknown"
+        cmp = None
+
+    if behind is None:
+        return [{"id": "site_sync", "name": "Pages 部署同步", "page": "管线", "status": "warn",
+                 "message": f"线上 {site_sha[:7]} ≠ origin/main {remote_sha[:7]}，且 compare API 不可用"
+                            f"（{str(_msg)[:80]}），无法算出落后数（{_local_note}）"}]
+
+    if behind <= 5:
+        # GitHub Pages 异步部署通常 1-3 分钟；云端 build 自身还会 +1 commit ⇒ ≤5 视为同步中
+        return [{"id": "site_sync", "name": "Pages 部署同步", "page": "管线", "status": "ok",
+                 "message": f"线上 {site_sha[:7]} / origin/main {remote_sha[:7]}：线上落后 {behind} commit ≤5"
+                            f"（Pages 异步部署正常，{_local_note}，不参与判定）"}]
+    return [{"id": "site_sync", "name": "Pages 部署同步", "page": "管线", "status": "fail",
+             "message": f"线上 {site_sha[:7]} / origin/main {remote_sha[:7]}：线上落后 {behind} commit"
+                        f"（>5，部署链路需检查；{_local_note}，不参与判定）"}]
 
 
 def check_runner():

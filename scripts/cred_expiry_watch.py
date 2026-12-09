@@ -199,13 +199,34 @@ def main():
     else:
         print("[zsxq-probe] ⏭️ 本轮跳过（--no-probe）")
 
-    # qqmail（无 json 真源，用兜底）
-    qd, qc = QQMAIL_DEFAULT
-    ql = qc - (today - _pd(qd)).days
-    ledger["qqmail"] = {"updated": qd, "cycle": qc}
-    print("[qqmail] updated=%s cycle=%s left=%s %s" % (qd, qc, ql, "✅" if ql > 7 else "⚠️"))
-    if ql <= 7:
-        alerts.append(("qqmail", "剩 %d 天" % ql))
+    # 🔴 2026-12-09 主人令「一劳永逸修复」（截图：CRED_LEDGER 黄灯 · qqmail 剩1天）：
+    #   qqmail 是 **QQ 邮箱 SMTP 授权码**，不随时间失效（只有改密/取消授权才失效），
+    #   旧实现却把写死的 QQMAIL_DEFAULT=("2026-09-11", 90) 当生日做倒计时 ⇒
+    #   2026-12-10 必然归零转负、此后**永久 fail**（每天一封假告警邮件）。
+    #   这与 12-02 那次 zsxq 假生日（DEFAULTS 死值）是同族错误：拿常数冒充真源。
+    #   现口径：① 若本机/云端有 .workbuddy/v8_smtp_config.json，用它的 mtime 当"最近一次配置变更"，
+    #           只做**软提醒**（>180 天提示轮换），不参与到期 fail；
+    #          ② 没有配置文件 → 只登记"未纳入到期判定"，绝不编造日期。
+    #   真失效由发信当场暴露（v8_send_alert / watchdog 发送失败），比日期倒计时准。
+    _smtp_cfg = None
+    for _p in (os.path.join(ROOT, ".workbuddy", "v8_smtp_config.json"),
+               os.path.join(os.path.expanduser("~"), ".workbuddy", "v8_smtp_config.json")):
+        if os.path.exists(_p):
+            _smtp_cfg = _p
+            break
+    if _smtp_cfg:
+        _cfg_date = datetime.date.fromtimestamp(os.path.getmtime(_smtp_cfg))
+        _cfg_days = (today - _cfg_date).days
+        ledger["qqmail"] = {"updated": _cfg_date.isoformat(), "cycle": 180,
+                            "note": "SMTP 授权码无固定有效期；此日期=配置文件最近变更日，仅作轮换软提醒"}
+        print("[qqmail] 最近配置变更=%s（%d 天前）· 授权码无固定有效期，不参与到期判定"
+              % (_cfg_date.isoformat(), _cfg_days))
+        if _cfg_days > 180:
+            print("[qqmail] ⚠️ 配置已 %d 天未变，建议顺手轮换一次授权码（不影响当前发信）" % _cfg_days)
+    else:
+        ledger["qqmail"] = {"cycle": 90,
+                            "note": "SMTP 授权码无固定有效期；本机无 v8_smtp_config.json，不登记轮换日"}
+        print("[qqmail] 本机无 SMTP 配置 → 不登记轮换日（授权码不随时间失效，失效时发信会当场报错）")
 
     # 写部署镜像（前端台账直接读；结构保持 {updated, cycle} 不变）
     out = os.path.join(ROOT, "data", "CRED_LEDGER.js")

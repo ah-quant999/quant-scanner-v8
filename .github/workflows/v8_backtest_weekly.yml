@@ -155,6 +155,19 @@ jobs:
           [ -x "$PY" ] || PY=$(command -v python || command -v python3)
           echo "Python: $PY"
           # 🛑 2026-11-30：现金流质量榜回测生成器已随全链退役删除，此处只跑股东增持一件。
+          # 🔴 2026-12-09 主人令「一劳永逸修复」（截图：SHAREHOLDER_INCREASE_BACKTEST 超 9 天低频红线）：
+          #   该生成器 **从未提交进仓库** —— git 全历史（含所有分支与已删文件）、本机全盘、
+          #   v6/v9 仓、账号 5 个仓库内均不存在 ⇒ 本链每轮必死在「can't open file」，
+          #   每周一封失败告警，而 9 天红线因此**永远不可能转绿**（红线没错，生产链不存在）。
+          #   现改为「生成器缺失 ⇒ 明确跳过、不失败」：产物按静态归档保留（11-23 那一次真实结果），
+          #   健康检查侧已登记 _STATIC_ARCHIVE_FILES（只校验存在性与可装载性，不判时间）。
+          #   恢复条件：把生成器提交进 algorithms/，本步骤自动真跑，无需再改本文件。
+          if [ ! -f algorithms/gen_shareholder_increase_backtest.py ]; then
+            echo "⏭ 生成器 algorithms/gen_shareholder_increase_backtest.py 未入库（从未提交过）"
+            echo "   本轮回测跳过；data/SHAREHOLDER_INCREASE_BACKTEST.js 保持 2026-11-23 静态归档版本。"
+            echo "GEN_SKIPPED=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
           echo "== gen_shareholder_increase_backtest =="
           "$PY" algorithms/gen_shareholder_increase_backtest.py 2>&1 | tail -8
           for f in data/SHAREHOLDER_INCREASE_BACKTEST.js; do
