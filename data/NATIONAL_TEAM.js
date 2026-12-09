@@ -1,8 +1,8 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-12-08",
   "a_data_date": "2026-12-08",
-  "update_time": "2026-12-09 18:51:48",
-  "source_time": "2026-12-09 18:51:42",
+  "update_time": "2026-12-09 20:03:26",
+  "source_time": "2026-12-09 19:17",
   "score": 51.2,
   "verdict": "中性",
   "verdict_color": "#38bdf8",
