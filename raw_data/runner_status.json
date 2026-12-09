@@ -1,13 +1,12 @@
 {
-  "update_time": "2026-12-09 13:33:35",
-  "status": "ok",
+  "update_time": "2026-12-09 13:54:21",
+  "status": "warn",
   "process": {
     "ok": true,
     "listener": true,
-    "worker": true,
+    "worker": false,
     "details": [
-      "runner.listener",
-      "runner.worker"
+      "runner.listener"
     ]
   },
   "service": {
@@ -17,21 +16,30 @@
   },
   "worker_logs": {
     "ok": true,
-    "errors": [],
-    "scanned": 4,
-    "message": "最近日志无错误"
+    "errors": [
+      {
+        "file": "Worker_20261209-052823-utc.log",
+        "pattern": "exit code 128",
+        "desc": "git退出码128",
+        "level": "warn",
+        "count": 2,
+        "mtime": "2026-12-09 13:47:30"
+      }
+    ],
+    "scanned": 2,
+    "message": "扫描 2 份日志，发现 1 类错误"
   },
   "github": {
-    "ok": true,
+    "ok": false,
     "consecutive_failures": 0,
     "checkout_failures": 0,
-    "latest_run_id": 48236054804,
+    "latest_run_id": 48237613214,
     "latest_failed": false,
     "latest_status": "in_progress",
-    "stuck_min": 6,
+    "stuck_min": 15,
     "is_fail": false,
-    "is_warn": false,
-    "message": "self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 6 分)"
+    "is_warn": true,
+    "message": "self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 15 分)"
   },
   "runner_env": {
     "ok": true,
@@ -39,8 +47,8 @@
     "message": "阈值=2000（一劳永逸目标 2000）"
   },
   "actions_taken": [],
-  "message": "runner进程=正常; 服务=NOT_FOUND; 日志=最近日志无错误; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 6 分)",
-  "run_time": "2026-12-09 13:32:07",
+  "message": "runner进程=正常; 服务=NOT_FOUND; 日志=扫描 2 份日志，发现 1 类错误; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 15 分)",
+  "run_time": "2026-12-09 13:41:45",
   "category": "all",
   "hostname": "LEMONCAT",
   "modules": {
