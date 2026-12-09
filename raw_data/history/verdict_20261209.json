@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "generated": "2026-12-09 19:30:20",
+ "generated": "2026-12-09 20:05:43",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
@@ -9,15 +9,15 @@
   "tactic_score": -3,
   "tactic_exposure": 0.3,
   "senti_phase": "退潮",
-  "senti_score": 85.5,
-  "zt": 124,
+  "senti_score": 78.5,
+  "zt": 134,
   "max_ladder": 5,
-  "up": 519,
-  "down": 1798,
-  "breadth": 0.22399654725938714,
-  "crisis": 34.5,
-  "sh_close": 3635.07,
-  "sh_chg": -0.12,
+  "up": 718,
+  "down": 1585,
+  "breadth": 0.3117672600955276,
+  "crisis": 34.3,
+  "sh_close": 3643.05,
+  "sh_chg": 0.1,
   "zz1000_close": 6175.06,
   "flow_in_cnt": 40,
   "top_sectors": [],
@@ -27,12 +27,12 @@
    "乐鑫科技"
   ]
  },
- "checks_hit": 2,
+ "checks_hit": 3,
  "checks_total": 8,
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-08",
  "forward_ref": {
-  "sh_close": 3635.07,
+  "sh_close": 3643.05,
   "date": "2026-12-09"
  }
 }
