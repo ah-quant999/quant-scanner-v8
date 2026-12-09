@@ -215,6 +215,15 @@ MUST_HAVE_CRON = {
     #   ubuntu-latest，跑 algorithms/fetch_sector_news.py → data/SECTOR_NEWS.js）。
     #   2026-12-04 建链时漏登记本名单 ⇒ 2026-12-06 Pre-deploy audit 方向2 判红、云端 deploy 全链阻断。
     "v8_sector_news": "📰 板块催化新闻(东财快讯·板块别名匹配·每日两次)",
+    # 🛡 仓库体积守卫（cron '10 16/22/4/10 * * *' = 北京 00:10 / 06:10 / 12:10 / 18:10 四班，
+    #   ubuntu-latest，跑 scripts/repo_size_guard.py 四道闸判仓库膨胀）。
+    #   2026-12-08 建链「🛡 仓库体积守卫：四道闸防膨胀」当轮漏双登记 ⇒ 同族第 5 次复发：
+    #   · 2026-12-08T07:52 9245450dab「🛡 仓库体积守卫」门禁前移红
+    #   · 2026-12-09T13:41 ebba7d3c9d（本轮七告警根治）门禁前移连红
+    #   ⇒ Pre-deploy [4/8] 方向2 判「有 cron 但既未登记、也未文档化」exit 2
+    #   ⇒ ☁️ v8 构建部署(云端ubuntu) 长期红（只剩 self-hosted Deploy 兜底）。
+    #   登记后方向1 的「未文档化」按运维源缺失降级 WARN（不阻断），门禁转绿。
+    "v8_repo_guard": "🛡 仓库体积守卫(四道闸防膨胀·每日四班)",
 }
 
 # ── 刻意无 cron（仅 workflow_dispatch 应急 / 事件驱动）──────────
