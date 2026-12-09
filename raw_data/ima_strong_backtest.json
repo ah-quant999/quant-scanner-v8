@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09 09:23:03",
+ "generated": "2026-12-09 13:07:31",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
  "cost_bps_per_side": 15,
@@ -33,19 +33,19 @@
  "total_signals": 188,
  "skipped_no_signal_date": 0,
  "signal_days": 56,
- "signal_date_range": "2026-06-09 ~ 2026-12-07",
- "ima_update_time": "2026-12-09 03:49:35",
+ "signal_date_range": "2026-06-09 ~ 2026-12-08",
+ "ima_update_time": "2026-12-09 08:02:45",
  "source_coverage": {
   "rows_parsed": 8,
   "expected": null,
   "source_channel": "full-snapshot",
-  "snapshot_fetched_at": "2026-12-07 17:14:01",
-  "snapshot_age_h": 34.59,
+  "snapshot_fetched_at": "2026-12-09 06:59:50",
+  "snapshot_age_h": 1.05,
   "truncated": false,
   "note": "v2 换代水源「短线情绪选股」主报告全文快照（成员连接器）；introduction 兜底通道受 ~300 字硬墙（如实降级 detail_complete=false）。"
  },
  "source_detail_complete": true,
- "source_data_date": "2026-12-07",
+ "source_data_date": "2026-12-08",
  "source_stale": false,
  "source_coverage_summary": "8/None",
  "source_degrade_reasons": [],
@@ -53,93 +53,93 @@
  "backtest_representative": true,
  "periods": {
   "1d": {
-   "samples": 155,
+   "samples": 156,
    "immature": false,
    "win": 79,
-   "loss": 76,
-   "win_rate": 51.0,
-   "avg_return": 0.42,
-   "median_return": 0.04,
+   "loss": 77,
+   "win_rate": 50.6,
+   "avg_return": 0.36,
+   "median_return": 0.03,
    "best_return": 28.59,
    "worst_return": -15.06,
-   "max_drawdown": -1.38,
-   "bench_avg_return": -0.1495,
-   "bench_win_rate": 45.24,
-   "bench_days": 56
+   "max_drawdown": -1.42,
+   "bench_avg_return": -0.2022,
+   "bench_win_rate": 44.56,
+   "bench_days": 55
   },
   "2d": {
-   "samples": 152,
+   "samples": 153,
    "immature": false,
    "win": 75,
-   "loss": 77,
-   "win_rate": 49.3,
-   "avg_return": 1.41,
-   "median_return": -0.19,
+   "loss": 78,
+   "win_rate": 49.0,
+   "avg_return": 1.39,
+   "median_return": -0.3,
    "best_return": 31.46,
    "worst_return": -22.68,
-   "max_drawdown": -2.94,
-   "bench_avg_return": -0.4885,
-   "bench_win_rate": 43.77,
+   "max_drawdown": -2.97,
+   "bench_avg_return": -0.4033,
+   "bench_win_rate": 44.63,
    "bench_days": 55
   },
   "3d": {
-   "samples": 151,
+   "samples": 152,
    "immature": false,
    "win": 88,
-   "loss": 63,
-   "win_rate": 58.3,
-   "avg_return": 2.4,
-   "median_return": 0.88,
+   "loss": 64,
+   "win_rate": 57.9,
+   "avg_return": 2.32,
+   "median_return": 0.87,
    "best_return": 43.7,
    "worst_return": -22.44,
-   "max_drawdown": -4.04,
-   "bench_avg_return": -0.7863,
-   "bench_win_rate": 41.69,
+   "max_drawdown": -4.07,
+   "bench_avg_return": -0.7254,
+   "bench_win_rate": 42.36,
    "bench_days": 55
   },
   "5d": {
-   "samples": 147,
+   "samples": 148,
    "immature": false,
    "win": 76,
-   "loss": 71,
-   "win_rate": 51.7,
-   "avg_return": 2.13,
-   "median_return": 0.31,
+   "loss": 72,
+   "win_rate": 51.4,
+   "avg_return": 2.12,
+   "median_return": 0.29,
    "best_return": 51.55,
    "worst_return": -28.42,
-   "max_drawdown": -6.82,
-   "bench_avg_return": -1.1692,
-   "bench_win_rate": 40.54,
+   "max_drawdown": -6.84,
+   "bench_avg_return": -1.0243,
+   "bench_win_rate": 41.82,
    "bench_days": 55
   },
   "10d": {
-   "samples": 137,
+   "samples": 138,
    "immature": false,
-   "win": 78,
+   "win": 79,
    "loss": 59,
-   "win_rate": 56.9,
-   "avg_return": 5.1,
-   "median_return": 2.0,
+   "win_rate": 57.2,
+   "avg_return": 5.22,
+   "median_return": 2.09,
    "best_return": 94.32,
    "worst_return": -35.25,
-   "max_drawdown": -10.11,
-   "bench_avg_return": -1.8424,
-   "bench_win_rate": 39.13,
+   "max_drawdown": -10.1,
+   "bench_avg_return": -1.6476,
+   "bench_win_rate": 40.26,
    "bench_days": 55
   },
   "20d": {
-   "samples": 113,
+   "samples": 114,
    "immature": false,
-   "win": 81,
+   "win": 82,
    "loss": 32,
-   "win_rate": 71.7,
+   "win_rate": 71.9,
    "avg_return": 12.11,
-   "median_return": 6.39,
+   "median_return": 6.46,
    "best_return": 128.08,
    "worst_return": -33.53,
-   "max_drawdown": -12.68,
-   "bench_avg_return": -2.8897,
-   "bench_win_rate": 38.83,
+   "max_drawdown": -12.82,
+   "bench_avg_return": -2.9695,
+   "bench_win_rate": 38.65,
    "bench_days": 55
   },
   "30d": {
@@ -153,9 +153,9 @@
    "best_return": 137.41,
    "worst_return": -30.73,
    "max_drawdown": -15.95,
-   "bench_avg_return": -3.5015,
-   "bench_win_rate": 36.36,
-   "bench_days": 55
+   "bench_avg_return": -3.3614,
+   "bench_win_rate": 36.72,
+   "bench_days": 54
   },
   "45d": {
    "samples": 69,
@@ -243,7 +243,7 @@
   }
  },
  "oos_segment": {
-  "generated": "2026-12-09 09:23 CST",
+  "generated": "2026-12-09 13:07 CST",
   "method": "信号日次一交易日开盘买入，T+5/T+10/T+20 收盘卖出，扣双边 0.30%",
   "split_rule": "按信号日时间顺序取 60% 分位为切点；first_selected < split = 样本内，>= split = 样本外；不在 OOS 重拟合",
   "min_oos_required": 30,
@@ -272,19 +272,19 @@
   },
   "out_of_sample": {
    "5": {
-    "n": 57,
-    "win_rate": 45.6,
-    "avg_return": -0.5
+    "n": 58,
+    "win_rate": 44.8,
+    "avg_return": -0.49
    },
    "10": {
-    "n": 47,
-    "win_rate": 46.8,
-    "avg_return": 0.62
+    "n": 48,
+    "win_rate": 47.9,
+    "avg_return": 1.05
    },
    "20": {
-    "n": 23,
-    "win_rate": 60.9,
-    "avg_return": 13.19
+    "n": 24,
+    "win_rate": 62.5,
+    "avg_return": 13.16
    }
   },
   "sample_decay": {
@@ -295,6 +295,6 @@
    "out_of_sample_signals": 97,
    "note": "全量信号按 first_selected 时间顺序切；各档 n 随持有期成熟度自然衰减"
   },
-  "verdict": "fail：OOS T+5 胜率 45.6%/均益 -0.50%（n=57）未达门槛"
+  "verdict": "fail：OOS T+5 胜率 44.8%/均益 -0.49%（n=58）未达门槛"
  }
 }
