@@ -1,8 +1,8 @@
 {
   "_readme": "双机未发布改动账本（nolost_guard 自动生成）。对方推前必读：这些路径的线上版本可能落后于某人工作区。",
   "machine": "CAT",
-  "updated": "2026-12-09 17:46:08",
-  "count": 3,
+  "updated": "2026-12-09 18:16:42",
+  "count": 4,
   "items": [
     {
       "path": "docs/ops/NOLOST_LOG.jsonl",
@@ -14,6 +14,10 @@
     },
     {
       "path": "docs/ops/handover/2026-12-06_1850_6d16_ledger_union_push.md",
+      "state": "??"
+    },
+    {
+      "path": "docs/ops/handover/2026-12-09_1750_6d16_ledger_union_push.md",
       "state": "??"
     }
   ]
