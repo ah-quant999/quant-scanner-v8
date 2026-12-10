@@ -182,7 +182,7 @@ window.__domReadyFns=[];
 <script src="data/FUTURES_REALTIME.js?v=f7d6cb1598" defer></script>
 <script src="data/BOND_FUTURES.js?v=9233271213" defer></script>
 <script src="data/SECTOR_TECH_JUDG.js?v=fd1e0079cf" defer></script>
-<script src="data/IPO_DATA.js?v=e6108eed82" defer></script>
+<script src="data/IPO_DATA.js?v=2c5a97e1c1" defer></script>
     <script src="data/CRISIS_DATA.js?v=07139e9039" defer></script>
     <script src="data/JUDGMENT_DATA.js?v=7714d17efc" defer></script>
     <script src="data/OVERSEAS_MARKETS.js?v=9d7146d5c4" defer></script>
@@ -1426,7 +1426,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/SECTOR_RS.js?v=82e9cc0a85" defer></script>
 <!-- 🆕 2026-11-27 主人令 P1：板块共振度 absorb ratio（PC1 解释占比），数据端 v8/gen_sector_resonance.py 产出 -->
 <script src="data/SECTOR_RESONANCE.js?v=fda81d553a" defer></script>
-<script src="data/SECTOR_PHASE_HISTORY.js?v=8411ce6915" defer></script>
+<script src="data/SECTOR_PHASE_HISTORY.js?v=110add2a21" defer></script>
 <script src="data/INST_TRADE.js?v=e8696c89eb" defer></script>
 <script src="data/NORTH_FUND.js?v=dbecff049e" defer></script>
 <script src="data/MARKET_ALERTS.js?v=276119ff52" defer></script>
@@ -1434,7 +1434,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/LIMIT_UP_HEATMAP.js?v=33b045ebf7" defer></script>
 <!-- 📚 2026-09-16 主人令「放宽，用于累积」：板块周期档案（累积型重要数据，禁止误删）
      记录每个板块的「启动 → 退潮」周期区间，可跨年回查；由 build_sector_cycle_archive.py 派生。 -->
-<script src="data/SECTOR_CYCLE_ARCHIVE.js?v=7196ca4279" defer></script>
+<script src="data/SECTOR_CYCLE_ARCHIVE.js?v=05910eb5ef" defer></script>
 <script src="data/LIMIT_UP_BROKEN.js?v=4b3b4c9215" defer></script>
 <script src="data/VOLATILITY.js?v=abbe53963c" defer></script>
 <script src="data/CAPITAL_FLOW_DATA.js?v=c4aaff9837" defer></script>
@@ -1483,7 +1483,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/FUNDAMENTAL_QUALITY.js?v=ab66af3036" defer></script>
 <!-- 2026-08-31 精简：data/CANDIDATE_QUOTES.js（31.5 KB）前端零引用，停止注入（省 31.5 KB） -->
 <script src="data/RUNNER_STATUS.js?v=d8bd8a790c" defer></script>
-<script src="data/HB_XIAOJIU.js?v=74f5a229f0" defer></script>
+<script src="data/HB_XIAOJIU.js?v=f27371763e" defer></script>
     <script src="data/AUDIT_TRAIL.js?v=96a2f5ae60" defer></script>
 <script src="data/HEALTH_CHECK.js?v=cbf2f7d3e3" defer></script>
     <script src="data/COMMODITY_ELASTICITY.js?v=7d00f4a14c" defer></script>
@@ -2205,7 +2205,7 @@ window.STRATEGY_WALKFORWARD = {
     <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=89eec051fc" defer></script>
     <script src="data/MOMENTUM_FILTER.js?v=b2bfef00d7" defer></script>
     <!-- 2026-09-02 主人令：策略回顾统一收纳全部算法回测，新增四量/全站/CRDS 回测注入 -->
-    <script src="data/IMA_STRONG_BACKTEST.js?v=61194d98b5" defer></script><!-- 🆕 2026-10-14 主人令「IMA 卡马上补 v2」：v1 112 ∪ v2 期归档 68 ∪ 最新 = 188 笔真实信号流（raw_data/ima_strong_history_v2.json 持久归档 + backtest_life_cards.py 合并装载） -->
+    <script src="data/IMA_STRONG_BACKTEST.js?v=bcf4d0d83f" defer></script><!-- 🆕 2026-10-14 主人令「IMA 卡马上补 v2」：v1 112 ∪ v2 期归档 68 ∪ 最新 = 188 笔真实信号流（raw_data/ima_strong_history_v2.json 持久归档 + backtest_life_cards.py 合并装载） -->
     <!-- 🗑 2026-10-23 主人令：量质双擎（LQSQ）整支下架；🗑 2026-11-04 主人令：资金异动三指标（FF3 · 第四支自研算法）经独立回测差（胜率 T+1 44.8%/T+3 40%/T+5 33.3%/T+20 0%、平均收益全空）且三指标已并入指标库主评分 P5（amt60/turntrend/ivol60 纯加分项、跨期验证 验证 PASS）→ 整支下架删除（前端挂载 + 后端脚本 gen_ff3_ranksum.py/ff3_upgrade_backtest.py + data/FF3_RANKSUM_*.js + raw_data/ff3_ranksum_*.json 全部清除）。 -->
 <!-- build-bump: 2026-08-15T18:35:00+08:00 force-refresh -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
@@ -9326,11 +9326,11 @@ window.__renderLimitUpHeatmap = renderLimitUpHeatmap;
          现以 script 标签为唯一真源，fetch 永远跟随它，与注入数据同版本。 */
       var _ipoUrl=(function(){
         try{
-          var el=document.querySelector('script[src*="data/IPO_DATA.js?v=e6108eed82"]');
+          var el=document.querySelector('script[src*="data/IPO_DATA.js?v=2c5a97e1c1"]');
           var s=el?el.getAttribute('src'):'';
           if(s) return s;
         }catch(e){}
-        return 'data/IPO_DATA.js?v=e6108eed82';
+        return 'data/IPO_DATA.js?v=2c5a97e1c1';
       })();
       // 优先 fetch data/IPO_DATA.js（缓存戳复用注入标签），其次 data/ipo_score.json（兼容旧路径）
       fetch(_ipoUrl)
