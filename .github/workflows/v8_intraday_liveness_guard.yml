@@ -4,9 +4,16 @@
 #   （cn_fetch_cloud 云端主力 0 runs + intraday_slot 调度器稀发 8/70 + CN 兜底 64/65 失败），
 #   主人全程不知情。旧 v8_cn_fetch_watchdog 只查"数据新鲜度"且误判，未兜住。
 #   本监控不依赖数据内容，直接数 workflow run：盘中窗口内若 intraday_slot 与 cn_fetch_cloud
-#   连续 90 分钟均无 success run → 视为链路停滞，开 GitHub Issue 告警（intraday-stall 标签）
-#   + 让 job 失败（若主人订阅 Actions 失败邮件则双重通知）。恢复后自动关闭 issue。
+#   近 40 分钟均无 success 且无活跃 run → 视为链路停滞，先自动补跑一次，
+#   再开 GitHub Issue 告警（intraday-stall 标签）+ 让 job 失败（若主人订阅 Actions 失败邮件则双重通知）。
+#   恢复后自动关闭 issue。
 #   跑 GitHub 云端 ubuntu-latest，不依赖小九单位机在线。
+#
+# 🔴 2026-12-10 主人令「特别是盘中高频更新能接得上就行」：
+#   主时钟 v8_cn_fetch_cloud 是 20 分钟一档（*/20 0-6 * * 1-5 = 08:00-14:40 CST），
+#   原 90 分钟窗口意味着断更后要等 4 档才动手 —— 盘中卡片早就空窗了。
+#   ⇒ 窗口收紧 90 → 40 分钟（2 档），节拍 */30 → */15，并新增「活跃 run 豁免」：
+#     近 40 分内只要有 queued / in_progress，就说明链路在动（只是没跑完），绝不判停滞。
 #
 # 🔴 写法铁律（继承自 runner_health_alert.yml）：彻底不用多行内嵌 python，全部 jq + 单行命令，
 #   杜绝 YAML 缩进与 python 缩进互相打架导致 workflow 解析失败。
@@ -14,10 +21,12 @@
 name: "🩺 盘中链路存活监控"
 
 on:
-  # UTC 01:00-07:30 = CST 09:00-15:30，工作日盘中每 30 分；收盘后不再需要（数据定稿）
+  # UTC 01:00-07:45 = CST 09:00-15:45，工作日盘中每 15 分；收盘后不再需要（数据定稿）
+  # 🔧 2026-12-10：*/30 → */15（28 次/天）。不新增任务，只是让同一哨兵看得更勤，
+  #   因为主时钟是 20 分钟一档，30 分钟节拍最坏要 40 分钟才反映过来。
   schedule:  # 2026-11-24 10:15 触改重注册：今晨 schedule 档零投递（注册丢失复发）=> 触改强制重新注册。
 
-    - cron: '*/30 1-7 * * 1-5'
+    - cron: '*/15 1-7 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -42,7 +51,7 @@ jobs:
       REPO: ah-quant999/quant-scanner-v8
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - name: "🔍 检查盘中链路存活（intraday_slot + cn_fetch_cloud 近90分 success）"
+      - name: "🔍 检查盘中链路存活（intraday_slot + cn_fetch_cloud 近40分 成功/活跃）"
         id: check
         run: |
           set -eo pipefail
@@ -56,20 +65,41 @@ jobs:
             echo "非盘中窗口(dow=$DOW hm=$HM)，不判故障"
             exit 0
           fi
-          # 数近90分 success run（jq，避免 python 缩进打架）
+          # 数近 40 分「成功 / 活跃」run（jq，避免 python 缩进打架）
           # 🛡 2026-11-19 小九：curl 瞬断会被 set -eo pipefail 直接判死（14:45/14:51 两连败实证，
           #   当时两链实际都活着 lemoncat 13:36 success 距 75min<90）—— 加 --retry 3 容错瞬时网络错。
           # 🔧 2026-11-24 小九：GitHub API created_at 格式变更（出现毫秒 ".SSS" 与 "+00:00" 结尾），
           #   旧写法 sub("Z";"+00:00") 后 fromdateiso8601 解析崩 → jq 报错 → step exit 5（09:32/09:36/10:02
           #   三连 failure 实证，守护自 11-24 起全灭非真 stall）。改写：先去毫秒、再剥时区尾、strptime+mktime(UTC)。
-          CNT_SLOT=$(curl -sS --retry 3 --retry-delay 3 --retry-all-errors -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$REPO/actions/workflows/354533319/runs?per_page=30&status=success" \
-            | jq '[.workflow_runs[]? | select(((now|floor) - (.created_at | sub("\\.[0-9]+";"") | sub("(Z|\\+00:00)$";"") | strptime("%Y-%m-%dT%H:%M:%S") | mktime))/60 <= 90)] | length')
-          CNT_CLOUD=$(curl -sS --retry 3 --retry-delay 3 --retry-all-errors -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$REPO/actions/workflows/327687211/runs?per_page=30&status=success" \
-            | jq '[.workflow_runs[]? | select(((now|floor) - (.created_at | sub("\\.[0-9]+";"") | sub("(Z|\\+00:00)$";"") | strptime("%Y-%m-%dT%H:%M:%S") | mktime))/60 <= 90)] | length')
-          echo "intraday_slot 近90分 success=$CNT_SLOT ; cn_fetch_cloud 近90分 success=$CNT_CLOUD"
-          if [ "$CNT_SLOT" = "0" ] && [ "$CNT_CLOUD" = "0" ]; then
+          # 🔴 2026-12-10 主人令「特别是盘中高频更新能接得上就行」：
+          #   ① 窗口 90 → 40 分（主时钟 20 分钟一档，90 分=丢 4 档太慢）；
+          #   ② 同时统计「活跃」run（queued / in_progress）—— 只要链路在动就不判停滞，
+          #      这是防误报的关键（原写法只数 success，会把「正在跑」误判成「没在跑」）；
+          #   ③ 取数失败（空响应）⇒ 无法判定，本轮直接判 ok，绝不归因成断更。
+          RAW_SLOT=$(curl -sS --retry 3 --retry-delay 3 --retry-all-errors -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/actions/workflows/354533319/runs?per_page=50" || true)
+          RAW_CLOUD=$(curl -sS --retry 3 --retry-delay 3 --retry-all-errors -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/actions/workflows/327687211/runs?per_page=50" || true)
+          if [ -z "$RAW_SLOT" ] || [ -z "$RAW_CLOUD" ]; then
+            echo "state=ok" >> "$GITHUB_OUTPUT"
+            echo "⚠️ 取数失败（空响应），本轮不判红"
+            exit 0
+          fi
+          SUCC_SLOT=$(printf '%s' "$RAW_SLOT" | jq '[.workflow_runs[]? | select(((now|floor) - (.created_at | sub("\\.[0-9]+";"") | sub("(Z|\\+00:00)$";"") | strptime("%Y-%m-%dT%H:%M:%S") | mktime))/60 <= 40) | select(.conclusion=="success")] | length')
+          ACTV_SLOT=$(printf '%s' "$RAW_SLOT" | jq '[.workflow_runs[]? | select(((now|floor) - (.created_at | sub("\\.[0-9]+";"") | sub("(Z|\\+00:00)$";"") | strptime("%Y-%m-%dT%H:%M:%S") | mktime))/60 <= 40) | select(.status=="in_progress" or .status=="queued")] | length')
+          SUCC_CLOUD=$(printf '%s' "$RAW_CLOUD" | jq '[.workflow_runs[]? | select(((now|floor) - (.created_at | sub("\\.[0-9]+";"") | sub("(Z|\\+00:00)$";"") | strptime("%Y-%m-%dT%H:%M:%S") | mktime))/60 <= 40) | select(.conclusion=="success")] | length')
+          ACTV_CLOUD=$(printf '%s' "$RAW_CLOUD" | jq '[.workflow_runs[]? | select(((now|floor) - (.created_at | sub("\\.[0-9]+";"") | sub("(Z|\\+00:00)$";"") | strptime("%Y-%m-%dT%H:%M:%S") | mktime))/60 <= 40) | select(.status=="in_progress" or .status=="queued")] | length')
+          echo "近40分 intraday_slot: success=$SUCC_SLOT active=$ACTV_SLOT | cn_fetch_cloud: success=$SUCC_CLOUD active=$ACTV_CLOUD"
+          # 🔴 jq 解析异常兜底（2026-12-10）：四个数只要有一个不是纯数字，说明 jq 表达式或
+          #   API 返回结构变了 ⇒ 本轮判 ok 不补跑，但打 ::warning:: 让它出现在 Actions 页面，
+          #   绝不静默失效（静默失效正是 10-25~11-03 断更 9 天没人发现的根因）。
+          for v in "$SUCC_SLOT" "$ACTV_SLOT" "$SUCC_CLOUD" "$ACTV_CLOUD"; do
+            case "$v" in
+              ''|*[!0-9]*) echo "::warning title=v8-liveness-jq::jq 解析异常（值=[$v]），本轮不判红，请检查 API 结构与 jq 表达式"
+                           echo "state=ok" >> "$GITHUB_OUTPUT"; exit 0 ;;
+            esac
+          done
+          if [ "$SUCC_SLOT" = "0" ] && [ "$SUCC_CLOUD" = "0" ] && [ "$ACTV_SLOT" = "0" ] && [ "$ACTV_CLOUD" = "0" ]; then
             echo "state=stall" >> "$GITHUB_OUTPUT"
           else
             echo "state=ok" >> "$GITHUB_OUTPUT"
