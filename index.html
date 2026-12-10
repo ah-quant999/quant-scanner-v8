@@ -139,15 +139,15 @@ window.__domReadyFns=[];
 
     <script src="data/ETF_INTRADAY_HEAT.js?v=d6d59b2f0d" defer></script>
     <!-- 🆕 2026-11-23 主人拍板：ETF 量能配速+局部异动灯（gen_etf_pace.py，盘中链重算；口径见逻辑详解页） -->
-    <script src="data/ETF_PACE.js?v=896f008b32" defer></script>
+    <script src="data/ETF_PACE.js?v=de9bbfc7f0" defer></script>
     <!-- 🆕 2026-11-24 主人拍板：市场攻防档位·五信号合成（gen_market_regime.py，实验卡链重算；口径见逻辑详解页）。
          ⚠️ 命名=MARKET_TACTIC：MARKET_REGIME 已被利率板块推荐框架占用（gen_invest_avoid.py），勿撞。 -->
-    <script src="data/MARKET_TACTIC.js?v=e796cfc5a0" defer></script>
+    <script src="data/MARKET_TACTIC.js?v=9273aa52bb" defer></script>
     <!-- 🔍 2026-11-24 主人拍板：全站综合解析·15源加权合成（gen_market_verdict.py，实验卡链重算；口径见逻辑详解页） -->
-    <script src="data/MARKET_VERDICT.js?v=4b4e2b292c" defer></script>
+    <script src="data/MARKET_VERDICT.js?v=49e0f9a435" defer></script>
     <!-- 🎯 2026-11-26 主人拍板：今日作战指令·唯一裁决卡（gen_verdict.py，纯合成器零新预测；
          仓位 = min(攻防档位, 情绪闸门, 风控系数)；数据落 raw_data/verdict.json，口径见逻辑详解页） -->
-    <script src="data/V8_VERDICT.js?v=74b22b7108" defer></script>
+    <script src="data/V8_VERDICT.js?v=d46651e90e" defer></script>
     <script src="data/SECTOR_FUND_FLOW.js?v=0133ff7582" defer></script>
     <script src="data/SECTOR_NEWS.js?v=93b876c3a9" defer></script>
     <script src="data/ETF_NET_SUBSCRIPTION.js?v=3be538570a" defer></script>
@@ -189,7 +189,7 @@ window.__domReadyFns=[];
 <!-- 🌙 2026-09-19 主人令：隔夜美股强势 → A股/港股 映射（观测卡）。
      数据由 cloud_fetch_v8.py::f_us_hk_map() 盘前 08:25 单档生成 → raw_data/us_hk_map.json
      → update_v8.py → data/US_HK_MAP.js（window.US_HK_MAP）。此处漏注入 = 死块（恒 undefined）。 -->
-<script src="data/US_HK_MAP.js?v=04257fb769" defer></script>
+<script src="data/US_HK_MAP.js?v=cbe096625b" defer></script>
 <!-- 🚨 2026-09-23 主人令：大基金 增减持监控（暂未上架 > 观测类）。
      数据由 algorithms/fetch_dajijin_reduction.py 产出（主源数据中心·股东增减持，按股东全名精确匹配
      国家集成电路产业投资基金一期/二期/三期）。此处漏注入 = 死块（恒 undefined）+ 卡面永久加载中。 -->
@@ -227,7 +227,7 @@ window.__domReadyFns=[];
          后端 update_v8.py::_emit_freshness_status_js() 每次 build 都生成 data/FRESHNESS_STATUS.js，
          前端 renderTaskSchedule()（L10793）与 logic.html 同函数真读 window.FRESHNESS_STATUS.check_time
          作时间候选，但此前从未注入 ⇒ 后端产了、前端永远拿不到。 -->
-    <script src="data/FRESHNESS_STATUS.js?v=f27247c4b3" defer></script>
+    <script src="data/FRESHNESS_STATUS.js?v=9b1094df18" defer></script>
   <script src="data/AVG_PRICE_DATA.js?v=07df42b284" defer></script>
     <!-- 🗑 2026-11-27：CONCEPT_ETF_MAP 注入已停（卡片下线，前端无消费方）；data/CONCEPT_ETF_MAP.js 文件保留备查。 -->    <!-- 🆕 2026-11-21 主人令「指标审计·一劳永逸」：backtest_expectancy 回测产物发布为 data/*.js，
          消除指标计分卡 P2 显示层硬表镜像滞后（09-20 镜像 vs 11-21 实测：机构变红/上涨趋势方向翻转+异号弃用）；
@@ -1437,9 +1437,9 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <!-- 2026-08-31 精简：data/CANDIDATE_QUOTES.js（31.5 KB）前端零引用，停止注入（省 31.5 KB） -->
 <script src="data/RUNNER_STATUS.js?v=a87ff79098" defer></script>
 <script src="data/HB_XIAOJIU.js?v=ced15ab179" defer></script>
-    <script src="data/AUDIT_TRAIL.js?v=adc769684e" defer></script>
-<script src="data/HEALTH_CHECK.js?v=58ad15f54c" defer></script>
-    <script src="data/COMMODITY_ELASTICITY.js?v=d0bf7050f1" defer></script>
+    <script src="data/AUDIT_TRAIL.js?v=c8187e8b01" defer></script>
+<script src="data/HEALTH_CHECK.js?v=0cec5770ce" defer></script>
+    <script src="data/COMMODITY_ELASTICITY.js?v=f34e35853f" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
     <script src="data/KONDRATIEV.js?v=aa19026c80" defer></script>
     <!-- 📊 2026-11-23 10:00 主人打包令·任务A：增持榜回测数据源，gen_shareholder_increase_backtest.py 上游全量增持公告真实回测 -->
@@ -2152,13 +2152,13 @@ window.STRATEGY_WALKFORWARD = {
          供「🧮 每日指标计算」卡读 P5 段闸门真值（指标库页唯一消费者）。
          映射见 update_v8.py DATA_SOURCES: factor_walkforward.json → FACTOR_WALKFORWARD。 -->
     <script src="data/FACTOR_WALKFORWARD.js?v=447d6e0166" defer></script>
-    <script src="data/SENTIMENT_CYCLE.js?v=4b7d587ed9" defer></script>
+    <script src="data/SENTIMENT_CYCLE.js?v=49f78e48a2" defer></script>
     <!-- 🗑 2026-11-30 主人令：政策事件路径卡已删 ⇒ data/INDEX_HISTORY.js 注入一并摘除（原仅本卡消费）。 -->
     <script src="data/STOCK_MOMENTUM_STATE.js?v=a2b3e82d63" defer></script>
     <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=89eec051fc" defer></script>
     <script src="data/MOMENTUM_FILTER.js?v=b2bfef00d7" defer></script>
     <!-- 2026-09-02 主人令：策略回顾统一收纳全部算法回测，新增四量/全站/CRDS 回测注入 -->
-    <script src="data/IMA_STRONG_BACKTEST.js?v=6c79150d99" defer></script><!-- 🆕 2026-10-14 主人令「IMA 卡马上补 v2」：v1 112 ∪ v2 期归档 68 ∪ 最新 = 188 笔真实信号流（raw_data/ima_strong_history_v2.json 持久归档 + backtest_life_cards.py 合并装载） -->
+    <script src="data/IMA_STRONG_BACKTEST.js?v=2a8d5f570b" defer></script><!-- 🆕 2026-10-14 主人令「IMA 卡马上补 v2」：v1 112 ∪ v2 期归档 68 ∪ 最新 = 188 笔真实信号流（raw_data/ima_strong_history_v2.json 持久归档 + backtest_life_cards.py 合并装载） -->
     <!-- 🗑 2026-10-23 主人令：量质双擎（LQSQ）整支下架；🗑 2026-11-04 主人令：资金异动三指标（FF3 · 第四支自研算法）经独立回测差（胜率 T+1 44.8%/T+3 40%/T+5 33.3%/T+20 0%、平均收益全空）且三指标已并入指标库主评分 P5（amt60/turntrend/ivol60 纯加分项、跨期验证 验证 PASS）→ 整支下架删除（前端挂载 + 后端脚本 gen_ff3_ranksum.py/ff3_upgrade_backtest.py + data/FF3_RANKSUM_*.js + raw_data/ff3_ranksum_*.json 全部清除）。 -->
 <!-- build-bump: 2026-08-15T18:35:00+08:00 force-refresh -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
@@ -8315,7 +8315,7 @@ window.renderDoTSpace = function(code){
       if(!window.__doTLoading){
         window.__doTLoading = 1;
         var _ds = document.createElement('script');
-        _ds.src = 'data/DO_T_SPACE.js?v=380293c592' + Math.floor(Date.now()/600000);
+        _ds.src = 'data/DO_T_SPACE.js?v=313ffcb081' + Math.floor(Date.now()/600000);
         _ds.onload = function(){ window.__doTLoading = 0; try{ window.renderDoTSpace(code); }catch(e){} };
         _ds.onerror = function(){ window.__doTLoading = 0; console.warn('[renderDoTSpace] DO_T_SPACE 加载失败'); };
         document.head.appendChild(_ds);
@@ -10258,6 +10258,28 @@ window.__renderLimitUpHeatmap = renderLimitUpHeatmap;
       card+='</div>';
       return card;
     }
+    /* 🆕 2026-12-10 主人令：宽基「指数族」小计（上证50/沪深300/中证500/中证1000/双创）。
+       回答一个问题：今天是大票还是小票在吸金 —— 直接决定选股池偏大盘价值还是偏小盘成长。
+       数据 netSub.families（cloud_fetch_v8.f_etf_net_subscription 就同一份份额日环比聚合，上交所口径）。
+       护栏：families 缺失 ⇒ 整条不渲染（不冒充、不补零）；仅在宽基视图显示，避免与债券/货币视图混淆。 */
+    function etfFamRowHTML(view){
+      const fams=(netSub&&Array.isArray(netSub.families))?netSub.families:[];
+      if(!fams.length) return '';
+      const isWide = isEm ? (view==='股票型') : (view==='宽基');
+      if(!isWide) return '';
+      const FC={'上证50':'#fbbf24','沪深300':'#22d3ee','中证500':'#a78bfa','中证1000':'#f472b6','双创':'#34d399'};
+      let h='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center">';
+      h+='<span style="font-size:11px;color:var(--dim)" title="上交所上市 ETF 口径：同族深市 ETF 不计入，不可与深市/全市场资金流相加">宽基指数族</span>';
+      fams.forEach(function(f){
+        const v=Number(f.net_amount_yi||0), c=v>=0?'var(--up)':'var(--down)';
+        const tip=(f.top?('最大单只：'+f.top.name+' '+fmtYi(f.top.d_amount_yi)+'元'):'');
+        h+='<span title="'+tip.replace(/"/g,'')+'" style="display:inline-flex;flex-direction:column;gap:1px;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:2px 9px;min-width:76px">'
+          +'<span style="font-size:10px;color:'+(FC[f.name]||'var(--sub)')+'">'+f.name+' · '+f.count+'只</span>'
+          +'<span style="font-size:12.5px;font-weight:700;color:'+c+'">'+(v>=0?'+':'-')+Math.abs(v).toFixed(2)+'亿</span></span>';
+      });
+      h+='</div>';
+      return h;
+    }
     window.__etfHeatPaint = function(){
       let out='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">';
       catNames.forEach(function(cn){
@@ -10265,6 +10287,7 @@ window.__renderLimitUpHeatmap = renderLimitUpHeatmap;
         out+='<span onclick="window.__etfHeatShow(\''+cn+'\')" style="cursor:pointer;font-size:12px;background:'+(act?col:'transparent')+';color:'+(act?'#e6edf7':col)+';border:1px solid '+col+';border-radius:6px;padding:2px 8px;'+(act?'font-weight:700;':'opacity:.9;')+'">'+cn+'</span>';
       });
       out+='</div>';
+      out+=etfFamRowHTML(window.__etfHeatView);
       out+=etfCatCardHTML(window.__etfHeatView);
       if(el1){ el1.style.display='block'; el1.innerHTML=out; }
     };
@@ -15417,9 +15440,25 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
           ? '<span style="font-size:10.5px;color:#26d9c2;border:1px solid rgba(38,217,194,0.5);border-radius:4px;padding:0 5px;line-height:1.5">主源观测 &#183; 2024以来</span>' + (D.kimi && D.kimi.live === false ? '<span style="font-size:10.5px;color:#9ca3af;border:1px solid rgba(156,163,175,0.5);border-radius:4px;padding:0 5px;line-height:1.5">last-good 快照</span>' : '')
           : '<span style="font-size:10.5px;color:#f97316;border:1px solid rgba(249,115,22,0.5);border-radius:4px;padding:0 5px;line-height:1.5">官方备源（主源断开自动切换）</span>';
         var totalLabel = isKimi ? '累计净流入（2024以来）' : ('累计（自建起点 ' + ((A.daily && A.daily[0] && A.daily[0][0]) || '—') + '）');
+        /* 🆕 2026-12-10 主人令：陈旧度必须显式标注（铁律：≥3 天金标，不许沉默）。
+           主源为第三方公开页（kimi/Wind），停更时卡面必须说清「停在哪天、停了几天」，
+           不能让读者以为下方的自建段就是主源的延续。 */
+        var _kUpd = (D.kimi && D.kimi.updated) || '';
+        var _staleD = 0;
+        if(_kUpd){
+          var _tms = new Date(_kUpd + 'T00:00:00+08:00').getTime();
+          if(!isNaN(_tms)) _staleD = Math.max(0, Math.floor((Date.now() - _tms) / 86400000));
+        }
+        var _staleTag = '';
+        if(!isKimi && _kUpd){
+          _staleTag = '<span style="font-size:10.5px;color:' + (_staleD >= 3 ? '#fbbf24' : '#9ca3af')
+            + ';border:1px solid ' + (_staleD >= 3 ? 'rgba(251,191,36,0.55)' : 'rgba(156,163,175,0.5)')
+            + ';border-radius:4px;padding:0 5px;line-height:1.5">主源 Wind 停更于 ' + _kUpd
+            + (_staleD >= 3 ? ' · 已 ' + _staleD + ' 天' : '') + '</span>';
+        }
         var h = '';
         /* 主源/备源动态标签行（断源自切时橙标提示） */
-        h += '<div style="margin-bottom:8px">' + srcTag + '</div>';
+        h += '<div style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">' + srcTag + _staleTag + '</div>';
         /* 汇总胶囊 4 列 */
         h += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px">';
         var chips = [
@@ -15434,6 +15473,16 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
              + '<div style="font-size:20px;font-weight:800;color:' + _col(chips[i][2]) + ';line-height:1.1">' + chips[i][1] + '<span style="font-size:11px;font-weight:400;color:var(--dim)"> 亿元</span></div></div>';
         }
         h += '</div>';
+        /* 🆕 2026-12-10 主人令：主源历史段单独如实列出（约 700 个交易日 / 2024 以来），
+           但**绝不与下方自建段拼成一条曲线** —— Wind 全市场流量口径 vs 上交所份额口径有系统性差异，
+           拼接即制造假趋势。只作历史参考，并明写「不可相加」。 */
+        var _kS = (D.kimi && D.kimi.stats) || null;
+        if(!isKimi && _kS && _kS.days){
+          h += '<div style="font-size:11px;color:var(--sub);margin:0 0 8px;padding:6px 9px;background:rgba(251,191,36,.06);border-left:2px solid rgba(251,191,36,.55);border-radius:0 6px 6px 0;line-height:1.6">'
+             + '历史参考（主源 · 已停更）：2024-01-02～' + (_kS.last_date || '—') + ' 共 ' + _kS.days + ' 个交易日，累计 '
+             + '<b style="color:' + _col(_kS.total) + '">' + _sign(_kS.total) + _kS.total + ' 亿元</b>'
+             + '；<span style="color:#fbbf24">口径与下方自建段不同，不可相加</span></div>';
+        }
         /* 近120日单日柱状（红涨绿跌，基线居中） */
         var daily = (A.daily || []).slice(-120);
         if(daily.length){
