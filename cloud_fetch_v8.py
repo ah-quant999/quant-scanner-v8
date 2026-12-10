@@ -6145,9 +6145,16 @@ def main(category=None, only=None):
         返回 [(date, close, high, low), ...] 升序；失败返回 []。
         口径防护（09-28 断层教训）：本源成功即【整段重建】，绝不与自算序列拼接。"""
         global _AVG_PRICE_SRC_TAG
-        for _host in ("https://push2delay.eastmoney.com",
-                      "https://push2his.eastmoney.com"):
-            for _att in range(2):
+        # 🔴 2026-12-10 修复（主人令「把平均股价修好」）：原顺序 push2delay 优先、
+        #   超时 25s、重试 2 次。实测东财该 ut 下 lmt 参数已失效——传 lmt=450 仍返回
+        #   全量 6289 根 / 389KB，境外 runner 25s 内拉不完 ⇒ 两次全超时 ⇒ 恒落回 880003。
+        #   修法：① push2his 提到首位（cn-IP 可达、真值）；② beg 限近 2 年把体积压到 ~1/6；
+        #        ③ 超时 40s、重试 3 次；④ 补 82 数字镜像（2026-12-10 实测 200）。
+        _beg = time.strftime("%Y%m%d", time.localtime(time.time() - 86400 * days * 2))
+        for _host in ("https://push2his.eastmoney.com",
+                      "https://push2delay.eastmoney.com",
+                      "https://82.push2.eastmoney.com"):
+            for _att in range(3):
                 try:
                     r = _requests.get(
                         _host + "/api/qt/stock/kline/get",
@@ -6155,11 +6162,11 @@ def main(category=None, only=None):
                             "secid": "47.800005", "klt": "101", "fqt": "1",
                             "fields1": "f1,f2,f3,f4,f5,f6",
                             "fields2": "f51,f52,f53,f54,f55,f56,f57",
-                            "beg": "0", "end": "20500101", "lmt": str(days + 20),
+                            "beg": _beg, "end": "20500101", "lmt": str(days + 20),
                             "ut": "fa5fd1943c7b386f172d6893dbfba1a9",
                             "_": int(time.time() * 1000),
                         },
-                        headers=_EM_HEADERS, timeout=25,
+                        headers=_EM_HEADERS, timeout=40,
                     )
                     j = r.json()
                     kl = ((j.get("data") or {}).get("klines")) or []
@@ -6177,8 +6184,10 @@ def main(category=None, only=None):
                         print(f"  [800005] {_host.split('//')[1].split('.')[0]} "
                               f"取到 {len(recs)} 根日K（官方A股平均股价）")
                         return recs
-                except Exception:
+                except Exception as _e:
                     if _att == 0:
+                        print(f"  [800005] {_host.split('//')[1].split('.')[0]} "
+                              f"att{_att+1} 失败: {type(_e).__name__}")
                         time.sleep(1.5)
         print("  [800005] 东财官方源两 host 全失败 → 落回 880003 官方链")
         return []
@@ -6414,12 +6423,23 @@ def main(category=None, only=None):
             "history_days": len(hist),
             "history_880003": hist,
         })
-        # 等权口径已有 avg_price 时保留（卡片外观不变）；缺失才用 880003 兜底
-        if merged.get("avg_price") is None:
+        # 🔴 2026-12-10 修复（主人令「把平均股价修好直接上线」）：
+        #   原逻辑「avg_price 已有值就保留（卡片外观不变）」是设计缺陷 ——
+        #   等权自算源(f_avg_price)自 2026-11-19 停摆后，avg_price 永久冻在 20.5874，
+        #   而本函数因"已有值"从不去动它 ⇒ 卡面 21 天把 11-19 的数字冒充今日、且无任何日期。
+        #   修正：主源为东财 800005 官方（主人 2026-11-19 明令的主口径）时，
+        #        主口径字段必须跟随主源；仅当主源降级为 880003 且无既有值时兜底。
+        _is_em800005 = ("800005" in (_AVG_PRICE_SRC_TAG or ""))
+        if _is_em800005 or merged.get("avg_price") is None:
             merged["avg_price"] = cur
             merged["date"] = dates[-1]
+            merged["prev_avg_price"] = prev
+            merged["avg_change_pct"] = (round((cur / prev - 1) * 100, 4) if prev else None)
             merged["history"] = hist
-            merged["history_caliber"] = "通达信880003(官方指数)"
+            merged["history_caliber"] = (_AVG_PRICE_SRC_TAG or "通达信880003(官方指数)")
+            # 主口径已切 800005，等权专用 KDJ 一并清除，杜绝双口径并存误导前端
+            if _is_em800005:
+                merged.pop("kdj_k_eq", None)
         out_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2),
                             encoding="utf-8")
         return merged
