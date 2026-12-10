@@ -268,8 +268,10 @@ def main():
     #   判据（与 v8_send_alert 同源）：通道旗标存在=down；否则直查两处标准配置路径。
     _mc_state, _mc_detail = _mail_channel_status()
     payload["mail_channel"] = _mc_state
-    if _mc_state == "down":
-        payload["mail_channel_detail"] = _mc_detail
+    # 2026-12-10：detail 恒写（不再只在 down 时写）。ok 时它是证据不是噪声——
+    #   形如 "flag: last_success_at=2026-12-10T19:52:32"，一眼能看出通道最后一次真发信是什么时候，
+    #   而不是又一次「配置文件在就算绿」。前端暂无消费方（HB_ALIMI.js 只透传），加字段无副作用。
+    payload["mail_channel_detail"] = _mc_detail
     content_str = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
     content = content_str.encode("utf-8")
     _write_state(payload, content_str)
