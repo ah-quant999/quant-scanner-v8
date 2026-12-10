@@ -83,12 +83,19 @@ def log(msg):
 
 # 2026-12-03 主人令（A 方案「盘中固定一档、午休停、开盘补档」）：窗口拆两段
 AM_START, AM_END = "09:25", "11:30"   # 上午盘（09:25 起，含开盘前预热首档）
-PM_START, PM_END = "13:00", "15:05"   # 下午盘（15:05 收尾档）
+PM_START, PM_END = "13:00", "15:35"   # 下午盘（15:05 盘中收尾 + 15:05-15:35 收盘定稿档）
+CLOSE_SETTLE_GAP = 20                 # 收盘后（>15:00）放宽节流：数据源定稿慢，跑 1-2 档足够
 OPEN_CATCHUP_MIN = 6                  # 开盘锚点：开盘后 N 分钟内强制补一档
 
 
 def in_window(dt):
-    """交易日 09:25-11:30 / 13:00-15:05（CST）。周末直接跳过；法定节假日靠内容不变自动跳过推送。
+    """交易日 09:25-11:30 / 13:00-15:35（CST）。周末直接跳过；法定节假日靠内容不变自动跳过推送。
+
+    🔴 2026-12-10 主人令「其他大部分都在14点左右，搞什么！」补收盘定稿档：
+       原窗口 13:00-15:05，15:05 一到整段停跑。但收盘价/成交额/资金流要 15:00 之后
+       才逐源定稿，15:03 那档抓到的往往还是 14:5x 的中间值 ⇒ 收盘后打开页面，
+       看到的时间戳仍停在 14 点档。现延到 15:35，收盘后按 CLOSE_SETTLE_GAP(20min)
+       稀疏跑 1-2 档，把定稿值补上。
 
     🔴 2026-12-03 主人令「A 方案」改法：
        旧实现是一整段 09:25-15:05 —— **午休 11:30-13:00 照跑**。那 90 分钟行情冻结，
@@ -283,6 +290,45 @@ def collect_candidates(since_ts, wide=False):
     return sorted(set(out))
 
 
+def remote_blobs(base_tree):
+    """取远端当前各文件 sha，用于「内容没变就不推」的比对。
+
+    🔴 2026-12-10 一劳永逸（主人令「其他大部分都在14点左右，搞什么！」）：
+    原实现用 `git/trees/{sha}?recursive=1` 拉**整棵仓库树**，响应 1.1–2.6MB。
+    本机（家用宽带）经常读到一半就断 —— tick.log 里 14:25 / 14:42 两次
+    `IncompleteRead(1102240 bytes read)` / `IncompleteRead(2673634 bytes read)`，
+    api() 重试 4 次全失败 → RuntimeError → **整档数据一个文件都没推上去**，
+    前端就停在上一档（14:00 那档）。14:31 还有一次 ref 更新网络超时(10060) 同样丢档。
+
+    改法：分层取、**不带 recursive**。先取根树（只有几个条目），再逐个取一层子目录树
+    （data/、raw_data/ 各几十个条目，响应几 KB）。候选文件只在 data/ 与 raw_data/ 一层，
+    二级子目录（raw_data/history/）不展开——不在 remote 里的文件视为「有变化」照推，无害。
+    """
+    remote = {}
+    try:
+        st, root = api("GET", f"/repos/{REPO}/git/trees/{base_tree}")
+    except Exception as e:
+        log(f"取根树失败（按全量推送处理）：{repr(e)[:100]}")
+        return remote
+    subs = []
+    for e in (root or {}).get("tree", []):
+        if e.get("type") == "blob":
+            remote[e["path"]] = e["sha"]
+        elif e.get("type") == "tree":
+            subs.append((e["path"], e["sha"]))
+    for dpath, dsha in subs:
+        if dpath not in ("data", "raw_data"):
+            continue
+        try:
+            st, sub = api("GET", f"/repos/{REPO}/git/trees/{dsha}")
+            for e in (sub or {}).get("tree", []):
+                if e.get("type") == "blob":
+                    remote[dpath + "/" + e["path"]] = e["sha"]
+        except Exception as e:
+            log(f"取 {dpath}/ 树失败（该目录按全量推送）：{repr(e)[:80]}")
+    return remote
+
+
 def push_atomic(paths, dry=False, note=""):
     """一次原子提交推 main。父提交被抢跑（422 not fast-forward）时重新取 tip 重建，
     已上传的 blob 由 GitHub 按 sha 去重，重试代价极小。"""
@@ -292,8 +338,7 @@ def push_atomic(paths, dry=False, note=""):
         tip = ref["object"]["sha"]
         st, commit = api("GET", f"/repos/{REPO}/git/commits/{tip}")
         base_tree = commit["tree"]["sha"]
-        st, tree = api("GET", f"/repos/{REPO}/git/trees/{base_tree}?recursive=1")
-        remote = {e["path"]: e["sha"] for e in tree.get("tree", []) if e.get("type") == "blob"}
+        remote = remote_blobs(base_tree)
 
         changed = []
         for p in paths:
@@ -400,7 +445,8 @@ def run_tick(a, dt0=None):
     if not a.force and last_ok:
         try:
             gap = (dt - datetime.datetime.strptime(last_ok, "%Y-%m-%d %H:%M:%S").replace(tzinfo=CST)).total_seconds() / 60
-            if gap < MIN_GAP_MIN and not open_anchor_hit(dt, last_ok):
+            gap_need = CLOSE_SETTLE_GAP if dt.strftime("%H:%M") > "15:00" else MIN_GAP_MIN
+            if gap < gap_need and not open_anchor_hit(dt, last_ok):
                 return -1
         except Exception:
             pass
@@ -523,7 +569,7 @@ def main():
     a = ap.parse_args()
 
     if a.loop:
-        log("=" * 20 + " 盘中 tick 守护启动（交易日 09:25-11:30 / 13:00-15:05 自行节拍，午休停跑）")
+        log("=" * 20 + " 盘中 tick 守护启动（交易日 09:25-11:30 / 13:00-15:35 自行节拍，午休停跑，收盘后 15:05-15:35 定稿档）")
         while True:
             try:
                 run_tick(a)
