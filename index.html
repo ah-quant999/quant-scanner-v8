@@ -156,7 +156,6 @@ window.__domReadyFns=[];
     <script src="data/SECTOR_FUND_FLOW_TREND.js?v=4944ef9425" defer></script>
     <script src="data/SECTOR_FUND_FLOW_INTRADAY.js?v=4ec894bac3" defer></script>
     <script src="data/DO_NOT_DELETE.js?v=3e10f5c9aa" defer></script>
-    <script src="data/CRED_LEDGER.js?v=d898e50235" defer></script>
     <!-- 2026-08-31 精简：data/ANALYST_RATINGS.js（3.5 KB）前端零引用，停止注入（省 3.5 KB） -->
     <script src="data/SUSPENSION_ALERT.js?v=c530834f6e" defer></script>
     <script src="data/GOLD_POOL.js?v=d1c196db37" defer></script>
@@ -9347,7 +9346,7 @@ window.__renderLimitUpHeatmap = renderLimitUpHeatmap;
       applyData(window.IPO_DATA);
     }else{
       /* 🛡 2026-08-28 一劳永逸（主站审计 P1-8）：缓存戳 ?v= 从页面已注入的
-         「script src=data/IPO_DATA.js?v=7b6ca8cee3」标签 实时读取，不再手写 hash。
+         「script src=data/IPO_DATA.js?v=13c76fe111」标签 实时读取，不再手写 hash。
          历史债务：本处注释写死一个旧 hash、实际引用是另一个、报错信息又写一遍，
          三处漂移；且手写 hash 不随构建更新 → CDN 吐旧副本 → 打新数据陈旧。
          现以 script 标签为唯一真源，fetch 永远跟随它，与注入数据同版本。 */
@@ -11443,9 +11442,11 @@ function drawUpDownChart(){
         '</tbody></table>'+
       '</div>';
 
-    // 2026-09-11 主人令：凭证台账（知识星球/邮箱）并入本表，不再单开一卡占版面
-    // 2026-12-02：mahoro 死条目已摘除；maharo 数据链（insights/wm）无需凭证 ⇒ 不进本表（见 __v8CredTable 注释）
-    var _cred = (typeof window.__v8CredTable === 'function') ? window.__v8CredTable() : { rows:'', summary:'', warn:false };
+    // 🗑 2026-12-10 主人令「查改修复」：凭证台账块已整块删除（原「🔑 凭证台账 · 到期提醒」）。
+    //   根因：运维面板(sec-op)整页下线时，嵌在面板 HTML 里的那支 script 一并被删，
+    //   而这里的调用点仍在 ⇒ typeof 守卫恒为假、台账恒空（全站「有守卫的悬空调用」唯一命中项）。
+    //   本块在公开站本就不可达（本函数开头因 #runnerTrackBody 不存在即 return），故删净。
+    //   凭证到期预警由 v8_cred_expiry_watch.yml 每日 09:10 邮件送达（exit 10 即发信），不依赖前端。
 
     const extHtml =
       '<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">'+
@@ -11456,16 +11457,6 @@ function drawUpDownChart(){
         '</tbody></table>'+
       '</div>';
 
-    // 2026-09-11 主人令（二次）：凭证台账独立为「占满整宽」区块，置于「文件新鲜度 / 外部数据源」双列的下方，
-    //   不再挤进右列表尾（原并入方案在双列宽度下过窄、观感差）。
-    const credHtml =
-      '<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">'+
-        '<div style="font-size:12px;font-weight:700;color:var(--txt);margin-bottom:8px">🔑 凭证台账 · 到期提醒 <span style="font-weight:400;font-size:10px;color:'+(_cred.warn?'var(--gold)':'var(--dim)')+'">'+_cred.summary+'</span></div>'+
-        '<table style="width:100%;font-size:11px"><thead><tr><th style="text-align:left;padding:4px 6px;color:var(--dim);border-bottom:1px solid var(--border)">项目</th><th style="text-align:left;padding:4px 6px;color:var(--dim);border-bottom:1px solid var(--border);width:110px">状态</th><th style="text-align:left;padding:4px 6px;color:var(--dim);border-bottom:1px solid var(--border)">说明</th></tr></thead><tbody>'+
-          _cred.rows+
-        '</tbody></table>'+
-        '<div style="font-size:10px;color:var(--dim);margin-top:6px;line-height:1.6">⏰ 凭证口径：<b>用满 15 天即亮黄灯</b>（该换了，实测寿命≈23 天，留 8 天缓冲）、剩余 ≤ 8 天转橙、超期亮红灯，届时按「换新方式」找主人拿新值；换新后只改 <code>data/CRED_ROTATION.json</code> 的 <code>updated</code>（巡检自动重写台账并邮件预警）。本表只登记位置与日期，<b>不含任何凭据内容</b>；带「推定」的到期日来自历史记录，仅供参考。<br>🔎 另：机构研究 maharo 数据链（<code>maharo_insights.js</code> 家机自动化直推 / <code>maharo_wm.js</code> 同源同步）<b>不使用任何凭证</b>，故不在本表；旧 mahoro 源（data.maharo.cn / mahoro_macro / raw_data/mahoro.json）已于 2026-10-03～12-02 全部退役删除。</div>'+
-      '</div>';
 
     // 2026-08-11 主人令：文件新鲜度 + 外部数据源改为并排双列布局
     // 2026-09-11 主人令（二次）：双列下方追加「整宽」凭证台账区块（flex 之外，故自然占满整宽）
@@ -11473,8 +11464,7 @@ function drawUpDownChart(){
       '<div style="display:flex;gap:16px;margin-top:12px;flex-wrap:wrap">'+
         '<div style="flex:1;min-width:280px">'+freshHtml+'</div>'+
         '<div style="flex:1;min-width:280px">'+extHtml+'</div>'+
-      '</div>'+
-      credHtml;
+      '</div>';
 
     /* 🎯 数据健康结论：fail 才判红，empty/stale 只提示「是数据空不是页面坏」 */
     try{
