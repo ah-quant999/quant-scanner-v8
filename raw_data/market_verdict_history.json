@@ -1,17 +1,69 @@
 {
  "records": [
   {
-   "date": "2026-12-10",
+   "date": "2026-12-07",
    "stance": "defense",
-   "score_norm": -0.36,
+   "score_norm": -0.5,
    "crisis": 32.1,
-   "zt": 169,
-   "zt_ratio": 1.04,
-   "sh_net5": -1330.9,
-   "tactic_score": 0,
-   "pace_hot": 7,
-   "pace_cool": 10,
+   "zt": 126,
+   "zt_ratio": 0.9,
+   "sh_net5": -996.3,
+   "tactic_score": -3,
+   "pace_hot": 6,
+   "pace_cool": 7,
    "res_win": null
+  },
+  {
+   "date": "2026-12-08",
+   "stance": "watch",
+   "score_norm": -0.174,
+   "crisis": 34.7,
+   "zt": 131,
+   "zt_ratio": 0.89,
+   "sh_net5": -1859.6,
+   "tactic_score": -1,
+   "pace_hot": 9,
+   "pace_cool": 3,
+   "res_win": null
+  },
+  {
+   "date": "2026-12-09",
+   "stance": "defense",
+   "score_norm": -0.396,
+   "crisis": 34.6,
+   "zt": 124,
+   "zt_ratio": 0.82,
+   "sh_net5": -1330.9,
+   "tactic_score": -3,
+   "pace_hot": 3,
+   "pace_cool": 15,
+   "res_win": null
+  },
+  {
+   "date": "2026-12-10",
+   "stance": "watch",
+   "score_norm": -0.167,
+   "crisis": 34.2,
+   "zt": 172,
+   "zt_ratio": 1.07,
+   "sh_net5": -848.3,
+   "tactic_score": 1,
+   "pace_hot": 5,
+   "pace_cool": 7,
+   "res_win": 41.3
+  },
+  {
+   "date": "2026-12-11",
+   "stance": "watch",
+   "score_norm": 0.073,
+   "crisis": 34.2,
+   "zt": 172,
+   "zt_ratio": 1.07,
+   "sh_net5": -848.3,
+   "tactic_score": 2,
+   "pace_hot": 0,
+   "pace_cool": 0,
+   "res_win": 41.3
   }
  ]
 }
