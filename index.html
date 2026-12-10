@@ -188,7 +188,7 @@ window.__domReadyFns=[];
 <!-- 🌙 2026-09-19 主人令：隔夜美股强势 → A股/港股 映射（观测卡）。
      数据由 cloud_fetch_v8.py::f_us_hk_map() 盘前 08:25 单档生成 → raw_data/us_hk_map.json
      → update_v8.py → data/US_HK_MAP.js（window.US_HK_MAP）。此处漏注入 = 死块（恒 undefined）。 -->
-<script src="data/US_HK_MAP.js?v=e662bb3cba" defer></script>
+<script src="data/US_HK_MAP.js?v=04257fb769" defer></script>
 <!-- 🚨 2026-09-23 主人令：大基金 增减持监控（暂未上架 > 观测类）。
      数据由 algorithms/fetch_dajijin_reduction.py 产出（主源数据中心·股东增减持，按股东全名精确匹配
      国家集成电路产业投资基金一期/二期/三期）。此处漏注入 = 死块（恒 undefined）+ 卡面永久加载中。 -->
@@ -9462,6 +9462,28 @@ window.__renderLimitUpHeatmap = renderLimitUpHeatmap;
     return '震荡';
   };
 
+  /* ═══ 🐢 2026-12-10 主人令：坡度型主线识别（慢牛） ═══
+     起因：主人问「消费明年会不会像银行那样走？我们为什么没发现银行这条主线？」
+     根因：__phaseOfSec 只测**速度**（5日 >3% 或 >1.5%）。银行 5日 +0.02%、20日 +1.0%
+           ⇒ 恒判「震荡」，永远进不了主升/启动卡；可它同时是全市场 60 日涨幅第一
+           （+4.22%，90 个板块里只有 3 个为正）。慢牛在速度阈值下是**结构性隐形**的。
+     本函数补「坡度」这一维，与 phase 并行、互不覆盖（不改任何既有 phase 语义，零回归）：
+       60/90/180 日全为正  ⇒ 是真趋势，不是深坑反弹（白酒 180日 −14.41% 因此被正确排除）
+       20 日 >−3 且 5 日 >−3 ⇒ 趋势未被破坏
+       日均斜率 0 < d60/60 ≤ 0.25% ⇒ 温和慢涨（更陡的归「主升」）
+     ⚠️ 规则与 algorithms/fetch_sector_rs.py::_is_slope、
+        scripts/fetch_sector_leaders.py::_is_slope 三处必须逐字一致（改动请三处同改）。 */
+  window.__SLOPE_RULE_VER = 1;
+  window.__isSlopeSec = function(s) {
+    if(!s) return false;
+    var d5 = s.pct_5d || 0, d20 = s.pct_20d || 0;
+    var d60 = s.pct_60d || 0, d90 = s.pct_90d || 0, d180 = s.pct_180d || 0;
+    if(!(d60 > 0 && d90 > 0 && d180 > 0)) return false;
+    if(d20 <= -3 || d5 <= -3) return false;
+    var slope = d60 / 60.0;
+    return slope > 0 && slope <= 0.25;
+  };
+
   /* ---- 5. 板块资金趋势（收盘复盘 + 周期定位；原 Block1「盘中追热」已于 2026-09-11 删除） ---- */
   function renderSector(sf){
     const sff = window.SECTOR_FUND_FLOW || {};
@@ -15158,6 +15180,37 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
           slLag = ' <b style="color:#f59e0b">&#x26A0;&#xFE0F; 早于板块数据 ' + rd + '</b>';
         }
       })();
+      /* 🐢 2026-12-10：坡度型慢牛（与主升/启动互斥展示，避免同一板块出现两次）。
+         只列「被速度判据漏掉」的那部分——银行就是典型：phase=震荡，但 60/90/180 日全为正。 */
+      var slopeRows = [];
+      rsSecs.forEach(function(s){
+        if(!s || !s.name) return;
+        if(!window.__isSlopeSec || !window.__isSlopeSec(s)) return;
+        var _p = window.__phaseOfSec(s);
+        if(_p === '主升' || _p === '启动') return;   /* 已在上面两档展示过 */
+        slopeRows.push({ name: s.name, p5: (s.pct_5d || 0), p20: (s.pct_20d || 0),
+                         p60: (s.pct_60d || 0), slope: (s.pct_60d || 0) / 60.0 });
+      });
+      if(slopeRows.length){
+        h += '<div style="margin-top:9px;padding-top:8px;border-top:1px dashed var(--border)">';
+        h += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">'
+           + '<span style="font-size:13px;font-weight:700;color:#41c9ff">&#x1F422; 坡度型慢牛 &#183; ' + slopeRows.length + ' 个板块</span>'
+           + '<span style="flex:1;height:1px;background:var(--border)"></span></div>';
+        slopeRows.forEach(function(r){
+          h += '<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:6px 10px;border:1px solid var(--border);border-left:3px solid #41c9ff;border-radius:8px;background:var(--bg2);margin-bottom:6px">'
+             + '  <span style="font-weight:700;color:var(--txt);font-size:12.5px">' + r.name + '</span>'
+             + '  <span style="font-size:11px;color:var(--sub)">5日 <b style="color:' + (r.p5 >= 0 ? 'var(--up)' : 'var(--down)') + '">' + (r.p5 >= 0 ? '+' : '') + r.p5.toFixed(1) + '%</b>'
+             + ' &#183; 20日 <b style="color:' + (r.p20 >= 0 ? 'var(--up)' : 'var(--down)') + '">' + (r.p20 >= 0 ? '+' : '') + r.p20.toFixed(1) + '%</b>'
+             + ' &#183; 60日 <b style="color:var(--up)">+' + r.p60.toFixed(1) + '%</b>'
+             + ' &#183; 日均 <b style="color:var(--cyan)">+' + r.slope.toFixed(3) + '%</b></span>'
+             + '</div>';
+        });
+        h += '<div style="font-size:10.5px;color:var(--dim);line-height:1.7">判据 v' + (window.__SLOPE_RULE_VER || 1)
+           + '：60/90/180 日全为正 + 20日 &gt;&#8722;3% + 5日 &gt;&#8722;3% + 日均斜率 &le;0.25%'
+           + ' &#8658; 慢而稳；深坑反弹长期为负不计入（如白酒 180日仍 &#8722;14.4%）。'
+           + '速度型判定（主升/启动）不变，此处只补「坡度」维度。</div>';
+        h += '</div>';
+      }
       /* 口径对账脚注：两卡计数一眼可验 */
       h += '<div style="font-size:10px;color:var(--dim);line-height:1.7;margin-top:6px;border-top:1px dashed var(--border);padding-top:6px">'
          + '&#x1F517; 口径对账：本卡板块清单与「板块资金趋势」卡<b style="color:var(--sub)">同源同规则</b>（同一份 SECTOR_RS v'
