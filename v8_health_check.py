@@ -3915,14 +3915,21 @@ def check_site_dom(site_html=None):
     # 🔴 2026-10-11 主人令「完全下架」：ttBack/ttThr/ttSvl/ttTrack（三重跟踪页 DOM）与
     #   stcrdsAdv/stcrdsElite（逆势龙头页 DOM）6 锚随两策略下架移除（index.html 已无这些元素，
     #   留在清单=每日审计 6 条「未找到元素」假 fail）。
-    critical_ids = ["taskScheduleBody", "runnerTrackBody", "healthCheckBody"]
+    # 🔴 2026-12-10 主人令「审计全站，看下哪里还有错」：taskScheduleBody / runnerTrackBody /
+    #   healthCheckBody 三个 id 在公开站 index.html 中**已无任何 HTML 定义**（运维面板整页下线，
+    #   容器只存在于私有控制台宿主 —— 见 index.html 顶部 2026-12-03「宿主闸门」注释）。
+    #   留在清单 = 每日审计恒定 3 条「未找到元素」假 fail，把 BOND_FUTURES / 链断等真问题稀释。
+    #   处置与 2026-10-11（ttBack/ttThr/... 6 锚下架）完全同款：移出清单。
+    #   ⚠️ 三个渲染函数 renderTaskSchedule / renderRunnerTrack / renderHealthCheck 一律**保留不删**：
+    #      控制台首页由同一份 index.html 叠加运维内容生成，硬删会让控制台功能一起没。
+    critical_ids = []
     # 🛡 2026-09-22 主人令「审计实打实」升级：下列容器由 JS 从 data/*.js 动态渲染，静态 HTML 内是空壳/
     #   “加载中…”占位符属设计行为（2026-08-08 重构说明已载明），每日 audit 据此报 8 条**永久 warn 噪声**，
     #   把 LHB/FOUR_VOLUME 等真问题稀释。修正：这些 id 仅做“存在性”检查（缺失=fail）；占位符态一律记 ok
     #   （数据新鲜度由 check_data_cards 独立查），不再占用 warn 位 ⇒ 每日审计只暴露真实异常。
-    JS_RENDERED_OK = {"taskScheduleBody", "runnerTrackBody", "healthCheckBody"}
+    JS_RENDERED_OK = set(critical_ids)
     results = []
-    for cid in critical_ids:
+    for cid in critical_ids:   # 2026-12-10 起为空：公开站已无运维面板容器，见上方注释
         m = re.search(rf'id=["\']{re.escape(cid)}["\'][^>]*>(.*?)</[^>]+>', site_html, re.S)
         if not m:
             results.append({"id": f"dom_{cid}", "name": f"DOM #{cid}", "page": "管线", "status": "fail", "message": "未找到元素"})
