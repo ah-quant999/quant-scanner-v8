@@ -70,6 +70,35 @@ def _phase_of(s):
     return '震荡'
 
 
+# ═══ 🐢 2026-12-10 主人令：坡度型主线识别（与 index.html::__isSlopeSec 逐字一致）═══
+# 起因（主人原话「消费明年有可能成为类似银行的走势…我们为什么没发现这个主线走势？」）：
+#   _phase_of 只测**速度**（5日 >3% 或 >1.5%），银行 5日 +0.02%、20日 +1.0% ⇒ 恒判「震荡」，
+#   永远进不了主升/启动。而银行恰恰是全市场 60 日涨幅第一（+4.22%，90 个板块仅 3 个为正）。
+#   ⇒ 慢牛在速度阈值下是**结构性隐形**的，不是阈值没调好，是判据维度缺一维。
+# 本判据补的就是「坡度」这一维：长期为正 + 中期为正 + 近期未破坏 + 日均斜率温和。
+#   实测 2026-12-10：命中 2 个（银行 斜率0.070%/日、黑色家电 0.061%/日），
+#   白酒/贵金属/旅游（深坑启动）被正确排除 —— 因为它们 180 日仍为负，不是慢牛是反弹。
+SLOPE_RULE_VER = 1
+
+
+def _is_slope(s):
+    """坡度型慢牛：60/90/180 日全为正 + 20 日与 5 日未破坏 + 日均斜率 ≤0.25%。
+
+    与 _phase_of 并行、互不覆盖：主升/启动仍按速度判，本函数只补「慢而稳」这一类。
+    """
+    d5 = s.get('pct_5d') or 0
+    d20 = s.get('pct_20d') or 0
+    d60 = s.get('pct_60d') or 0
+    d90 = s.get('pct_90d') or 0
+    d180 = s.get('pct_180d') or 0
+    if not (d60 > 0 and d90 > 0 and d180 > 0):
+        return False
+    if d20 <= -3 or d5 <= -3:
+        return False
+    slope = d60 / 60.0          # 日均涨幅（%）
+    return 0 < slope <= 0.25    # 上限排除暴涨型（那归「主升」）
+
+
 def _is_weekend_date(dstr):
     """字符串日期是否落在周末（A 股周末必无行情 ⇒ 该日快照必是前一交易日的重复）。"""
     try:
@@ -436,6 +465,8 @@ def _build_result(sectors, benchmark, now_str, source="unknown", data_date=None)
                 s[rel_f] = round(s[pct_f] - benchmark.get(key, 0), 2)
             else:
                 s[rel_f] = None
+        # 🐢 2026-12-10：坡度型标记（慢牛）——与 phase 并行、互不覆盖，见 _is_slope()
+        s["slope"] = _is_slope(s)
 
     # 🔴 2026-09-08 一劳永逸「禁止假绿灯」：原实现无条件 data_available=True，
     #    同花顺源不可达时（云端美国 IP 常态）sectors 全空仍宣称有数据 → 板块卡空白
@@ -484,6 +515,19 @@ def _build_result(sectors, benchmark, now_str, source="unknown", data_date=None)
     result["index"] = {"name": benchmark.get("name", "未知")}
     for key, _ in WINDOWS:
         result["index"][f"pct_{key}"] = benchmark.get(key, 0)
+
+    # 🐢 2026-12-10 坡度型慢牛清单（与 index.html::__isSlopeSec 同规则、同数据）
+    #   直接落盘供健康检查/运维页/文档读取，避免各自重算一套（历史教训：同一规则三副本漂移）
+    result["slope_rule_ver"] = SLOPE_RULE_VER
+    result["slope_sectors"] = [
+        {"name": s.get("name"),
+         "pct_5d": s.get("pct_5d"), "pct_20d": s.get("pct_20d"),
+         "pct_60d": s.get("pct_60d"), "pct_90d": s.get("pct_90d"),
+         "pct_180d": s.get("pct_180d"),
+         "slope_per_day": round((s.get("pct_60d") or 0) / 60.0, 3)}
+        for s in sectors if s.get("slope")
+    ]
+    result["slope_sectors"].sort(key=lambda x: -(x.get("pct_60d") or 0))
 
     return result
 
