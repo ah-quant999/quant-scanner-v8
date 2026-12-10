@@ -1,12 +1,13 @@
 {
-  "update_time": "2026-12-10 13:16:44",
+  "update_time": "2026-12-10 15:14:56",
   "status": "ok",
   "process": {
     "ok": true,
     "listener": true,
-    "worker": false,
+    "worker": true,
     "details": [
-      "runner.listener"
+      "runner.listener",
+      "runner.worker"
     ]
   },
   "service": {
@@ -17,14 +18,14 @@
   "worker_logs": {
     "ok": true,
     "errors": [],
-    "scanned": 14,
+    "scanned": 2,
     "message": "最近日志无错误"
   },
   "github": {
     "ok": true,
     "consecutive_failures": 0,
     "checkout_failures": 0,
-    "latest_run_id": 48478178514,
+    "latest_run_id": 48493796343,
     "latest_failed": false,
     "latest_status": "pending",
     "stuck_min": 0,
@@ -39,7 +40,7 @@
   },
   "actions_taken": [],
   "message": "runner进程=正常; 服务=NOT_FOUND; 日志=最近日志无错误; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) pending",
-  "run_time": "2026-12-10 13:12:31",
+  "run_time": "2026-12-10 15:11:18",
   "category": "all",
   "hostname": "LEMONCAT",
   "modules": {
