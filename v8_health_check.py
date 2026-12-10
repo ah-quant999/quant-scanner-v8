@@ -398,7 +398,11 @@ CARD_DEFS = [
     {"id": "FINAL_RECOMMEND_DATA", "name": "最终推荐·强势板块龙头股", "page": "最终推荐", "freq": "每日盘后(算法链)", "max_age": 1440, "heal_cat": "algo_run", "key_fields": ["total_candidates", "market_regime"], "raw_file": "final_recommend.json", "producer": "algorithms/final_recommend.py"},  # 🆕 2026-11-02 一劳永逸（九宝令）：此前 CARD_DEFS 完全漏登记 ⇒ 不监控+自愈够不到 ⇒ 永久假死(实测卡 11-01)
     # 2026-12-10 主人令「恢复双档，徽标时间都要写清楚」：freq 由「每日1档(08:30盘前)」改回双档。
     #   盘前档 08:30 + 盘后档 15:00，两档都会写 update_time/generated_at；max_age 仍 1440（日频容忍，未收紧）。
-    {"id": "MAHORO_INSIGHTS", "name": "机构研究·AI解析", "page": "观测平台", "freq": "每日2档(08:30盘前/15:00盘后)", "max_age": 1440, "key_fields": ["update_time"], "_window_var": "MAHORO_INSIGHTS", "_source_file": "maharo_insights"},
+    # 🆕 2026-12-10 主人令「盘中高频更新不要断更！要盯紧！」：由每日 2 档升级为 7 档
+    #   （盘前 08:30 + 盘中 09:40/10:40/11:40/13:40/14:40 每 60 分钟 + 盘后 15:00）。
+    #   max_age 仍保留 1440（跨夜到次日 08:30 的 17.5 小时是正常的，收紧会误报）；
+    #   盘中的「断更」判定交给看门狗 accfbfda 的 75 分钟红线，那边按时段判、且只告警不误伤夜间。
+    {"id": "MAHORO_INSIGHTS", "name": "机构研究·AI解析", "page": "观测平台", "freq": "每日7档(08:30盘前/盘中5档每60分/15:00盘后)", "max_age": 1440, "key_fields": ["update_time"], "_window_var": "MAHORO_INSIGHTS", "_source_file": "maharo_insights"},
     {"id": "INDEX_VALUE_FRAMEWORK", "name": "指数观测·四框架", "page": "观测平台", "freq": "每日盘前", "max_age": 1440, "heal_cat": "experiments", "key_fields": ["indices"], "raw_file": "index_value_framework.json"},
     {"id": "WAVE_ELLIOTT", "name": "艾略特波浪·深度分析", "page": "观测平台", "freq": "每交易日17:50前后(CN runner1号机日频)", "max_age": 1440, "key_fields": ["meta"], "cycle": (18, 0)},
     {"id": "CITIC_PE_THERMO", "name": "中信PE热力", "page": "观测平台", "freq": "收盘后1次", "max_age": 1440, "key_fields": ["current", "percentile"]},
