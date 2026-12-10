@@ -1,6 +1,6 @@
 {
   "update_time": "2026-12-10 17:47",
-  "republish_time": "2026-12-10 20:39:18",
+  "republish_time": "2026-12-10 23:22:42",
   "data_date": "2026-12-09",
   "rule_ver": 2,
   "top_n": 5,
@@ -205,35 +205,35 @@
           "name": "盛达资源",
           "price": 28.49,
           "chg": 4.86,
-          "main_net": -5997951.0
+          "main_net": null
         },
         {
           "code": "000426",
           "name": "兴业银锡",
           "price": 22.34,
           "chg": 3.81,
-          "main_net": 11390640.0
+          "main_net": null
         },
         {
           "code": "600988",
           "name": "赤峰黄金",
           "price": 41.3,
           "chg": 2.74,
-          "main_net": -29070592.0
+          "main_net": null
         },
         {
           "code": "600489",
           "name": "中金黄金",
           "price": 19.32,
           "chg": 2.22,
-          "main_net": 54618856.0
+          "main_net": null
         },
         {
           "code": "002716",
           "name": "湖南白银",
           "price": 7.09,
           "chg": 2.01,
-          "main_net": 20008170.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -291,35 +291,35 @@
           "name": "酒鬼酒",
           "price": 35.04,
           "chg": 10.02,
-          "main_net": 211859223.0
+          "main_net": null
         },
         {
           "code": "600702",
           "name": "舍得酒业",
           "price": 34.45,
           "chg": 9.99,
-          "main_net": 138021349.0
+          "main_net": null
         },
         {
           "code": "600779",
           "name": "水井坊",
           "price": 28.01,
           "chg": 7.03,
-          "main_net": 9159451.0
+          "main_net": null
         },
         {
           "code": "600199",
           "name": "金种子酒",
           "price": 7.29,
           "chg": 5.04,
-          "main_net": 28558635.0
+          "main_net": null
         },
         {
           "code": "603589",
           "name": "口子窖",
           "price": 17.97,
           "chg": 4.78,
-          "main_net": 10332029.0
+          "main_net": null
         }
       ],
       "match": "norm"
@@ -334,35 +334,35 @@
           "name": "辰奕智能",
           "price": 32.68,
           "chg": 7.57,
-          "main_net": 3442500.0
+          "main_net": null
         },
         {
           "code": "600839",
           "name": "四川长虹",
           "price": 8.75,
           "chg": 3.67,
-          "main_net": 1801869776.0
+          "main_net": null
         },
         {
           "code": "688696",
           "name": "极米科技",
           "price": 116.93,
           "chg": 1.77,
-          "main_net": -12062461.0
+          "main_net": null
         },
         {
           "code": "002848",
           "name": "高斯贝尔",
           "price": 13.05,
           "chg": 0.38,
-          "main_net": 984561.0
+          "main_net": null
         },
         {
           "code": "688609",
           "name": "九联科技",
           "price": 7.98,
           "chg": 0.38,
-          "main_net": 553947.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -420,35 +420,35 @@
           "name": "香溢融通",
           "price": 8.18,
           "chg": 5.96,
-          "main_net": 551688.0
+          "main_net": null
         },
         {
           "code": "603123",
           "name": "翠微股份",
           "price": 8.62,
           "chg": 4.87,
-          "main_net": 18207097.0
+          "main_net": null
         },
         {
           "code": "000567",
           "name": "海德股份",
           "price": 4.16,
           "chg": 4.26,
-          "main_net": 20244608.0
+          "main_net": null
         },
         {
           "code": "300773",
           "name": "拉卡拉",
           "price": 13.83,
           "chg": 3.21,
-          "main_net": 19093965.0
+          "main_net": null
         },
         {
           "code": "600318",
           "name": "新力金融",
           "price": 5.94,
           "chg": 3.13,
-          "main_net": 13021479.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -463,35 +463,35 @@
           "name": "华夏航空",
           "price": 6.42,
           "chg": 2.88,
-          "main_net": 26725.0
+          "main_net": null
         },
         {
           "code": "000089",
           "name": "深圳机场",
           "price": 6.71,
           "chg": 2.6,
-          "main_net": -14542399.0
+          "main_net": null
         },
         {
           "code": "600897",
           "name": "厦门空港",
           "price": 13.91,
           "chg": 2.28,
-          "main_net": -4188750.0
+          "main_net": null
         },
         {
           "code": "601021",
           "name": "春秋航空",
           "price": 44.58,
           "chg": 2.22,
-          "main_net": 4711599.0
+          "main_net": null
         },
         {
           "code": "603885",
           "name": "吉祥航空",
           "price": 10.26,
           "chg": 1.89,
-          "main_net": -7752667.0
+          "main_net": null
         }
       ],
       "match": "alias:exact"
@@ -506,35 +506,35 @@
           "name": "东瑞股份",
           "price": 20.26,
           "chg": 7.03,
-          "main_net": -346358.0
+          "main_net": null
         },
         {
           "code": "603477",
           "name": "巨星农牧",
           "price": 17.24,
           "chg": 4.55,
-          "main_net": 9790159.0
+          "main_net": null
         },
         {
           "code": "301116",
           "name": "益客食品",
           "price": 7.54,
           "chg": 4.14,
-          "main_net": -2834912.0
+          "main_net": null
         },
         {
           "code": "002100",
           "name": "天康生物",
           "price": 8.27,
           "chg": 4.03,
-          "main_net": -4466087.0
+          "main_net": null
         },
         {
           "code": "300967",
           "name": "晓鸣股份",
           "price": 14.46,
           "chg": 3.73,
-          "main_net": -1260496.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -583,87 +583,87 @@
       "match": "ths"
     },
     {
-      "name": "医药商业",
-      "bk": "BK1042",
-      "cons_count": 32,
+      "name": "中药",
+      "bk": "BK1040",
+      "cons_count": 64,
       "leaders": [
         {
-          "code": "301584",
-          "name": "建发致新",
-          "price": 17.3,
-          "chg": 4.22,
-          "main_net": 2754932.0
+          "code": "600436",
+          "name": "片仔癀",
+          "price": 143.8,
+          "chg": 5.58,
+          "main_net": null
         },
         {
-          "code": "600272",
-          "name": "开开实业",
-          "price": 11.74,
-          "chg": 4.17,
-          "main_net": 4236580.0
+          "code": "000790",
+          "name": "华神科技",
+          "price": 3.36,
+          "chg": 5.0,
+          "main_net": null
         },
         {
-          "code": "300937",
-          "name": "药易购",
-          "price": 18.18,
-          "chg": 3.77,
-          "main_net": -3492970.0
+          "code": "600671",
+          "name": "天目药业",
+          "price": 12.98,
+          "chg": 4.42,
+          "main_net": null
         },
         {
-          "code": "002727",
-          "name": "一心堂",
-          "price": 14.02,
-          "chg": 3.24,
-          "main_net": 15895350.0
+          "code": "600085",
+          "name": "同仁堂",
+          "price": 24.94,
+          "chg": 4.35,
+          "main_net": null
         },
         {
-          "code": "000705",
-          "name": "浙江震元",
-          "price": 5.53,
-          "chg": 2.79,
-          "main_net": -25535.0
+          "code": "002412",
+          "name": "汉森制药",
+          "price": 7.12,
+          "chg": 3.64,
+          "main_net": null
         }
       ],
-      "match": "exact"
+      "match": "norm"
     },
     {
       "name": "小金属",
       "bk": "BK1027",
-      "cons_count": 27,
+      "cons_count": 25,
       "leaders": [
         {
           "code": "600259",
           "name": "中稀有色",
           "price": 55.1,
           "chg": 3.81,
-          "main_net": 36955319.0
+          "main_net": null
         },
         {
           "code": "001257",
           "name": "盛龙股份",
           "price": 17.27,
           "chg": 3.66,
-          "main_net": 11962267.0
+          "main_net": null
         },
         {
           "code": "000831",
           "name": "中国稀土",
           "price": 44.51,
           "chg": 3.51,
-          "main_net": 134112823.0
+          "main_net": null
         },
         {
           "code": "000962",
           "name": "东方钽业",
           "price": 36.27,
           "chg": 2.52,
-          "main_net": 37488255.0
+          "main_net": null
         },
         {
           "code": "601958",
           "name": "金钼股份",
           "price": 16.47,
           "chg": 2.49,
-          "main_net": 35906227.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -947,5 +947,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "live",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-10 20:20:03 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-10 20:39:18 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-10 23:01:30 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-10 23:22:42 跟随 FINAL 重算(一劳永逸)"
 }

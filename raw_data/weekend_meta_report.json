@@ -1,8 +1,8 @@
 {
-"update_time": "2026-12-10 20:19:17",
-"total": 9722,
+"update_time": "2026-12-10 22:58:44",
+"total": 9721,
 "new_listings_count": 28,
-"delisted_count": 1,
+"delisted_count": 2,
 "new_listings": [
 "562690 养殖ETF华夏",
 "158088 创业板电池ETF博时",
@@ -34,11 +34,12 @@
 "589450 科创人工智能ETF兴业"
 ],
 "delisted": [
+"08130 大地国际集团",
 "159528 国企改革ETF富国"
 ],
 "meta_enriched": 28,
 "guard_tripped": false,
 "guard_reasons": [],
 "old_universe": 9695,
-"fresh_universe": 9722
+"fresh_universe": 9721
 }
