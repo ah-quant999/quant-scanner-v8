@@ -41,15 +41,15 @@
   },
   {
    "date": "2026-12-10",
-   "stance": "defense",
-   "score_norm": -0.292,
+   "stance": "watch",
+   "score_norm": -0.167,
    "crisis": 34.2,
    "zt": 172,
    "zt_ratio": 1.07,
-   "sh_net5": -1330.9,
+   "sh_net5": -848.3,
    "tactic_score": 1,
    "pace_hot": 5,
-   "pace_cool": 10,
+   "pace_cool": 7,
    "res_win": 41.3
   }
  ]

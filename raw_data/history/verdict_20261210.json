@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "generated": "2026-12-10 15:59:23",
+ "generated": "2026-12-10 17:11:13",
  "verdict": {
   "cap_pct": 50,
   "label": "观"
@@ -12,12 +12,12 @@
   "senti_score": 88.0,
   "zt": 172,
   "max_ladder": 4,
-  "up": 1853,
-  "down": 431,
-  "breadth": 0.8112959719789843,
-  "crisis": 34.0,
-  "sh_close": 3653.15,
-  "sh_chg": 0.5,
+  "up": 1895,
+  "down": 392,
+  "breadth": 0.8285964145168343,
+  "crisis": 34.2,
+  "sh_close": 3652.71,
+  "sh_chg": 0.49,
   "zz1000_close": 6115.92,
   "flow_in_cnt": 40,
   "top_sectors": [],
@@ -32,7 +32,7 @@
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-09、validity=degraded、分辩度不足（乘子前最高分=4.5，健康阈值≥10）",
  "forward_ref": {
-  "sh_close": 3653.15,
+  "sh_close": 3652.71,
   "date": "2026-12-10"
  }
 }
