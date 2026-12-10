@@ -1,6 +1,6 @@
 {
-"update_time": "2026-12-11 01:37:07",
-"total": 9694,
+"update_time": "2026-12-11 04:06:52",
+"total": 9721,
 "new_listings_count": 0,
 "delisted_count": 1,
 "new_listings": [],
@@ -10,6 +10,6 @@
 "meta_enriched": 0,
 "guard_tripped": false,
 "guard_reasons": [],
-"old_universe": 9695,
-"fresh_universe": 9694
+"old_universe": 9722,
+"fresh_universe": 9721
 }
