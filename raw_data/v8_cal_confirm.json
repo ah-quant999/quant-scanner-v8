@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-10 11:33:46",
+ "update_time": "2026-12-10 19:19:56",
  "events": {
   "poliburo": {
    "label": "中央政治局会议",
@@ -8,6 +8,15 @@
    "url": "https://finance.eastmoney.com/news/11383,202612103952154534.html",
    "checked": "2026-12-10",
    "date": "2026-12-10"
+  },
+  "cewc": {
+   "label": "中央经济工作会议",
+   "title": "中央经济工作会议在北京举行 习近平发表重要讲话",
+   "src_date": "2026-12-10",
+   "url": "https://finance.eastmoney.com/news/1345,202612103952417348.html",
+   "checked": "2026-12-10",
+   "date": "2026-12-09",
+   "end": "2026-12-10"
   }
  }
 }
