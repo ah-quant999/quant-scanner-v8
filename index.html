@@ -179,7 +179,7 @@ window.__domReadyFns=[];
 <script src="data/AI_MARKET_BRIEF.js?v=4fd15b8a2b" defer></script>
 <script src="data/MARGIN_DATA.js?v=66751268d1" defer></script>
 <script src="data/CFFEX_HOLDINGS.js?v=1d0dd047e5" defer></script>
-<script src="data/FUTURES_REALTIME.js?v=ab45683223" defer></script>
+<script src="data/FUTURES_REALTIME.js?v=0f0b54713e" defer></script>
 <script src="data/BOND_FUTURES.js?v=0c23b767cc" defer></script>
 <script src="data/SECTOR_TECH_JUDG.js?v=fd1e0079cf" defer></script>
 <script src="data/IPO_DATA.js?v=7b6ca8cee3" defer></script>
@@ -356,7 +356,9 @@ window.V8_CAL = {weeks:[],legend:[]};
     } else if(slot === '盘后'){
       cad = '盘后档 15:00 出稿' + (isPush ? '（本稿 ' + (hh || '—') + ' 补推）' : '');
     } else if(slot === '盘中'){
-      cad = '盘中档' + (hh ? ' ' + hh + ' 出稿' : '') + '（非双档时点，请核对）';
+      /* 🆕 2026-12-10 主人令「盘中高频更新不要断更」：盘中档已常态化（09:40/10:40/11:40/13:40/14:40），
+         不再是「非双档时点」，去掉那句提示，改为正常档位文案。 */
+      cad = '盘中档' + (hh ? ' ' + hh + ' 出稿' : '') + '（盘中每 60 分跟一次）';
     } else {
       /* 昨日盘后 / N天前 等：徽章本身已带完整时刻，此处不再重复时分，避免「17:39 … · 17:39」 */
       cad = slot;
@@ -2872,6 +2874,27 @@ window.STRATEGY_WALKFORWARD = {
           // 2026-11-23 主人令：口径代号（880003/800005）不进主站展示，统一中性化为「官方」；登记于 logic.html
           var _srcTag=(ap.source&&(String(ap.source).indexOf('880003')>=0||String(ap.source).indexOf('800005')>=0))?'官方':'全A等权';
           h+='<span style="padding:2px 8px;border-radius:4px;background:'+ac.tag+';color:'+ac.c+'">💰 平均股价·'+_srcTag+'</span>';
+          /* 🆕 2026-12-10 主人令「审计全站」治本：平均股价假新鲜
+             ── 事实：主口径（东财官方 800005）数据日停在 2026-11-19，而同文件的 880003 通道仍活，
+                每轮生成器把活的那半截刷一遍、整个文件被 republish ⇒ update_time 变成今日，
+                于是 21 天前的数字被当作今日展示。本节按 ap.date（数据自身日）独立判陈旧，
+                ≥ 3 天转金色明标，并把仍活的 880003 口径平行给出作参照（明写不可混算）。
+             不改主口径选择（2026-11-19 主人明令 800005 为主）—— 只保证不再冒充今日。*/
+          var _apD = (ap.date ? String(ap.date).slice(0, 10) : '');
+          var _apAge = null;
+          if (/^\d{4}-\d{2}-\d{2}$/.test(_apD)) {
+            var _apT = new Date(_apD.replace(/-/g, '/'));
+            var _apN = new Date();
+            var _apA = new Date(_apT.getFullYear(), _apT.getMonth(), _apT.getDate());
+            var _apB = new Date(_apN.getFullYear(), _apN.getMonth(), _apN.getDate());
+            _apAge = Math.round((_apB - _apA) / 86400000);
+          }
+          var _apStale = (_apAge != null && _apAge >= 3);
+          if (_apStale) {
+            h += '<span title="主口径数据日 ' + _apD + '，已停更 ' + _apAge + ' 天（上游断供）；同文件另一通道仍在更新，但不属于本数字" style="padding:1px 7px;border-radius:4px;font-size:10.5px;font-weight:700;color:#ffd024;border:1px solid rgba(255,208,36,.55);background:rgba(255,208,36,.10);white-space:nowrap">⚠ 数据日 ' + _apD.slice(5) + ' · 停更 ' + _apAge + ' 天</span>';
+          } else if (_apD) {
+            h += '<span style="font-size:10.5px;color:var(--dim)">数据日 ' + _apD.slice(5) + '</span>';
+          }
           h+=lightDot(_chg>0.2?'green':(_chg<-0.2?'red':'yellow'), 11);  // 2026-11-02：lightText 已并入红涨绿跌(green名=利好→红，red名=利空→绿)；均价涨=up=利好→'green'名→红点
           h+='<b style="font-size:15px">'+Number(ap.avg_price).toFixed(2)+'</b>';
           h+=' <span style="color:'+_cCol+';font-weight:700">'+_cTxt+'</span>';
@@ -2928,6 +2951,12 @@ window.STRATEGY_WALKFORWARD = {
           // 2026-10-21 主人令：MA30 偏离 + KDJ 追加到首行行尾（独立第二行已删）
           h+=_ma30Seg;
           h+=_kdjSeg;
+          /* 🆕 2026-12-10：主口径停更时，把仍活的 880003 口径平行给出（不替换主数字，只供参照，明写不可混算） */
+          if (_apStale && ap.index_880003 != null) {
+            var _d3 = ap.index_880003_change_pct;
+            var _c3 = (_d3 >= 0 ? 'var(--up)' : 'var(--down)');
+            h += '<span style="font-size:11.5px;color:var(--dim)">｜另一口径 ' + String(ap.index_880003_date || '').slice(5) + '：<b style="color:var(--txt)">' + Number(ap.index_880003).toFixed(2) + '</b> <b style="color:' + _c3 + '">' + (_d3 > 0 ? '+' : '') + Number(_d3).toFixed(2) + '%</b> 不可混算</span>';
+          }
           h+='</div>';
 
 
@@ -9318,7 +9347,7 @@ window.__renderLimitUpHeatmap = renderLimitUpHeatmap;
       applyData(window.IPO_DATA);
     }else{
       /* 🛡 2026-08-28 一劳永逸（主站审计 P1-8）：缓存戳 ?v= 从页面已注入的
-         「script src=data/IPO_DATA.js?v=4630c19558」标签 实时读取，不再手写 hash。
+         「script src=data/IPO_DATA.js?v=7b6ca8cee3」标签 实时读取，不再手写 hash。
          历史债务：本处注释写死一个旧 hash、实际引用是另一个、报错信息又写一遍，
          三处漂移；且手写 hash 不随构建更新 → CDN 吐旧副本 → 打新数据陈旧。
          现以 script 标签为唯一真源，fetch 永远跟随它，与注入数据同版本。 */
@@ -11572,7 +11601,7 @@ function drawUpDownChart(){
 
         cards:[
 
-          {name:'机构研究·AI解析', source:'MAHORO_INSIGHTS', freq:'每日2档', slots:['08:30','15:00'], note:'盘前档 08:30（隔夜观澜台快照，定当日方向）+ 盘后档 15:00（收盘复盘）；2026-12-10 主人令恢复双档，徽标明写档位+出稿时刻'},
+          {name:'机构研究·AI解析', source:'MAHORO_INSIGHTS', freq:'每日7档', slots:['08:30','09:40','10:40','11:40','13:40','14:40','15:00'], note:'盘前 08:30（隔夜观澜台快照，定当日方向）+ 盘中 5 档每 60 分钟（09:40/10:40/11:40/13:40/14:40）+ 盘后 15:00（收盘复盘）'},
 
           {name:'指数观测·四框架', source:'INDEX_VALUE_FRAMEWORK', freq:'每日盘前', slots:['07:10'], note:'宏观观测'},
 
@@ -18774,13 +18803,13 @@ h+=`</div>`;
        //   徽标不再靠钟点猜档：档位取数据自身 _meta.edition，并写明「档位 + 出稿时刻 + 是否补推」
        //   （见 window._mhSlotMeta）。原因：盘后档 15:00 会落进 _slotByTs 的「9:00–15:30 算盘中」区间，
        //   盘中补推的盘前稿也会被判「盘中」——两处都会把档位标错。
-       + '<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;color:#22c55e;border:1px solid rgba(52,211,153,.4);letter-spacing:.5px">📆 双档 · 盘前 08:30 / 盘后 15:00</span>'
+       + '<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;color:#22c55e;border:1px solid rgba(52,211,153,.4);letter-spacing:.5px">📆 盘中不断更 · 08:30 / 盘中每60分 / 15:00</span>'
        + '<span style="font-size:11px;color:var(--dim);margin-left:4px;flex:0 1 auto;min-width:120px">观澜台/金斧头/逻辑与思考/树枝报告/180K Research/智堡 Wisburg/Vito行研札记 · AI 阅读后撰写</span></div>'
        // ── ② 分析块（卡名下方）：核心 / 用法 / 限制；与下方两卡版式统一 ──
        + '<div style="padding:0 14px"><div style="border:1px solid rgba(52,211,153,.25);border-radius:8px;padding:10px 12px;margin:10px 0;line-height:1.7;font-size:12px;color:var(--txt)">'
        + '<b style="color:#22c55e">&#x1F4CC; 核心：</b>把机构研报原文交给 AI 阅读后写成可执行要点。<br>'
-       + '<b style="color:#22c55e">&#x1F4A1; 用法：</b>盘前 08:30 稿定当日方向，盘后 15:00 稿复盘验证；两稿徽标均写明档位与出稿时刻。<br>'
-       + '<b style="color:#22c55e">&#x26A0; 限制：</b>AI 摘要，判断需回原文核对；每日盘前 08:30 与盘后 15:00 各出一稿（仅开盘日），补推会在徽标注明。</div></div>'
+       + '<b style="color:#22c55e">&#x1F4A1; 用法：</b>盘前 08:30 定当日方向，盘中每 60 分钟跟一次（09:40/10:40/11:40/13:40/14:40），盘后 15:00 复盘；每稿徽标写明档位与出稿时刻。<br>'
+       + '<b style="color:#22c55e">&#x26A0; 限制：</b>AI 摘要，判断需回原文核对；每日 7 档（盘前 1 + 盘中 5 + 盘后 1，仅开盘日）。盘中档只讲变化与判断修正、不重复研报细节；补推会在徽标注明。</div></div>'
        + '<div id="maharoCardBody"><div class="note">加载中…</div></div></div>';
 
     hm += '</div>'; // /obsPaneMacro
@@ -18870,7 +18899,7 @@ h+=`</div>`;
     }catch(e){}
     // 🔴 2026-09-12 补漏：机构研究·AI 解析卡的填充函数 _fillMahoroCard 原先全局
     //   只在 renderUnlisted 里被调用；宿主迁到本页后无任何触发 → 卡永久「加载中」。
-    //   数据源 window.MAHORO_INSIGHTS（2026-12-10 起：每日双档 · 盘前 08:30 / 盘后 15:00）；MAHORO_MACRO 已废弃（见 renderMahoroCard 内注释）。
+    //   数据源 window.MAHORO_INSIGHTS（2026-12-10 起：每日 7 档 · 盘前 08:30 / 盘中每 60 分 / 盘后 15:00）；MAHORO_MACRO 已废弃（见 renderMahoroCard 内注释）。
     //   defer 数据可能晚于首渲到达，故 3 次退避重试（0/600/1800ms），成功即止。
     try{
       var _mh = function(){ try{ if(typeof window._fillMahoroCard==='function') window._fillMahoroCard(); }catch(e){ console.warn('maharo 卡渲染失败',e); } };
