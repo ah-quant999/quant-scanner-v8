@@ -1,13 +1,13 @@
 {
-  "update_time": "2026-12-09 23:38:03",
-  "data_date": "2026-12-09",
+  "update_time": "2026-12-10 19:14:43",
+  "data_date": "2026-12-10",
   "meta": {
-    "data_date": "2026-12-09",
+    "data_date": "2026-12-10",
     "close_semantics": "⚠️ 记录里的 close 是「上次算到这只票那天」的快照（roe 按季 asof_q / abn 按月 asof_ym 缓存），**不是当日报价**；需要当日价请查 STOCK_QUOTE.js 或 CANDIDATE_QUOTES.js。同时看 close_date 字段。",
     "liquid_def": "liquid=false 表示最新K线日 != 数据日 或 当月换手率为 0（停牌/零成交），已从榜单剔除",
     "universe": "重点池(持仓+候选+黄金)·异常换手率 / 全市场主板·ROE",
-    "n_universe": 1348,
-    "n_at_valid": 1940,
+    "n_universe": 1356,
+    "n_at_valid": 1945,
     "n_roe_large": 657,
     "abnormal_def": "当月换手率÷过去12月均值; 缩量=因子高=强势",
     "roe_def": "全市场主板·大市值档(成交额代理top1/3)按 ROE_TTM 降序 Top30（TTM=近4个单季 roeAvg 差分求和，单位%）",
@@ -390,6 +390,18 @@
         "asof_ym": "2026-11"
       },
       {
+        "code": "sz.000521",
+        "name": "长虹美菱",
+        "close": 6.36,
+        "close_date": "2026-12-10",
+        "liquid": true,
+        "abn": 3.275,
+        "factor_at": -3.2746,
+        "roe_ttm": null,
+        "size_proxy": 2113376447.0,
+        "asof_ym": "2026-12"
+      },
+      {
         "code": "sh.601949",
         "name": "中国出版",
         "close": 6.26,
@@ -400,18 +412,6 @@
         "roe_ttm": null,
         "size_proxy": 1898350698.5,
         "asof_ym": "2026-09"
-      },
-      {
-        "code": "sz.000521",
-        "name": "长虹美菱",
-        "close": 6.68,
-        "close_date": "2026-12-09",
-        "liquid": true,
-        "abn": 2.433,
-        "factor_at": -2.433,
-        "roe_ttm": null,
-        "size_proxy": 2029559551.7,
-        "asof_ym": "2026-12"
       },
       {
         "code": "sh.600241",
@@ -472,6 +472,18 @@
         "asof_ym": "2026-09"
       },
       {
+        "code": "sz.300386",
+        "name": "飞天诚信",
+        "close": 14.27,
+        "close_date": "2026-12-10",
+        "liquid": true,
+        "abn": 1.793,
+        "factor_at": -1.7931,
+        "roe_ttm": null,
+        "size_proxy": 4131181368.9,
+        "asof_ym": "2026-12"
+      },
+      {
         "code": "sz.000525",
         "name": "红太阳",
         "close": 5.46,
@@ -482,18 +494,6 @@
         "roe_ttm": null,
         "size_proxy": 4276922103.0,
         "asof_ym": "2026-11"
-      },
-      {
-        "code": "sz.000930",
-        "name": "中粮科技",
-        "close": 5.88,
-        "close_date": "2026-09-11",
-        "liquid": true,
-        "abn": 1.605,
-        "factor_at": -1.6051,
-        "roe_ttm": null,
-        "size_proxy": 3235814651.7,
-        "asof_ym": "2026-09"
       }
     ]
   },
@@ -1132,7 +1132,7 @@
     ]
   },
   "yield_rank": {
-    "update_time": "2026-12-09 23:38:03",
+    "update_time": "2026-12-10 19:14:43",
     "meta": {
       "cost_pct_roundtrip": 0.3,
       "entry": "信号日次一交易日开盘",
@@ -1504,22 +1504,22 @@
       {
         "code": "sh.688146",
         "name": "中船特气",
-        "n_klines": 250,
+        "n_klines": 801,
         "available": true,
-        "yield_t5": 6.822,
+        "yield_t5": 6.814,
         "win_t5": 58.2,
         "n_t5": 189,
-        "yield_t10": 14.111,
+        "yield_t10": 14.074,
         "win_t10": 62.4,
         "n_t10": 189,
-        "yield_t20": 30.844,
-        "win_t20": 59.3,
+        "yield_t20": 30.683,
+        "win_t20": 58.7,
         "n_t20": 189,
-        "yield_t30": 51.652,
-        "win_t30": 63.0,
+        "yield_t30": 51.381,
+        "win_t30": 62.4,
         "n_t30": 189,
-        "yield_t60": 130.131,
-        "win_t60": 66.7,
+        "yield_t60": 129.812,
+        "win_t60": 66.1,
         "n_t60": 189
       },
       {
@@ -1649,27 +1649,6 @@
         "n_t60": 35
       },
       {
-        "code": "sh.688485",
-        "name": "九州一轨",
-        "n_klines": 800,
-        "available": true,
-        "yield_t5": 6.676,
-        "win_t5": 66.1,
-        "n_t5": 189,
-        "yield_t10": 13.257,
-        "win_t10": 73.0,
-        "n_t10": 189,
-        "yield_t20": 26.946,
-        "win_t20": 77.8,
-        "n_t20": 189,
-        "yield_t30": 39.216,
-        "win_t30": 82.0,
-        "n_t30": 189,
-        "yield_t60": 68.713,
-        "win_t60": 87.8,
-        "n_t60": 189
-      },
-      {
         "code": "sz.301232",
         "name": "飞沃科技",
         "n_klines": 251,
@@ -1688,6 +1667,27 @@
         "n_t30": 189,
         "yield_t60": 96.956,
         "win_t60": 70.4,
+        "n_t60": 189
+      },
+      {
+        "code": "sh.688485",
+        "name": "九州一轨",
+        "n_klines": 251,
+        "available": true,
+        "yield_t5": 6.68,
+        "win_t5": 66.1,
+        "n_t5": 189,
+        "yield_t10": 13.332,
+        "win_t10": 73.0,
+        "n_t10": 189,
+        "yield_t20": 26.851,
+        "win_t20": 77.2,
+        "n_t20": 189,
+        "yield_t30": 39.001,
+        "win_t30": 81.5,
+        "n_t30": 189,
+        "yield_t60": 68.228,
+        "win_t60": 87.3,
         "n_t60": 189
       },
       {
@@ -1712,27 +1712,6 @@
         "n_t60": 35
       },
       {
-        "code": "sh.688143",
-        "name": "长盈通",
-        "n_klines": 800,
-        "available": true,
-        "yield_t5": 6.584,
-        "win_t5": 67.7,
-        "n_t5": 189,
-        "yield_t10": 13.264,
-        "win_t10": 72.0,
-        "n_t10": 189,
-        "yield_t20": 26.42,
-        "win_t20": 76.7,
-        "n_t20": 189,
-        "yield_t30": 38.713,
-        "win_t30": 73.0,
-        "n_t30": 189,
-        "yield_t60": 54.63,
-        "win_t60": 82.0,
-        "n_t60": 189
-      },
-      {
         "code": "sz.002931",
         "name": "锋龙股份",
         "n_klines": 800,
@@ -1751,6 +1730,27 @@
         "n_t30": 189,
         "yield_t60": 38.054,
         "win_t60": 32.3,
+        "n_t60": 189
+      },
+      {
+        "code": "sh.688143",
+        "name": "长盈通",
+        "n_klines": 251,
+        "available": true,
+        "yield_t5": 6.6,
+        "win_t5": 68.3,
+        "n_t5": 189,
+        "yield_t10": 13.202,
+        "win_t10": 72.0,
+        "n_t10": 189,
+        "yield_t20": 26.224,
+        "win_t20": 76.2,
+        "n_t20": 189,
+        "yield_t30": 38.368,
+        "win_t30": 72.5,
+        "n_t30": 189,
+        "yield_t60": 54.094,
+        "win_t60": 81.5,
         "n_t60": 189
       },
       {
