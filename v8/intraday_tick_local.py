@@ -458,10 +458,41 @@ def run_tick(a, dt0=None):
         except Exception as e:
             log(f"裁决重算异常 {repr(e)[:120]}")
 
+    # 🧠 2026-12-10 主人令「马上收盘了……其他大部分都在14点左右，搞什么！」：
+    #   血证：AI市场速览 raw 冻在 11:37、data 冻在 12:55，盘中 2 小时不更新，
+    #        而卡面仍写「更新于今日 12:55」⇒ 用户看到的情绪/涨跌家数全是两小时前的。
+    #        （12:55 版报「情绪偏冷·涨1206跌3972」，14:57 实际「情绪高涨·涨4283跌868」，结论完全相反）
+    #   根因：本脚本调了 cloud_fetch / intraday_snapshot / intraday_build / gen_verdict，
+    #        唯独漏了 algorithms/gen_market_brief.py ⇒ 速览只能靠云端完整 intraday run 生成，
+    #        而云端 cron 只到 14:40、且常被并发挤压取消在最后一步（历史 11:33 同样断档）。
+    #   修法：与 gen_verdict 同款「build 后单独直跑」，并自行把 raw 转成 data/*.js
+    #        （build 已在本函数早段跑完，此处不能指望它再转一次）。
+    if not a.push_only:
+        try:
+            _t0 = time.time()
+            _mb = subprocess.run([sys.executable, "algorithms/gen_market_brief.py"],
+                                 cwd=REPO_DIR, env=CHILD_ENV, timeout=90,
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            _tail = (_mb.stdout or b"").decode("utf-8", "replace").strip().splitlines()[-1:] or [""]
+            log(f"AI速览重算 gen_market_brief rc={_mb.returncode} ({time.time()-_t0:.1f}s) {_tail[0][:90]}")
+            _rp = os.path.join(REPO_DIR, "raw_data", "ai_market_brief.json")
+            _dp = os.path.join(REPO_DIR, "data", "AI_MARKET_BRIEF.js")
+            if os.path.exists(_rp):
+                with open(_rp, "r", encoding="utf-8") as _f:
+                    _obj = json.load(_f)
+                _js = "window.AI_MARKET_BRIEF = " + json.dumps(
+                    _obj, ensure_ascii=False, separators=(",", ":")) + ";\n"
+                with open(_dp, "w", encoding="utf-8", newline="\n") as _f:
+                    _f.write(_js)
+                log(f"AI速览 raw→data 同步 {len(_js.encode('utf-8'))}B")
+        except Exception as e:
+            log(f"AI速览重算异常 {repr(e)[:120]}")
+
     paths = collect_candidates(t_start, wide=a.wide)
     # 裁决卡必推：V8_VERDICT 不在 VARS 白名单里（它是合成物，不走常规 data/*.js 重建路径），
     # 漏了它前端就永远是上一档的裁决。
-    for _f in ("data/V8_VERDICT.js", "raw_data/verdict.json"):
+    for _f in ("data/V8_VERDICT.js", "raw_data/verdict.json",
+               "data/AI_MARKET_BRIEF.js", "raw_data/ai_market_brief.json"):
         if _f in paths:
             continue
         _fp = os.path.join(REPO_DIR, _f)
