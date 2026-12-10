@@ -139,15 +139,15 @@ window.__domReadyFns=[];
 
     <script src="data/ETF_INTRADAY_HEAT.js?v=d6d59b2f0d" defer></script>
     <!-- 🆕 2026-11-23 主人拍板：ETF 量能配速+局部异动灯（gen_etf_pace.py，盘中链重算；口径见逻辑详解页） -->
-    <script src="data/ETF_PACE.js?v=da4286fce7" defer></script>
+    <script src="data/ETF_PACE.js?v=7cd72be68d" defer></script>
     <!-- 🆕 2026-11-24 主人拍板：市场攻防档位·五信号合成（gen_market_regime.py，实验卡链重算；口径见逻辑详解页）。
          ⚠️ 命名=MARKET_TACTIC：MARKET_REGIME 已被利率板块推荐框架占用（gen_invest_avoid.py），勿撞。 -->
-    <script src="data/MARKET_TACTIC.js?v=e1c0c34c0d" defer></script>
+    <script src="data/MARKET_TACTIC.js?v=ce1248af95" defer></script>
     <!-- 🔍 2026-11-24 主人拍板：全站综合解析·15源加权合成（gen_market_verdict.py，实验卡链重算；口径见逻辑详解页） -->
-    <script src="data/MARKET_VERDICT.js?v=698c5dde71" defer></script>
+    <script src="data/MARKET_VERDICT.js?v=200bc3150f" defer></script>
     <!-- 🎯 2026-11-26 主人拍板：今日作战指令·唯一裁决卡（gen_verdict.py，纯合成器零新预测；
          仓位 = min(攻防档位, 情绪闸门, 风控系数)；数据落 raw_data/verdict.json，口径见逻辑详解页） -->
-    <script src="data/V8_VERDICT.js?v=3946f820d7" defer></script>
+    <script src="data/V8_VERDICT.js?v=52cdef6acc" defer></script>
     <script src="data/SECTOR_FUND_FLOW.js?v=0133ff7582" defer></script>
     <script src="data/SECTOR_NEWS.js?v=93b876c3a9" defer></script>
     <script src="data/ETF_NET_SUBSCRIPTION.js?v=97e0da1c20" defer></script>
@@ -238,7 +238,7 @@ window.__domReadyFns=[];
     <!-- 🆕 2026-11-22 主人令：回调池前瞻跟踪台账（gen_pullback_pool.py 同链产出 → data/PULLBACK_TRACK.js，回调池卡展示 T+5/T+20 真实回填战报） -->
     <script src="data/PULLBACK_TRACK.js?v=3f2bc842db" defer></script>
     <!-- 🚀 2026-09-18 主人令：补 SECTOR_LEADERS 注入（09-17 建卡漏注入=恒不渲染死块；主升/启动板块·龙头股 独立卡用） -->
-    <script src="data/SECTOR_LEADERS.js?v=2a4b8197e8" defer></script>
+    <script src="data/SECTOR_LEADERS.js?v=cc24db3c6b" defer></script>
         <!-- 🚀 板块龙头领涨（SECTOR_LEADERS）观测卡数据源见上方 209 行注入 -->
     <!-- 2026-08-30 删除 data/PORTFOLIO_COST.js：与 PORTFOLIO_DATA 重复且更陈旧，持仓成本统一从 PORTFOLIO_DATA 读取 -->
     <script src="data/PORTFOLIO.js?v=23468854c7" defer></script>
@@ -1399,7 +1399,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/OPTIMIZED_STRATEGY.js?v=fdf392db86" defer></script>
 <script src="data/EXPERIMENT.js?v=e224d727ed" defer></script>
 <!-- 🆕 2026-12-03 长线池（3 红利ETF + 2 个股）· 每日只更新价格不复排名，gen_longline_pool.py 产出 --><!-- 🔒 持仓数据只在私有控制台加载；公开站不注入（head 闸门判定），避免持仓被公开站直接拉到 -->
-<script>if(window.__V8_OPS__)document.write('<script src="data/LONGLINE_POOL.js?v=09c6abeb0c" defer><\/script>');</script><!-- 📈 2026-12-03 超额跟踪（周更）：只含聚合口径不含个券，仍只在控制台加载（与持仓同源，不给公开站） --><script>if(window.__V8_OPS__)document.write('<script src="data/ALPHA_TRACK.js?v=8fb9c9bbdb" defer><\/script>');</script><script src="data/FINAL_RECOMMEND_DATA.js?v=0cbb321c9c" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=ea42b92389" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=70dc9ca1e4" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
+<script>if(window.__V8_OPS__)document.write('<script src="data/LONGLINE_POOL.js?v=09c6abeb0c" defer><\/script>');</script><!-- 📈 2026-12-03 超额跟踪（周更）：只含聚合口径不含个券，仍只在控制台加载（与持仓同源，不给公开站） --><script>if(window.__V8_OPS__)document.write('<script src="data/ALPHA_TRACK.js?v=8fb9c9bbdb" defer><\/script>');</script><script src="data/FINAL_RECOMMEND_DATA.js?v=0cbb321c9c" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=c2d59e49d9" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=70dc9ca1e4" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
 <script src="data/V8_POOL_TRACKER.js?v=a936e6a775" defer></script>
     <script src="data/IMA_STRONG_STOCK.js?v=aad28340f1" defer></script>
     <script src="data/NATIONAL_TEAM.js?v=1eab001095" defer></script>
@@ -2158,7 +2158,7 @@ window.STRATEGY_WALKFORWARD = {
     <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=89eec051fc" defer></script>
     <script src="data/MOMENTUM_FILTER.js?v=b2bfef00d7" defer></script>
     <!-- 2026-09-02 主人令：策略回顾统一收纳全部算法回测，新增四量/全站/CRDS 回测注入 -->
-    <script src="data/IMA_STRONG_BACKTEST.js?v=f7d8f1d33b" defer></script><!-- 🆕 2026-10-14 主人令「IMA 卡马上补 v2」：v1 112 ∪ v2 期归档 68 ∪ 最新 = 188 笔真实信号流（raw_data/ima_strong_history_v2.json 持久归档 + backtest_life_cards.py 合并装载） -->
+    <script src="data/IMA_STRONG_BACKTEST.js?v=cc3d0be5cd" defer></script><!-- 🆕 2026-10-14 主人令「IMA 卡马上补 v2」：v1 112 ∪ v2 期归档 68 ∪ 最新 = 188 笔真实信号流（raw_data/ima_strong_history_v2.json 持久归档 + backtest_life_cards.py 合并装载） -->
     <!-- 🗑 2026-10-23 主人令：量质双擎（LQSQ）整支下架；🗑 2026-11-04 主人令：资金异动三指标（FF3 · 第四支自研算法）经独立回测差（胜率 T+1 44.8%/T+3 40%/T+5 33.3%/T+20 0%、平均收益全空）且三指标已并入指标库主评分 P5（amt60/turntrend/ivol60 纯加分项、跨期验证 验证 PASS）→ 整支下架删除（前端挂载 + 后端脚本 gen_ff3_ranksum.py/ff3_upgrade_backtest.py + data/FF3_RANKSUM_*.js + raw_data/ff3_ranksum_*.json 全部清除）。 -->
 <!-- build-bump: 2026-08-15T18:35:00+08:00 force-refresh -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
@@ -14752,7 +14752,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
    注入行 ⇒ window.SECTOR_LEADERS 恒 undefined、整块恒不渲染（死块）。本版三项全治：
      ① 生成器 scripts/fetch_sector_leaders.py 扩 主升+启动（板块带 phase 字段）；
      ② 独立卡置于「概念/行业 → ETF·龙头 参考」卡上方（#sectorLeadersCard）；
-     ③ index.html 补 <script src="data/SECTOR_LEADERS.js?v=2a4b8197e8"> 注入。
+     ③ index.html 补 <script src="data/SECTOR_LEADERS.js?v=cc24db3c6b"> 注入。
    口径：主升=5日>3%且20日>5%；启动=5日>1.5%且20日>-8%（与「板块资金趋势」卡/生成器 _phase_of 三处同规则）。
    ⚠️ 护栏：无数据 ⇒ 卡保持 display:none（不产出空壳卡）；body.innerHTML 幂等重渲（重复调用不叠加）。 */
   /* ═══ 🌙 2026-09-19 主人令：隔夜美股强势 → A股/港股 映射 · 填充函数 ═══
