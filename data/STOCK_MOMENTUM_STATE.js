@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-10 23:19",
- "generated": "2026-12-10 23:19",
+ "update_time": "2026-12-10 23:39",
+ "generated": "2026-12-10 23:39",
  "meta": {
-  "generated": "2026-12-10 23:19",
+  "generated": "2026-12-10 23:39",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 2,
   "days_with_consensus": 0,
@@ -288,6 +288,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "300972",
+      "name": "万辰集团",
+      "change_pct": 3.347,
+      "price": 159.03,
+      "category": "突破"
+     },
+     {
       "code": "688719",
       "name": "爱科赛博",
       "change_pct": 4.477,
@@ -334,6 +341,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "天康生物",
       "change_pct": 4.025,
       "price": 8.27,
+      "category": "突破"
+     },
+     {
+      "code": "688775",
+      "name": "影石创新",
+      "change_pct": 6.958,
+      "price": 120.82,
       "category": "突破"
      }
     ],
@@ -572,6 +586,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "300972",
+      "name": "万辰集团",
+      "change_pct": 3.347,
+      "price": 159.03,
+      "category": "短线选股"
+     },
+     {
       "code": "688719",
       "name": "爱科赛博",
       "change_pct": 4.477,
@@ -618,6 +639,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "天康生物",
       "change_pct": 4.025,
       "price": 8.27,
+      "category": "短线选股"
+     },
+     {
+      "code": "688775",
+      "name": "影石创新",
+      "change_pct": 6.958,
+      "price": 120.82,
       "category": "短线选股"
      }
     ],
@@ -658,6 +686,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
+      "code": "300972",
+      "name": "万辰集团",
+      "change_pct": 3.347,
+      "price": 159.03,
+      "category": "强势股"
+     },
+     {
       "code": "688719",
       "name": "爱科赛博",
       "change_pct": 4.477,
@@ -704,6 +739,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "天康生物",
       "change_pct": 4.025,
       "price": 8.27,
+      "category": "强势股"
+     },
+     {
+      "code": "688775",
+      "name": "影石创新",
+      "change_pct": 6.958,
+      "price": 120.82,
       "category": "强势股"
      }
     ]
