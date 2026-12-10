@@ -387,6 +387,26 @@ function dayDiff(iso){
   var b = new Date(n.getFullYear(), n.getMonth(), n.getDate());
   return Math.round((b - a) / 86400000);
 }
+/* 🔴 2026-12-10 主人令「今日操作指南这些卡，哪些是实时的、哪些是盘后的？
+   最好更新时间都各自写在各自的胶囊名后面」—— 全页唯一口径，禁止各卡自己拼时间串。
+   输出：今日 →「盘中 11:15」/「盘前 08:30」/「盘后 15:02」
+        昨日 →「昨日盘后 20:37」  更早 →「12-08 盘后」
+   只认 update_time（铁律：判新鲜度只认 update_time，绝不用文件 mtime）；
+   无 update_time 的源（如中金所持仓）由调用方自行标注归属日 + 盘后。 */
+function tsChip(ts){
+  var s = String(ts == null ? '' : ts).replace('T', ' ').trim();
+  if(s.length < 16) return '';
+  var d = s.slice(0, 10), hm = s.slice(11, 16);
+  var n = dayDiff(d);
+  if(n === null) return '';
+  /* ⚠️ 档位必须按**数据自身的生成时刻**判，不能按「现在几点」判 ——
+     否则早上 08:30 出的盘前稿，到 11:26 再看会被标成「盘中 08:30」（自相矛盾）。
+     数据是什么时候算的，就永久标那个档；盘中是否断更由看门狗负责。 */
+  var hmN = parseInt(hm.slice(0, 2), 10) * 100 + parseInt(hm.slice(3, 5), 10);
+  if(n === 0) return (hmN < 930 ? '盘前 ' : (hmN >= 1500 ? '盘后 ' : '盘中 ')) + hm;
+  if(n === 1) return '昨日盘后 ' + hm;
+  return d.slice(5) + ' 盘后';
+}
 function isHttp(){ return LOC.protocol === 'http:' || LOC.protocol === 'https:'; }
 
 /* ══════════ 数据加载：同域 → Pages → raw → 离线快照 ══════════ */
@@ -642,7 +662,9 @@ function renderWhy(D){
   });
 
   $('whyBox').innerHTML = h || '<div class="empty">定性文案未到位</div>';
-  $('whyR').innerHTML = '<span class="pill">' + esc((D.head || {}).label || '') + '</span>';
+  var _wt = tsChip(D.update_time);
+  $('whyR').innerHTML = '<span class="pill">' + esc((D.head || {}).label || '')
+    + (_wt ? ' · ' + esc(_wt) : '') + '</span>';
 }
 
 /* ══════════ 三、今日可买（无指令不列个股，位置保留）══════════ */
@@ -656,9 +678,11 @@ function renderBuy(D){
   var factor = (buy.factor != null) ? Number(buy.factor) : null;
   var noBuy = (buy.mode === 'none') || (factor != null && factor <= 0) || (first != null && first <= 0);
 
+  var _bt = tsChip(D.update_time);
+  var _bsfx = _bt ? ' · ' + esc(_bt) : '';
   rt.innerHTML = noBuy
-    ? '<span class="pill gold">无买入指令</span>'
-    : '<span class="pill up">' + esc(buy.mode_txt || '可动手') + '</span>';
+    ? '<span class="pill gold">无买入指令' + _bsfx + '</span>'
+    : '<span class="pill up">' + esc(buy.mode_txt || '可动手') + _bsfx + '</span>';
 
   var h = '';
 
@@ -730,7 +754,9 @@ function renderTeam(N){
   h += '<div class="tmline" style="border-top:none;padding-top:0;margin-top:3px">'
     +  esc(N.lag_summary || '') + '｜代理推算，非汇金官方持仓</div>';
   box.innerHTML = h;
-  rt.innerHTML = '<span class="pill">T+1 份额口径</span>';
+  /* 份额是 T+1 口径：update_time 必然落在「昨日盘后」，胶囊里如实标出，不冒充今日 */
+  var _tt = tsChip(N.update_time);
+  rt.innerHTML = '<span class="pill">T+1 份额口径' + (_tt ? ' · ' + esc(_tt) : '') + '</span>';
 }
 
 /* ══════════ 五、近期 ETF 热点 ══════════ */
@@ -776,7 +802,11 @@ function renderEtf(P, M){
     }
   }
   box.innerHTML = h || '<div class="empty">—</div>';
-  rt.innerHTML = '<span class="pill">' + esc((P && P.data_date) || '') + '</span>';
+  /* 本卡混两个源：量能配速（ETF_PACE）与主力净流入（ETF_DAILY_MONITOR），
+     取较新者当「本卡最近一次拿到新数据」的时刻，旧的写死在卡内文案里不重复。 */
+  var _pu = (P && P.update_time) || '', _mu = (M && M.update_time) || '';
+  var _et = tsChip(_pu > _mu ? _pu : _mu);
+  rt.innerHTML = '<span class="pill">' + (_et ? esc(_et) : esc((P && P.data_date) || '')) + '</span>';
 }
 
 /* ══════════ 六、市场温度计（IF 会员持仓）══════════ */
@@ -816,7 +846,10 @@ function renderTemp(C){
     ? '（样本 ' + C.sample_size + ' 日，不足 252 日窗口，z 可信度偏低，仅作方向参考）' : '';
   h += '<div class="tpRd">' + rd + ' <span style="color:var(--dim)">' + warn + '</span></div>';
   box.innerHTML = h;
-  rt.innerHTML = '<span class="pill">逆向择时</span>';
+  /* 中金所 IF 会员持仓是收盘后公布，只有 data_date、没有 update_time
+     ⇒ 不猜时刻，标「持仓归属日 + 盘后」，与国家队 T+1 同一诚实口径 */
+  var _cd = String(C.data_date).slice(5);
+  rt.innerHTML = '<span class="pill">逆向择时 · ' + esc(_cd) + ' 盘后</span>';
 }
 
 /* ══════════ 七、别碰 ══════════ */
@@ -837,9 +870,11 @@ function renderAvoid(D){
   });
   if(note) h += '<div class="avoidline" style="margin-top:' + (av.length ? '7px' : '0') + '">' + md(note) + '</div>';
   box.innerHTML = h || '<div class="empty">今日无明确禁区</div>';
+  var _dt = tsChip(D.update_time);
+  var _dsfx = _dt ? ' · ' + esc(_dt) : '';
   rt.innerHTML = av.length
-    ? '<span class="pill down">' + av.length + ' 个板块</span>'
-    : '<span class="pill">仅个股提示</span>';
+    ? '<span class="pill down">' + av.length + ' 个板块' + _dsfx + '</span>'
+    : '<span class="pill">仅个股提示' + _dsfx + '</span>';
 }
 
 /* ══════════ 七之二、当日机构裁决（2026-12-04 主人令：从控制台最终推荐页搬到本页，
@@ -900,8 +935,8 @@ function renderAdj(M){
   });
   box.innerHTML = h;
   if(rt){
-    var t = M.update_time ? String(M.update_time).replace('T', ' ').slice(5, 16) : '';
-    rt.innerHTML = t ? '<span class="pill">' + esc(t) + '</span>' : '';
+    var _at = tsChip(M.update_time);
+    rt.innerHTML = _at ? '<span class="pill">' + esc(_at) + '</span>' : '';
   }
 }
 
