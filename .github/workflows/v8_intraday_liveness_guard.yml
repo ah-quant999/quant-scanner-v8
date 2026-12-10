@@ -22,6 +22,10 @@ on:
 
 permissions:
   issues: write
+  # 🔧 2026-12-10 小九：停滞时自动补跑需要派发 workflow（actions: write）
+  #   主人令「家里机阿狸咪有兜底安排吗？……我不要一大堆容易引起风暴和踩踏的兜底定时」
+  #   ⇒ 不新增任何 cron，复用本哨兵已有的 30 分钟节拍；补跑只在「无 open issue」时做一次。
+  actions: write
 # 🔴 铁律⑤ 全站北京时间（UTC+8）· 2026-12-01 主人令「全部用北京时间，怎么改安全就怎么改」
 #   云端 ubuntu runner 默认 UTC，裸 datetime.now() 会少 8 小时
 #   （血证 2026-11-30：V8_VERDICT update_time 21:53 被写成 13:53，页面显示「13:53 盘中」）。
@@ -71,11 +75,52 @@ jobs:
             echo "state=ok" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: "🚑 链路停滞：自动补跑一次（防静默断更·不新增任何定时）"
+        if: steps.check.outputs.state == 'stall'
+        id: rescue
+        run: |
+          set -eo pipefail
+          # 🔴 防风暴铁律（2026-12-10 主人令「我不要一大堆容易引起风暴和踩踏的兜底定时」）：
+          #   ① 不新增任何 cron —— 复用本哨兵已有的 30 分钟节拍；
+          #   ② 只有「尚未告警」时才补跑：已有 open issue = 本次停滞已经补过一次
+          #      ⇒ 直接跳过，绝不再补第二次（一次停滞最多补一次，永不连环补）；
+          #   ③ 补跑只派发数据链 v8_cn_fetch_cloud（cat=intraday），
+          #      绝不碰 v8_build_deploy —— 构建链有 pre_deploy_audit 门禁，
+          #      自动触发反而可能把故障放大到全站。
+          EXISTING=$(curl -sS --retry 3 --retry-delay 3 --retry-all-errors -H "Authorization: token $GH_TOKEN" \
+            "https://api.github.com/repos/$REPO/issues?state=open&labels=intraday-stall&per_page=1" \
+            | jq -r 'if length>0 then .[0].number else "" end')
+          if [ -n "$EXISTING" ]; then
+            echo "  已有 open issue #$EXISTING ⇒ 本次停滞已补跑过，跳过（防风暴）"
+            echo "rescued=skip" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "  未告警过 ⇒ 派发一次数据链补跑：v8_cn_fetch_cloud (cat=intraday)"
+          CODE=$(curl -sS -o /tmp/disp.json -w '%{http_code}' -X POST \
+            -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/actions/workflows/v8_cn_fetch_cloud.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"cat":"intraday"}}')
+          echo "  dispatch HTTP=$CODE"
+          if [ "$CODE" = "204" ]; then
+            echo "rescued=dispatched" >> "$GITHUB_OUTPUT"
+          else
+            echo "  ⚠️ 派发失败，响应："; cat /tmp/disp.json 2>/dev/null || true
+            echo "rescued=dispatch_failed" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: "🚨 链路停滞：开 GitHub Issue 告警"
         if: steps.check.outputs.state == 'stall'
+        env:
+          RESCUED: ${{ steps.rescue.outputs.rescued }}
         run: |
           set -eo pipefail
           BJ_NOW=$(TZ='Asia/Shanghai' date '+%m-%d %H:%M')
+          case "$RESCUED" in
+            dispatched)      RESCUE_NOTE="已自动派发一次数据链补跑（v8_cn_fetch_cloud cat=intraday），约 10-20 分钟后见分晓" ;;
+            skip)            RESCUE_NOTE="本次停滞此前已补跑过，按防风暴规则不再重复补跑" ;;
+            dispatch_failed) RESCUE_NOTE="⚠️ 自动补跑派发失败（见本 run 日志），需人工介入" ;;
+            *)               RESCUE_NOTE="未执行补跑" ;;
+          esac
           EXISTING=$(curl -sS -H "Authorization: token $GH_TOKEN" \
             "https://api.github.com/repos/$REPO/issues?state=open&labels=intraday-stall&per_page=1" \
             | jq -r 'if length>0 then .[0].number else "" end')
@@ -85,6 +130,7 @@ jobs:
             "" \
             "- 检测时间: $BJ_NOW 北京" \
             "- 现象: 盘中窗口内 intraday_slot 与 cn_fetch_cloud 近90分钟均无成功运行" \
+            "- 自动兜底: $RESCUE_NOTE" \
             "- 后果: 盘中数据卡可能显示旧值（类似 2026-10-25~11-03 静默断更9天）" \
             "- 排查: 查 GitHub Actions 中 v8_cn_fetch_intraday_lemoncat / v8_cn_fetch_cloud / v8_cn_fetch_cloud_selfhosted 的运行与 ::error 标注" \
             "" \
