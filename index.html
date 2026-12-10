@@ -324,6 +324,46 @@ window.V8_CAL = {weeks:[],legend:[]};
     return {slot:'今日盘后', horizon:'短线'};
   };
   /* ==========================================================================
+     🦊 机构研究卡「档位 + 出稿时刻」唯一裁决源 _mhSlotMeta(ins)（2026-12-10 主人令）
+     --------------------------------------------------------------------------
+     主人原话：「恢复双档，但是徽标时间都要写清楚别再出错」。
+     根因（两处真实错位，均已在线上复现过）：
+       ① 盘后档定 15:00 出稿，而 _slotByTs 把 9:00–15:30 一律算「盘中」
+          ⇒ 盘后稿被标成「盘中档数据」，与内容（收盘复盘）自相矛盾；
+       ② 盘前稿盘中补推（如 10:24 推）被标「盘中档」，与内容（隔夜信息、盘前定位）矛盾。
+     修法：档位不再靠钟点猜，以数据自身 _meta.edition 为准（生成器出稿时写死「盘前档」/「盘后档」）；
+           徽标固定输出三要素：档位 + 出稿时刻 + 是否补推。
+     回退：edition 缺失（历史稿）⇒ 仍走 _slotByTs，旧数据表现不变，不臆造档位。
+     ========================================================================== */
+  window._mhSlotMeta = function(ins){
+    var d = (ins && ins.daily) || {};
+    var stamp = d.generated_at || d.date || (ins && ins.update_time) || '';
+    var ed = String(((ins && ins._meta) || {}).edition || '');
+    var slot = '';
+    if(ed.indexOf('盘前') >= 0) slot = '盘前';
+    else if(ed.indexOf('盘后') >= 0) slot = '盘后';
+    else if(ed.indexOf('盘中') >= 0) slot = '盘中';
+    if(!slot && typeof window._slotByTs === 'function'){ slot = (window._slotByTs(stamp).slot || '盘后'); }
+    function _hhmm(v){
+      var m = String(v || '').match(/(\d{1,2}):(\d{2})/);
+      return m ? (('0' + m[1]).slice(-2) + ':' + m[2]) : '';
+    }
+    var hh = _hhmm(stamp);
+    var isPush = ed.indexOf('补推') >= 0;
+    var cad;
+    if(slot === '盘前'){
+      cad = '盘前档 08:30 出稿' + (isPush ? '（本稿 ' + (hh || '—') + ' 补推）' : '');
+    } else if(slot === '盘后'){
+      cad = '盘后档 15:00 出稿' + (isPush ? '（本稿 ' + (hh || '—') + ' 补推）' : '');
+    } else if(slot === '盘中'){
+      cad = '盘中档' + (hh ? ' ' + hh + ' 出稿' : '') + '（非双档时点，请核对）';
+    } else {
+      /* 昨日盘后 / N天前 等：徽章本身已带完整时刻，此处不再重复时分，避免「17:39 … · 17:39」 */
+      cad = slot;
+    }
+    return {slot: slot, stamp: stamp, cad: cad, edition: ed};
+  };
+  /* ==========================================================================
      ⚖️ 全站唯一择时裁决源 v8MarketGate()（2026-08-29 主人令：对齐三处冲突信号）
      --------------------------------------------------------------------------
      背景：此前「今日判定·今日信号 / AI市场速览」多处各自出结论，
@@ -725,7 +765,7 @@ window.V8_CAL = {weeks:[],legend:[]};
    并暴露到 window，**下游 IIFE 与下游脚本块均可同步使用**。
    原始定义（line 2515+）会一并删除以避免重复。
    ================================================================ */
-function _uBadge(slot, horizon, ts, sub, pageSlot, staleGuard){
+function _uBadge(slot, horizon, ts, sub, pageSlot, staleGuard, cadOverride){
   /* ============================================================
      🛡 2026-09-14 主人令「一劳永逸」：标签跟页面走 + 悬停显示真实时点
      ------------------------------------------------------------
@@ -780,9 +820,14 @@ function _uBadge(slot, horizon, ts, sub, pageSlot, staleGuard){
   //   让「本就不该盘中刷新」与「真的刷新失败」一眼可分。零数据语义改动。
   /* 🗂 2026-11-27 夜间：季报档（如股东户数等）不是「盘中不刷新」，而是「随财报披露更新」，
      避免主人把季度快照误读成日频卡断更（图7）。 */
-  var _cadText = (slot && slot.indexOf('季') >= 0)
-    ? '季报档数据，随财报披露更新（非日频）'
-    : (slot ? slot+'档数据，盘中不刷新' : '');
+  /* 🆕 2026-12-10 主人令「徽标时间都要写清楚别再出错」：
+     新增可选第 7 参 cadOverride —— 调用方自带「档位 + 出稿时刻」文案时优先用它，
+     不再由本函数按 slot 拼「XX档数据，盘中不刷新」（双档卡这样说既啰嗦又不说清几点出稿）。
+     不传 ⇒ 完全走原逻辑，全站其余 60+ 调用点行为零变化。 */
+  var _cadText = cadOverride ? cadOverride
+    : ((slot && slot.indexOf('季') >= 0)
+        ? '季报档数据，随财报披露更新（非日频）'
+        : (slot ? slot+'档数据，盘中不刷新' : ''));
   var _cadNote = (!_isLive && slot && slot !== 'auto')
     ? ' <span style="font-size:10px;color:var(--dim);font-weight:400;opacity:.9">\u00b7 '+_cadText+'</span>'
     : '';
@@ -798,7 +843,7 @@ function _uBadge(slot, horizon, ts, sub, pageSlot, staleGuard){
   return '<span title="'+_okTitle+'" style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:600;color:#fb923c;border:1px solid rgba(251,146,60,.3);white-space:nowrap">🦊 更新于 '+t+_livePart+_cadNote+'</span>'
     + (sub ? ' <span style="font-size:10px;color:var(--sub);font-weight:400;margin-left:6px">' + sub + '</span>' : '');
 }
-function setBadge(id, slot, horizon, ts, sub, pageSlot, staleGuard){
+function setBadge(id, slot, horizon, ts, sub, pageSlot, staleGuard, cadOverride){
   try{
     var el = document.getElementById(id) || (typeof $ === 'function' ? $(id) : null);
     if(!el){
@@ -809,7 +854,7 @@ function setBadge(id, slot, horizon, ts, sub, pageSlot, staleGuard){
     }
   // ts/sub 都缺失时 → 显示「更新于 已加载」兜底
   if(!ts && !sub){ ts = '已加载'; }
-  el.innerHTML = _uBadge(slot, horizon, ts, sub, pageSlot, staleGuard);
+  el.innerHTML = _uBadge(slot, horizon, ts, sub, pageSlot, staleGuard, cadOverride);
   // 调试钩子：写入后立即验证长度（已降级 log 减少噪音）
   try{ if(!el.innerHTML || el.innerHTML.length < 30){ console.log('[setBadge] innerHTML short id=' + id + ' len=' + el.innerHTML.length); } }catch(_){}
   }catch(e){
@@ -11527,7 +11572,7 @@ function drawUpDownChart(){
 
         cards:[
 
-          {name:'机构研究·AI解析', source:'MAHORO_INSIGHTS', freq:'每日1档', slots:['08:30'], note:'盘前档 08:30（隔夜观澜台快照，落到本日操作）；2026-12-10 主人令：收为单档，盘后 15:00 停用'},
+          {name:'机构研究·AI解析', source:'MAHORO_INSIGHTS', freq:'每日2档', slots:['08:30','15:00'], note:'盘前档 08:30（隔夜观澜台快照，定当日方向）+ 盘后档 15:00（收盘复盘）；2026-12-10 主人令恢复双档，徽标明写档位+出稿时刻'},
 
           {name:'指数观测·四框架', source:'INDEX_VALUE_FRAMEWORK', freq:'每日盘前', slots:['07:10'], note:'宏观观测'},
 
@@ -16704,8 +16749,15 @@ window.__renderComprehensiveSynthesis = function(){
        12-01 15:10 产出的盘后稿被标成「盘前档」，主人据此误判「这张卡盘前没更新」。
        现改为走全站唯一档位归一 window._slotByTs(stamp)（与胶囊标签同源、按真实产出时刻推档），
        数据几点出就标几档：盘前 / 盘中 / 盘后 / 昨日盘后。零数据语义改动。 */
-    var _mhSlot = (typeof window._slotByTs === 'function') ? (window._slotByTs(stamp).slot || '盘后') : '盘后';
-    if(fresh && typeof setBadge === 'function') setBadge('maharoFresh', _mhSlot, '短线', stamp);
+    /* 🆕 2026-12-10 主人令「恢复双档，徽标时间都要写清楚别再出错」：
+       原实现用 _slotByTs(stamp) 按钟点猜档 ⇒ 盘后档 15:00 落进「9:00–15:30 算盘中」区间、
+       盘中补推的盘前稿也被判「盘中」，两处都会标错档。现改走 _mhSlotMeta：
+       档位取数据自身 _meta.edition，徽标同时写明「档位 + 出稿时刻 + 是否补推」。 */
+    var _mhM = (typeof window._mhSlotMeta === 'function')
+      ? window._mhSlotMeta(ins0)
+      : {slot: ((typeof window._slotByTs === 'function') ? (window._slotByTs(stamp).slot || '盘后') : '盘后'), stamp: stamp, cad: ''};
+    var _mhSlot = _mhM.slot;
+    if(fresh && typeof setBadge === 'function') setBadge('maharoFresh', _mhSlot, '短线', _mhM.stamp || stamp, '', '', null, _mhM.cad);
     function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
     /* 2026-09-13 主人令：三条主线要「1/2/3 加粗明显标识」，且
        事实层面 / 机构观点层面 / 本人判断 必须各自成段（原实现三者挤在同一行，
@@ -18716,16 +18768,19 @@ h+=`</div>`;
        + '<span style="font-size:14px;font-weight:800;color:var(--cyan);flex:0 0 auto;white-space:nowrap">机构研究 · AI 解析建议</span>'
        + '<span style="flex:0 0 auto" id="maharoFresh">—</span>'
        // 2026-09-13 主人令：频率标注（2026-11-27 起：日频 · 每日 15:00 出稿，原三档收为一档）
-       // 2026-12-10 主人令：改为「每日盘前 08:30 出稿」单档（盘后 15:00 停用）。
-       //   依据：08:30 稿用的是隔夜观澜台快照（实测快照 08:29:26 已到），离 9:30 开盘留 1 小时；
-       //   原「双档」文案与实际调度（盘前 09:00 + 盘后 15:00）本就不一致，本次一并校正为单档 08:30。
-       + '<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;color:#22c55e;border:1px solid rgba(52,211,153,.4);letter-spacing:.5px">📅 日更 · 每日 08:30 出稿</span>'
+       // 2026-12-10 上午主人令：暂改「每日盘前 08:30 出稿」单档（盘后 15:00 停用）。
+       // 2026-12-10 盘中主人令：「那就恢复双档，但是徽标时间都要写清楚别再出错」⇒ 恢复双档。
+       //   现口径：盘前档 08:30（隔夜观澜台快照，定当日方向）+ 盘后档 15:00（收盘后复盘）。
+       //   徽标不再靠钟点猜档：档位取数据自身 _meta.edition，并写明「档位 + 出稿时刻 + 是否补推」
+       //   （见 window._mhSlotMeta）。原因：盘后档 15:00 会落进 _slotByTs 的「9:00–15:30 算盘中」区间，
+       //   盘中补推的盘前稿也会被判「盘中」——两处都会把档位标错。
+       + '<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;color:#22c55e;border:1px solid rgba(52,211,153,.4);letter-spacing:.5px">📆 双档 · 盘前 08:30 / 盘后 15:00</span>'
        + '<span style="font-size:11px;color:var(--dim);margin-left:4px;flex:0 1 auto;min-width:120px">观澜台/金斧头/逻辑与思考/树枝报告/180K Research/智堡 Wisburg/Vito行研札记 · AI 阅读后撰写</span></div>'
        // ── ② 分析块（卡名下方）：核心 / 用法 / 限制；与下方两卡版式统一 ──
        + '<div style="padding:0 14px"><div style="border:1px solid rgba(52,211,153,.25);border-radius:8px;padding:10px 12px;margin:10px 0;line-height:1.7;font-size:12px;color:var(--txt)">'
        + '<b style="color:#22c55e">&#x1F4CC; 核心：</b>把机构研报原文交给 AI 阅读后写成可执行要点。<br>'
-       + '<b style="color:#22c55e">&#x1F4A1; 用法：</b>开盘前读完机构共识与分歧，落到本日操作。<br>'
-       + '<b style="color:#22c55e">&#x26A0; 限制：</b>AI 摘要，判断需回原文核对；每日盘前 08:30 出一稿（仅开盘日，盘后档已停用）。</div></div>'
+       + '<b style="color:#22c55e">&#x1F4A1; 用法：</b>盘前 08:30 稿定当日方向，盘后 15:00 稿复盘验证；两稿徽标均写明档位与出稿时刻。<br>'
+       + '<b style="color:#22c55e">&#x26A0; 限制：</b>AI 摘要，判断需回原文核对；每日盘前 08:30 与盘后 15:00 各出一稿（仅开盘日），补推会在徽标注明。</div></div>'
        + '<div id="maharoCardBody"><div class="note">加载中…</div></div></div>';
 
     hm += '</div>'; // /obsPaneMacro
@@ -18815,7 +18870,7 @@ h+=`</div>`;
     }catch(e){}
     // 🔴 2026-09-12 补漏：机构研究·AI 解析卡的填充函数 _fillMahoroCard 原先全局
     //   只在 renderUnlisted 里被调用；宿主迁到本页后无任何触发 → 卡永久「加载中」。
-    //   数据源 window.MAHORO_INSIGHTS（2026-12-10 起：每日盘前 08:30 出稿 · 单档）；MAHORO_MACRO 已废弃（见 renderMahoroCard 内注释）。
+    //   数据源 window.MAHORO_INSIGHTS（2026-12-10 起：每日双档 · 盘前 08:30 / 盘后 15:00）；MAHORO_MACRO 已废弃（见 renderMahoroCard 内注释）。
     //   defer 数据可能晚于首渲到达，故 3 次退避重试（0/600/1800ms），成功即止。
     try{
       var _mh = function(){ try{ if(typeof window._fillMahoroCard==='function') window._fillMahoroCard(); }catch(e){ console.warn('maharo 卡渲染失败',e); } };
