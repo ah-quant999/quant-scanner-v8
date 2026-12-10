@@ -2875,7 +2875,7 @@ window.STRATEGY_WALKFORWARD = {
           var _srcTag=(ap.source&&(String(ap.source).indexOf('880003')>=0||String(ap.source).indexOf('800005')>=0))?'官方':'全A等权';
           h+='<span style="padding:2px 8px;border-radius:4px;background:'+ac.tag+';color:'+ac.c+'">💰 平均股价·'+_srcTag+'</span>';
           /* 🆕 2026-12-10 主人令「审计全站」治本：平均股价假新鲜
-             ── 事实：主口径（东财官方 800005）数据日停在 2026-11-19，而同文件的 880003 通道仍活，
+             ── 事实：主口径（东财官方 800005）数据日曾停在 2026-11-19（2026-12-10 已修复：抓取参数+超时重试修好后数据日回到当日），而同文件的 880003 通道仍活，
                 每轮生成器把活的那半截刷一遍、整个文件被 republish ⇒ update_time 变成今日，
                 于是 21 天前的数字被当作今日展示。本节按 ap.date（数据自身日）独立判陈旧，
                 ≥ 3 天转金色明标，并把仍活的 880003 口径平行给出作参照（明写不可混算）。
@@ -18385,7 +18385,7 @@ hm += '</div>'; // /ulPaneBacktest
         + '<span style="font-size:14.5px;font-weight:800;color:'+_vColor+';flex:1 1 auto;line-height:1.5">'+_verdict+'</span></div>';
       h += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">';
       h += _cbRow('周期位置(EDHEC)', _cs.indexLabel + (edhecDD!=null?(' · 距峰值 '+edhecDD.toFixed(1)+'%'):''), (bst==='bear'?C_RED:((edhecDD!=null&&edhecDD<=-10)?C_AMB:C_GRN)));
-      h += _cbRow('个股回撤(约2月)', (apDD==null?'未到位':('距峰 '+apDD.toFixed(1)+'%'+(apDD<=-20?' · 熊市级':(apDD<=-10?' · 深回调':' · 健康')))), (apDD==null?C_DIM:(apDD<=-20?C_RED:(apDD<=-10?C_AMB:C_GRN))));
+      h += _cbRow('个股距峰回撤', (apDD==null?'未到位':('距峰 '+apDD.toFixed(1)+'%'+(apDD<=-20?' · 熊市级':(apDD<=-10?' · 深回调':' · 健康')))), (apDD==null?C_DIM:(apDD<=-20?C_RED:(apDD<=-10?C_AMB:C_GRN))));
       /* 2026-10-29 主人令：平均股价 这一行只显示真实字段（距峰回撤 / 站上·跌破均线），
          不再自创「超卖」标签——超买超卖口径以「平均股价·超买超卖」权威卡(position_vs_ma 阈值)为准，杜绝双口径矛盾。 */
       h += _cbRow('平均股价', (apDD!=null?('距峰 '+apDD.toFixed(1)+'%'):(pos==null?'未到位':(pos>=0?'站上均线':'跌破均线'))), (pos==null?C_DIM:(apDD!=null?(apDD<=-20?C_RED:(apDD<=-10?C_AMB:C_GRN)):(pos>=0?C_GRN:C_RED))));
