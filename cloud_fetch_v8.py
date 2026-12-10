@@ -2295,6 +2295,59 @@ def f_etf_net_subscription():
     if not all_items:
         print("  ⚠️ ETF 净申赎无有效条目，跳过写入（防洗空）")
         return None
+
+    # 🆕 2026-12-10 主人令：宽基「指数族」小计（上证50 / 沪深300 / 中证500 / 中证1000 / 双创）。
+    #   用途：直接回答「大票还是小票在吸金」——决定选股池偏大盘价值还是偏小盘成长。
+    #   口径：与 categories 完全同源同日的份额日环比，仅对「宽基」类再按标的指数族二次聚合；
+    #         **上交所口径**（同族深市 ETF 不在内，如 159915 创业板/159919 沪深300），前端须如实标注，
+    #         禁止与深市或全市场资金流口径混算、相加。
+    #   归族只认名称关键词，命中不了一律不进族（宁缺勿错，绝不模糊凑数；科创半导/科创芯片等
+    #   虽被 _cat_of 归入宽基，但不属科创50/创业板，故自然落空排除）。
+    def _family_of(name):
+        n = str(name or "")
+        if any(k in n for k in ("科创50", "科创板50", "科创创业", "双创", "创业板")):
+            return "双创"
+        if "A500" in n:
+            # 中证A500 是独立指数，不属五族；必须先排掉，否则会被下方「500ETF」误吞
+            return None
+        if ("上证50" in n) or n.startswith("50ETF") or n.startswith("上证50ETF"):
+            return "上证50"
+        if ("沪深300" in n) or ("300ETF" in n):
+            return "沪深300"
+        if ("中证500" in n) or ("500ETF" in n):
+            return "中证500"
+        if ("中证1000" in n) or ("1000ETF" in n):
+            return "中证1000"
+        return None
+
+    _fam_acc = {}
+    for _x in cats["宽基"]:
+        _f = _family_of(_x["name"])
+        if not _f:
+            continue
+        _a = _fam_acc.setdefault(_f, {"name": _f, "net_amount_yi": 0.0,
+                                      "net_share_yi": 0.0, "count": 0, "top": None})
+        _a["net_amount_yi"] += float(_x["d_amount_yi"])
+        _a["net_share_yi"] += float(_x["d_shares_yi"])
+        _a["count"] += 1
+        if _a["top"] is None or abs(_x["d_amount_yi"]) > abs(_a["top"]["d_amount_yi"]):
+            _a["top"] = {"code": _x["code"], "name": _x["name"],
+                         "d_amount_yi": _x["d_amount_yi"]}
+    families = []
+    for _f in ("上证50", "沪深300", "中证500", "中证1000", "双创"):
+        _a = _fam_acc.get(_f)
+        if not _a:
+            continue
+        families.append({
+            "name": _f,
+            "net_amount_yi": round(_a["net_amount_yi"], 3),
+            "net_share_yi": round(_a["net_share_yi"], 3),
+            "count": _a["count"],
+            "top": _a["top"],
+        })
+    if families:
+        print("  ✅ 宽基指数族小计: " + " / ".join(
+            "%s %+.2f亿(%d只)" % (x["name"], x["net_amount_yi"], x["count"]) for x in families))
     print(f"  ✅ ETF 净申赎(上交所 {d0}→{d1}): {len(all_items)} 只, "
           f"净申赎 {sum(x['_d'] for x in all_items) / 1e8:+.2f} 亿份")
     return {
@@ -2310,6 +2363,11 @@ def f_etf_net_subscription():
         "categories": categories,
         "categories_em": categories_em,
         "em_classified": em_items_n,
+        "families": families,
+        "families_note": ("宽基指数族小计：上证50/沪深300/中证500/中证1000/双创，"
+                          "仅上交所上市 ETF（同族深市 ETF 不计入），"
+                          "与 categories 同源同日的份额日环比，净额按单位净值折算为亿元；"
+                          "只用于判断大小盘风格吸金方向，禁止与深市/全市场资金流口径相加。"),
         "note": ("真实份额申赎口径：净申赎 = 当日基金份额 − 上一交易日份额（上交所官方披露），"
                  "与「主力净流入」等按主动成交方向推断的估算值无关。"
                  "categories_em=东方财富官方基金类型五分类（股票型/债券型/货币型/商品型/跨境型），"
