@@ -1,38 +1,38 @@
 {
- "date": "2026-12-09",
- "generated": "2026-12-10 09:29:03",
+ "date": "2026-12-10",
+ "generated": "2026-12-10 15:08:37",
  "verdict": {
-  "cap_pct": 30,
-  "label": "守"
+  "cap_pct": 50,
+  "label": "观"
  },
  "inputs": {
-  "tactic_score": -3,
-  "tactic_exposure": 0.3,
-  "senti_phase": "狂热",
-  "senti_score": 85.5,
-  "zt": 136,
-  "max_ladder": 5,
-  "up": 519,
-  "down": 1798,
-  "breadth": 0.22399654725938714,
-  "crisis": 34.2,
-  "sh_close": 3635.07,
-  "sh_chg": -0.12,
-  "zz1000_close": 6115.92,
-  "flow_in_cnt": 26,
+  "tactic_score": 1,
+  "tactic_exposure": 0.5,
+  "senti_phase": "回暖",
+  "senti_score": 79.0,
+  "zt": 172,
+  "max_ladder": 4,
+  "up": 1892,
+  "down": 399,
+  "breadth": 0.8258402444347447,
+  "crisis": 34.0,
+  "sh_close": 3656.36,
+  "sh_chg": 0.59,
+  "zz1000_close": 6175.06,
+  "flow_in_cnt": 40,
   "top_sectors": [],
   "top_stocks": [
-   "华锐精密",
-   "中巨芯",
-   "宏发股份"
+   "海大集团",
+   "建设银行",
+   "乐鑫科技"
   ]
  },
- "checks_hit": 3,
+ "checks_hit": 7,
  "checks_total": 8,
  "list_gate_ok": false,
- "list_gate_why": "榜单陈旧12-09、validity=degraded、分辩度不足（乘子前最高分=4.5，健康阈值≥10）",
+ "list_gate_why": "榜单陈旧12-08",
  "forward_ref": {
-  "sh_close": 3635.07,
-  "date": "2026-12-09"
+  "sh_close": 3656.36,
+  "date": "2026-12-10"
  }
 }

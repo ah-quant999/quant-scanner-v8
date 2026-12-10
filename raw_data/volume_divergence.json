@@ -1,57 +1,12 @@
 {
- "update_time": "2026-12-10 08:07:55",
- "data_date": "2026-12-09",
+ "update_time": "2026-12-10 15:08:10",
+ "data_date": "2026-09-08",
  "universe": {
-  "total": 926,
-  "scanned": 920
+  "total": 717,
+  "scanned": 712
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
-  {
-   "code": "603268",
-   "name": "松发股份",
-   "case": false,
-   "price": 196.86,
-   "above_ma20": true,
-   "vol_ratio": 0.755,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-12-09",
-    "days_ago": 0,
-    "vol_ratio": 0.755
-   }
-  },
-  {
-   "code": "688702",
-   "name": "盛科通信-U",
-   "case": false,
-   "price": 245.31,
-   "above_ma20": true,
-   "vol_ratio": 0.832,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-12-09",
-    "days_ago": 0,
-    "vol_ratio": 0.832
-   }
-  },
-  {
-   "code": "600312",
-   "name": "平高电气",
-   "case": false,
-   "price": 23.9,
-   "above_ma20": true,
-   "vol_ratio": 0.832,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-12-09",
-    "days_ago": 0,
-    "vol_ratio": 0.832
-   }
-  },
   {
    "code": "688309",
    "name": "恒誉科技",
@@ -65,66 +20,6 @@
     "date": "2026-09-08",
     "days_ago": 0,
     "vol_ratio": 0.833
-   }
-  },
-  {
-   "code": "300119",
-   "name": "瑞普生物",
-   "case": false,
-   "price": 16.2,
-   "above_ma20": true,
-   "vol_ratio": 0.804,
-   "off_high20": -2.64,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-08",
-    "days_ago": 1,
-    "vol_ratio": 0.832
-   }
-  },
-  {
-   "code": "600428",
-   "name": "中远海特",
-   "case": false,
-   "price": 11.95,
-   "above_ma20": true,
-   "vol_ratio": 0.843,
-   "off_high20": -0.25,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-08",
-    "days_ago": 1,
-    "vol_ratio": 0.828
-   }
-  },
-  {
-   "code": "603699",
-   "name": "纽威股份",
-   "case": false,
-   "price": 43.74,
-   "above_ma20": true,
-   "vol_ratio": 1.103,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-07",
-    "days_ago": 2,
-    "vol_ratio": 0.79
-   }
-  },
-  {
-   "code": "603939",
-   "name": "益丰药房",
-   "case": false,
-   "price": 27.96,
-   "above_ma20": true,
-   "vol_ratio": 1.09,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-04",
-    "days_ago": 3,
-    "vol_ratio": 0.696
    }
   },
   {
