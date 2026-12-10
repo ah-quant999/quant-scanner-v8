@@ -81,6 +81,12 @@ _NOTICE_KEYWORDS = (
 DEDUP_FILE = Path(".workbuddy/v8_alert_dedup.json")
 DEDUP_WINDOW_SEC = 12 * 3600
 
+# 2026-12-10 一劳永逸（假绿灯根因）：
+#   心跳 scripts/alimi_heartbeat.py 的 _mail_channel_status() 原判据是「配置文件存在 ⇒ ok」，
+#   配置在但授权码失效（QQ 535）时心跳照样报绿。本文件改为「最近一次真实发信成功」的证据源：
+#   send_alert 成功即写 state=ok + last_success_at，失败即写 state=down + reason/last_error。
+CHANNEL_FLAG = Path(".workbuddy/v8_mail_channel_status.json")
+
 
 def _env_flag(name, default=False):
     """读布尔型环境变量（空串→default）。模块级，gate/send_alert 共用。"""
@@ -129,6 +135,49 @@ def _dedup_mark(fp):
         d[fp] = datetime.now().timestamp()
         DEDUP_FILE.parent.mkdir(parents=True, exist_ok=True)
         DEDUP_FILE.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _mark_channel(ok, subject="", err=""):
+    """落盘「邮件通道真实状态」（心跳 _mail_channel_status 只认这个文件）。
+
+    ok=True  ⇒ state=ok  + last_success_at（login+sendmail 都通过才算，这是唯一证据）
+    ok=False ⇒ state=down + reason/last_error + first_down_at/down_streak（连续故障计数）
+    任一步失败静默（告警链路本身不能因为写旗标失败而中断）。
+    """
+    try:
+        prev = {}
+        if CHANNEL_FLAG.exists():
+            try:
+                prev = json.loads(CHANNEL_FLAG.read_text(encoding="utf-8")) or {}
+            except Exception:
+                prev = {}
+        now = datetime.now().isoformat(timespec="seconds")
+        if ok:
+            d = {
+                "state": "ok",
+                "reason": "send_success",
+                "last_success_at": now,
+                "last_subject": (subject or "")[:160],
+                "host": socket.gethostname(),
+                "detail": "最近一次真实发信成功（SMTP login + sendmail 均通过）",
+            }
+        else:
+            prev_down = str(prev.get("state") or "").lower() == "down"
+            d = {
+                "state": "down",
+                "reason": "smtp_send_failed",
+                "last_error": str(err)[:200],
+                "last_attempt_at": now,
+                "last_subject": (subject or "")[:160],
+                "first_down_at": prev.get("first_down_at") if prev_down else now,
+                "down_streak": (int(prev.get("down_streak") or 0) + 1) if prev_down else 1,
+                "host": socket.gethostname(),
+            }
+        CHANNEL_FLAG.parent.mkdir(parents=True, exist_ok=True)
+        CHANNEL_FLAG.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n",
+                                encoding="utf-8")
     except Exception:
         pass
 
@@ -280,10 +329,13 @@ def send_alert(subject, body, config=None, level=None):
             _dedup_mark(fp)
         except Exception:
             pass
+        # 2026-12-10：真实发信成功 = 通道健康的唯一证据（心跳据此报 mail_channel）
+        _mark_channel(True, subject_tagged)
         return True
     except Exception as e:
         print(f"[{datetime.now()}] [ERROR] 邮件发送失败: {e}")
         _trace(subject_tagged, body, level, "SEND_FAIL", str(e)[:80])
+        _mark_channel(False, subject_tagged, e)
         return False
 
 
