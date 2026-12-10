@@ -339,6 +339,181 @@ def send_alert(subject, body, config=None, level=None):
         return False
 
 
+def doctor():
+    """一条命令自诊断邮件通道（2026-12-10 新增，配套 docs/ops/ALERT_CHANNEL_RUNBOOK.md）。
+
+    为什么要有它：通道断掉时的历史做法是「翻 .workbuddy/v8_alert_trace.log 找 SEND_FAIL」，
+    而 trace 里 535 / DNS / 闸门静默 / 去重吞掉 长得很像，人肉分辨极易误判（12-10 就误判过一次
+    「配置缺失」，实际是授权码失效）。本命令按链路顺序逐段体检，直接给结论与下一步动作。
+
+    只读 + 一次真实 AUTH（不发信），不改任何状态。退出码 0=通道可用，1=有故障需处理。
+    """
+    import socket as _socket
+    import smtplib as _smtplib
+    import ssl as _ssl
+
+    print("=" * 68)
+    print("v8 邮件通道体检（--doctor）")
+    print("=" * 68)
+    problems, warns = [], []
+
+    # ── 1. 配置文件 ────────────────────────────────────────────────
+    cfg, cfg_path = None, None
+    for p in CONFIG_PATHS:
+        if p.exists():
+            try:
+                cfg = json.loads(p.read_text(encoding="utf-8"))
+                cfg_path = p
+                break
+            except Exception as e:
+                problems.append(f"配置文件解析失败 {p}: {e}")
+    if cfg is None:
+        print("[1/6] 配置        ✗ 两处标准路径均无可用 v8_smtp_config.json")
+        print("      → 动作：复制 scripts/v8_smtp_config.template.json 到 "
+              "~/.workbuddy/v8_smtp_config.json 并填 sender/auth_code")
+        problems.append("无 SMTP 配置")
+    else:
+        sender = str(cfg.get("sender") or "")
+        auth = str(cfg.get("auth_code") or "")
+        print(f"[1/6] 配置        ✓ {cfg_path}")
+        print(f"      sender={sender}  host={cfg.get('smtp_host')}:{cfg.get('smtp_port')}"
+              f"  ssl={cfg.get('smtp_ssl', True)}  机器标识={host_label(cfg)}")
+        if not sender or "@" not in sender:
+            problems.append("sender 不是合法邮箱")
+        if len(auth) != 16:
+            warns.append(f"auth_code 长度={len(auth)}（QQ 授权码固定 16 位，长度异常多半填错）")
+        if not cfg.get("host_label"):
+            warns.append("未设 host_label，主题前缀会退化成裸主机名（双机排查时看不出是谁发的）")
+
+    # ── 2. 通道旗标（真实发信证据）────────────────────────────────
+    flag = None
+    for p in [CHANNEL_FLAG, Path.home() / ".workbuddy" / "v8_mail_channel_status.json"]:
+        if p.exists():
+            try:
+                flag = json.loads(p.read_text(encoding="utf-8"))
+                flag_path = p
+                break
+            except Exception:
+                pass
+    if not flag:
+        print("[2/6] 通道旗标    ⚠ 无旗标（本机从未成功发过信，或旧版本脚本）")
+        warns.append("无通道旗标：心跳会退化为「有配置即 ok」，判据未验证")
+    else:
+        st = str(flag.get("state") or "").lower()
+        if st == "ok":
+            last = flag.get("last_success_at") or "?"
+            age = "?"
+            try:
+                from datetime import datetime as _dt
+                age = "%.1f 天前" % ((_dt.now() - _dt.fromisoformat(last)).total_seconds() / 86400)
+            except Exception:
+                pass
+            print(f"[2/6] 通道旗标    ✓ state=ok  最后一次真实发信={last}（{age}）")
+            if age != "?" and age != "?" and float(age.split()[0]) > 30:
+                warns.append(f"最后一次真实发信在 {age}，通道可能早已失效但无人发信验证")
+        else:
+            print(f"[2/6] 通道旗标    ✗ state={st}  reason={flag.get('reason')}"
+                  f"  streak={flag.get('down_streak')}")
+            if flag.get("last_error"):
+                print(f"      last_error={flag.get('last_error')}")
+            problems.append(f"通道旗标判定为 {st}")
+
+    # ── 3. DNS ───────────────────────────────────────────────────
+    host = (cfg or {}).get("smtp_host", "smtp.qq.com")
+    port = int((cfg or {}).get("smtp_port", 465))
+    try:
+        ip = _socket.gethostbyname(host)
+        print(f"[3/6] DNS         ✓ {host} -> {ip}")
+    except Exception as e:
+        print(f"[3/6] DNS         ✗ {host} 解析失败: {e}")
+        print("      → 动作：本机 DNS 抽风（12-10 实测过一次），重试或换 DNS；不是授权码问题")
+        problems.append("DNS 解析失败")
+        ip = None
+
+    # ── 4. TCP + TLS ─────────────────────────────────────────────
+    server = None
+    if ip:
+        try:
+            if (cfg or {}).get("smtp_ssl", True):
+                server = _smtplib.SMTP_SSL(host, port, timeout=20)
+            else:
+                server = _smtplib.SMTP(host, port, timeout=20)
+                server.starttls()
+            server.ehlo()
+            print(f"[4/6] 连接        ✓ {host}:{port} 已建立（TLS 握手成功）")
+        except Exception as e:
+            print(f"[4/6] 连接        ✗ {host}:{port} 失败: {type(e).__name__}: {e}")
+            print("      → 动作：网络/防火墙问题，与授权码无关；换网络或稍后重试")
+            problems.append("SMTP 连接失败")
+
+    # ── 5. 认证（真实 AUTH，不发信）──────────────────────────────
+    if server and cfg:
+        try:
+            server.login(str(cfg.get("sender")), str(cfg.get("auth_code")))
+            print("[5/6] 认证        ✓ 235 Authentication successful")
+        except Exception as e:
+            code = getattr(e, "smtp_code", None)
+            print(f"[5/6] 认证        ✗ {type(e).__name__}: {e}")
+            # 2026-12-10 实测：QQ 对错误授权码有两种表现——
+            #   ① 明确回 535 Login fail；② 直接掐断连接（SMTPServerDisconnected:
+            #   "Connection unexpectedly closed"）。二者根因相同（授权码被拒/风控），
+            #   但 ② 极易被误判成「网络问题」，18:07 那条 trace 就是这么误判的。
+            if code == 535 or isinstance(e, _smtplib.SMTPServerDisconnected):
+                print("      → 动作：QQ 拒绝了认证（授权码被拒）。两种表现同源："
+                      "① 535 Login fail ② 连接被直接掐断。")
+                print("        去 mail.qq.com → 设置 → 账号 → POP3/IMAP/SMTP 服务："
+                      "确认已开启，重新生成 16 位授权码，替换 auth_code 后重跑本命令。")
+                print("        若换码仍被掐断 ⇒ 账号风控（异地登录），去安全中心确认。")
+                problems.append("授权码被拒（535/连接掐断）")
+            else:
+                problems.append(f"SMTP 认证失败({code})")
+        finally:
+            try:
+                server.quit()
+            except Exception:
+                pass
+
+    # ── 6. trace 最近决策分布 ────────────────────────────────────
+    trace = Path(".workbuddy/v8_alert_trace.log")
+    if trace.exists():
+        try:
+            lines = trace.read_text(encoding="utf-8", errors="replace").strip().splitlines()[-40:]
+            from collections import Counter
+            import re as _re
+            c, last_fail = Counter(), ""
+            for ln in lines:
+                m = _re.search(r"decision=([A-Z_]+)", ln)
+                if m:
+                    c[m.group(1)] += 1
+                    if m.group(1) == "SEND_FAIL":
+                        r = _re.search(r"reason=([^\t]*)", ln)
+                        last_fail = r.group(1).strip() if r else ""
+            print(f"[6/6] trace       ✓ 最近 {len(lines)} 行：{dict(c) or '无决策记录'}")
+            if last_fail:
+                print(f"      最近一次失败原因: {last_fail}")
+            if c.get("SEND_FAIL") and not c.get("SENT"):
+                warns.append("trace 里只有失败没有成功，通道大概率一直是断的")
+            if c.get("SKIP", 0) > 0 and c.get("SENT", 0) == 0:
+                warns.append("trace 里全是 SKIP：不是通道坏了，是被闸门/去重挡了（看 reason 列）")
+        except Exception as e:
+            print(f"[6/6] trace       ⚠ 读取失败: {e}")
+    else:
+        print("[6/6] trace       ⚠ 无 trace 文件（本机从未走过告警出口）")
+
+    # ── 结论 ─────────────────────────────────────────────────────
+    print("-" * 68)
+    for w in warns:
+        print(f"  ⚠ {w}")
+    if problems:
+        print(f"结论：✗ 通道不可用，{len(problems)} 项待修 → {'；'.join(problems)}")
+        print("详细自救步骤见 docs/ops/ALERT_CHANNEL_RUNBOOK.md")
+        return 1
+    print("结论：✓ 通道可用（配置/连接/认证/证据链均通过）")
+    if warns:
+        print("      （上面 ⚠ 不阻断发信，但建议处理）")
+    return 0
+
+
 def selftest():
     """不发信，只验证闸门判定与主题渲染（供人工核对分级是否符合预期）。"""
     cfg = load_config()
@@ -364,6 +539,8 @@ if __name__ == "__main__":
     #   B) flag 形式：v8_send_alert.py --subject "主题" --body "正文" [--level lv] [--to 邮箱]
     # flag 的 --to 仅当与配置 receiver 一致时放行（防误发他人），否则拒发留痕。
     argv = sys.argv[1:]
+    if argv and argv[0] == "--doctor":
+        sys.exit(doctor())
     if argv and argv[0] == "--selftest":
         selftest()
         sys.exit(0)
