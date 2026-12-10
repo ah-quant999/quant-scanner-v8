@@ -28,29 +28,16 @@
   },
   {
    "date": "2026-12-09",
-   "stance": "watch",
-   "score_norm": -0.244,
-   "crisis": 34.3,
+   "stance": "defense",
+   "score_norm": -0.396,
+   "crisis": 34.6,
    "zt": 124,
    "zt_ratio": 0.82,
-   "sh_net5": -924.6,
+   "sh_net5": -1330.9,
    "tactic_score": -3,
    "pace_hot": 3,
-   "pace_cool": 16,
+   "pace_cool": 15,
    "res_win": null
-  },
-  {
-   "date": "2026-12-10",
-   "stance": "defense",
-   "score_norm": -0.292,
-   "crisis": 34.2,
-   "zt": 0,
-   "zt_ratio": null,
-   "sh_net5": -1330.9,
-   "tactic_score": -2,
-   "pace_hot": 0,
-   "pace_cool": 0,
-   "res_win": 41.3
   }
  ]
 }
