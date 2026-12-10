@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-11 03:42",
- "generated": "2026-12-11 03:42",
+ "update_time": "2026-12-11 04:12",
+ "generated": "2026-12-11 04:12",
  "meta": {
-  "generated": "2026-12-11 03:42",
+  "generated": "2026-12-11 04:12",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 3,
   "days_with_consensus": 0,
@@ -162,6 +162,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "002268",
+      "name": "电科网安",
+      "change_pct": 3.954,
+      "price": 23.4,
+      "category": "突破"
+     },
+     {
       "code": "002724",
       "name": "海洋王",
       "change_pct": 6.801,
@@ -246,10 +253,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
-      "code": "688729",
-      "name": "屹唐股份",
-      "change_pct": 5.246,
-      "price": 28.29,
+      "code": "688169",
+      "name": "石头科技",
+      "change_pct": 4.795,
+      "price": 163.48,
       "category": "突破"
      },
      {
@@ -339,6 +346,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "加速"
      },
      {
+      "code": "002268",
+      "name": "电科网安",
+      "change_pct": 3.954,
+      "price": 23.4,
+      "category": "加速"
+     },
+     {
       "code": "002724",
       "name": "海洋王",
       "change_pct": 6.801,
@@ -420,13 +434,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "康力源",
       "change_pct": 5.144,
       "price": 36.79,
-      "category": "加速"
-     },
-     {
-      "code": "688729",
-      "name": "屹唐股份",
-      "change_pct": 5.246,
-      "price": 28.29,
       "category": "加速"
      }
     ],
@@ -439,6 +446,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "002268",
+      "name": "电科网安",
+      "change_pct": 3.954,
+      "price": 23.4,
+      "category": "短线选股"
+     },
+     {
       "code": "002724",
       "name": "海洋王",
       "change_pct": 6.801,
@@ -523,10 +537,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
-      "code": "688729",
-      "name": "屹唐股份",
-      "change_pct": 5.246,
-      "price": 28.29,
+      "code": "688169",
+      "name": "石头科技",
+      "change_pct": 4.795,
+      "price": 163.48,
       "category": "短线选股"
      },
      {
@@ -608,6 +622,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
      }
     ],
     "强势股": [
+     {
+      "code": "688169",
+      "name": "石头科技",
+      "change_pct": 4.795,
+      "price": 163.48,
+      "category": "强势股"
+     },
      {
       "code": "600712",
       "name": "南宁百货",
@@ -827,13 +848,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
-      "code": "300972",
-      "name": "万辰集团",
-      "change_pct": 3.347,
-      "price": 159.03,
-      "category": "突破"
-     },
-     {
       "code": "688719",
       "name": "爱科赛博",
       "change_pct": 4.477,
@@ -880,13 +894,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "天康生物",
       "change_pct": 4.025,
       "price": 8.27,
-      "category": "突破"
-     },
-     {
-      "code": "688775",
-      "name": "影石创新",
-      "change_pct": 6.958,
-      "price": 120.82,
       "category": "突破"
      }
     ],
@@ -1125,13 +1132,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
-      "code": "300972",
-      "name": "万辰集团",
-      "change_pct": 3.347,
-      "price": 159.03,
-      "category": "短线选股"
-     },
-     {
       "code": "688719",
       "name": "爱科赛博",
       "change_pct": 4.477,
@@ -1178,13 +1178,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "天康生物",
       "change_pct": 4.025,
       "price": 8.27,
-      "category": "短线选股"
-     },
-     {
-      "code": "688775",
-      "name": "影石创新",
-      "change_pct": 6.958,
-      "price": 120.82,
       "category": "短线选股"
      }
     ],
@@ -1225,13 +1218,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
-      "code": "300972",
-      "name": "万辰集团",
-      "change_pct": 3.347,
-      "price": 159.03,
-      "category": "强势股"
-     },
-     {
       "code": "688719",
       "name": "爱科赛博",
       "change_pct": 4.477,
@@ -1278,13 +1264,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "天康生物",
       "change_pct": 4.025,
       "price": 8.27,
-      "category": "强势股"
-     },
-     {
-      "code": "688775",
-      "name": "影石创新",
-      "change_pct": 6.958,
-      "price": 120.82,
       "category": "强势股"
      }
     ]
