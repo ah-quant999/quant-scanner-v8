@@ -117,12 +117,15 @@ def _read_local_last():
 
 
 def _mail_channel_status():
-    """邮件通道状态（2026-10-20 新增）：返回 (state, detail)。
+    """邮件通道状态：返回 (state, detail)。
 
-    判据与 v8_send_alert.py 同源（两处标准配置路径 + 通道旗标）：
-      · 旗标 .workbuddy/v8_mail_channel_status.json 存在 ⇒ down（附 first_down_at/streak）；
-      · 否则两处标准路径任一处有配置 ⇒ ok；
-      · 两者皆无且无旗标（从未成功发过信的本机）⇒ down(no_config)。
+    2026-12-10 一劳永逸（假绿灯根因）：
+      原判据「配置文件存在 ⇒ ok」在授权码失效（QQ 535）时仍报绿，等于拿配置当健康证据。
+      改为只认 v8_send_alert.py 每次真实发信后落盘的通道旗标：
+        · 旗标 state=ok  ⇒ ok，并回显 last_success_at（真实发信成功的时点）；
+        · 旗标 state=down ⇒ down，回显 reason / last_error / first_down_at / streak；
+        · 无 state 字段的旧旗标 ⇒ down（保守，不假绿）；
+        · 无旗标 ⇒ 退化为「有配置文件即有出口」，但 detail 明确标注未验证。
     只读，无副作用。
     """
     flag_cands = [ROOT / ".workbuddy" / "v8_mail_channel_status.json",
@@ -131,6 +134,9 @@ def _mail_channel_status():
         try:
             if f.exists():
                 d = json.loads(f.read_text(encoding="utf-8"))
+                st = str(d.get("state") or "").lower()
+                if st == "ok":
+                    return "ok", "flag: last_success_at=%s" % d.get("last_success_at")
                 return "down", "flag: reason=%s first_down_at=%s streak=%s" % (
                     d.get("reason"), d.get("first_down_at"), d.get("down_streak"))
         except Exception:
@@ -140,7 +146,7 @@ def _mail_channel_status():
     for c in cfg_cands:
         try:
             if c.exists():
-                return "ok", "config: %s" % c
+                return "ok", "config: %s（配置文件在，但本机尚无真实发信记录）" % c
         except Exception:
             pass
     return "down", "no_config (两处标准路径均无 v8_smtp_config.json，亦无通道旗标)"
