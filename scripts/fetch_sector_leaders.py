@@ -271,6 +271,28 @@ def _phase_of(s):
     return "震荡"
 
 
+# ═══ 🐢 2026-12-10 主人令：坡度型主线识别（与 index.html::__isSlopeSec、
+#     algorithms/fetch_sector_rs.py::_is_slope 三处逐字一致）═══
+# 起因：银行是全市场 60 日涨幅第一，却因 5 日 +0.02% 被 _phase_of 判「震荡」，
+#   永远进不了主升/启动卡 ⇒ 慢牛在速度阈值下结构性隐形。本判据补「坡度」维度。
+SLOPE_RULE_VER = 1
+
+
+def _is_slope(s):
+    """坡度型慢牛：60/90/180 日全为正 + 20 日与 5 日未破坏 + 日均斜率 ≤0.25%。"""
+    d5 = s.get("pct_5d") or 0
+    d20 = s.get("pct_20d") or 0
+    d60 = s.get("pct_60d") or 0
+    d90 = s.get("pct_90d") or 0
+    d180 = s.get("pct_180d") or 0
+    if not (d60 > 0 and d90 > 0 and d180 > 0):
+        return False
+    if d20 <= -3 or d5 <= -3:
+        return False
+    slope = d60 / 60.0
+    return 0 < slope <= 0.25
+
+
 def _norm(nm):
     for suf in LEVEL_SUFFIX:
         if nm.endswith(suf):
@@ -793,6 +815,21 @@ def build():
     _po = {"主升": 0, "启动": 1}
     leaders_all.sort(key=lambda x: (_po.get(x["phase"], 9), -(x.get("pct_5d") or 0)))
     log("phases: %s" % "、".join("%s(%s)" % (x["name"], x["phase"]) for x in leaders_all))
+    # 🐢 坡度型慢牛清单（2026-12-10）：只做登记与展示，不参与 leaders 抓取，
+    #   避免给「慢牛」硬塞龙头股（它的核心特征恰恰是没有个股爆点）。
+    slope_out = []
+    for s in rs["sectors"]:
+        if not s.get("name") or not _is_slope(s):
+            continue
+        slope_out.append({
+            "name": s["name"], "phase": _phase_of(s),
+            "pct_5d": s.get("pct_5d"), "pct_20d": s.get("pct_20d"),
+            "pct_60d": s.get("pct_60d"), "pct_90d": s.get("pct_90d"),
+            "pct_180d": s.get("pct_180d"),
+            "slope_per_day": round((s.get("pct_60d") or 0) / 60.0, 3),
+        })
+    slope_out.sort(key=lambda x: -(x.get("pct_60d") or 0))
+    log("slope(坡度型): %s" % ("、".join(x["name"] for x in slope_out) or "无"))
     sectors_out = []
     n_fail = 0
     n_nomatch = 0
@@ -970,6 +1007,10 @@ def build():
         "phase": "主升+启动", "sector_count": len(sectors_out), "sectors": sectors_out,
         "fr_count": len(fr_out), "fr_sectors": fr_out,
         "lu_count": len(lu_out), "lu_sectors": lu_out,
+        # 🐢 2026-12-10 坡度型慢牛（与 _is_slope 同规则）：只登记、不改 phase 语义，
+        #   银行这类「5 日几乎不动但 60/90/180 日全为正」的慢牛由此可被看见。
+        "slope_rule_ver": SLOPE_RULE_VER,
+        "slope_count": len(slope_out), "slope_sectors": slope_out,
         "nomatch_count": n_nomatch, "leaders_fail_count": n_fail,
         "neo_fallback_count": n_neo,
         "retained_count": n_retained,
