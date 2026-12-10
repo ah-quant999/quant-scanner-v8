@@ -107,6 +107,7 @@ code{background:#172238;padding:2px 6px;border-radius:6px;color:#38bdf8}
   <li>v8_jinzuan_track：💎 金钻跟踪 monitor（云端 ubuntu-latest，每日北京 18:00 刷新 data/JINZUAN_TRACK.js）</li>
   <li>v8_futures_realtime：期指主力实时（cn runner，交易日 09:00-16:30 每 30 分，备源 vip 实时期指 + 主源 实时接口 实时现货 → data/FUTURES_REALTIME.js，realtime:true；2026-11-09 新增，双登记收口）</li>
   <li>v8_wave_elliott：🌊 艾略特波浪日频 refresh（云端 ubuntu-latest，交易日北京 19:15 刷新 data/WAVE_ELLIOTT.js；2026-11-10 ab04d1799 建链，2026-11-11 阿狸咪补双登记收口）</li>
+  <li>v8_repo_guard：🛡 仓库体积守卫（四道闸防膨胀·每日四班，北京 00:10 / 06:10 / 12:10 / 18:10；2026-12-10 小九补双登记收口——此前 workflow 有 cron 但逻辑页漏登记，pre_deploy_audit [4/8] align_logic_ops 判红阻断 deploy）</li>
 </ul>
 </div>
 </body>
