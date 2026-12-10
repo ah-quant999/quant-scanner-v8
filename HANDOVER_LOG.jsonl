@@ -1,0 +1,2 @@
+{"time": "2026-12-09 21:45:40", "mode": "align_logic_ops", "drift": ["workflow v8_repo_guard 有 cron 调度，但既未登记 MUST/ALLOW 名单、也未文档化"]}
+{"time": "2026-12-09 21:45:44", "mode": "align_logic_ops", "drift": ["workflow v8_repo_guard 有 cron 调度，但既未登记 MUST/ALLOW 名单、也未文档化"]}
