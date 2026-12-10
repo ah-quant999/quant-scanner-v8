@@ -1,23 +1,35 @@
 {
-  "update_time": "2026-12-10 22:29:34",
+  "update_time": "2026-12-11 01:11:49",
   "suspended": [
     {
       "code": "688496",
       "name": "*ST清越",
-      "days": 90,
+      "days": 91,
       "reason": "刊登重要公告"
     },
     {
       "code": "002717",
       "name": "*ST岭南",
-      "days": 58,
+      "days": 59,
       "reason": "刊登重要公告"
     },
     {
       "code": "603213",
       "name": "镇洋发展",
-      "days": 6,
+      "days": 7,
       "reason": "刊登重要公告"
+    },
+    {
+      "code": "000972",
+      "name": "*ST中基",
+      "days": 0,
+      "reason": "刊登重要公告"
+    },
+    {
+      "code": "301611",
+      "name": "珂玛科技",
+      "days": 0,
+      "reason": "拟筹划重大资产重组"
     }
   ],
   "near_trigger": [
