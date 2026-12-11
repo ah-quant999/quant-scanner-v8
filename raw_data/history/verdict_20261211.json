@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "generated": "2026-12-11 17:12:02",
+ "generated": "2026-12-11 19:59:43",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
@@ -18,19 +18,21 @@
   "crisis": 35.3,
   "sh_close": 3623.38,
   "sh_chg": -0.8,
-  "zz1000_close": 6188.1,
-  "flow_in_cnt": 32,
-  "top_sectors": [],
+  "zz1000_close": 6135.91,
+  "flow_in_cnt": 30,
+  "top_sectors": [
+   "半导体概念"
+  ],
   "top_stocks": [
    "华锐精密",
-   "中巨芯",
-   "宏发股份"
+   "宏发股份",
+   "三环集团"
   ]
  },
  "checks_hit": 4,
  "checks_total": 8,
  "list_gate_ok": false,
- "list_gate_why": "榜单陈旧12-10、validity=degraded、分辩度不足（乘子前最高分=4.8，健康阈值≥10）",
+ "list_gate_why": "validity=degraded、分辩度不足（乘子前最高分=6.2，健康阈值≥10）",
  "forward_ref": {
   "sh_close": 3623.38,
   "date": "2026-12-11"

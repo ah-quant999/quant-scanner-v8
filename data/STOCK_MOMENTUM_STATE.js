@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-11 19:13",
- "generated": "2026-12-11 19:13",
+ "update_time": "2026-12-11 19:59",
+ "generated": "2026-12-11 19:59",
  "meta": {
-  "generated": "2026-12-11 19:13",
+  "generated": "2026-12-11 19:59",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 31,
   "days_with_consensus": 0,
@@ -21874,10 +21874,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
    "categories": {
     "突破": [
      {
-      "code": "002268",
-      "name": "电科网安",
-      "change_pct": 5.043,
-      "price": 24.58,
+      "code": "301391",
+      "name": "卡莱特",
+      "change_pct": 4.118,
+      "price": 84.96,
       "category": "突破"
      },
      {
@@ -21944,6 +21944,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "688798",
+      "name": "艾为电子",
+      "change_pct": 20.0,
+      "price": 66.0,
+      "category": "突破"
+     },
+     {
       "code": "605258",
       "name": "协和电子",
       "change_pct": 10.003,
@@ -21958,17 +21965,17 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "688785",
+      "name": "恒运昌",
+      "change_pct": 8.894,
+      "price": 323.6,
+      "category": "突破"
+     },
+     {
       "code": "603303",
       "name": "得邦照明",
       "change_pct": 3.375,
       "price": 24.81,
-      "category": "突破"
-     },
-     {
-      "code": "688169",
-      "name": "石头科技",
-      "change_pct": 4.722,
-      "price": 171.2,
       "category": "突破"
      },
      {
@@ -22007,19 +22014,33 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "300766",
+      "name": "每日互动",
+      "change_pct": 20.0,
+      "price": 24.24,
+      "category": "突破"
+     },
+     {
       "code": "000816",
       "name": "智慧农业",
       "change_pct": 3.273,
       "price": 2.84,
       "category": "突破"
+     },
+     {
+      "code": "603885",
+      "name": "吉祥航空",
+      "change_pct": 4.581,
+      "price": 10.73,
+      "category": "突破"
      }
     ],
     "加速": [
      {
-      "code": "002268",
-      "name": "电科网安",
-      "change_pct": 5.043,
-      "price": 24.58,
+      "code": "301391",
+      "name": "卡莱特",
+      "change_pct": 4.118,
+      "price": 84.96,
       "category": "加速"
      },
      {
@@ -22086,6 +22107,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "加速"
      },
      {
+      "code": "688798",
+      "name": "艾为电子",
+      "change_pct": 20.0,
+      "price": 66.0,
+      "category": "加速"
+     },
+     {
       "code": "605258",
       "name": "协和电子",
       "change_pct": 10.003,
@@ -22097,6 +22125,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "康力源",
       "change_pct": 20.005,
       "price": 44.15,
+      "category": "加速"
+     },
+     {
+      "code": "688785",
+      "name": "恒运昌",
+      "change_pct": 8.894,
+      "price": 323.6,
       "category": "加速"
      },
      {
@@ -22109,10 +22144,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
     ],
     "短线选股": [
      {
-      "code": "002268",
-      "name": "电科网安",
-      "change_pct": 5.043,
-      "price": 24.58,
+      "code": "301391",
+      "name": "卡莱特",
+      "change_pct": 4.118,
+      "price": 84.96,
       "category": "短线选股"
      },
      {
@@ -22179,6 +22214,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "688798",
+      "name": "艾为电子",
+      "change_pct": 20.0,
+      "price": 66.0,
+      "category": "短线选股"
+     },
+     {
       "code": "605258",
       "name": "协和电子",
       "change_pct": 10.003,
@@ -22193,6 +22235,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "688785",
+      "name": "恒运昌",
+      "change_pct": 8.894,
+      "price": 323.6,
+      "category": "短线选股"
+     },
+     {
       "code": "603303",
       "name": "得邦照明",
       "change_pct": 3.375,
@@ -22200,13 +22249,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
-      "code": "688169",
-      "name": "石头科技",
-      "change_pct": 4.722,
-      "price": 171.2,
-      "category": "短线选股"
-     },
-     {
       "code": "600712",
       "name": "南宁百货",
       "change_pct": 10.108,
@@ -22242,22 +22284,29 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "300766",
+      "name": "每日互动",
+      "change_pct": 20.0,
+      "price": 24.24,
+      "category": "短线选股"
+     },
+     {
       "code": "000816",
       "name": "智慧农业",
       "change_pct": 3.273,
       "price": 2.84,
+      "category": "短线选股"
+     },
+     {
+      "code": "603885",
+      "name": "吉祥航空",
+      "change_pct": 4.581,
+      "price": 10.73,
       "category": "短线选股"
      }
     ],
     "强势股": [
      {
-      "code": "688169",
-      "name": "石头科技",
-      "change_pct": 4.722,
-      "price": 171.2,
-      "category": "强势股"
-     },
-     {
       "code": "600712",
       "name": "南宁百货",
       "change_pct": 10.108,
@@ -22293,10 +22342,24 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
+      "code": "300766",
+      "name": "每日互动",
+      "change_pct": 20.0,
+      "price": 24.24,
+      "category": "强势股"
+     },
+     {
       "code": "000816",
       "name": "智慧农业",
       "change_pct": 3.273,
       "price": 2.84,
+      "category": "强势股"
+     },
+     {
+      "code": "603885",
+      "name": "吉祥航空",
+      "change_pct": 4.581,
+      "price": 10.73,
       "category": "强势股"
      }
     ]

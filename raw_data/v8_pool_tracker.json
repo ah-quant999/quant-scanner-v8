@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-11 07:58:51",
+  "update_time": "2026-12-11 17:20:31",
   "pool_size": 0,
   "raw_pool_size": 0,
   "selected_size": 0,
@@ -10,53 +10,53 @@
   "sentiment_meta": {
     "phase": "狂热",
     "score": 88.0,
-    "delta_pct": 11.32,
+    "delta_pct": -3.39,
     "advice": "🔥 情绪狂热：警惕追高，等待分歧后的二波机会",
     "source": "LIMIT_UP_HEATMAP"
   },
   "sector_meta": {
     "top_in": [
       {
-        "name": "半导体概念",
+        "name": "贬值受益",
         "type": "概念",
-        "net": 127.94
+        "net": 41.01
       },
       {
-        "name": "基金减仓",
+        "name": "2026中报扭亏",
         "type": "概念",
-        "net": 124.41
+        "net": 33.6
       },
       {
-        "name": "回购计划",
+        "name": "次新股",
         "type": "概念",
-        "net": 108.72
+        "net": 23.52
       },
       {
-        "name": "电子",
-        "type": "行业",
-        "net": 104.43
+        "name": "2026三季报扭亏",
+        "type": "概念",
+        "net": 22.83
       },
       {
-        "name": "芯片概念",
+        "name": "私募重仓",
         "type": "概念",
-        "net": 100.13
+        "net": 22.29
       }
     ],
     "top_out": [
       {
-        "name": "胶黏剂及胶带",
-        "type": "行业",
-        "net": -0.36
-      },
-      {
         "name": "航天装备Ⅱ",
         "type": "行业",
-        "net": -0.36
+        "net": -2.32
       },
       {
-        "name": "航天装备Ⅲ",
+        "name": "环保",
         "type": "行业",
-        "net": -0.36
+        "net": -2.35
+      },
+      {
+        "name": "股份制银行Ⅲ",
+        "type": "行业",
+        "net": -2.38
       }
     ]
   },
