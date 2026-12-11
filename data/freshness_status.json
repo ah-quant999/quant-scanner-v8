@@ -1,7 +1,7 @@
 {
-  "check_time": "2026-12-11 17:07:21",
+  "check_time": "2026-12-12 00:08:32",
   "last_trade_close": "2026-12-11 15:30:00",
-  "is_trading_day": true,
+  "is_trading_day": false,
   "core_stale": [],
   "warn_stale": [
     {
