@@ -1,12 +1,12 @@
 window.NATIONAL_TEAM = {
-  "data_date": "2026-12-09",
+  "data_date": "2026-12-11",
   "a_data_date": "2026-12-10",
-  "update_time": "2026-12-10 22:53:11",
-  "source_time": "2026-12-10 22:39:18",
-  "score": 51.0,
+  "update_time": "2026-12-11 08:05:06",
+  "source_time": "2026-12-11 07:21:29",
+  "score": 52.0,
   "verdict": "中性",
   "verdict_color": "#38bdf8",
-  "ready_count": 4,
+  "ready_count": 3,
   "subs": [
     {
       "key": "A",
@@ -23,12 +23,12 @@ window.NATIONAL_TEAM = {
       "key": "B",
       "name": "大金融相对强度",
       "weight": 30,
-      "ready": true,
+      "ready": false,
       "freq": "盘后",
-      "value": -0.28,
+      "value": null,
       "unit": "%",
-      "detail": "大金融 relative_5d 均值 -0.28%（保险/多元金融/银行/证券）",
-      "status": "🟡中性"
+      "detail": "SECTOR_RS.js 未就绪",
+      "status": "—未就绪"
     },
     {
       "key": "C",
@@ -62,5 +62,5 @@ window.NATIONAL_TEAM = {
     "D": "盘中（成交额实时，当日盘后亦可复核）"
   },
   "lag_summary": "盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）（A 路份额披露日 2026-12-10，落后卡面数据日）",
-  "oneline": "综合 51.0（中性）：宽基ETF净申购 9.8 亿＝托盘力度中性，大金融中性，大金融资金净流出 1.7 亿，非下跌日·放量信号中性 1.24×。"
+  "oneline": "综合 52.0（中性）：宽基ETF净申购 9.8 亿＝托盘力度中性，大金融资金净流出 1.7 亿，非下跌日·放量信号中性 1.24×。"
 };
