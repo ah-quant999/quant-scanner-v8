@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-11 08:38",
+ "update_time": "2026-12-11 09:27",
  "legend": [
   {
    "title": "重要政策",
@@ -207,12 +207,6 @@
        "cls": "imp",
        "released": false,
        "confirmed": true
-      },
-      {
-       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
       }
      ]
     },
@@ -225,12 +219,6 @@
        "text": "🇨🇳 CPI/PPI数据",
        "cls": "data2",
        "released": true
-      },
-      {
-       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）（第2天）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
       }
      ]
     },
@@ -243,6 +231,12 @@
        "text": "🇺🇸 密歇根消费者信心预公布",
        "cls": "us",
        "released": false
+      },
+      {
+       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
+       "cls": "imp",
+       "released": false,
+       "confirmed": true
       }
      ]
     },
