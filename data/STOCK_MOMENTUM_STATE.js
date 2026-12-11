@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-11 08:08",
- "generated": "2026-12-11 08:08",
+ "update_time": "2026-12-11 08:49",
+ "generated": "2026-12-11 08:49",
  "meta": {
-  "generated": "2026-12-11 08:08",
+  "generated": "2026-12-11 08:49",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 31,
   "days_with_consensus": 0,
@@ -21881,6 +21881,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "002268",
+      "name": "电科网安",
+      "change_pct": 3.954,
+      "price": 23.4,
+      "category": "突破"
+     },
+     {
       "code": "002724",
       "name": "海洋王",
       "change_pct": 6.801,
@@ -21962,6 +21969,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "康力源",
       "change_pct": 5.144,
       "price": 36.79,
+      "category": "突破"
+     },
+     {
+      "code": "688169",
+      "name": "石头科技",
+      "change_pct": 4.795,
+      "price": 163.48,
       "category": "突破"
      },
      {
@@ -22049,10 +22063,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
-      "code": "603136",
-      "name": "天目湖",
-      "change_pct": 4.308,
-      "price": 7.99,
+      "code": "688775",
+      "name": "影石创新",
+      "change_pct": 6.958,
+      "price": 120.82,
       "category": "突破"
      }
     ],
@@ -22062,6 +22076,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "龙版传媒",
       "change_pct": 10.0,
       "price": 18.48,
+      "category": "加速"
+     },
+     {
+      "code": "002268",
+      "name": "电科网安",
+      "change_pct": 3.954,
+      "price": 23.4,
       "category": "加速"
      },
      {
@@ -22158,6 +22179,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "002268",
+      "name": "电科网安",
+      "change_pct": 3.954,
+      "price": 23.4,
+      "category": "短线选股"
+     },
+     {
       "code": "002724",
       "name": "海洋王",
       "change_pct": 6.801,
@@ -22242,6 +22270,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "688169",
+      "name": "石头科技",
+      "change_pct": 4.795,
+      "price": 163.48,
+      "category": "短线选股"
+     },
+     {
       "code": "600712",
       "name": "南宁百货",
       "change_pct": 9.929,
@@ -22326,15 +22361,22 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
-      "code": "603136",
-      "name": "天目湖",
-      "change_pct": 4.308,
-      "price": 7.99,
+      "code": "688775",
+      "name": "影石创新",
+      "change_pct": 6.958,
+      "price": 120.82,
       "category": "短线选股"
      }
     ],
     "强势股": [
      {
+      "code": "688169",
+      "name": "石头科技",
+      "change_pct": 4.795,
+      "price": 163.48,
+      "category": "强势股"
+     },
+     {
       "code": "600712",
       "name": "南宁百货",
       "change_pct": 9.929,
@@ -22419,10 +22461,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
-      "code": "603136",
-      "name": "天目湖",
-      "change_pct": 4.308,
-      "price": 7.99,
+      "code": "688775",
+      "name": "影石创新",
+      "change_pct": 6.958,
+      "price": 120.82,
       "category": "强势股"
      }
     ]
