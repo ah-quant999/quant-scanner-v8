@@ -211,11 +211,11 @@
   {
    "date": "2026-12-12",
    "stance": "watch",
-   "score_norm": -0.052,
+   "score_norm": -0.24,
    "crisis": 35.3,
    "zt": 183,
    "zt_ratio": 1.07,
-   "sh_net5": -848.3,
+   "sh_net5": -277.4,
    "tactic_score": -1,
    "pace_hot": 0,
    "pace_cool": 0,
