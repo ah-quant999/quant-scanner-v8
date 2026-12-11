@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 22:26:49",
+ "generated": "2026-12-11 23:12:22",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
  "cost_bps_per_side": 15,
@@ -63,39 +63,39 @@
    "best_return": 28.59,
    "worst_return": -15.06,
    "max_drawdown": -1.37,
-   "bench_avg_return": -0.1115,
-   "bench_win_rate": 45.76,
+   "bench_avg_return": -0.1129,
+   "bench_win_rate": 45.72,
    "bench_days": 57
   },
   "2d": {
-   "samples": 155,
+   "samples": 153,
    "immature": false,
-   "win": 77,
-   "loss": 78,
+   "win": 76,
+   "loss": 77,
    "win_rate": 49.7,
-   "avg_return": 1.45,
+   "avg_return": 1.46,
    "median_return": -0.08,
    "best_return": 31.46,
    "worst_return": -22.68,
-   "max_drawdown": -2.93,
-   "bench_avg_return": -0.3392,
-   "bench_win_rate": 45.48,
-   "bench_days": 57
+   "max_drawdown": -2.92,
+   "bench_avg_return": -0.3455,
+   "bench_win_rate": 45.4,
+   "bench_days": 56
   },
   "3d": {
-   "samples": 152,
+   "samples": 151,
    "immature": false,
-   "win": 89,
+   "win": 88,
    "loss": 63,
-   "win_rate": 58.6,
-   "avg_return": 2.47,
-   "median_return": 0.96,
+   "win_rate": 58.3,
+   "avg_return": 2.4,
+   "median_return": 0.88,
    "best_return": 43.7,
    "worst_return": -22.44,
-   "max_drawdown": -4.01,
-   "bench_avg_return": -0.6981,
-   "bench_win_rate": 42.57,
-   "bench_days": 56
+   "max_drawdown": -4.04,
+   "bench_avg_return": -0.72,
+   "bench_win_rate": 42.38,
+   "bench_days": 55
   },
   "5d": {
    "samples": 147,
@@ -108,7 +108,7 @@
    "best_return": 51.55,
    "worst_return": -28.42,
    "max_drawdown": -6.82,
-   "bench_avg_return": -1.1254,
+   "bench_avg_return": -1.125,
    "bench_win_rate": 40.96,
    "bench_days": 55
   },
@@ -123,7 +123,7 @@
    "best_return": 94.32,
    "worst_return": -35.25,
    "max_drawdown": -10.11,
-   "bench_avg_return": -1.6618,
+   "bench_avg_return": -1.6614,
    "bench_win_rate": 40.14,
    "bench_days": 55
   },
@@ -138,8 +138,8 @@
    "best_return": 128.08,
    "worst_return": -33.53,
    "max_drawdown": -12.68,
-   "bench_avg_return": -2.9098,
-   "bench_win_rate": 38.84,
+   "bench_avg_return": -2.9069,
+   "bench_win_rate": 38.86,
    "bench_days": 55
   },
   "30d": {
@@ -153,24 +153,24 @@
    "best_return": 137.41,
    "worst_return": -30.73,
    "max_drawdown": -15.95,
-   "bench_avg_return": -3.2807,
-   "bench_win_rate": 36.81,
+   "bench_avg_return": -3.277,
+   "bench_win_rate": 36.84,
    "bench_days": 55
   },
   "45d": {
-   "samples": 71,
+   "samples": 69,
    "immature": false,
-   "win": 59,
+   "win": 57,
    "loss": 12,
-   "win_rate": 83.1,
-   "avg_return": 22.7,
-   "median_return": 12.13,
+   "win_rate": 82.6,
+   "avg_return": 20.94,
+   "median_return": 11.85,
    "best_return": 202.43,
    "worst_return": -31.31,
-   "max_drawdown": -20.7,
-   "bench_avg_return": -4.8508,
-   "bench_win_rate": 32.9,
-   "bench_days": 53
+   "max_drawdown": -20.47,
+   "bench_avg_return": -4.8043,
+   "bench_win_rate": 33.12,
+   "bench_days": 52
   },
   "60d": {
    "samples": 37,
@@ -183,8 +183,8 @@
    "best_return": 104.44,
    "worst_return": -25.49,
    "max_drawdown": -23.54,
-   "bench_avg_return": -7.3867,
-   "bench_win_rate": 27.16,
+   "bench_avg_return": -7.3723,
+   "bench_win_rate": 27.24,
    "bench_days": 44
   },
   "75d": {
@@ -198,9 +198,9 @@
    "best_return": 105.63,
    "worst_return": -27.07,
    "max_drawdown": -25.46,
-   "bench_avg_return": -9.2083,
-   "bench_win_rate": 24.69,
-   "bench_days": 38
+   "bench_avg_return": -9.1883,
+   "bench_win_rate": 24.82,
+   "bench_days": 37
   },
   "90d": {
    "samples": 11,
@@ -213,8 +213,8 @@
    "best_return": 71.64,
    "worst_return": -20.1,
    "max_drawdown": -28.16,
-   "bench_avg_return": -10.5893,
-   "bench_win_rate": 23.51,
+   "bench_avg_return": -10.5327,
+   "bench_win_rate": 23.66,
    "bench_days": 27
   },
   "180d": {
@@ -243,7 +243,7 @@
   }
  },
  "oos_segment": {
-  "generated": "2026-12-11 22:26 CST",
+  "generated": "2026-12-11 23:12 CST",
   "method": "信号日次一交易日开盘买入，T+5/T+10/T+20 收盘卖出，扣双边 0.30%",
   "split_rule": "按信号日时间顺序取 60% 分位为切点；first_selected < split = 样本内，>= split = 样本外；不在 OOS 重拟合",
   "min_oos_required": 30,
