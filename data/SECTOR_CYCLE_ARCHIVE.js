@@ -10,11 +10,11 @@
 //    已登记于 PROTECTED_FILES.json，由 guard_protected_files.py 守卫。
 //
 // 生成器：build_sector_cycle_archive.py
-// 最后更新：2026-12-11 10:17:43
+// 最后更新：2026-12-11 10:27:35
 // ═══════════════════════════════════════════════════════════════════════
 
 window.SECTOR_CYCLE_ARCHIVE = {
-  "update_time": "2026-12-11 10:17:43",
+  "update_time": "2026-12-11 10:27:35",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -39,7 +39,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 31,
       "peak": 83,
       "peak_date": "11/04",
-      "total": 1578,
+      "total": 1577,
       "ongoing": true
     },
     {
@@ -175,14 +175,14 @@ window.SECTOR_CYCLE_ARCHIVE = {
     {
       "sector": "医药",
       "start": "11/25",
-      "end": "12/10",
+      "end": "12/11",
       "start_idx": 18,
-      "end_idx": 29,
-      "days": 12,
-      "hot_days": 11,
+      "end_idx": 30,
+      "days": 13,
+      "hot_days": 12,
       "peak": 18,
       "peak_date": "12/08",
-      "total": 95,
+      "total": 98,
       "ongoing": true
     },
     {
@@ -195,7 +195,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 12,
       "peak": 27,
       "peak_date": "12/10",
-      "total": 152,
+      "total": 153,
       "ongoing": true
     },
     {
@@ -221,7 +221,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 11,
       "peak": 8,
       "peak_date": "12/08",
-      "total": 58,
+      "total": 59,
       "ongoing": true
     },
     {
