@@ -139,22 +139,22 @@ window.__domReadyFns=[];
 
     <script src="data/ETF_INTRADAY_HEAT.js?v=ca69bf1cce" defer></script>
     <!-- 🆕 2026-11-23 主人拍板：ETF 量能配速+局部异动灯（gen_etf_pace.py，盘中链重算；口径见逻辑详解页） -->
-    <script src="data/ETF_PACE.js?v=b57dbf9b0b" defer></script>
+    <script src="data/ETF_PACE.js?v=70dad48cbf" defer></script>
     <!-- 🆕 2026-11-24 主人拍板：市场攻防档位·五信号合成（gen_market_regime.py，实验卡链重算；口径见逻辑详解页）。
          ⚠️ 命名=MARKET_TACTIC：MARKET_REGIME 已被利率板块推荐框架占用（gen_invest_avoid.py），勿撞。 -->
-    <script src="data/MARKET_TACTIC.js?v=bede0ed7b4" defer></script>
+    <script src="data/MARKET_TACTIC.js?v=880995b04c" defer></script>
     <!-- 🔍 2026-11-24 主人拍板：全站综合解析·15源加权合成（gen_market_verdict.py，实验卡链重算；口径见逻辑详解页） -->
-    <script src="data/MARKET_VERDICT.js?v=22e5156fde" defer></script>
+    <script src="data/MARKET_VERDICT.js?v=a9f1a29dec" defer></script>
     <!-- 🎯 2026-11-26 主人拍板：今日作战指令·唯一裁决卡（gen_verdict.py，纯合成器零新预测；
          仓位 = min(攻防档位, 情绪闸门, 风控系数)；数据落 raw_data/verdict.json，口径见逻辑详解页） -->
-    <script src="data/V8_VERDICT.js?v=e5e020c5d8" defer></script>
+    <script src="data/V8_VERDICT.js?v=d3393fbada" defer></script>
     <script src="data/SECTOR_FUND_FLOW.js?v=30d131365d" defer></script>
     <script src="data/SECTOR_NEWS.js?v=ddc2977bb0" defer></script>
     <script src="data/ETF_NET_SUBSCRIPTION.js?v=f96c1cef81" defer></script>
     <script src="data/ETF_SUBSCRIPTION_TYPE.js?v=0ac2de9094" defer></script>
 
     <script src="data/SECTOR_FUND_FLOW_TREND.js?v=7222ea91df" defer></script>
-    <script src="data/SECTOR_FUND_FLOW_INTRADAY.js?v=7f067f7e4d" defer></script>
+    <script src="data/SECTOR_FUND_FLOW_INTRADAY.js?v=e683f8f3c5" defer></script>
     <script src="data/DO_NOT_DELETE.js?v=3e10f5c9aa" defer></script>
     <!-- 2026-08-31 精简：data/ANALYST_RATINGS.js（3.5 KB）前端零引用，停止注入（省 3.5 KB） -->
     <script src="data/SUSPENSION_ALERT.js?v=1b4490c52c" defer></script>
@@ -219,14 +219,14 @@ window.__domReadyFns=[];
         <!-- 🛡 2026-08-31 一劳永逸：以下 4 个文件此前「后端已生成、前端从未注入」，
          导致对应 window 变量永远 undefined、卡片静默空壳（不报错只显空）。现补齐注入。 -->
     <script src="data/MARKET_REGIME.js?v=c14b81358b" defer></script><!-- 1.7 KB · 市场状态（11669 行读取） -->
-    <script src="data/RISK_GAUGE.js?v=486834cf08" defer></script><!-- 2.4 KB · 风险仪表（8985 行读取） -->
+    <script src="data/RISK_GAUGE.js?v=1a964c0520" defer></script><!-- 2.4 KB · 风险仪表（8985 行读取） -->
     <script src="data/SECTOR_RECOMMENDATION.js?v=a80a694fce" defer></script><!-- 3.8 KB · 板块推荐（11706 行读取） -->
     <script src="data/WEEKEND_META_REPORT.js?v=4150041013" defer></script><!-- 0.2 KB · 周末元报告（8996 行读取） -->
     <!-- 2026-09-13 CN runner2号机的工程师：补注入 FRESHNESS_STATUS（2.7 KB）。
          后端 update_v8.py::_emit_freshness_status_js() 每次 build 都生成 data/FRESHNESS_STATUS.js，
          前端 renderTaskSchedule()（L10793）与 logic.html 同函数真读 window.FRESHNESS_STATUS.check_time
          作时间候选，但此前从未注入 ⇒ 后端产了、前端永远拿不到。 -->
-    <script src="data/FRESHNESS_STATUS.js?v=d3d8ae1736" defer></script>
+    <script src="data/FRESHNESS_STATUS.js?v=71581d5524" defer></script>
   <script src="data/AVG_PRICE_DATA.js?v=9ed04e91e3" defer></script>
     <!-- 🗑 2026-11-27：CONCEPT_ETF_MAP 注入已停（卡片下线，前端无消费方）；data/CONCEPT_ETF_MAP.js 文件保留备查。 -->    <!-- 🆕 2026-11-21 主人令「指标审计·一劳永逸」：backtest_expectancy 回测产物发布为 data/*.js，
          消除指标计分卡 P2 显示层硬表镜像滞后（09-20 镜像 vs 11-21 实测：机构变红/上涨趋势方向翻转+异号弃用）；
@@ -1433,7 +1433,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/LIMIT_UP_HEATMAP.js?v=2b1e3e8c8d" defer></script>
 <!-- 📚 2026-09-16 主人令「放宽，用于累积」：板块周期档案（累积型重要数据，禁止误删）
      记录每个板块的「启动 → 退潮」周期区间，可跨年回查；由 build_sector_cycle_archive.py 派生。 -->
-<script src="data/SECTOR_CYCLE_ARCHIVE.js?v=f46eb7be14" defer></script>
+<script src="data/SECTOR_CYCLE_ARCHIVE.js?v=86e70d1caa" defer></script>
 <script src="data/LIMIT_UP_BROKEN.js?v=d32b1d0ad1" defer></script>
 <script src="data/VOLATILITY.js?v=89ae6614c4" defer></script>
 <script src="data/CAPITAL_FLOW_DATA.js?v=8236ce042b" defer></script>
@@ -1482,10 +1482,10 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/FUNDAMENTAL_QUALITY.js?v=be405f805b" defer></script>
 <!-- 2026-08-31 精简：data/CANDIDATE_QUOTES.js（31.5 KB）前端零引用，停止注入（省 31.5 KB） -->
 <script src="data/RUNNER_STATUS.js?v=0aed943f84" defer></script>
-<script src="data/HB_XIAOJIU.js?v=1332139dae" defer></script>
-    <script src="data/AUDIT_TRAIL.js?v=223c90317e" defer></script>
-<script src="data/HEALTH_CHECK.js?v=df940d5c30" defer></script>
-    <script src="data/COMMODITY_ELASTICITY.js?v=0011acf4f5" defer></script>
+<script src="data/HB_XIAOJIU.js?v=09457c196d" defer></script>
+    <script src="data/AUDIT_TRAIL.js?v=6176ec14b2" defer></script>
+<script src="data/HEALTH_CHECK.js?v=f5c6efda0d" defer></script>
+    <script src="data/COMMODITY_ELASTICITY.js?v=c12cb4a9d9" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
     <script src="data/KONDRATIEV.js?v=0d58608fdf" defer></script>
     <!-- 📊 2026-11-23 10:00 主人打包令·任务A：增持榜回测数据源，gen_shareholder_increase_backtest.py 上游全量增持公告真实回测 -->
@@ -2198,7 +2198,7 @@ window.STRATEGY_WALKFORWARD = {
          供「🧮 每日指标计算」卡读 P5 段闸门真值（指标库页唯一消费者）。
          映射见 update_v8.py DATA_SOURCES: factor_walkforward.json → FACTOR_WALKFORWARD。 -->
     <script src="data/FACTOR_WALKFORWARD.js?v=780248ee47" defer></script>
-    <script src="data/SENTIMENT_CYCLE.js?v=55e31bdbab" defer></script>
+    <script src="data/SENTIMENT_CYCLE.js?v=e2084a22cd" defer></script>
     <!-- 🗑 2026-11-30 主人令：政策事件路径卡已删 ⇒ data/INDEX_HISTORY.js 注入一并摘除（原仅本卡消费）。 -->
     <script src="data/STOCK_MOMENTUM_STATE.js?v=a61b0ac5ac" defer></script>
     <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=c408f504d6" defer></script>
@@ -8388,7 +8388,7 @@ window.renderDoTSpace = function(code){
       if(!window.__doTLoading){
         window.__doTLoading = 1;
         var _ds = document.createElement('script');
-        _ds.src = 'data/DO_T_SPACE.js?v=03ae501caf' + Math.floor(Date.now()/600000);
+        _ds.src = 'data/DO_T_SPACE.js?v=a14130d48d' + Math.floor(Date.now()/600000);
         _ds.onload = function(){ window.__doTLoading = 0; try{ window.renderDoTSpace(code); }catch(e){} };
         _ds.onerror = function(){ window.__doTLoading = 0; console.warn('[renderDoTSpace] DO_T_SPACE 加载失败'); };
         document.head.appendChild(_ds);
