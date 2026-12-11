@@ -1,13 +1,13 @@
 {
-  "update_time": "2026-12-11 08:56:04",
-  "data_date": "2026-12-10",
+  "update_time": "2026-12-11 18:29:30",
+  "data_date": "2026-12-11",
   "meta": {
-    "data_date": "2026-12-10",
+    "data_date": "2026-12-11",
     "close_semantics": "⚠️ 记录里的 close 是「上次算到这只票那天」的快照（roe 按季 asof_q / abn 按月 asof_ym 缓存），**不是当日报价**；需要当日价请查 STOCK_QUOTE.js 或 CANDIDATE_QUOTES.js。同时看 close_date 字段。",
     "liquid_def": "liquid=false 表示最新K线日 != 数据日 或 当月换手率为 0（停牌/零成交），已从榜单剔除",
     "universe": "重点池(持仓+候选+黄金)·异常换手率 / 全市场主板·ROE",
-    "n_universe": 1357,
-    "n_at_valid": 1946,
+    "n_universe": 1380,
+    "n_at_valid": 1951,
     "n_roe_large": 657,
     "abnormal_def": "当月换手率÷过去12月均值; 缩量=因子高=强势",
     "roe_def": "全市场主板·大市值档(成交额代理top1/3)按 ROE_TTM 降序 Top30（TTM=近4个单季 roeAvg 差分求和，单位%）",
@@ -112,18 +112,6 @@
         "asof_ym": "2026-11"
       },
       {
-        "code": "sh.688759",
-        "name": "必贝特",
-        "close": 15.51,
-        "close_date": "2026-11-02",
-        "liquid": true,
-        "abn": 0.018,
-        "factor_at": -0.0183,
-        "roe_ttm": null,
-        "size_proxy": 3066526190.2,
-        "asof_ym": "2026-11"
-      },
-      {
         "code": "sz.000833",
         "name": "粤桂股份",
         "close": 16.58,
@@ -145,30 +133,6 @@
         "factor_at": -0.0191,
         "roe_ttm": null,
         "size_proxy": 7407346607.6,
-        "asof_ym": "2026-11"
-      },
-      {
-        "code": "sh.601991",
-        "name": "大唐发电",
-        "close": 4.62,
-        "close_date": "2026-11-02",
-        "liquid": true,
-        "abn": 0.019,
-        "factor_at": -0.0192,
-        "roe_ttm": null,
-        "size_proxy": 31376195900.8,
-        "asof_ym": "2026-11"
-      },
-      {
-        "code": "sh.688563",
-        "name": "航材股份",
-        "close": 49.05,
-        "close_date": "2026-11-02",
-        "liquid": true,
-        "abn": 0.02,
-        "factor_at": -0.0204,
-        "roe_ttm": null,
-        "size_proxy": 3622577547.7,
         "asof_ym": "2026-11"
       },
       {
@@ -374,9 +338,57 @@
         "roe_ttm": null,
         "size_proxy": 5398698429.9,
         "asof_ym": "2026-12"
+      },
+      {
+        "code": "sh.601600",
+        "name": "中国铝业",
+        "close": 8.54,
+        "close_date": "2026-11-02",
+        "liquid": true,
+        "abn": 0.026,
+        "factor_at": -0.0259,
+        "roe_ttm": null,
+        "size_proxy": 55690700155.2,
+        "asof_ym": "2026-11"
+      },
+      {
+        "code": "sz.301439",
+        "name": "泓淋电力",
+        "close": 12.06,
+        "close_date": "2026-12-02",
+        "liquid": true,
+        "abn": 0.026,
+        "factor_at": -0.026,
+        "roe_ttm": null,
+        "size_proxy": 2464712917.2,
+        "asof_ym": "2026-12"
+      },
+      {
+        "code": "sh.605299",
+        "name": "舒华体育",
+        "close": 9.77,
+        "close_date": "2026-12-02",
+        "liquid": true,
+        "abn": 0.026,
+        "factor_at": -0.0263,
+        "roe_ttm": null,
+        "size_proxy": 4854851855.6,
+        "asof_ym": "2026-12"
       }
     ],
     "bottom": [
+      {
+        "code": "sz.000521",
+        "name": "长虹美菱",
+        "close": 7.0,
+        "close_date": "2026-12-11",
+        "liquid": true,
+        "abn": 4.155,
+        "factor_at": -4.1547,
+        "roe_ttm": null,
+        "size_proxy": 2205887568.4,
+        "asof_ym": "2026-12"
+      },
       {
         "code": "sz.001219",
         "name": "青岛食品",
@@ -388,18 +400,6 @@
         "roe_ttm": null,
         "size_proxy": 1433102794.9,
         "asof_ym": "2026-11"
-      },
-      {
-        "code": "sz.000521",
-        "name": "长虹美菱",
-        "close": 6.36,
-        "close_date": "2026-12-10",
-        "liquid": true,
-        "abn": 3.275,
-        "factor_at": -3.2746,
-        "roe_ttm": null,
-        "size_proxy": 2113376447.0,
-        "asof_ym": "2026-12"
       },
       {
         "code": "sh.601949",
@@ -448,6 +448,18 @@
         "asof_ym": "2026-11"
       },
       {
+        "code": "sz.300386",
+        "name": "飞天诚信",
+        "close": 14.18,
+        "close_date": "2026-12-11",
+        "liquid": true,
+        "abn": 2.093,
+        "factor_at": -2.0934,
+        "roe_ttm": null,
+        "size_proxy": 4171911888.7,
+        "asof_ym": "2026-12"
+      },
+      {
         "code": "sh.600812",
         "name": "华北制药",
         "close": 5.97,
@@ -472,28 +484,16 @@
         "asof_ym": "2026-09"
       },
       {
-        "code": "sz.300386",
-        "name": "飞天诚信",
-        "close": 14.27,
-        "close_date": "2026-12-10",
+        "code": "sz.300695",
+        "name": "兆丰股份",
+        "close": 80.88,
+        "close_date": "2026-12-11",
         "liquid": true,
-        "abn": 1.793,
-        "factor_at": -1.7931,
+        "abn": 1.736,
+        "factor_at": -1.7362,
         "roe_ttm": null,
-        "size_proxy": 4131181368.9,
+        "size_proxy": 2951141667.2,
         "asof_ym": "2026-12"
-      },
-      {
-        "code": "sz.000525",
-        "name": "红太阳",
-        "close": 5.46,
-        "close_date": "2026-11-10",
-        "liquid": true,
-        "abn": 1.685,
-        "factor_at": -1.6845,
-        "roe_ttm": null,
-        "size_proxy": 4276922103.0,
-        "asof_ym": "2026-11"
       }
     ]
   },
@@ -1132,7 +1132,7 @@
     ]
   },
   "yield_rank": {
-    "update_time": "2026-12-11 08:56:04",
+    "update_time": "2026-12-11 18:29:30",
     "meta": {
       "cost_pct_roundtrip": 0.3,
       "entry": "信号日次一交易日开盘",

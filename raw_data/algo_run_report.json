@@ -1,12 +1,16 @@
 {
-  "update_time": "2026-12-11 17:10:03",
-  "run_start": "2026-12-11 16:44:53",
-  "ok": 15,
-  "fail": 1,
+  "update_time": "2026-12-11 19:44:34",
+  "run_start": "2026-12-11 17:20:31",
+  "ok": 49,
+  "fail": 2,
   "failed_scripts": [
     {
       "script": "scripts/fetch_sector_leaders.py",
       "reason": "退出码 1 | ::error title=v8-sector-leaders-no-data::SECTOR_LEADERS 构建返回空（SECTOR_RS 无 sectors 或全部板块均未产出）——本轮不写盘，卡片保持上一次成功日期；请检查上游 fetch_sector_rs 是否正常产出。"
+    },
+    {
+      "script": "refresh_kline_freshness.py",
+      "reason": "超时 >40min"
     }
   ],
   "skipped_by_time_gate": []

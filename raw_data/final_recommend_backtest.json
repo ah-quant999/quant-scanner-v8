@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-11 09:53:17",
- "update_time": "2026-12-11 09:53:17",
+ "generated": "2026-12-11 19:44:14",
+ "update_time": "2026-12-11 19:44:14",
  "card": "最终推荐 · Top5",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
@@ -27,72 +27,72 @@
  "attribution_rule": "update_time 小时 < 9 归前一自然日（与闸门 _NIGHT_CUT 同源）；同一入场日的多个归档版本只认最新版（旧版视为被刷新替代），杜绝周末/国庆重跑双计",
  "versions_total": 36,
  "versions_superseded": 10,
- "versions_no_entry": 2,
+ "versions_no_entry": 1,
  "signals_missing_kline": 0,
- "total_signals": 48,
- "signal_days": 18,
- "signal_date_range": "2026-11-02 ~ 2026-12-10",
- "kline_calendar_range": "2023-07-07 ~ 2026-12-10",
+ "total_signals": 51,
+ "signal_days": 19,
+ "signal_date_range": "2026-11-02 ~ 2026-12-11",
+ "kline_calendar_range": "2023-07-07 ~ 2026-12-11",
  "periods": {
   "1d": {
-   "samples": 44,
+   "samples": 47,
    "immature": false,
-   "win": 19,
-   "loss": 25,
-   "win_rate": 43.2,
-   "avg_return": 0.76,
-   "median_return": -0.85,
+   "win": 21,
+   "loss": 26,
+   "win_rate": 44.7,
+   "avg_return": 0.82,
+   "median_return": -0.79,
    "best_return": 21.84,
    "worst_return": -9.25,
-   "max_drawdown": -1.33,
-   "bench_avg_return": 0.3392,
-   "bench_win_rate": 47.1,
-   "bench_days": 17
+   "max_drawdown": -1.26,
+   "bench_avg_return": 0.383,
+   "bench_win_rate": 48.42,
+   "bench_days": 18
   },
   "2d": {
-   "samples": 40,
+   "samples": 43,
    "immature": false,
-   "win": 13,
-   "loss": 27,
-   "win_rate": 32.5,
-   "avg_return": 0.68,
+   "win": 15,
+   "loss": 28,
+   "win_rate": 34.9,
+   "avg_return": 0.65,
    "median_return": -0.3,
    "best_return": 34.03,
    "worst_return": -18.35,
-   "max_drawdown": -3.15,
-   "bench_avg_return": 1.008,
-   "bench_win_rate": 54.5,
-   "bench_days": 16
+   "max_drawdown": -3.04,
+   "bench_avg_return": 0.9483,
+   "bench_win_rate": 54.43,
+   "bench_days": 17
   },
   "3d": {
-   "samples": 36,
+   "samples": 39,
    "immature": false,
-   "win": 21,
-   "loss": 15,
-   "win_rate": 58.3,
-   "avg_return": 1.72,
-   "median_return": 0.45,
+   "win": 22,
+   "loss": 17,
+   "win_rate": 56.4,
+   "avg_return": 1.49,
+   "median_return": 0.2,
    "best_return": 32.04,
    "worst_return": -13.14,
-   "max_drawdown": -4.22,
-   "bench_avg_return": 1.5657,
-   "bench_win_rate": 54.29,
-   "bench_days": 15
+   "max_drawdown": -4.07,
+   "bench_avg_return": 1.5128,
+   "bench_win_rate": 54.53,
+   "bench_days": 16
   },
   "5d": {
-   "samples": 31,
+   "samples": 34,
    "immature": false,
-   "win": 16,
+   "win": 19,
    "loss": 15,
-   "win_rate": 51.6,
-   "avg_return": 3.34,
-   "median_return": 0.25,
+   "win_rate": 55.9,
+   "avg_return": 3.17,
+   "median_return": 0.57,
    "best_return": 55.17,
    "worst_return": -15.3,
-   "max_drawdown": -6.47,
-   "bench_avg_return": 2.2765,
-   "bench_win_rate": 54.21,
-   "bench_days": 13
+   "max_drawdown": -6.02,
+   "bench_avg_return": 2.3192,
+   "bench_win_rate": 55.3,
+   "bench_days": 14
   },
   "10d": {
    "samples": 20,
@@ -105,9 +105,9 @@
    "best_return": 30.54,
    "worst_return": -32.41,
    "max_drawdown": -14.04,
-   "bench_avg_return": 3.8902,
-   "bench_win_rate": 56.05,
-   "bench_days": 10
+   "bench_avg_return": 3.7166,
+   "bench_win_rate": 56.67,
+   "bench_days": 11
   },
   "20d": {
    "samples": 6,
@@ -122,16 +122,16 @@
    "max_drawdown": -38.46
   },
   "30d": {
-   "samples": 0,
-   "immature": true,
-   "win": null,
-   "loss": null,
-   "win_rate": null,
-   "avg_return": null,
-   "median_return": null,
-   "best_return": null,
-   "worst_return": null,
-   "max_drawdown": null
+   "samples": 1,
+   "immature": false,
+   "win": 1,
+   "loss": 0,
+   "win_rate": 100.0,
+   "avg_return": 61.27,
+   "median_return": 61.27,
+   "best_return": 61.27,
+   "worst_return": 61.27,
+   "max_drawdown": -28.24
   },
   "45d": {
    "samples": 0,
@@ -542,6 +542,27 @@
    "name": "海大集团",
    "rank": 3,
    "src_file": "final_recommend_20261209.json"
+  },
+  {
+   "entry_date": "2026-12-11",
+   "code": "688059",
+   "name": "华锐精密",
+   "rank": 1,
+   "src_file": "final_recommend_20261210.json"
+  },
+  {
+   "entry_date": "2026-12-11",
+   "code": "688549",
+   "name": "中巨芯",
+   "rank": 2,
+   "src_file": "final_recommend_20261210.json"
+  },
+  {
+   "entry_date": "2026-12-11",
+   "code": "600885",
+   "name": "宏发股份",
+   "rank": 3,
+   "src_file": "final_recommend_20261210.json"
   }
  ]
 }

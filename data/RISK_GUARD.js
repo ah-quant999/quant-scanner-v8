@@ -1,9 +1,9 @@
 window.RISK_GUARD = {
-  "update_time": "2026-12-11 09:53:32",
-  "source": "PORTFOLIO(westock 练习赛组合) total_assets 真实累积 · 2026-11-20~2026-12-09 共 4 点",
+  "update_time": "2026-12-11 19:44:29",
+  "source": "PORTFOLIO(westock 练习赛组合) total_assets 真实累积 · 2026-11-20~2026-12-11 共 4 点",
   "has_equity": true,
   "equity_points": 4,
-  "curve_range": "2026-11-20~2026-12-09",
+  "curve_range": "2026-11-20~2026-12-11",
   "max_drawdown": 0.0,
   "peak_idx": 0,
   "trough_idx": 0,
