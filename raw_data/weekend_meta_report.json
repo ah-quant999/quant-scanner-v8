@@ -1,15 +1,23 @@
 {
-"update_time": "2026-12-11 04:06:52",
-"total": 9721,
-"new_listings_count": 0,
-"delisted_count": 1,
-"new_listings": [],
+"update_time": "2026-12-11 09:50:13",
+"total": 9725,
+"new_listings_count": 6,
+"delisted_count": 2,
+"new_listings": [
+"00271 亚证地产（新）",
+"00810 中国铸晨８１－新",
+"02980 亚证地产股权",
+"02983 中国前沿（六千）",
+"02987 越疆（二百）",
+"08588 新达控股股权"
+],
 "delisted": [
-"08130 大地国际集团"
+"688496 *ST清越",
+"08557 浙江联合投资－旧"
 ],
 "meta_enriched": 0,
 "guard_tripped": false,
 "guard_reasons": [],
-"old_universe": 9722,
-"fresh_universe": 9721
+"old_universe": 9721,
+"fresh_universe": 9725
 }
