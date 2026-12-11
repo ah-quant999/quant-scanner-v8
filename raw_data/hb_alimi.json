@@ -1,8 +1,8 @@
 {
-  "last_time": "2026-12-10 20:42:04",
+  "last_time": "2026-12-11 13:58:35",
   "status": "ok",
   "machine": "alimi-cn",
   "source": "alimi_heartbeat",
   "mail_channel": "ok",
-  "mail_channel_detail": "flag: last_success_at=2026-12-10T19:52:32"
+  "mail_channel_detail": "config: C:\\Users\\HH20210606\\.workbuddy\\v8_smtp_config.json（配置文件在，但本机尚无真实发信记录）"
 }
