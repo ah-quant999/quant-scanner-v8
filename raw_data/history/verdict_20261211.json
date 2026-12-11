@@ -1,37 +1,33 @@
 {
  "date": "2026-12-10",
- "generated": "2026-12-11 04:37:48",
+ "generated": "2026-12-11 09:55:17",
  "verdict": {
   "cap_pct": 50,
-  "label": "攻"
+  "label": "观"
  },
  "inputs": {
-  "tactic_score": 2,
-  "tactic_exposure": 0.95,
+  "tactic_score": 1,
+  "tactic_exposure": 0.5,
   "senti_phase": "狂热",
   "senti_score": 88.0,
-  "zt": 172,
+  "zt": 0,
   "max_ladder": 4,
   "up": 1895,
   "down": 392,
   "breadth": 0.8285964145168343,
-  "crisis": 33.7,
+  "crisis": 35.5,
   "sh_close": 3652.71,
   "sh_chg": 0.49,
   "zz1000_close": 6188.1,
-  "flow_in_cnt": 40,
-  "top_sectors": [
-   "举牌",
-   "旅游概念",
-   "乡村振兴"
-  ],
+  "flow_in_cnt": 16,
+  "top_sectors": [],
   "top_stocks": [
    "华锐精密",
    "中巨芯",
    "宏发股份"
   ]
  },
- "checks_hit": 7,
+ "checks_hit": 6,
  "checks_total": 8,
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-10、validity=degraded、分辩度不足（乘子前最高分=4.8，健康阈值≥10）",
