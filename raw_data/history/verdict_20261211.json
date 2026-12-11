@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "generated": "2026-12-11 19:59:43",
+ "generated": "2026-12-11 22:27:06",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
@@ -20,9 +20,7 @@
   "sh_chg": -0.8,
   "zz1000_close": 6135.91,
   "flow_in_cnt": 30,
-  "top_sectors": [
-   "半导体概念"
-  ],
+  "top_sectors": [],
   "top_stocks": [
    "华锐精密",
    "宏发股份",
