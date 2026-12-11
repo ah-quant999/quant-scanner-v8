@@ -1,13 +1,12 @@
 {
-  "update_time": "2026-12-11 13:14:37",
-  "status": "ok",
+  "update_time": "2026-12-11 13:17:06",
+  "status": "warn",
   "process": {
     "ok": true,
     "listener": true,
-    "worker": true,
+    "worker": false,
     "details": [
-      "runner.listener",
-      "runner.worker"
+      "runner.listener"
     ]
   },
   "service": {
@@ -31,16 +30,16 @@
     "message": "扫描 1 份日志，发现 1 类错误（git退出码128）"
   },
   "github": {
-    "ok": true,
+    "ok": false,
     "consecutive_failures": 0,
     "checkout_failures": 0,
     "latest_run_id": 48717609932,
     "latest_failed": false,
-    "latest_status": "pending",
-    "stuck_min": 0,
+    "latest_status": "in_progress",
+    "stuck_min": 15,
     "is_fail": false,
-    "is_warn": false,
-    "message": "self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) pending"
+    "is_warn": true,
+    "message": "self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 15 分)"
   },
   "runner_env": {
     "ok": true,
@@ -48,19 +47,19 @@
     "message": "阈值=2000（一劳永逸目标 2000）"
   },
   "actions_taken": [],
-  "message": "runner进程=正常; 服务=NOT_FOUND; 日志=扫描 1 份日志，发现 1 类错误（git退出码128）; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) pending",
-  "run_time": "2026-12-11 13:14:32",
+  "message": "runner进程=正常; 服务=NOT_FOUND; 日志=扫描 1 份日志，发现 1 类错误（git退出码128）; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 15 分)",
+  "run_time": "2026-12-11 13:15:39",
   "category": "all",
   "hostname": "LEMONCAT",
   "modules": {
-    "ETF_INTRADAY_HEAT": {
-      "status": "reused",
-      "msg": "本轮源返回空，沿用 13:00 上一版产物（卡面不受影响）"
+    "CANDIDATE_QUOTES": {
+      "status": "ok",
+      "msg": "成功"
     }
   },
   "summary": {
     "total": 1,
-    "ok": 0,
+    "ok": 1,
     "empty": 0,
     "fail": 0
   }
