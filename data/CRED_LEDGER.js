@@ -5,7 +5,8 @@ window.CRED_LEDGER = {
     "cycle": 23
   },
   "qqmail": {
-    "cycle": 90,
-    "note": "SMTP 授权码无固定有效期；本机无 v8_smtp_config.json，不登记轮换日"
+    "updated": "2026-12-10",
+    "cycle": 180,
+    "note": "SMTP 授权码无固定有效期；此日期=配置文件最近变更日，仅作轮换软提醒"
   }
 };
