@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11 22:25:20",
-  "update_time": "2026-12-11 22:25:20",
+  "generated": "2026-12-12 00:38:56",
+  "update_time": "2026-12-12 00:38:56",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
@@ -2533,9 +2533,9 @@
     },
     "2026-12-11": {
       "date": "2026-12-11",
-      "update_time": "2026-12-11 22:13:05",
-      "file": "final_recommend_20261211.json",
-      "degraded": true,
+      "update_time": "2026-12-12 00:38:56",
+      "file": "final_recommend_20261212.json",
+      "degraded": false,
       "top3": [
         {
           "rank": 1,

@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-11 22:15:30",
-  "run_start": "2026-12-11 20:07:50",
+  "update_time": "2026-12-12 00:41:31",
+  "run_start": "2026-12-11 22:32:02",
   "ok": 48,
   "fail": 3,
   "failed_scripts": [
@@ -13,8 +13,8 @@
       "reason": "超时 >40min"
     },
     {
-      "script": "v8/factor_lab_gen.py",
-      "reason": "退出码 1 | ⛔ 主板 universe 异常过少 ⇒ 本轮不产出任何产物（保留上次真实 FACTOR_LAB），以退出码 1 上报失败"
+      "script": "v8/fetch_citic_pe.py",
+      "reason": "退出码 1 | [citic-pe-fetch] ❌ 增量无数据，退出"
     }
   ],
   "skipped_by_time_gate": []
