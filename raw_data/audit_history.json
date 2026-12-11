@@ -1,76 +1,5 @@
 [
  {
-  "date": "2026-09-09",
-  "time": "02:00:07",
-  "overall": "warn",
-  "summary": {
-   "ok": 110,
-   "warn": 9,
-   "fail": 2,
-   "total": 121
-  },
-  "warn_items": [
-   {
-    "id": "local_sync",
-    "name": "本地与 origin/main 同步",
-    "message": "git fetch origin 失败（网络/认证）：TimeoutExpired，跳过同步检查"
-   },
-   {
-    "id": "dom_taskScheduleBody",
-    "name": "DOM #taskScheduleBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttBackBody",
-    "name": "DOM #ttBackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttThrBody",
-    "name": "DOM #ttThrBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttSvlBody",
-    "name": "DOM #ttSvlBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttTrackBody",
-    "name": "DOM #ttTrackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsAdvBody",
-    "name": "DOM #stcrdsAdvBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsEliteBody",
-    "name": "DOM #stcrdsEliteBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_healthCheckBody",
-    "name": "DOM #healthCheckBody",
-    "message": "静态占位符(JS渲染)"
-   }
-  ],
-  "fail_items": [
-   {
-    "id": "FACTOR_LAB",
-    "name": "因子实验室",
-    "message": "更新于 昨日 11:27；超过阈值 808 分钟"
-   },
-   {
-    "id": "dom_phMacroBody",
-    "name": "DOM #phMacroBody",
-    "message": "未找到元素"
-   }
-  ],
-  "tz": "Asia/Shanghai"
- },
- {
   "date": "2026-09-10",
   "time": "01:54:38",
   "overall": "fail",
@@ -3369,6 +3298,45 @@
     "id": "dom_healthCheckBody",
     "name": "DOM #healthCheckBody",
     "message": "未找到元素"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "time": "15:14:43",
+  "tz": "Asia/Shanghai",
+  "overall": "warn",
+  "summary": {
+   "ok": 143,
+   "warn": 2,
+   "fail": 2,
+   "limited": 0,
+   "info": 0,
+   "other": 0,
+   "total": 147
+  },
+  "warn_items": [
+   {
+    "id": "runner_local",
+    "name": "runner 本地检测",
+    "message": "runner进程=正常; 服务=NOT_FOUND; 日志=扫描 1 份日志，发现 1 类错误（git退出码128）; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8"
+   },
+   {
+    "id": "runner",
+    "name": "self-hosted runner",
+    "message": "runner 本地检测:warn-runner进程=正常; 服务=NOT_FOUND; 日志=扫描 1 份日志，发现 1 类错误（git退出码128）; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkou"
+   }
+  ],
+  "fail_items": [
+   {
+    "id": "all_LONGLINE_POOL",
+    "name": "LONGLINE_POOL",
+    "message": "LONGLINE_POOL.js 更新于 12-09 16:30；超过通用红线 1620 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
+   },
+   {
+    "id": "all_SECTOR_RESONANCE",
+    "name": "SECTOR_RESONANCE",
+    "message": "SECTOR_RESONANCE.js 更新于 昨日 09:06；超过通用红线 1620 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
    }
   ]
  }
