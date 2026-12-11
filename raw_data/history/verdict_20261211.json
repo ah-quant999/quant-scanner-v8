@@ -1,23 +1,23 @@
 {
- "date": "2026-12-10",
- "generated": "2026-12-11 09:55:17",
+ "date": "2026-12-11",
+ "generated": "2026-12-11 11:42:14",
  "verdict": {
-  "cap_pct": 50,
+  "cap_pct": 30,
   "label": "观"
  },
  "inputs": {
-  "tactic_score": 1,
+  "tactic_score": -1,
   "tactic_exposure": 0.5,
-  "senti_phase": "狂热",
-  "senti_score": 88.0,
-  "zt": 0,
-  "max_ladder": 4,
-  "up": 1895,
-  "down": 392,
-  "breadth": 0.8285964145168343,
-  "crisis": 35.5,
-  "sh_close": 3652.71,
-  "sh_chg": 0.49,
+  "senti_phase": "退潮",
+  "senti_score": 68.0,
+  "zt": 134,
+  "max_ladder": 5,
+  "up": 721,
+  "down": 1528,
+  "breadth": 0.3205869275233437,
+  "crisis": 35.3,
+  "sh_close": 3611.38,
+  "sh_chg": -1.13,
   "zz1000_close": 6188.1,
   "flow_in_cnt": 16,
   "top_sectors": [],
@@ -27,12 +27,12 @@
    "宏发股份"
   ]
  },
- "checks_hit": 6,
+ "checks_hit": 2,
  "checks_total": 8,
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-10、validity=degraded、分辩度不足（乘子前最高分=4.8，健康阈值≥10）",
  "forward_ref": {
-  "sh_close": 3652.71,
-  "date": "2026-12-10"
+  "sh_close": 3611.38,
+  "date": "2026-12-11"
  }
 }
