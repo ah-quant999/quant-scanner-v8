@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-11 17:08",
- "generated": "2026-12-11 17:08",
+ "update_time": "2026-12-11 17:11",
+ "generated": "2026-12-11 17:11",
  "meta": {
-  "generated": "2026-12-11 17:08",
+  "generated": "2026-12-11 17:11",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 31,
   "days_with_consensus": 0,
@@ -21874,497 +21874,378 @@ window.STOCK_MOMENTUM_STATE = (function() {
    "categories": {
     "突破": [
      {
-      "code": "605577",
-      "name": "龙版传媒",
-      "change_pct": 10.0,
-      "price": 18.48,
-      "category": "突破"
-     },
-     {
       "code": "002268",
       "name": "电科网安",
-      "change_pct": 3.954,
-      "price": 23.4,
-      "category": "突破"
-     },
-     {
-      "code": "002724",
-      "name": "海洋王",
-      "change_pct": 6.801,
-      "price": 11.15,
+      "change_pct": 5.043,
+      "price": 24.58,
       "category": "突破"
      },
      {
       "code": "000978",
       "name": "桂林旅游",
-      "change_pct": 10.049,
-      "price": 6.79,
+      "change_pct": 10.015,
+      "price": 7.47,
       "category": "突破"
      },
      {
       "code": "300464",
       "name": "星徽股份",
-      "change_pct": 11.181,
-      "price": 7.06,
+      "change_pct": 3.966,
+      "price": 7.34,
       "category": "突破"
      },
      {
-      "code": "002811",
-      "name": "郑中设计",
-      "change_pct": 10.0,
-      "price": 13.75,
+      "code": "002172",
+      "name": "澳洋健康",
+      "change_pct": 4.367,
+      "price": 4.78,
       "category": "突破"
      },
      {
       "code": "300741",
       "name": "华宝股份",
-      "change_pct": 11.565,
-      "price": 22.67,
+      "change_pct": 11.954,
+      "price": 25.38,
       "category": "突破"
      },
      {
-      "code": "301227",
-      "name": "森鹰窗业",
-      "change_pct": 5.171,
-      "price": 18.71,
+      "code": "000993",
+      "name": "闽东电力",
+      "change_pct": 4.279,
+      "price": 11.94,
       "category": "突破"
      },
      {
       "code": "002702",
       "name": "海欣食品",
-      "change_pct": 5.333,
-      "price": 4.74,
+      "change_pct": 5.485,
+      "price": 5.0,
       "category": "突破"
      },
      {
-      "code": "000056",
-      "name": "*ST皇庭",
-      "change_pct": 5.634,
-      "price": 2.25,
+      "code": "600814",
+      "name": "杭州解百",
+      "change_pct": 3.734,
+      "price": 7.5,
       "category": "突破"
      },
      {
-      "code": "603421",
-      "name": "鼎信通讯",
-      "change_pct": 3.327,
-      "price": 5.59,
+      "code": "000626",
+      "name": "远大控股",
+      "change_pct": 3.086,
+      "price": 6.68,
       "category": "突破"
      },
      {
-      "code": "601999",
-      "name": "出版传媒",
-      "change_pct": 4.02,
-      "price": 6.21,
+      "code": "000731",
+      "name": "四川美丰",
+      "change_pct": 3.704,
+      "price": 6.16,
       "category": "突破"
      },
      {
-      "code": "688656",
-      "name": "浩欧博",
-      "change_pct": 3.279,
-      "price": 125.99,
+      "code": "605258",
+      "name": "协和电子",
+      "change_pct": 10.003,
+      "price": 39.37,
       "category": "突破"
      },
      {
       "code": "301287",
       "name": "康力源",
-      "change_pct": 5.144,
-      "price": 36.79,
+      "change_pct": 20.005,
+      "price": 44.15,
+      "category": "突破"
+     },
+     {
+      "code": "603303",
+      "name": "得邦照明",
+      "change_pct": 3.375,
+      "price": 24.81,
       "category": "突破"
      },
      {
       "code": "688169",
       "name": "石头科技",
-      "change_pct": 4.795,
-      "price": 163.48,
+      "change_pct": 4.722,
+      "price": 171.2,
       "category": "突破"
      },
      {
       "code": "600712",
       "name": "南宁百货",
-      "change_pct": 9.929,
-      "price": 4.65,
-      "category": "突破"
-     },
-     {
-      "code": "600318",
-      "name": "新力金融",
-      "change_pct": 3.125,
-      "price": 5.94,
-      "category": "突破"
-     },
-     {
-      "code": "002798",
-      "name": "帝欧水华",
-      "change_pct": 4.826,
-      "price": 5.43,
+      "change_pct": 10.108,
+      "price": 5.12,
       "category": "突破"
      },
      {
       "code": "605003",
       "name": "众望布艺",
-      "change_pct": 6.042,
-      "price": 22.99,
-      "category": "突破"
-     },
-     {
-      "code": "300972",
-      "name": "万辰集团",
-      "change_pct": 3.347,
-      "price": 159.03,
-      "category": "突破"
-     },
-     {
-      "code": "688719",
-      "name": "爱科赛博",
-      "change_pct": 4.477,
-      "price": 39.67,
-      "category": "突破"
-     },
-     {
-      "code": "301281",
-      "name": "科源制药",
-      "change_pct": 4.833,
-      "price": 29.5,
-      "category": "突破"
-     },
-     {
-      "code": "603668",
-      "name": "天马科技",
-      "change_pct": 6.263,
-      "price": 4.92,
-      "category": "突破"
-     },
-     {
-      "code": "000428",
-      "name": "华天酒店",
-      "change_pct": 6.4,
-      "price": 3.99,
-      "category": "突破"
-     },
-     {
-      "code": "002285",
-      "name": "世联行",
-      "change_pct": 3.604,
-      "price": 2.3,
+      "change_pct": 4.089,
+      "price": 23.93,
       "category": "突破"
      },
      {
       "code": "000702",
       "name": "正虹科技",
-      "change_pct": 3.855,
-      "price": 4.58,
+      "change_pct": 3.712,
+      "price": 4.75,
       "category": "突破"
      },
      {
-      "code": "002100",
-      "name": "天康生物",
-      "change_pct": 4.025,
-      "price": 8.27,
+      "code": "002098",
+      "name": "浔兴股份",
+      "change_pct": 3.338,
+      "price": 7.12,
       "category": "突破"
      },
      {
-      "code": "688775",
-      "name": "影石创新",
-      "change_pct": 6.958,
-      "price": 120.82,
+      "code": "601996",
+      "name": "丰林集团",
+      "change_pct": 4.348,
+      "price": 1.92,
+      "category": "突破"
+     },
+     {
+      "code": "000816",
+      "name": "智慧农业",
+      "change_pct": 3.273,
+      "price": 2.84,
       "category": "突破"
      }
     ],
     "加速": [
      {
-      "code": "605577",
-      "name": "龙版传媒",
-      "change_pct": 10.0,
-      "price": 18.48,
-      "category": "加速"
-     },
-     {
       "code": "002268",
       "name": "电科网安",
-      "change_pct": 3.954,
-      "price": 23.4,
-      "category": "加速"
-     },
-     {
-      "code": "002724",
-      "name": "海洋王",
-      "change_pct": 6.801,
-      "price": 11.15,
+      "change_pct": 5.043,
+      "price": 24.58,
       "category": "加速"
      },
      {
       "code": "000978",
       "name": "桂林旅游",
-      "change_pct": 10.049,
-      "price": 6.79,
+      "change_pct": 10.015,
+      "price": 7.47,
       "category": "加速"
      },
      {
       "code": "300464",
       "name": "星徽股份",
-      "change_pct": 11.181,
-      "price": 7.06,
+      "change_pct": 3.966,
+      "price": 7.34,
       "category": "加速"
      },
      {
-      "code": "002811",
-      "name": "郑中设计",
-      "change_pct": 10.0,
-      "price": 13.75,
+      "code": "002172",
+      "name": "澳洋健康",
+      "change_pct": 4.367,
+      "price": 4.78,
       "category": "加速"
      },
      {
       "code": "300741",
       "name": "华宝股份",
-      "change_pct": 11.565,
-      "price": 22.67,
+      "change_pct": 11.954,
+      "price": 25.38,
       "category": "加速"
      },
      {
-      "code": "301227",
-      "name": "森鹰窗业",
-      "change_pct": 5.171,
-      "price": 18.71,
+      "code": "000993",
+      "name": "闽东电力",
+      "change_pct": 4.279,
+      "price": 11.94,
       "category": "加速"
      },
      {
       "code": "002702",
       "name": "海欣食品",
-      "change_pct": 5.333,
-      "price": 4.74,
+      "change_pct": 5.485,
+      "price": 5.0,
       "category": "加速"
      },
      {
-      "code": "000056",
-      "name": "*ST皇庭",
-      "change_pct": 5.634,
-      "price": 2.25,
+      "code": "600814",
+      "name": "杭州解百",
+      "change_pct": 3.734,
+      "price": 7.5,
       "category": "加速"
      },
      {
-      "code": "603421",
-      "name": "鼎信通讯",
-      "change_pct": 3.327,
-      "price": 5.59,
+      "code": "000626",
+      "name": "远大控股",
+      "change_pct": 3.086,
+      "price": 6.68,
       "category": "加速"
      },
      {
-      "code": "601999",
-      "name": "出版传媒",
-      "change_pct": 4.02,
-      "price": 6.21,
+      "code": "000731",
+      "name": "四川美丰",
+      "change_pct": 3.704,
+      "price": 6.16,
       "category": "加速"
      },
      {
-      "code": "688656",
-      "name": "浩欧博",
-      "change_pct": 3.279,
-      "price": 125.99,
+      "code": "605258",
+      "name": "协和电子",
+      "change_pct": 10.003,
+      "price": 39.37,
       "category": "加速"
      },
      {
       "code": "301287",
       "name": "康力源",
-      "change_pct": 5.144,
-      "price": 36.79,
+      "change_pct": 20.005,
+      "price": 44.15,
+      "category": "加速"
+     },
+     {
+      "code": "603303",
+      "name": "得邦照明",
+      "change_pct": 3.375,
+      "price": 24.81,
       "category": "加速"
      }
     ],
     "短线选股": [
      {
-      "code": "605577",
-      "name": "龙版传媒",
-      "change_pct": 10.0,
-      "price": 18.48,
-      "category": "短线选股"
-     },
-     {
       "code": "002268",
       "name": "电科网安",
-      "change_pct": 3.954,
-      "price": 23.4,
-      "category": "短线选股"
-     },
-     {
-      "code": "002724",
-      "name": "海洋王",
-      "change_pct": 6.801,
-      "price": 11.15,
+      "change_pct": 5.043,
+      "price": 24.58,
       "category": "短线选股"
      },
      {
       "code": "000978",
       "name": "桂林旅游",
-      "change_pct": 10.049,
-      "price": 6.79,
+      "change_pct": 10.015,
+      "price": 7.47,
       "category": "短线选股"
      },
      {
       "code": "300464",
       "name": "星徽股份",
-      "change_pct": 11.181,
-      "price": 7.06,
+      "change_pct": 3.966,
+      "price": 7.34,
       "category": "短线选股"
      },
      {
-      "code": "002811",
-      "name": "郑中设计",
-      "change_pct": 10.0,
-      "price": 13.75,
+      "code": "002172",
+      "name": "澳洋健康",
+      "change_pct": 4.367,
+      "price": 4.78,
       "category": "短线选股"
      },
      {
       "code": "300741",
       "name": "华宝股份",
-      "change_pct": 11.565,
-      "price": 22.67,
+      "change_pct": 11.954,
+      "price": 25.38,
       "category": "短线选股"
      },
      {
-      "code": "301227",
-      "name": "森鹰窗业",
-      "change_pct": 5.171,
-      "price": 18.71,
+      "code": "000993",
+      "name": "闽东电力",
+      "change_pct": 4.279,
+      "price": 11.94,
       "category": "短线选股"
      },
      {
       "code": "002702",
       "name": "海欣食品",
-      "change_pct": 5.333,
-      "price": 4.74,
+      "change_pct": 5.485,
+      "price": 5.0,
       "category": "短线选股"
      },
      {
-      "code": "000056",
-      "name": "*ST皇庭",
-      "change_pct": 5.634,
-      "price": 2.25,
+      "code": "600814",
+      "name": "杭州解百",
+      "change_pct": 3.734,
+      "price": 7.5,
       "category": "短线选股"
      },
      {
-      "code": "603421",
-      "name": "鼎信通讯",
-      "change_pct": 3.327,
-      "price": 5.59,
+      "code": "000626",
+      "name": "远大控股",
+      "change_pct": 3.086,
+      "price": 6.68,
       "category": "短线选股"
      },
      {
-      "code": "601999",
-      "name": "出版传媒",
-      "change_pct": 4.02,
-      "price": 6.21,
+      "code": "000731",
+      "name": "四川美丰",
+      "change_pct": 3.704,
+      "price": 6.16,
       "category": "短线选股"
      },
      {
-      "code": "688656",
-      "name": "浩欧博",
-      "change_pct": 3.279,
-      "price": 125.99,
+      "code": "605258",
+      "name": "协和电子",
+      "change_pct": 10.003,
+      "price": 39.37,
       "category": "短线选股"
      },
      {
       "code": "301287",
       "name": "康力源",
-      "change_pct": 5.144,
-      "price": 36.79,
+      "change_pct": 20.005,
+      "price": 44.15,
+      "category": "短线选股"
+     },
+     {
+      "code": "603303",
+      "name": "得邦照明",
+      "change_pct": 3.375,
+      "price": 24.81,
       "category": "短线选股"
      },
      {
       "code": "688169",
       "name": "石头科技",
-      "change_pct": 4.795,
-      "price": 163.48,
+      "change_pct": 4.722,
+      "price": 171.2,
       "category": "短线选股"
      },
      {
       "code": "600712",
       "name": "南宁百货",
-      "change_pct": 9.929,
-      "price": 4.65,
-      "category": "短线选股"
-     },
-     {
-      "code": "600318",
-      "name": "新力金融",
-      "change_pct": 3.125,
-      "price": 5.94,
-      "category": "短线选股"
-     },
-     {
-      "code": "002798",
-      "name": "帝欧水华",
-      "change_pct": 4.826,
-      "price": 5.43,
+      "change_pct": 10.108,
+      "price": 5.12,
       "category": "短线选股"
      },
      {
       "code": "605003",
       "name": "众望布艺",
-      "change_pct": 6.042,
-      "price": 22.99,
-      "category": "短线选股"
-     },
-     {
-      "code": "300972",
-      "name": "万辰集团",
-      "change_pct": 3.347,
-      "price": 159.03,
-      "category": "短线选股"
-     },
-     {
-      "code": "688719",
-      "name": "爱科赛博",
-      "change_pct": 4.477,
-      "price": 39.67,
-      "category": "短线选股"
-     },
-     {
-      "code": "301281",
-      "name": "科源制药",
-      "change_pct": 4.833,
-      "price": 29.5,
-      "category": "短线选股"
-     },
-     {
-      "code": "603668",
-      "name": "天马科技",
-      "change_pct": 6.263,
-      "price": 4.92,
-      "category": "短线选股"
-     },
-     {
-      "code": "000428",
-      "name": "华天酒店",
-      "change_pct": 6.4,
-      "price": 3.99,
-      "category": "短线选股"
-     },
-     {
-      "code": "002285",
-      "name": "世联行",
-      "change_pct": 3.604,
-      "price": 2.3,
+      "change_pct": 4.089,
+      "price": 23.93,
       "category": "短线选股"
      },
      {
       "code": "000702",
       "name": "正虹科技",
-      "change_pct": 3.855,
-      "price": 4.58,
+      "change_pct": 3.712,
+      "price": 4.75,
       "category": "短线选股"
      },
      {
-      "code": "002100",
-      "name": "天康生物",
-      "change_pct": 4.025,
-      "price": 8.27,
+      "code": "002098",
+      "name": "浔兴股份",
+      "change_pct": 3.338,
+      "price": 7.12,
       "category": "短线选股"
      },
      {
-      "code": "688775",
-      "name": "影石创新",
-      "change_pct": 6.958,
-      "price": 120.82,
+      "code": "601996",
+      "name": "丰林集团",
+      "change_pct": 4.348,
+      "price": 1.92,
+      "category": "短线选股"
+     },
+     {
+      "code": "000816",
+      "name": "智慧农业",
+      "change_pct": 3.273,
+      "price": 2.84,
       "category": "短线选股"
      }
     ],
@@ -22372,99 +22253,50 @@ window.STOCK_MOMENTUM_STATE = (function() {
      {
       "code": "688169",
       "name": "石头科技",
-      "change_pct": 4.795,
-      "price": 163.48,
+      "change_pct": 4.722,
+      "price": 171.2,
       "category": "强势股"
      },
      {
       "code": "600712",
       "name": "南宁百货",
-      "change_pct": 9.929,
-      "price": 4.65,
-      "category": "强势股"
-     },
-     {
-      "code": "600318",
-      "name": "新力金融",
-      "change_pct": 3.125,
-      "price": 5.94,
-      "category": "强势股"
-     },
-     {
-      "code": "002798",
-      "name": "帝欧水华",
-      "change_pct": 4.826,
-      "price": 5.43,
+      "change_pct": 10.108,
+      "price": 5.12,
       "category": "强势股"
      },
      {
       "code": "605003",
       "name": "众望布艺",
-      "change_pct": 6.042,
-      "price": 22.99,
-      "category": "强势股"
-     },
-     {
-      "code": "300972",
-      "name": "万辰集团",
-      "change_pct": 3.347,
-      "price": 159.03,
-      "category": "强势股"
-     },
-     {
-      "code": "688719",
-      "name": "爱科赛博",
-      "change_pct": 4.477,
-      "price": 39.67,
-      "category": "强势股"
-     },
-     {
-      "code": "301281",
-      "name": "科源制药",
-      "change_pct": 4.833,
-      "price": 29.5,
-      "category": "强势股"
-     },
-     {
-      "code": "603668",
-      "name": "天马科技",
-      "change_pct": 6.263,
-      "price": 4.92,
-      "category": "强势股"
-     },
-     {
-      "code": "000428",
-      "name": "华天酒店",
-      "change_pct": 6.4,
-      "price": 3.99,
-      "category": "强势股"
-     },
-     {
-      "code": "002285",
-      "name": "世联行",
-      "change_pct": 3.604,
-      "price": 2.3,
+      "change_pct": 4.089,
+      "price": 23.93,
       "category": "强势股"
      },
      {
       "code": "000702",
       "name": "正虹科技",
-      "change_pct": 3.855,
-      "price": 4.58,
+      "change_pct": 3.712,
+      "price": 4.75,
       "category": "强势股"
      },
      {
-      "code": "002100",
-      "name": "天康生物",
-      "change_pct": 4.025,
-      "price": 8.27,
+      "code": "002098",
+      "name": "浔兴股份",
+      "change_pct": 3.338,
+      "price": 7.12,
       "category": "强势股"
      },
      {
-      "code": "688775",
-      "name": "影石创新",
-      "change_pct": 6.958,
-      "price": 120.82,
+      "code": "601996",
+      "name": "丰林集团",
+      "change_pct": 4.348,
+      "price": 1.92,
+      "category": "强势股"
+     },
+     {
+      "code": "000816",
+      "name": "智慧农业",
+      "change_pct": 3.273,
+      "price": 2.84,
       "category": "强势股"
      }
     ]
