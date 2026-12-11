@@ -1,20 +1,20 @@
 {
-  "update_time": "2026-12-11 14:15:46",
+  "update_time": "2026-12-11 17:11:37",
   "data_date": "2026-12-11",
   "source": "LIMIT_UP_HEATMAP",
   "phase": "狂热",
   "color": "#ef4444",
-  "score": 81.0,
-  "delta_pct": -15.25,
+  "score": 88.0,
+  "delta_pct": -3.39,
   "advice": "🔥 情绪狂热：警惕追高，等待分歧后的二波机会",
   "metrics": {
-    "total_up": 50,
+    "total_up": 57,
     "max_ladder": 5,
     "high_ladder_count": 4,
     "sectors_count": 12
   },
   "ladder_dist": {
-    "1": 35,
+    "1": 42,
     "2": 11,
     "3": 3,
     "5": 1

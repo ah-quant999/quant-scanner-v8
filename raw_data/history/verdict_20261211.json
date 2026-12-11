@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "generated": "2026-12-11 14:16:00",
+ "generated": "2026-12-11 17:12:02",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
@@ -9,26 +9,30 @@
   "tactic_score": -2,
   "tactic_exposure": 0.3,
   "senti_phase": "狂热",
-  "senti_score": 81.0,
-  "zt": 169,
+  "senti_score": 88.0,
+  "zt": 183,
   "max_ladder": 5,
-  "up": 0,
-  "down": 0,
-  "breadth": null,
-  "crisis": 32.1,
-  "sh_close": null,
-  "sh_chg": null,
-  "zz1000_close": null,
-  "flow_in_cnt": 0,
+  "up": 1092,
+  "down": 1198,
+  "breadth": 0.47685589519650656,
+  "crisis": 35.3,
+  "sh_close": 3623.38,
+  "sh_chg": -0.8,
+  "zz1000_close": 6188.1,
+  "flow_in_cnt": 32,
   "top_sectors": [],
-  "top_stocks": []
+  "top_stocks": [
+   "华锐精密",
+   "中巨芯",
+   "宏发股份"
+  ]
  },
- "checks_hit": 2,
+ "checks_hit": 4,
  "checks_total": 8,
  "list_gate_ok": false,
- "list_gate_why": "榜单日期缺失、validity=缺失",
+ "list_gate_why": "榜单陈旧12-10、validity=degraded、分辩度不足（乘子前最高分=4.8，健康阈值≥10）",
  "forward_ref": {
-  "sh_close": null,
+  "sh_close": 3623.38,
   "date": "2026-12-11"
  }
 }
