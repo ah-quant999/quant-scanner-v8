@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 16:49:35",
+ "generated": "2026-12-12 19:14:22",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
  "cost_bps_per_side": 15,
@@ -32,15 +32,15 @@
  },
  "total_signals": 188,
  "skipped_no_signal_date": 0,
- "signal_days": 56,
+ "signal_days": 55,
  "signal_date_range": "2026-06-09 ~ 2026-12-11",
- "ima_update_time": "2026-12-12 13:19:00",
+ "ima_update_time": "2026-12-12 14:30:35",
  "source_coverage": {
   "rows_parsed": 8,
   "expected": null,
   "source_channel": "full-snapshot",
   "snapshot_fetched_at": "2026-12-12 13:18:53",
-  "snapshot_age_h": 0.0,
+  "snapshot_age_h": 1.2,
   "truncated": false,
   "note": "v2 换代水源「短线情绪选股」主报告全文快照（成员连接器）；introduction 兜底通道受 ~300 字硬墙（如实降级 detail_complete=false）。"
  },
@@ -63,9 +63,9 @@
    "best_return": 28.59,
    "worst_return": -15.06,
    "max_drawdown": -1.38,
-   "bench_avg_return": -0.1662,
-   "bench_win_rate": 45.2,
-   "bench_days": 55
+   "bench_avg_return": -0.1788,
+   "bench_win_rate": 44.97,
+   "bench_days": 54
   },
   "2d": {
    "samples": 152,
@@ -78,9 +78,9 @@
    "best_return": 31.46,
    "worst_return": -22.68,
    "max_drawdown": -2.94,
-   "bench_avg_return": -0.4134,
-   "bench_win_rate": 44.53,
-   "bench_days": 55
+   "bench_avg_return": -0.4212,
+   "bench_win_rate": 44.43,
+   "bench_days": 54
   },
   "3d": {
    "samples": 151,
@@ -243,7 +243,7 @@
   }
  },
  "oos_segment": {
-  "generated": "2026-12-12 16:49 CST",
+  "generated": "2026-12-12 19:14 CST",
   "method": "信号日次一交易日开盘买入，T+5/T+10/T+20 收盘卖出，扣双边 0.30%",
   "split_rule": "按信号日时间顺序取 60% 分位为切点；first_selected < split = 样本内，>= split = 样本外；不在 OOS 重拟合",
   "min_oos_required": 30,
@@ -252,49 +252,49 @@
    10,
    20
   ],
-  "split_date": "2026-08-17",
+  "split_date": "2026-08-14",
   "in_sample": {
    "5": {
-    "n": 90,
-    "win_rate": 55.6,
-    "avg_return": 3.8
+    "n": 89,
+    "win_rate": 55.1,
+    "avg_return": 3.68
    },
    "10": {
-    "n": 90,
-    "win_rate": 62.2,
-    "avg_return": 7.44
+    "n": 89,
+    "win_rate": 61.8,
+    "avg_return": 7.21
    },
    "20": {
-    "n": 90,
-    "win_rate": 74.4,
-    "avg_return": 11.83
+    "n": 89,
+    "win_rate": 74.2,
+    "avg_return": 11.76
    }
   },
   "out_of_sample": {
    "5": {
-    "n": 57,
-    "win_rate": 45.6,
-    "avg_return": -0.5
+    "n": 58,
+    "win_rate": 46.6,
+    "avg_return": -0.25
    },
    "10": {
-    "n": 47,
-    "win_rate": 46.8,
-    "avg_return": 0.62
+    "n": 48,
+    "win_rate": 47.9,
+    "avg_return": 1.19
    },
    "20": {
-    "n": 23,
-    "win_rate": 60.9,
-    "avg_return": 13.19
+    "n": 24,
+    "win_rate": 62.5,
+    "avg_return": 13.41
    }
   },
   "sample_decay": {
    "raw_signals": 188,
-   "signal_days": 56,
-   "split_day_index": 34,
-   "in_sample_signals": 91,
-   "out_of_sample_signals": 97,
+   "signal_days": 55,
+   "split_day_index": 33,
+   "in_sample_signals": 90,
+   "out_of_sample_signals": 98,
    "note": "全量信号按 first_selected 时间顺序切；各档 n 随持有期成熟度自然衰减"
   },
-  "verdict": "fail：OOS T+5 胜率 45.6%/均益 -0.50%（n=57）未达门槛"
+  "verdict": "fail：OOS T+5 胜率 46.6%/均益 -0.25%（n=58）未达门槛"
  }
 }
