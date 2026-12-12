@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-12 23:56:53",
+ "update_time": "2026-12-13 01:50:49",
  "data_date": "2026-12-11",
  "head": {
   "label": "观 · 上限 5 成",
@@ -176,12 +176,12 @@
   "list_gate": {
    "name": "榜单有效",
    "gate": true,
-   "need": "update_time=2026-12-12 / validity=ok（乘子前最高分≥10、头部有区分、缺失维度<3）",
+   "need": "update_time=2026-12-13 / validity=ok（乘子前最高分≥10、头部有区分、缺失维度<3）",
    "now": "榜单2026-12-11 · validity=degraded · 乘子前最高分=6.2（乘子0.81→5.0）",
    "met": false,
    "why": "榜单陈旧12-11、validity=degraded、分辩度不足（乘子前最高分=6.2，健康阈值≥10）",
    "date": "2026-12-11",
-   "expect_date": "2026-12-12",
+   "expect_date": "2026-12-13",
    "status": "degraded",
    "max_score": 5.0,
    "raw_max_score": 6.2,
@@ -222,7 +222,7 @@
    "dist": false
   }
  ],
- "avoid_note": "另有 13 只「缩量新高」票别追高（威迈斯、恒誉科技、华友钴业 等）。这类票历史上信号后 20 日平均跑输基准 3.0 个百分点。",
+ "avoid_note": "另有 14 只「缩量新高」票别追高（威迈斯、杭州柯林、恒誉科技 等）。这类票历史上信号后 20 日平均跑输基准 3.0 个百分点。",
  "sizing": {
   "per_stock_pct": 0.0,
   "first_batch_pct": 0.0,
@@ -283,12 +283,12 @@
     {
      "name": "榜单有效",
      "gate": true,
-     "need": "update_time=2026-12-12 / validity=ok（乘子前最高分≥10、头部有区分、缺失维度<3）",
+     "need": "update_time=2026-12-13 / validity=ok（乘子前最高分≥10、头部有区分、缺失维度<3）",
      "now": "榜单2026-12-11 · validity=degraded · 乘子前最高分=6.2（乘子0.81→5.0）",
      "met": false,
      "why": "榜单陈旧12-11、validity=degraded、分辩度不足（乘子前最高分=6.2，健康阈值≥10）",
      "date": "2026-12-11",
-     "expect_date": "2026-12-12",
+     "expect_date": "2026-12-13",
      "status": "degraded",
      "max_score": 5.0,
      "raw_max_score": 6.2,
@@ -337,7 +337,7 @@
  },
  "list_check": {
   "date": "2026-12-11",
-  "expect_date": "2026-12-12",
+  "expect_date": "2026-12-13",
   "status": "degraded",
   "max_score": 5.0,
   "data_missing": [],
@@ -346,8 +346,8 @@
  },
  "alpha": {
   "verdict": "FAIL",
-  "ir_oos": -0.217,
-  "update_time": "2026-12-12 22:37:54"
+  "ir_oos": -0.218,
+  "update_time": "2026-12-13 00:53:41"
  },
  "evidence": [
   {
@@ -378,9 +378,9 @@
  ],
  "caveat": "本卡是「把已有 9 个信号收敛成一个动作」的纪律工具，**不是**预测模型。其中「情绪周期当仓位闸门」这条规则**还没有样本外验证**（涨停热力历史只有 30 天），从今天起每天留痕，攒够 3-6 个月再回测。在此之前它只约束你别乱来，不代表能提高收益。",
  "sources": {
-  "tactic": "2026-12-12 23:56:53",
-  "verdict": "2026-12-12 23:56:53",
-  "senti": "2026-12-12 23:56:14",
+  "tactic": "2026-12-13 01:50:49",
+  "verdict": "2026-12-13 01:50:49",
+  "senti": "2026-12-13 01:50:32",
   "flow": "2026-12-12 12:21:08",
   "trend": "2026-12-12 02:35"
  }
