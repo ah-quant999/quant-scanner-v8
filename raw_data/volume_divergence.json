@@ -1,9 +1,9 @@
 {
- "update_time": "2026-12-12 03:08:15",
+ "update_time": "2026-12-12 10:35:25",
  "data_date": "2026-09-03",
  "universe": {
-  "total": 952,
-  "scanned": 948
+  "total": 953,
+  "scanned": 949
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
@@ -38,6 +38,21 @@
    }
   },
   {
+   "code": "600312",
+   "name": "平高电气",
+   "case": false,
+   "price": 24.3,
+   "above_ma20": true,
+   "vol_ratio": 0.845,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-12-10",
+    "days_ago": 0,
+    "vol_ratio": 0.845
+   }
+  },
+  {
    "code": "603799",
    "name": "华友钴业",
    "case": false,
@@ -68,18 +83,18 @@
    }
   },
   {
-   "code": "600312",
-   "name": "平高电气",
+   "code": "600428",
+   "name": "中远海特",
    "case": false,
-   "price": 24.74,
+   "price": 11.99,
    "above_ma20": true,
-   "vol_ratio": 0.919,
+   "vol_ratio": 0.886,
    "off_high20": 0.0,
    "hit_now": false,
    "recent": {
-    "date": "2026-12-10",
-    "days_ago": 1,
-    "vol_ratio": 0.845
+    "date": "2026-12-08",
+    "days_ago": 2,
+    "vol_ratio": 0.828
    }
   },
   {
@@ -125,21 +140,6 @@
     "date": "2026-12-08",
     "days_ago": 3,
     "vol_ratio": 0.832
-   }
-  },
-  {
-   "code": "600428",
-   "name": "中远海特",
-   "case": false,
-   "price": 11.85,
-   "above_ma20": true,
-   "vol_ratio": 0.938,
-   "off_high20": -1.17,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-08",
-    "days_ago": 3,
-    "vol_ratio": 0.828
    }
   },
   {
