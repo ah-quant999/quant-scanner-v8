@@ -1,16 +1,16 @@
 {
  "date": "2026-12-11",
- "generated": "2026-12-12 14:18:10",
+ "generated": "2026-12-12 16:49:53",
  "verdict": {
   "cap_pct": 50,
   "label": "观"
  },
  "inputs": {
-  "tactic_score": 0,
+  "tactic_score": -1,
   "tactic_exposure": 0.5,
   "senti_phase": "狂热",
   "senti_score": 88.0,
-  "zt": 0,
+  "zt": 183,
   "max_ladder": 5,
   "up": 1092,
   "down": 1198,
@@ -18,7 +18,7 @@
   "crisis": 35.3,
   "sh_close": 3623.38,
   "sh_chg": -0.8,
-  "zz1000_close": 6135.91,
+  "zz1000_close": 7945.96,
   "flow_in_cnt": 40,
   "top_sectors": [
    "减速器",
