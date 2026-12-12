@@ -3,15 +3,15 @@
   {
    "date": "2026-12-12",
    "stance": "watch",
-   "score_norm": -0.24,
-   "crisis": 35.3,
-   "zt": 183,
-   "zt_ratio": 1.07,
-   "sh_net5": -277.4,
-   "tactic_score": -1,
+   "score_norm": -0.143,
+   "crisis": 0.0,
+   "zt": null,
+   "zt_ratio": null,
+   "sh_net5": null,
+   "tactic_score": 0,
    "pace_hot": 0,
    "pace_cool": 0,
-   "res_win": 41.3
+   "res_win": null
   }
  ]
 }
