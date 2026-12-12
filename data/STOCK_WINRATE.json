@@ -1,11 +1,11 @@
 {
- "update_time": "2026-12-12 02:04:58",
+ "update_time": "2026-12-12 15:37:43",
  "meta": {
   "method": "信号日次一交易日开盘买入，持有N日收盘卖出；扣双边0.30%；真实日K",
   "cost_pct_roundtrip": 0.3,
   "shrinkage_k": 10,
   "score_formula": "winrate_score = Σ_h [avg_shrunk_h×w_a + (win_shrunk_h−50)×w_w] × conf(n_h)；h∈{5:(6.0,0.15),10:(2.0,0.1)}；conf(n)=max(0.15,min(1,n/12)) 小样本可信度折扣（2026-11-01 防小样本霸榜）；2026-11-18 主人令收益率再平衡：T+5均益唯一主项、T+10慢变量减权、胜率腿减半(占比≤8%)",
-  "n_signals": 2675,
+  "n_signals": 2678,
   "n_stocks": 429,
   "signal_date_range": [
    "2026-06-06",
@@ -277,7 +277,7 @@
   {
    "code": "688059",
    "name": "华锐精密",
-   "n_signals": 26,
+   "n_signals": 27,
    "kinds": [
     "final",
     "top10"
@@ -793,7 +793,7 @@
   {
    "code": "600885",
    "name": "宏发股份",
-   "n_signals": 15,
+   "n_signals": 16,
    "kinds": [
     "final",
     "top10"
@@ -1233,7 +1233,7 @@
   {
    "code": "300408",
    "name": "三环集团",
-   "n_signals": 9,
+   "n_signals": 10,
    "kinds": [
     "final",
     "top10"
@@ -7481,12 +7481,12 @@
   {
    "code": "600803",
    "name": "新奥股份",
-   "n_signals": 2,
+   "n_signals": 3,
    "kinds": [
     "top10"
    ],
    "first_seen": "2026-12-07",
-   "last_seen": "2026-12-08",
+   "last_seen": "2026-12-11",
    "is_final": false,
    "horizons": {
     "1": {
@@ -9225,12 +9225,12 @@
   {
    "code": "600026",
    "name": "中远海能",
-   "n_signals": 3,
+   "n_signals": 2,
    "kinds": [
     "top10"
    ],
    "first_seen": "2026-09-04",
-   "last_seen": "2026-12-11",
+   "last_seen": "2026-12-03",
    "is_final": false,
    "horizons": {
     "1": {

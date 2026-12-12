@@ -1,6 +1,6 @@
 {
- "update_time": "2026-12-12 03:02:34",
- "source_update_time": "2026-12-11 19:41:49",
+ "update_time": "2026-12-12 16:38:44",
+ "source_update_time": "2026-12-12 09:46:12",
  "policy": "主人 2026-09-09 22:31 决策：分批 walk-forward，禁止直接硬编码高分；OOS IR > 0.3 且 4/5 年胜率 > 55% 方可上线。主人 2026-09-15 07:33 令：本表即「待回测候选因子台账」——准备回测/准备追加的因子一律先登记在此（备忘），回测达标则接入、不达标则从台账删除该条（不留遗体）。",
  "summary": {
   "total": 0,
@@ -9,7 +9,7 @@
   "from_audit": 0,
   "from_candidate": 0,
   "batches": {},
-  "walkforward_run_at": "2026-12-11 19:44:04",
+  "walkforward_run_at": "2026-12-12 03:04:15",
   "walkforward_done": 0,
   "walkforward_retired": 8,
   "walkforward_integrated": [],
@@ -19,88 +19,88 @@
    {
     "name": "60日成交额中位数",
     "pool": "audit",
-    "ir_oos": 0.396,
-    "beat_base_rate": 35.5,
-    "top_win_avg": 42.8,
-    "base_win_avg": 44.3,
-    "spread_oos_pct": 0.732,
+    "ir_oos": 0.403,
+    "beat_base_rate": 41.9,
+    "top_win_avg": 42.5,
+    "base_win_avg": 44.1,
+    "spread_oos_pct": 0.7299,
     "was_p5_integrated": true,
     "p5_gate_note": "⚠️ 本因子此前已接入 generate_top10.py :: P5 段，但本次复跑未过 P5 门槛（verdict=FAIL）⇒ 已自动停止加权，并从已接入清单移除。"
    },
    {
     "name": "60日波动率",
     "pool": "audit",
-    "ir_oos": 1.174,
+    "ir_oos": 1.09,
     "beat_base_rate": 48.4,
-    "top_win_avg": 46.9,
-    "base_win_avg": 44.3,
-    "spread_oos_pct": 2.8959,
+    "top_win_avg": 46.0,
+    "base_win_avg": 44.1,
+    "spread_oos_pct": 2.6768,
     "was_p5_integrated": false,
     "p5_gate_note": null
    },
    {
     "name": "12-1 跨周期动量",
     "pool": "candidate",
-    "ir_oos": -1.257,
-    "beat_base_rate": 61.3,
-    "top_win_avg": 44.7,
-    "base_win_avg": 44.3,
-    "spread_oos_pct": -2.7873,
+    "ir_oos": -1.223,
+    "beat_base_rate": 64.5,
+    "top_win_avg": 45.0,
+    "base_win_avg": 44.1,
+    "spread_oos_pct": -2.6754,
     "was_p5_integrated": false,
     "p5_gate_note": null
    },
    {
     "name": "残差动量",
     "pool": "candidate",
-    "ir_oos": -1.267,
-    "beat_base_rate": 61.3,
-    "top_win_avg": 44.3,
-    "base_win_avg": 44.3,
-    "spread_oos_pct": -2.8578,
+    "ir_oos": -1.246,
+    "beat_base_rate": 64.5,
+    "top_win_avg": 44.7,
+    "base_win_avg": 44.1,
+    "spread_oos_pct": -2.7668,
     "was_p5_integrated": false,
     "p5_gate_note": null
    },
    {
     "name": "最大日收益 MAX",
     "pool": "candidate",
-    "ir_oos": 0.57,
+    "ir_oos": 0.538,
     "beat_base_rate": 48.4,
-    "top_win_avg": 45.8,
-    "base_win_avg": 44.3,
-    "spread_oos_pct": 1.02,
+    "top_win_avg": 44.8,
+    "base_win_avg": 44.1,
+    "spread_oos_pct": 0.9555,
     "was_p5_integrated": false,
     "p5_gate_note": null
    },
    {
     "name": "特质波动率 IVOL",
     "pool": "candidate",
-    "ir_oos": 0.911,
+    "ir_oos": 0.84,
     "beat_base_rate": 41.9,
-    "top_win_avg": 45.0,
-    "base_win_avg": 44.3,
-    "spread_oos_pct": 2.0755,
+    "top_win_avg": 44.2,
+    "base_win_avg": 44.1,
+    "spread_oos_pct": 1.8997,
     "was_p5_integrated": false,
     "p5_gate_note": null
    },
    {
     "name": "换手率趋势",
     "pool": "candidate",
-    "ir_oos": 0.023,
+    "ir_oos": -0.063,
     "beat_base_rate": 32.3,
-    "top_win_avg": 43.5,
-    "base_win_avg": 44.3,
-    "spread_oos_pct": 0.0339,
+    "top_win_avg": 43.0,
+    "base_win_avg": 44.1,
+    "spread_oos_pct": -0.0894,
     "was_p5_integrated": true,
     "p5_gate_note": "⚠️ 本因子此前已接入 generate_top10.py :: P5 段，但本次复跑未过 P5 门槛（verdict=FAIL）⇒ 已自动停止加权，并从已接入清单移除。"
    },
    {
     "name": "隔夜跳空累积",
     "pool": "candidate",
-    "ir_oos": -1.605,
+    "ir_oos": -1.455,
     "beat_base_rate": 58.1,
-    "top_win_avg": 42.5,
-    "base_win_avg": 44.3,
-    "spread_oos_pct": -0.966,
+    "top_win_avg": 42.6,
+    "base_win_avg": 44.1,
+    "spread_oos_pct": -0.8792,
     "was_p5_integrated": false,
     "p5_gate_note": null
    }
@@ -113,7 +113,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺总股本/总市值",
     "why_unsolvable": "kline_cache 无股本字段；STOCK_QUOTE.stocks 无市值字段",
-    "retired_at": "2026-12-11 19:44:04",
+    "retired_at": "2026-12-12 03:04:15",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -123,7 +123,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺 PE/EPS",
     "why_unsolvable": "pe_ttm 被 fetch_stock_quote_v8.py 白名单丢弃；fundamental.eps 恒为 null",
-    "retired_at": "2026-12-11 19:44:04",
+    "retired_at": "2026-12-12 03:04:15",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -133,7 +133,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺毛利/总资产",
     "why_unsolvable": "fundamental_quality 无此二字段",
-    "retired_at": "2026-12-11 19:44:04",
+    "retired_at": "2026-12-12 03:04:15",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -143,7 +143,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺经营现金流/总资产",
     "why_unsolvable": "fundamental_quality 无此二字段",
-    "retired_at": "2026-12-11 19:44:04",
+    "retired_at": "2026-12-12 03:04:15",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -153,7 +153,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺总负债/总资产",
     "why_unsolvable": "fundamental_quality 无此二字段",
-    "retired_at": "2026-12-11 19:44:04",
+    "retired_at": "2026-12-12 03:04:15",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -163,7 +163,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺毛利/总资产/经营现金流/负债/营收",
     "why_unsolvable": "同上，且 9 项中 7 项依赖缺失字段",
-    "retired_at": "2026-12-11 19:44:04",
+    "retired_at": "2026-12-12 03:04:15",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -173,7 +173,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺净利润/经营现金流/总资产",
     "why_unsolvable": "fundamental_quality 无此三字段",
-    "retired_at": "2026-12-11 19:44:04",
+    "retired_at": "2026-12-12 03:04:15",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    },
    {
@@ -183,7 +183,7 @@
     "category": "NO_DATA",
     "missing_fields": "缺营业收入/总资产",
     "why_unsolvable": "fundamental_quality 无此二字段",
-    "retired_at": "2026-12-11 19:44:04",
+    "retired_at": "2026-12-12 03:04:15",
     "revive_rule": "fetch_stock_quote_v8.py 白名单补 pe_ttm/pb_mrq，且 fundamental_quality 扩到含所需字段后，从 RETIRED_NO_DATA 移回 CANDIDATE_POOL 即可重跑"
    }
   ],

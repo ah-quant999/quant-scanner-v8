@@ -1,8 +1,8 @@
 {
-  "update_time": "2026-12-12 03:04:44",
-  "run_start": "2026-12-12 00:57:56",
-  "ok": 48,
-  "fail": 3,
+  "update_time": "2026-12-12 16:40:44",
+  "run_start": "2026-12-12 14:38:31",
+  "ok": 46,
+  "fail": 5,
   "failed_scripts": [
     {
       "script": "scripts/fetch_sector_leaders.py",
@@ -11,6 +11,14 @@
     {
       "script": "refresh_kline_freshness.py",
       "reason": "超时 >40min"
+    },
+    {
+      "script": "v8/factor_lab_gen.py",
+      "reason": "退出码 1 | logout failed!"
+    },
+    {
+      "script": "fetch_orphan_sector_fund_flow.py",
+      "reason": "监督器静默杀(>15min 无输出)"
     },
     {
       "script": "v8/fetch_citic_pe.py",
