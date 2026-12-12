@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "generated": "2026-12-12 19:14:38",
+ "generated": "2026-12-12 21:26:51",
  "verdict": {
   "cap_pct": 50,
   "label": "观"
@@ -18,7 +18,7 @@
   "crisis": 35.3,
   "sh_close": 3623.38,
   "sh_chg": -0.8,
-  "zz1000_close": 6135.91,
+  "zz1000_close": 7945.96,
   "flow_in_cnt": 40,
   "top_sectors": [
    "减速器",
