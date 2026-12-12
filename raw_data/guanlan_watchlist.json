@@ -1,131 +1,65 @@
 {
   "version": "2.0",
-  "updated": "2026-12-08 20:29:21",
+  "updated": "2026-12-12 10:44:53",
   "sources": [
     "guanlan"
   ],
-  "total": 11,
+  "total": 5,
   "stocks": [
     {
-      "name": "宁德时代",
-      "code": "300750",
-      "full_code": "sz300750",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "德意志银行",
+      "name": "药明康德",
+      "code": "603259",
+      "full_code": "sh603259",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "汇丰",
       "rating": "买入",
       "source": "外资研投",
-      "added_date": "2026-12-08"
+      "added_date": "2026-12-11"
     },
     {
-      "name": "宇树科技",
-      "code": "688836",
-      "full_code": "sh688836",
+      "name": "康龙化成",
+      "code": "300759",
+      "full_code": "sz300759",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "汇丰",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-11"
+    },
+    {
+      "name": "凯莱英",
+      "code": "002821",
+      "full_code": "sz002821",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "汇丰",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-11"
+    },
+    {
+      "name": "纽威股份",
+      "code": "603699",
+      "full_code": "603699.SH",
       "exchange": "SH",
       "market": "沪市",
-      "institution": "摩根士丹利",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-08"
-    },
-    {
-      "name": "立讯精密",
-      "code": "002475",
-      "full_code": "sz002475",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "摩根士丹利",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-08"
-    },
-    {
-      "name": "机器人",
-      "code": "300024",
-      "full_code": "sz300024",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "摩根士丹利",
+      "institution": "摩根大通",
       "rating": "增持",
       "source": "外资研投",
-      "added_date": "2026-12-07"
+      "added_date": "2026-12-11"
     },
     {
-      "name": "渝农商行",
-      "code": "601077",
-      "full_code": "sh601077",
-      "exchange": "SH",
-      "market": "沪市",
-      "institution": "摩根大通",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-08"
-    },
-    {
-      "name": "中微公司",
-      "code": "688012",
-      "full_code": "sh688012",
-      "exchange": "SH",
-      "market": "沪市",
-      "institution": "摩根大通",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-08"
-    },
-    {
-      "name": "华峰测控",
-      "code": "688200",
-      "full_code": "sh688200",
-      "exchange": "SH",
-      "market": "沪市",
-      "institution": "摩根大通",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-08"
-    },
-    {
-      "name": "北方华创",
-      "code": "002371",
-      "full_code": "sz002371",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "摩根大通",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-08"
-    },
-    {
-      "name": "森马服饰",
-      "code": "002563",
-      "full_code": "sz002563",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "摩根大通",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-08"
-    },
-    {
-      "name": "香港交易所",
-      "code": "00388",
-      "full_code": "00388.HK",
+      "name": "康方生物",
+      "code": "9926",
+      "full_code": "9926.HK",
       "exchange": "HK",
       "market": "港股",
-      "institution": "瑞银",
-      "rating": "未评级",
+      "institution": "汇丰",
+      "rating": "买入",
       "source": "外资研投",
-      "added_date": "2026-12-08"
-    },
-    {
-      "name": "农产品",
-      "code": "000061",
-      "full_code": "sz000061",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "瑞银",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-07"
+      "added_date": "2026-12-11"
     }
   ]
 }
