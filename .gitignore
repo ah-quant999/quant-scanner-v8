@@ -140,3 +140,7 @@ tools/启动零丢失守护.bat
 /build/
 /.pytest_cache/
 /.mypy_cache/
+
+# 🖥 私有控制台打包产物（2026-12-13 事故后入仓的 build_console.py 生成）
+#   产物含密码墙中间件凭据 + 全量 data/（数 MB），严禁入库；打包/校验见 v8/console/README.md
+/v8/console/dist_console/
