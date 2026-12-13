@@ -49,11 +49,30 @@ TODAY = NOW.strftime("%Y-%m-%d")
 # 🔴 2026-11-26 主人令「全站北京时间」：第 8 条榜单闸门显式 UTC+8，
 #    期望日走仓内权威交易日历（休市日回退上一交易日），失败才回落当天。
 TODAY_CN = datetime.now(TZ_CN).strftime("%Y-%m-%d")
+# 🔴 2026-12-13 根因修复（缺陷 A 的真凶）：本文件此前**从未**把仓库根目录放进 sys.path。
+#   直接 `python algorithms/gen_verdict.py` 时 sys.path[0]=algorithms/ ⇒ `import v8_date` 必失败
+#   ⇒ EXPECT_DATE 静默回落纯日历日 ⇒ 周末/节假日前夜跑批「周五榜单 vs 周六期望日」必然误判陈旧，
+#   叠加 validity 一票否决 ⇒ 可买额度永久 0。
+try:
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)
+except Exception:
+    pass
 try:
     from v8_date import today_data_date as _today_data_date
     EXPECT_DATE = _today_data_date()
-except Exception:
-    EXPECT_DATE = TODAY_CN
+except Exception as _e:
+    # 回落时也先走交易日历，仍不行才用日历日。⚠️ 警告只写 stderr（stdout 被 workflow $(...) 捕获，
+    # 多一行警告就 'Invalid format'，见 v8_date.py:55-69 历史 P0 注释）。
+    try:
+        from v8_date import last_trading_day as _ltd
+        EXPECT_DATE = _ltd(TODAY_CN)
+        print("  ! v8_date.today_data_date 异常(%s)，回落 last_trading_day(%s)=%s"
+              % (_e, TODAY_CN, EXPECT_DATE), file=sys.stderr)
+    except Exception as _e2:
+        EXPECT_DATE = TODAY_CN
+        print("  ! v8_date 完全不可用(%s / %s)，expect_date 回落日历日 %s"
+              % (_e, _e2, EXPECT_DATE), file=sys.stderr)
 
 
 # ────────────────────────── 读取 data/*.js ──────────────────────────
@@ -108,6 +127,22 @@ def _datestr(x):
     return "%s-%s-%s" % (m.group(1), m.group(2), m.group(3)) if m else ""
 
 
+def _as_trading_day(ds):
+    """把 'YYYY-MM-DD' 归一到「当天或往前最近的 A 股交易日」；取不到就原值返回。
+
+    🔴 2026-12-13 缺陷 A：期望日必须是**交易日**。周六/周日/节假日跑批时，
+       update_time 必然是上一交易日，拿日历日当期望日 ⇒ 每天必报「榜单陈旧」。
+    """
+    ds = str(ds or "").strip()
+    if not ds:
+        return ds
+    try:
+        import v8_date as _vd
+        return _vd.last_trading_day(ds)
+    except Exception:
+        return ds
+
+
 def check_list_validity(top10, expect_date=None):
     """第 8 条开仓检查「榜单有效」：一票否决，不进 7 条加仓条件的命中计数。
     字段缺失/格式异常一律 fail-closed（只允许「不买」）；零新预测。
@@ -125,7 +160,8 @@ def check_list_validity(top10, expect_date=None):
     td = top10 if isinstance(top10, dict) else {}
     v = td.get("validity") if isinstance(td.get("validity"), dict) else {}
     ut = _datestr(td.get("update_time"))
-    exp = expect_date or EXPECT_DATE
+    # 🆕 2026-12-13 缺陷 A：期望日归一为交易日（周末/节假日不再误判陈旧）
+    exp = _as_trading_day(expect_date or EXPECT_DATE)
     ms = _f(td.get("max_score"), _f(v.get("max_score")))
     # 乘子前分数：优先取产物显式字段，缺失时用 gate_multiplier 还原（与 generate_top10 同式）
     _gm = _f(v.get("gate_multiplier"), 1.0) or 1.0
@@ -145,12 +181,15 @@ def check_list_validity(top10, expect_date=None):
             reasons.append(str(v.get("reason")))
     return (not reasons), {
         "name": "榜单有效", "gate": True,
-        "need": "update_time=%s / validity=ok（乘子前最高分≥10、头部有区分、缺失维度<3）" % exp,
-        "now": "榜单%s · validity=%s · 乘子前最高分=%.1f（乘子%.2f→%.1f）"
-               % (ut or "缺失", v.get("status") or "缺失", raw, _gm, ms),
+        # 🆕 2026-12-13 缺陷 B/C：判定口径已改为自校准（绝对地板 + 近20日中位数），
+        #   不再写死「≥10」这种与评分类量纲脱节的绝对阈值。
+        "need": "update_time=%s / validity=ok（分辩度过地板且不低于近20日中位数75%%、头部有区分、缺失维度<3）" % exp,
+        "now": "榜单%s · validity=%s · 乘子前最高分=%.1f · 择时闸门×%.2f"
+               % (ut or "缺失", v.get("status") or "缺失", raw, _gm),
         "met": not reasons, "why": "、".join(reasons) or "榜单有效",
         "date": ut, "expect_date": exp, "status": str(v.get("status") or ""),
-        "max_score": ms, "raw_max_score": round(raw, 1), "data_missing": missing,
+        "max_score": ms, "raw_max_score": round(raw, 1), "gate_multiplier": round(_gm, 4),
+        "data_missing": missing,
     }
 
 
@@ -713,6 +752,9 @@ def main():
             "expect_date": _gate.get("expect_date") if _gate else EXPECT_DATE,
             "status": _gate.get("status") if _gate else "",
             "max_score": _gate.get("max_score") if _gate else 0.0,
+            # 🆕 2026-12-13 缺陷 C：乘子前最高分单列，前端横幅只展示这一个数（不再与乘子后并列）
+            "raw_max_score": _gate.get("raw_max_score") if _gate else 0.0,
+            "gate_multiplier": _gate.get("gate_multiplier") if _gate else 1.0,
             "data_missing": _gate.get("data_missing") if _gate else [],
             "met": _gate_ok,
             "why": _gate.get("why") if _gate else "榜单检查缺失",

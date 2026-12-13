@@ -9,6 +9,7 @@ import json
 import os
 import re
 import math
+import statistics
 
 try:
     _ = BASE
@@ -931,6 +932,70 @@ def freshness_warn(name, obj, max_age_days=1.0):
     return True
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# 🆕 2026-12-13 缺陷 B：分辩度阈值自校准（历史落盘 raw_data/validity_history.json）
+# ─────────────────────────────────────────────────────────────────────────────
+# 血证：final_score 口径自 2026-09-20 起 = 因子榜 TOP10_DAILY.total_score（见
+#   final_recommend.py 的 score_formula 原文），实测候选分布 2.2–6.2、raw_max 仅 6.2；
+#   而阈值 10 是按旧「前瞻综合分 raw 上限≈21」校准的 ⇒ 量纲差一倍 ⇒ 永久 degraded。
+# 修法（自校准，不拍绝对数）：
+#   ① 绝对地板 3.0：防真正的塌缩（榜单全挤在一起）；
+#   ② 相对判据：近 20 个交易日 raw_max 中位数 m，今日 < 0.75m 才判「分辩度衰减」；
+#   ③ 历史 <10 条：只用地板，reason 末尾标注「相对判据样本累积中 n/10」，但不因此降级。
+VALIDITY_HIST_PATH = os.path.join(DATA_DIR, "validity_history.json")
+VALIDITY_FLOOR = 3.0          # 绝对地板（乘子前最高分）
+VALIDITY_REL_RATIO = 0.75     # 今日须 ≥ 近20日中位数 × 0.75
+VALIDITY_REL_MIN_N = 10       # 相对判据启用所需最少历史样本
+VALIDITY_HIST_KEEP_DAYS = 60  # 历史文件只保留最近 60 个自然日
+
+
+def _validity_history_load():
+    try:
+        with open(VALIDITY_HIST_PATH, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def _validity_history_save(hist, key, raw_max, max_score, n):
+    """幂等落盘（同日覆盖）+ 只留最近 60 天。失败只告警不阻断主流程。"""
+    try:
+        hist[str(key)] = {
+            "raw_max": round(float(raw_max), 2),
+            "max_score": round(float(max_score), 2),
+            "n": int(n),
+        }
+        for k in sorted(hist.keys())[:-VALIDITY_HIST_KEEP_DAYS]:
+            hist.pop(k, None)
+        os.makedirs(DATA_DIR, exist_ok=True)
+        tmp = VALIDITY_HIST_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(hist, f, ensure_ascii=False, indent=1, sort_keys=True)
+        os.replace(tmp, VALIDITY_HIST_PATH)
+    except Exception as e:
+        print(f"  [warn] validity_history 落盘失败: {e}")
+
+
+def _validity_baseline(hist, today_key):
+    """返回 (近20个交易日 raw_max 中位数 or None, 历史样本数)。"""
+    try:
+        keys = sorted(k for k in hist if str(k) < str(today_key)
+                      and isinstance(hist.get(k), dict))
+    except Exception:
+        return None, 0
+    vals = []
+    for k in keys[-20:]:
+        try:
+            v = float(hist[k].get("raw_max") or 0)
+        except Exception:
+            continue
+        if v > 0:
+            vals.append(v)
+    med = statistics.median(vals) if vals else None
+    return med, len(keys)
+
+
 def _assess_validity(top10, max_score, missing, gate_multiplier=1.0):
     """🆕 2026-11-14 主人令「一劳永逸」：榜单有效性闸门。
     根因：~11-05 起因子榜 total_score 从 max 43 塌缩到 12、Top5 分差 <1，
@@ -963,8 +1028,22 @@ def _assess_validity(top10, max_score, missing, gate_multiplier=1.0):
     #   下 max≈13。阈值 25 会让健康榜永久挂「降级」假预警 → 按新范式量纲再校准。
     #   旧塌缩事故(11-05 max=12 但 spread<1)由 spread 判据兜住。
     #   2026-11-30：判定口径由 max_score 改为乘子前 _raw_max（见函数头说明）。
-    if _raw_max < 10:
-        _r.append(f"分辩度不足（乘子前最高分={_raw_max:.1f}，健康阈值≥10）")
+    # 🆕 2026-12-13 缺陷 B：作废固定阈值 10，改「绝对地板 + 近20日中位数」自校准。
+    try:
+        _today_key = v8_date.data_session_date()
+    except Exception:
+        _today_key = datetime.now().strftime("%Y-%m-%d")
+    _hist = _validity_history_load()
+    _baseline_med, _hist_n = _validity_baseline(_hist, _today_key)
+    _rel_note = ""
+    if _raw_max < VALIDITY_FLOOR:
+        _r.append(f"分辩度不足（乘子前最高分={_raw_max:.1f}，绝对地板{VALIDITY_FLOOR}）")
+    elif _hist_n < VALIDITY_REL_MIN_N:
+        # 样本不足：只用地板判据，不因样本少而降级，但如实标注累积进度
+        _rel_note = f"（相对判据样本累积中 {_hist_n}/{VALIDITY_REL_MIN_N}）"
+    elif _baseline_med and _raw_max < _baseline_med * VALIDITY_REL_RATIO:
+        _r.append(f"分辩度不足（今日 {_raw_max:.1f} < 近 20 日中位数 {_baseline_med:.1f} 的 "
+                  f"{int(VALIDITY_REL_RATIO * 100)}%）")
     #   头部判据改「Top5 非全同分」：组合级前瞻主导下头部同组合小分差并列属正常
     #   （信号组合每日随行情轮动，11-05「同一对票连天霸屏」已结构性消除）；
     #   真塌缩签名 = Top5 全同分（噪声霸屏），distinct<2 才报。
@@ -973,9 +1052,15 @@ def _assess_validity(top10, max_score, missing, gate_multiplier=1.0):
         _r.append(f"头部无区分（Top5 全同分，疑似噪声霸屏）")
     if len(missing or []) >= 3:
         _r.append("缺失因子维度≥3（" + "、".join((missing or [])[:5]) + "）")
+    if not _r:
+        _reason = "榜单有效" + _rel_note
+    else:
+        _reason = "；".join(_r) + _rel_note
+    # 当日样本落盘（幂等：同日覆盖），供明日做相对判据
+    _validity_history_save(_hist, _today_key, _raw_max, max_score, len(top10 or []))
     return {
         "status": "ok" if not _r else "degraded",
-        "reason": ("榜单有效" if not _r else "；".join(_r)),
+        "reason": _reason,
         "max_score": round(max_score, 1),
         # 🆕 2026-11-30：乘子前最高分（判股票质量的真实口径）
         "raw_max_score": round(_raw_max, 1),
@@ -985,11 +1070,19 @@ def _assess_validity(top10, max_score, missing, gate_multiplier=1.0):
         "gate_note": (
             f"大盘观望（择时闸门×{_gm:.2f}），分数已按风险打折；"
             f"还原后最高分 {_raw_max:.1f}，榜单质量本身"
-            + ("正常" if _raw_max >= 10 else "偏弱")
+            + ("正常" if _raw_max >= VALIDITY_FLOOR else "偏弱")
         ) if _gate_suppressed else "",
         "top_spread": (round(_spread, 1) if _spread is not None else None),
         "data_missing_count": len(missing or []),
         "data_missing": list(missing or []),
+        # 🆕 2026-12-13：相对判据的可审计字段（不参与前端渲染）
+        "discrimination": {
+            "floor": VALIDITY_FLOOR,
+            "baseline_median": (round(_baseline_med, 2) if _baseline_med else None),
+            "hist_n": _hist_n,
+            "rel_ratio": VALIDITY_REL_RATIO,
+            "rel_sample_ok": _hist_n >= VALIDITY_REL_MIN_N,
+        },
         "assessed_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
 

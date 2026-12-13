@@ -14299,15 +14299,16 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
         var _fsSt = (_fsVo && typeof _fsVo === 'object') ? String(_fsVo.status||'') : String(_fsVo||'');
         var _fsWhy = (_fsVo && typeof _fsVo === 'object' && _fsVo.reason) ? String(_fsVo.reason).replace(/</g,'&lt;').replace(/>/g,'&gt;') : '';
         /* 🔴 2026-11-30 与「最终推荐」卡对齐（同一口径，禁模块特立独行）：
-           质量闸改用乘子前 raw_max_score 判，避免大盘观望（gate≈0.52）时把「大盘差」误报成「无强票」。 */
+           质量闸改用乘子前 raw_max_score 判，避免大盘观望（gate≈0.52）时把「大盘差」误报成「无强票」。
+           🔴 2026-12-13 二次对齐（主人令「按建议全部改好」）：分辩度阈值已从写死 10 改为
+           generate_top10 内的**自校准**判据（绝对地板 3.0 + 近 20 交易日中位数×0.75），
+           本卡不得再用写死 10 复判一次（否则同一事实两套阈值，必然再次打架）。
+           现口径：质量闸只认 validity.status；raw_max_score 仅作展示用。 */
         var _fsRaMax = (_fsVo && typeof _fsVo === 'object' && _fsVo.raw_max_score != null) ? Number(_fsVo.raw_max_score) : _fsMax;
         var _fsGateSup = (_fsVo && typeof _fsVo === 'object' && _fsVo.gate_suppressed) ? true : false;
         var _fsTxt, _fsTone;
         if(_fsSt !== '' && _fsSt !== 'ok'){
           _fsTxt = '本次榜单<b>质量闸未过</b>（'+_fsSt+(_fsWhy?('：'+_fsWhy):'')+'）⇒ 只作候选观察，不构成买入依据';
-          _fsTone = 'gold';
-        } else if(_fsRaMax < 10){
-          _fsTxt = '乘子前最高分仅 '+_fsRaMax.toFixed(1)+'（闸门 10）⇒ 今日无强票，宁可不做，别在弱信号里硬选';
           _fsTone = 'gold';
         } else if(_fsGateSup){
           _fsTxt = '乘子前最高分 <b>'+_fsRaMax.toFixed(1)+'</b>（榜内 '+_fsShow.length+' 只）⇒ 榜单质量已过闸，'
@@ -20220,15 +20221,18 @@ window.__renderV8CalToday();
        现改用**乘子前**分数 raw_max_score 判股票质量；gate_suppressed 时
        单出「大盘观望」风险条，不再把「大盘差」误报成「股票差」。 */
     var _vld = (TD && TD.validity) || {};
-    var _raMax = (_vld.raw_max_score != null ? Number(_vld.raw_max_score) : Number(_vld.max_score || 0));
-    if (String(_vld.status || '') !== 'ok' || _raMax < 10) {
+    /* 🆕 2026-12-13 缺陷 B/C：分辩度阈值已在 generate_top10._assess_validity 改为
+       **自校准**（绝对地板 3.0 + 近 20 个交易日 raw_max 中位数的 75%），
+       前端不再复判写死的 10 —— 旧写法 `_raMax < 10` 与评分类量纲（total_score 2~6）脱节，
+       会把健康榜永久判成降级、把可买额度永久压到 0。现只消费 validity.status 单一真源。 */
+    if (String(_vld.status || '') !== 'ok') {
       el.innerHTML = '<div class="note" style="padding:16px 18px;line-height:1.8;color:var(--sub)">'
         + '<b style="color:#ffd024">今日只出「候选观察」，不展示 Top3</b><br>'
         + '榜单日期 ' + (TD && TD.update_time ? String(TD.update_time).slice(0,10) : '—')
         + ' · validity=' + String(_vld.status || '缺失')
         + ' · 乘子前最高分=' + String(_vld.raw_max_score == null ? (_vld.max_score == null ? '—' : _vld.max_score) : _vld.raw_max_score)
         + (_vld.gate_multiplier != null ? ' · 择时闸门×' + Number(_vld.gate_multiplier).toFixed(2) : '')
-        + '（健康阈值 ≥10）<br>'
+        + '（分辩度：绝对地板 3.0 · 近20日中位数自校准）<br>'
         + '原因：' + String(_vld.reason || '榜单分辨度不足或状态降级')
         + '。候选池与因子榜照常可查，但分数接近并列不等于「未来收益率最高」，故不硬排前 3。</div>';
       return;
