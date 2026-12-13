@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-12 23:59",
+ "update_time": "2026-12-13 22:04",
  "legend": [
   {
    "title": "重要政策",
@@ -207,6 +207,12 @@
        "cls": "imp",
        "released": false,
        "confirmed": true
+      },
+      {
+       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
+       "cls": "imp",
+       "released": false,
+       "confirmed": true
       }
      ]
     },
@@ -219,6 +225,12 @@
        "text": "🇨🇳 CPI/PPI数据",
        "cls": "data2",
        "released": true
+      },
+      {
+       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）（第2天）",
+       "cls": "imp",
+       "released": false,
+       "confirmed": true
       }
      ]
     },
@@ -237,20 +249,13 @@
     {
      "num": 12,
      "dim": false,
-     "today": true,
-     "events": [
-      {
-       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
-      }
-     ]
+     "today": false,
+     "events": []
     },
     {
      "num": 13,
      "dim": false,
-     "today": false,
+     "today": true,
      "events": []
     }
    ]
