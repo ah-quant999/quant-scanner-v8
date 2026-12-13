@@ -147,7 +147,7 @@ window.__domReadyFns=[];
     <script src="data/MARKET_VERDICT.js?v=96193ab3aa" defer></script>
     <!-- 🎯 2026-11-26 主人拍板：今日作战指令·唯一裁决卡（gen_verdict.py，纯合成器零新预测；
          仓位 = min(攻防档位, 情绪闸门, 风控系数)；数据落 raw_data/verdict.json，口径见逻辑详解页） -->
-    <script src="data/V8_VERDICT.js?v=4ad2d0c86a" defer></script>
+    <script src="data/V8_VERDICT.js?v=daaa3bb196" defer></script>
     <script src="data/SECTOR_FUND_FLOW.js?v=e930062274" defer></script>
     <script src="data/SECTOR_NEWS.js?v=813b6b7e5b" defer></script>
     <script src="data/ETF_NET_SUBSCRIPTION.js?v=e12debee82" defer></script>
@@ -1440,12 +1440,12 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/SH_SZ_HISTORY.js?v=6a03fd5a1e" defer></script>
 <script src="data/CANDIDATE.js?v=87ff7e59cc" defer></script>
 
-    <script src="data/STOCK_STOP_DATA.js?v=4cca8353dc" defer></script>
+    <script src="data/STOCK_STOP_DATA.js?v=40bd648c00" defer></script>
 
 <script src="data/OPTIMIZED_STRATEGY.js?v=9f1d514d6d" defer></script>
 <script src="data/EXPERIMENT.js?v=379b0ab12a" defer></script>
 <!-- 🆕 2026-12-03 长线池（3 红利ETF + 2 个股）· 每日只更新价格不复排名，gen_longline_pool.py 产出 --><!-- 🔒 持仓数据只在私有控制台加载；公开站不注入（head 闸门判定），避免持仓被公开站直接拉到 -->
-<script>if(window.__V8_OPS__)document.write('<script src="data/LONGLINE_POOL.js?v=09c6abeb0c" defer><\/script>');</script><!-- 📈 2026-12-03 超额跟踪（周更）：只含聚合口径不含个券，仍只在控制台加载（与持仓同源，不给公开站） --><script>if(window.__V8_OPS__)document.write('<script src="data/ALPHA_TRACK.js?v=8fb9c9bbdb" defer><\/script>');</script><script src="data/FINAL_RECOMMEND_DATA.js?v=48e8201d1d" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=9dd2c6f247" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=7c60daaac6" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
+<script>if(window.__V8_OPS__)document.write('<script src="data/LONGLINE_POOL.js?v=09c6abeb0c" defer><\/script>');</script><!-- 📈 2026-12-03 超额跟踪（周更）：只含聚合口径不含个券，仍只在控制台加载（与持仓同源，不给公开站） --><script>if(window.__V8_OPS__)document.write('<script src="data/ALPHA_TRACK.js?v=8fb9c9bbdb" defer><\/script>');</script><script src="data/FINAL_RECOMMEND_DATA.js?v=e77aba27e6" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=513c57f606" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=58b212c15c" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
 <script src="data/V8_POOL_TRACKER.js?v=b9c6bf747a" defer></script>
     <script src="data/IMA_STRONG_STOCK.js?v=b90ee95815" defer></script>
     <script src="data/NATIONAL_TEAM.js?v=dd2b45dfa1" defer></script>
@@ -1462,7 +1462,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <!-- 🔴 2026-10-06 CN runner2号机的工程师：ALGO_TRACK.js 经全文件审计为「全局零读取」死注入（renderLifeBacktests 实际读 window.IMA_STRONG_BACKTEST，非 ALGO_TRACK；上方 2026-09-16 注释「回测页需要它」与实证不符）⇒ 移除前端 script 注入。生成管线与后端监控见 ALGO_TRACK 类处理（护栏：非孤立死注入前不擅删管线）。 -->
 <script src="data/ETF_PULSE.js?v=9cc4d33225" defer></script>
 <script src="data/ETF_DAILY_MONITOR.js?v=e5e08a3f56" defer></script>
-<script src="data/TOP10_DAILY.js?v=1fe8d0894c" defer></script>
+<script src="data/TOP10_DAILY.js?v=7691705810" defer></script>
 <!-- 🔴 2026-11-29 阿狸咪·轻量化（主人令「要轻量版」）：做T空间改**按需加载**。
      实测 data/DO_T_SPACE.js = 1.64MB / 9,505 只，占开页数据量 5.07MB 的 31%，
      但渲染入口只有 window.renderDoTSpace(code)（个股查询时才调，见 doV8Query）。
