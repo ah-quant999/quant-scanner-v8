@@ -1,101 +1,5 @@
 [
  {
-  "date": "2026-09-11",
-  "time": "01:47:52",
-  "overall": "fail",
-  "summary": {
-   "ok": 110,
-   "warn": 11,
-   "fail": 5,
-   "total": 126
-  },
-  "warn_items": [
-   {
-    "id": "FACTOR_LAB",
-    "name": "因子实验室",
-    "message": "本机baostock被风控黑名单(err=10001011匿名用户)，无替代数据源，需小九中国IP+浏览器UA在线刷全市场3200只财务+ROE+异常换手。本机无法产出，保留旧数据待小九。"
-   },
-   {
-    "id": "RPS_BACKTEST",
-    "name": "RPS A档回测",
-    "message": "需 baostock 拉前复权K线计算 T+1/T+20 持有期收益。本机 baostock 被风控黑名单(err=10001011匿名用户)，无凭据。阿狸咪走 v8/backtest_rps_offline.py 离线半残版（kline_"
-   },
-   {
-    "id": "local_sync",
-    "name": "本地与 origin/main 同步",
-    "message": "git fetch origin 失败（网络/认证）：TimeoutExpired，跳过同步检查"
-   },
-   {
-    "id": "dom_taskScheduleBody",
-    "name": "DOM #taskScheduleBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttBackBody",
-    "name": "DOM #ttBackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttThrBody",
-    "name": "DOM #ttThrBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttSvlBody",
-    "name": "DOM #ttSvlBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttTrackBody",
-    "name": "DOM #ttTrackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsAdvBody",
-    "name": "DOM #stcrdsAdvBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsEliteBody",
-    "name": "DOM #stcrdsEliteBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_healthCheckBody",
-    "name": "DOM #healthCheckBody",
-    "message": "静态占位符(JS渲染)"
-   }
-  ],
-  "fail_items": [
-   {
-    "id": "dom_phMacroBody",
-    "name": "DOM #phMacroBody",
-    "message": "未找到元素"
-   },
-   {
-    "id": "all_ALGO_TRACK",
-    "name": "ALGO_TRACK",
-    "message": "ALGO_TRACK.js 更新于 昨日 01:30；超过通用红线 1440 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
-   },
-   {
-    "id": "all_STOCK_RPS_DATA",
-    "name": "STOCK_RPS_DATA",
-    "message": "STOCK_RPS_DATA.js 更新于 昨日 01:23；超过通用红线 1440 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
-   },
-   {
-    "id": "all_TRIPLE_HISTORY",
-    "name": "TRIPLE_HISTORY",
-    "message": "TRIPLE_HISTORY.js 更新于 昨日 01:27；超过通用红线 1440 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
-   },
-   {
-    "id": "all_VOLATILITY",
-    "name": "VOLATILITY",
-    "message": "VOLATILITY.js 更新于 昨日 01:28；超过通用红线 1440 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
-   }
-  ],
-  "tz": "Asia/Shanghai"
- },
- {
   "date": "2026-09-12",
   "time": "01:49:57",
   "tz": "Asia/Shanghai",
@@ -3200,6 +3104,65 @@
     "id": "SECTOR_LEADERS",
     "name": "主升/启动板块·龙头股",
     "message": "更新于 昨日 02:18；超过阈值 1976 分钟"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "time": "13:41:53",
+  "tz": "Asia/Shanghai",
+  "overall": "fail",
+  "summary": {
+   "ok": 133,
+   "warn": 4,
+   "fail": 4,
+   "limited": 0,
+   "info": 0,
+   "other": 0,
+   "total": 141
+  },
+  "warn_items": [
+   {
+    "id": "RUNNER_STATUS_HEALTH",
+    "name": "小九 runner 心跳",
+    "message": "超 6.0 小时未更新（疑似丢跑）；今日 05:20"
+   },
+   {
+    "id": "runner_local",
+    "name": "runner 本地检测",
+    "message": "runner进程=正常; 服务=NOT_FOUND; 日志=扫描 1 份日志，发现 1 类错误（git退出码128）; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8"
+   },
+   {
+    "id": "runner_github",
+    "name": "runner GitHub API 检测",
+    "message": "cn_fetch 最新一次失败（非 checkout，连续 1 次）（本地状态: runner进程=正常; 服务=NOT_FOUND; 日志=扫描 1 份日志，发现 1 类错误（git退出码128）; GitHub=self-hosted "
+   },
+   {
+    "id": "runner",
+    "name": "self-hosted runner",
+    "message": "runner 本地检测:warn-runner进程=正常; 服务=NOT_FOUND; 日志=扫描 1 份日志，发现 1 类错误（git退出码128）; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkou"
+   }
+  ],
+  "fail_items": [
+   {
+    "id": "SECTOR_LEADERS",
+    "name": "主升/启动板块·龙头股",
+    "message": "更新于 12-11 02:18；超过阈值 3326 分钟"
+   },
+   {
+    "id": "all_ALPHA_TRACK",
+    "name": "ALPHA_TRACK",
+    "message": "ALPHA_TRACK.js 更新于 2026-12-03 19:46:46；超过低频红线 12960 分钟（9 天，按生产者节拍） —— 请检查周末批是否执行（run_algorithms.py weekend stage / v8_we"
+   },
+   {
+    "id": "all_LONGLINE_POOL",
+    "name": "LONGLINE_POOL",
+    "message": "LONGLINE_POOL.js 更新于 12-09 16:30；超过通用红线 4500 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
+   },
+   {
+    "id": "all_SECTOR_RESONANCE",
+    "name": "SECTOR_RESONANCE",
+    "message": "SECTOR_RESONANCE.js 更新于 12-10 09:06；超过通用红线 4500 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
    }
   ]
  }
