@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-13 05:19:35",
-  "update_time": "2026-12-13 05:19:35",
+  "generated": "2026-12-13 09:16:02",
+  "update_time": "2026-12-13 09:16:02",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
   "n_top": 3,
-  "days": 61,
+  "days": 62,
   "date_from": "2026-09-03",
-  "date_to": "2026-12-12",
+  "date_to": "2026-12-13",
   "by_date": {
     "2026-09-03": {
       "date": "2026-09-03",
@@ -2577,16 +2577,60 @@
     },
     "2026-12-12": {
       "date": "2026-12-12",
-      "update_time": "2026-12-13 05:17:00",
-      "file": "final_recommend_20261213.json",
+      "update_time": "2026-12-12 23:51:55",
+      "file": "final_recommend_20261212.json",
       "degraded": false,
       "top3": [
         {
           "rank": 1,
           "code": "688059",
           "name": "华锐精密",
-          "close": null,
-          "close_date": null,
+          "close": 71.04,
+          "close_date": "2026-12-12",
+          "final_score": 4.9,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        },
+        {
+          "rank": 2,
+          "code": "600885",
+          "name": "宏发股份",
+          "close": 34.27,
+          "close_date": "2026-12-12",
+          "final_score": 4.0,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        },
+        {
+          "rank": 3,
+          "code": "300408",
+          "name": "三环集团",
+          "close": 67.2,
+          "close_date": "2026-12-12",
+          "final_score": 3.9,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        }
+      ]
+    },
+    "2026-12-13": {
+      "date": "2026-12-13",
+      "update_time": "2026-12-13 09:16:01",
+      "file": "final_recommend_20261213.json",
+      "degraded": true,
+      "top3": [
+        {
+          "rank": 1,
+          "code": "688059",
+          "name": "华锐精密",
+          "close": 71.04,
+          "close_date": "2026-12-13",
           "final_score": 5.1,
           "resonance": 1,
           "sources": [
@@ -2597,8 +2641,8 @@
           "rank": 2,
           "code": "600885",
           "name": "宏发股份",
-          "close": null,
-          "close_date": null,
+          "close": 34.27,
+          "close_date": "2026-12-13",
           "final_score": 4.2,
           "resonance": 1,
           "sources": [
@@ -2609,8 +2653,8 @@
           "rank": 3,
           "code": "300408",
           "name": "三环集团",
-          "close": null,
-          "close_date": null,
+          "close": 67.2,
+          "close_date": "2026-12-13",
           "final_score": 4.1,
           "resonance": 1,
           "sources": [
