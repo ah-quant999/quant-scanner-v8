@@ -851,6 +851,156 @@ def _content_ts(content: bytes):
     return None
 
 
+# ═══════════════════════════════════════════════════════════════════════════
+# 🛡🛡 2026-12-13 事故修复（guard-fix）：防倒退守卫的两处盲区
+#
+#   【事故】`v8 cn fetch: 2026-12-13 09:29`（commit 54bf1eb480）用**旧版内容**覆盖 main 新版：
+#     · raw_data/stock_names.json：update_time 2026-12-13 05:19:10 → 2026-12-12 03:04:44
+#       （两版**字节数完全相同 2,094,450** ⇒ 推的是「同一份内容的旧时间戳版本」，本地陈旧 checkout）
+#     · raw_data/gold_pool.json  ：2026-12-13 04:32:55 → 2026-12-12 10:47:32
+#   旧守卫本该拦住，却有两处漏：
+#   【盲区一】stock_names.json 是单行 JSON，"update_time" 在**字节 2,094,414（文件尾）**，
+#     而守卫取远端只读头部 256KB ⇒ rts=None ⇒ 落到「通道通了但没读到时间戳 ⇒ 正常放行」⇒ 旧版过关。
+#   【盲区二】gold_pool*.json 在 _NO_REGRESSION_GUARD 里被**整条豁免**，一个字节都不比对。
+#   【修法】
+#     ① 头部读不到时间戳 ⇒ **放开到 8MB 重取一次全文**再判；重取仍无戳才放行，且必须
+#        记日志 + 计数（不让盲区重新变静默）；重取失败 / 重取后仍是截断前缀 ⇒ 按 guard_miss
+#        （宁可不推，绝不倒退）。
+#     ② 池类不再整条跳过，改用 data_date（YYYY-MM-DD，日级）兜底比对 —— 见 _regression_verdict。
+# ═══════════════════════════════════════════════════════════════════════════
+_DATE_KEYS = ("data_date", "trade_date", "dataDate")
+_DATE_RE = re.compile(
+    rb'"(?:data_date|trade_date|dataDate)"\s*:\s*"(\d{4})[-/](\d{1,2})[-/](\d{1,2})')
+
+
+def _norm_date(v):
+    """把日期归一成 YYYY-MM-DD（补零、T/斜杠统一成连字符）；无法识别返回 None。"""
+    if not isinstance(v, str):
+        return None
+    s = v.strip().replace("T", " ").replace("/", "-")
+    m = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})", s)
+    if not m:
+        return None
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if not (1 <= mo <= 12 and 1 <= d <= 31):
+        return None
+    return "%04d-%02d-%02d" % (y, mo, d)
+
+
+def _content_date(content: bytes):
+    """从 JSON 顶层取「数据日期」data_date，归一为 YYYY-MM-DD；取不到返回 None。
+
+    池类产物（gold_pool*.json）专用，理由见 _regression_verdict 的 12-13 事故注释。
+    ⚠️ 与 _content_ts 的精度不同（本函数**日级**、_content_ts **分钟级**）——
+       两者**绝不互相比较**；同一判定内只用一种口径（见 _regression_verdict）。
+    """
+    if not content:
+        return None
+    try:
+        obj = json.loads(content.decode("utf-8"))
+        if isinstance(obj, dict):
+            for k in _DATE_KEYS:
+                d = _norm_date(obj.get(k))
+                if d:
+                    return d
+    except Exception:
+        pass
+    # 兜底：正则扫描头部（兼容截断；data_date 在 v8 池类产物中位于文件头部）
+    m = _DATE_RE.search(content[:1 << 20])
+    if m:
+        return _norm_date("%s-%s-%s" % (m.group(1).decode("ascii"),
+                                        m.group(2).decode("ascii"),
+                                        m.group(3).decode("ascii")))
+    return None
+
+
+def _looks_truncated(text, expect_len=None):
+    """粗判远端正文是否只是被截断的**前缀**（_blob_text(require_full=False) 断流时会返回部分字节）。
+
+    判据：去掉尾部空白后不像 JSON/JS 收尾（`}` `]` `;`），**且**字节数比本地待推内容还短。
+    用于「重取全文后仍取不到时间戳」的兜底：那种情况不能当「远端本来没时间戳」静默放行。
+    """
+    if not text:
+        return False
+    if text.rstrip().endswith(("}", "]", ";")):
+        return False
+    if expect_len and len(text.encode("utf-8", "replace")) >= expect_len:
+        return False
+    return True
+
+
+def _regression_verdict(path, content, remote_sha, base_sha, pool_paths=frozenset()):
+    """🛡 防倒退判定**唯一入口**（抽成模块级函数便于夹具单测：monkeypatch _blob_text 即可跑）。
+
+    返回 (status, extra)：
+      ("pass", None)                  允许推送
+      ("regressed", (本地值, 远端值))  本地更旧 ⇒ 绝不覆盖远端
+      ("guard_miss", None)            远端通道失败 / 重取后仍是截断前缀 ⇒ 无法核验（累计计数，超阈值中止整轮）
+      ("noverify", (本地值, 原因))     远端**确实**没有可识别时间戳（已重取全文）⇒ 放行，但必须打日志计数
+
+    🔴 池类（pool_paths）为何用 data_date 而不是 update_time（2026-09-13 自锁 vs 12-13 事故）：
+       · 09-13 的豁免理由：scanner.py 侧落盘**不设顶层 update_time**，产出继承 prev 旧值 ⇒
+         用 update_time 比 ⇒ 本地永远 < 远端 ⇒ 永久拒推自锁。
+       · 但「整条豁免」又放行了 12-13 的倒退（gold_pool update_time 12-13 04:32:55 被
+         12-12 10:47:32 顶掉）。
+       · data_date 是扫描链按**交易日**写入的，与会继承的 update_time 无关 ⇒ 既能拦「旧 checkout
+         推旧池」这类倒退，又不会自锁。代价是日级精度（同日内的倒退拦不住）——见报告「残留风险」。
+    """
+    if not remote_sha or not path.endswith((".json", ".js")):
+        return ("pass", None)
+
+    # ── 池类：data_date 比对（任一侧取不到 ⇒ 放行，不新增自锁）────────────────
+    if path in pool_paths:
+        ldd = _content_date(content)
+        if not ldd:
+            return ("pass", None)
+        rtext, _chan = _blob_text(base_sha, path, remote_sha, max_bytes=256 * 1024)
+        if not rtext:
+            # 远端读不到：按现状放行（不新增自锁），但必须留痕
+            return ("noverify", (ldd, "池类远端读取失败，data_date 无法核对"))
+        rdd = _content_date(rtext.encode("utf-8"))
+        if not rdd:
+            return ("noverify", (ldd, "池类远端无 data_date，无法核验"))
+        if ldd < rdd:
+            return ("regressed", (ldd, rdd))
+        return ("pass", None)
+
+    # ── 普通产物：update_time / last_update 等分钟级时间戳 ────────────────────
+    lts = _content_ts(content)
+    if not lts:
+        return ("pass", None)
+    # 🛡 2026-09-17：取远端时间戳走 contents?ref= raw 通道，只读头部 256KB
+    #   （绕开 ~1.2MB 传输墙）。旧实现 GET /git/blobs/{sha} 在 1.2MB 级必现
+    #   IncompleteRead ⇒ 488s 无进展 ⇒ 看门狗强退 ⇒ 整批零推送。
+    rtext, _chan = _blob_text(base_sha, path, remote_sha, max_bytes=256 * 1024)
+    if not rtext:
+        # 🔴🔴 通道**本身**失败（raw + base64 双通道皆不可用）≠「本地更新」。
+        #   此时若静默放行，等于用 checkout 时刻的旧内容覆盖远端新版 ——
+        #   正是 08-09 大范围数据回退故障的成因。故累计计数，超阈值中止整轮。
+        return ("guard_miss", None)
+    rts = _content_ts(rtext.encode("utf-8"))
+    if not rts:
+        # 🛡🛡 2026-12-13 事故修复：时间戳可能在**文件尾部**（stock_names.json 在字节 2,094,414，
+        #   头部 256KB 里只有 data 数组）⇒ 必须放开到 8MB **重取一次全文**再判，
+        #   绝不因为「头部没读到」就当「远端没有时间戳」放行。
+        #   不传 require_full=True：那是给「取全文改写再上传」用的严格模式，这里只需覆盖到尾部。
+        rtext2, _chan2 = _blob_text(base_sha, path, remote_sha,
+                                    max_bytes=8 * 1024 * 1024,
+                                    local_size=len(content))
+        if not rtext2:
+            return ("guard_miss", None)      # 网络失败 ≠ 远端无时间戳（同上述 08-09 成因）
+        rts = _content_ts(rtext2.encode("utf-8"))
+        if not rts:
+            if _looks_truncated(rtext2, len(content)):
+                # 重取后仍是截断前缀（没吃到文件尾）⇒ 不敢放行
+                return ("guard_miss", None)
+            # 全文已取到、确实没有可识别时间戳 ⇒ 保持原语义放行，但**必须记日志计数**
+            return ("noverify", (lts, "远端无时间戳，已重取全文"))
+    if lts < rts:
+        return ("regressed", (lts, rts))
+    return ("pass", None)
+
+
 
 def walk_extra():
     """额外推送文件（不在 raw_data/，但由算法脚本直接写 data/）。
@@ -1347,6 +1497,9 @@ def main():
     unchanged = 0
     regressed = []
     _guard_miss = []
+    # 🛡 2026-12-13：防倒退「无法核验」清单（远端确实无时间戳 / 池类 data_date 缺一侧）。
+    #   放行但绝不静默 —— 收工统计里必须看得见（见下方「未核验」）。
+    _guard_noverify = []
 
     def _push_one(path, content):
         """单文件：防倒退守卫 + blob 上传。只读全局、只返回结果（线程安全）。
@@ -1354,6 +1507,7 @@ def main():
         返回 (status, path, extra)：
           unchanged / guard_miss / uploaded     -> extra = None / None / new_sha
           regressed -> extra = (local_ts, remote_ts)
+          uploaded_noverify -> extra = (new_sha, (local_ts, 原因))  # 远端无时间戳、重取全文后放行并计数
           failed    -> extra = 错误码
         """
         local_sha = _blob_sha(content)
@@ -1361,7 +1515,7 @@ def main():
         # (1) 内容完全一致：直接复用远端 sha，省一次 blob 上传
         if remote_sha and local_sha == remote_sha:
             return ("unchanged", path, None)
-        # (2) 内容不同：比对时间戳，本地更旧则保留远端版本，绝不覆盖
+        # (2) 内容不同：防倒退判定，本地更旧则保留远端版本，绝不覆盖
         # 🛡🛡 2026-09-22 扩展（阿狸咪的工程师，家机实证）：`.js` 同样纳入防倒退闸。
         #   【铁证】23:03:34 `v8 cn fetch`（旧树 checkout）一笔提交改写 19 个 data/*.js，
         #     内嵌时间戳比对 22:55 版 -> 23:03 版：倒退 11 / 前进 7 / 丢戳 1
@@ -1370,25 +1524,18 @@ def main():
         #   【为何安全】_content_ts 只认 update_time/gen_time/calc_time/run_time/
         #     fetch_time/snapshot_time/last_time/fetched_at（不含 republish_time，故构建重戳不触发）；
         #     取不到时间戳 ⇒ 直接放行；本地更新则天然 lts>rts 放行。
-        if (remote_sha and path.endswith((".json", ".js"))
-                and path not in _NO_REGRESSION_GUARD):
-            lts = _content_ts(content)
-            if lts:
-                # 🛡 2026-09-17 一劳永逸：取远端时间戳走 contents?ref= raw 通道
-                #   （只读头部 256KB，绕开 ~1.2MB 传输墙）。旧实现 GET /git/blobs/{sha}
-                #   在 1.2MB 级必现 IncompleteRead ⇒ 488s 无进展 ⇒ 看门狗强退 ⇒ 整批零推送。
-                rtext, _chan = _blob_text(base_sha, path, remote_sha, max_bytes=256 * 1024)
-                rts = _content_ts(rtext.encode("utf-8")) if rtext else None
-                if rts and lts < rts:
-                    return ("regressed", path, (lts, rts))
-                if rtext and not rts:
-                    # 通道通了、只是该 JSON 顶层没有可识别时间戳 ⇒ 正常放行
-                    pass
-                elif not rtext:
-                    # 🔴🔴 通道**本身**失败（raw + base64 双通道皆不可用）≠「本地更新」。
-                    #   此时若静默放行，等于用 checkout 时刻的旧内容覆盖远端新版 ——
-                    #   正是 08-09 大范围数据回退故障的成因。故累计计数，超阈值中止整轮。
-                    return ("guard_miss", path, None)
+        # 🛡🛡 2026-12-13 事故修复：判定逻辑整体移到模块级 _regression_verdict（可单测），
+        #   两处盲区（尾部时间戳读不到 / 池类整条豁免）的修复见那里的注释。
+        #   ⚠️ noverify = 「放行但没能核验」：**必须继续上传**（否则等于把该文件静默丢掉），
+        #      只是把「未核验」事实随结果带出去计数、打日志。
+        _noverify = None
+        if remote_sha and path.endswith((".json", ".js")):
+            _verdict, _vx = _regression_verdict(path, content, remote_sha, base_sha,
+                                               _NO_REGRESSION_GUARD)
+            if _verdict in ("regressed", "guard_miss"):
+                return (_verdict, path, _vx)
+            if _verdict == "noverify":
+                _noverify = _vx
         # (3) blob 上传（幂等：内容相同则 sha 相同）
         # 🔴 2026-09-02 根治令（涨停热力连续多轮静默丢数据事故）：重试 3 -> 8 次，
         #   退避封顶 30s（1/2/4/8/16/30/30，总约 91s），足以跨过 GitHub 服务端 5xx
@@ -1413,6 +1560,8 @@ def main():
                 _t.sleep(wait)
         if b is None or "__error__" in b:
             return ("failed", path, (b or {}).get("__error__"))
+        if _noverify is not None:
+            return ("uploaded_noverify", path, (b["sha"], _noverify))
         return ("uploaded", path, b["sha"])
 
     from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -1459,6 +1608,10 @@ def main():
             regressed.append((_p, _extra[0], _extra[1]))
         elif _st == "guard_miss":
             _guard_miss.append(_p)
+        elif _st == "uploaded_noverify":
+            # 已上传，只是「没核验成」——两者都要记，别让盲区静默
+            new_entries[_p] = _extra[0]
+            _guard_noverify.append((_p, _extra[1]))
         elif _st == "failed":
             failed_paths.append(_p)
             print(f"  ⚠️ 跳过（{_BLOB_MAX_TRY} 次均失败，HTTP {_extra}）: {_p}")
@@ -1467,8 +1620,8 @@ def main():
         _beat()
     if not _deadline_hit:
         _ex.shutdown(wait=False)
-    print(f"📊 并发推送收工：耗时 %.0fs / 未变化 %d / 防倒退 %d / 待更新 %d / 失败 %d"
-          % (_t.time() - _t0_push, unchanged, len(regressed),
+    print(f"📊 并发推送收工：耗时 %.0fs / 未变化 %d / 防倒退 %d / 未核验 %d / 待更新 %d / 失败 %d"
+          % (_t.time() - _t0_push, unchanged, len(regressed), len(_guard_noverify),
              len(new_entries), len(failed_paths)))
 
     # ── 2026-08-15 根治「cn 单独推送 5 个 extra 文件后 ?v 失配」────────────
@@ -1530,14 +1683,23 @@ def main():
     #   此前只重算 index.html，data/raw_data 沿用旧基线结论，正是 09-24 旧版回灌的成因。
     _guarded_base = base_sha
 
-    print(f"📊 未变化 {unchanged} / 防倒退跳过 {len(regressed)} / 待更新 {len(new_entries)}")
+    print(f"📊 未变化 {unchanged} / 防倒退跳过 {len(regressed)} / 未核验 {len(_guard_noverify)}"
+          f" / 待更新 {len(new_entries)}")
     # 🛡 2026-08-22 规模巡检（主人令）：单次提交过大 = 全量重建/仓库膨胀信号，告警便于及时发现
     if len(new_entries) > 300:
         print(f"⚠️ 单次提交 {len(new_entries)} 个文件（>300）——推送规模偏大，"
               f"疑似全量重建或仓库膨胀，请核查来源驱动清单是否生效")
     if regressed:
         for p, lts, rts in regressed:
-            print(f"  🛡️ 防倒退跳过 {p}: 本地({lts}) < 远端({rts})")
+            # 池类是按 data_date 比的（日级），其余是 update_time 等（分钟级）—— 标注口径便于排查
+            _kind = "data_date" if p in _NO_REGRESSION_GUARD else "时间戳"
+            print(f"  🛡️ 防倒退跳过 {p}: 本地({lts}) < 远端({rts}) [{_kind}]")
+    if _guard_noverify:
+        # 🛡 2026-12-13 事故修复：盲区不得再静默 —— 无法核验的文件名逐条打出
+        for _p, _nv in _guard_noverify:
+            _lv, _why = (_nv if isinstance(_nv, (tuple, list)) and len(_nv) == 2
+                         else (_nv, "远端无时间戳，已重取全文"))
+            print(f"  🛡️ 防倒退无法核验（{_why}）: {_p} 本地({_lv})")
     if failed_paths:
         print(f"⚠️ 共 {len(failed_paths)} 个文件上传失败，将保留远程旧版本: {failed_paths}")
         # 🔴 2026-09-02 根治令：原逻辑只 print 一行 ⚠️，workflow 依旧报 success（假绿），
@@ -1657,20 +1819,23 @@ def main():
                 _rsha = _existing2.get(_p)
                 if not _rsha:
                     _kept[_p] = _sha; continue          # 新基线里没有 ⇒ 新文件，放行
-                _lt = _content_ts(files[_p])
-                if not _lt:
-                    _kept[_p] = _sha; continue          # 本地无时间戳 ⇒ 不拦（与原守卫同口径）
-                _rtxt, _chan = _blob_text(base_sha2, _p, _rsha, max_bytes=256 * 1024)
-                if not _rtxt:
+                # 🛡 2026-12-13：复验必须走与首轮**同一个**判定函数（_regression_verdict）——
+                #   否则首轮刚修掉的盲区会在这里重开：旧代码只读头部 256KB ⇒ stock_names.json
+                #   （时间戳在字节 2,094,414）在这里同样取不到 _rt ⇒ 静默保留 ⇒ 旧版照样落地。
+                _v, _vx = _regression_verdict(_p, files[_p], _rsha, base_sha2,
+                                              _NO_REGRESSION_GUARD)
+                if _v == "regressed":
+                    _dropped += 1
+                    regressed.append((_p, _vx[0], _vx[1]))
+                    _kind = "data_date" if _p in _NO_REGRESSION_GUARD else "时间戳"
+                    print(f"  🛡️ 防倒退跳过（新基线复验） {_p}: 本地({_vx[0]}) < 远端({_vx[1]}) [{_kind}]")
+                    continue
+                if _v == "guard_miss":
                     _dropped += 1
                     print(f"  🛡️ 新基线复验通道失败 → 保守剔除 {_p}（宁缺勿错）")
                     continue
-                _rt = _content_ts(_rtxt.encode("utf-8"))
-                if _rt and _lt < _rt:
-                    _dropped += 1
-                    regressed.append((_p, _lt, _rt))
-                    print(f"  🛡️ 防倒退跳过（新基线复验） {_p}: 本地({_lt}) < 远端({_rt})")
-                    continue
+                if _v == "noverify":
+                    _guard_noverify.append((_p, _vx))
                 _kept[_p] = _sha
             new_entries = _kept
             _guarded_base = base_sha2
