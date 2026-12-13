@@ -26,7 +26,7 @@
 # ============================================================================
 
 meta:
-  updated: "2026-12-04 08:30"
+  updated: "2026-12-13 10:10"
   updated_by: 阿狸咪的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
@@ -34,7 +34,7 @@ meta:
   #   D 🔴 API 路径（本仓主用）：推单文件前重取该文件 blob sha；与读取时不一致
   #     ⇒ 不是 abort，而是**基于新内容重放**（追加语义天然可重放）
   #   E 推本文件时同一提交同步刷新 docs/ops/HANDOFF.ledger.json（[13/13] 门禁的外部锚）
-  next_id_seq: 198
+  next_id_seq: 199
   # 🔴 2026-11-06 瘦身：done/dropped 共 192 项归档至 docs/ops/HANDOFF.archive.yaml；活跃项仅留 68 项。同提交刷新 ledger.ids。
 items:
   - id: cred-ledger-js-build-race-deleted-1115
@@ -4738,4 +4738,39 @@ items:
       [4/8] align_logic_ops EXIT 0（只看 step 级，run conclusion 不可信）；
       ② 核 run head_sha ≥ 登记提交 sha；③ 逻辑详解页按第四方铁律同变更集更新。
     updated: "2026-12-09 17:47"
+    updated_by: 阿狸咪的工程师
+  - id: console-ops-overwrite-1213
+    owner: 小九（重打控制台，唯一具备 src/v8_index_with_ops.html 与 build.py 的一方）+ 阿狸咪（已止血/已加护栏，不再碰）
+    priority: P0
+    status: todo
+    created: 2026-12-13
+    title: 阿狸咪用公开站 index.html 直推 jiubao-console ⇒ 运维/暂未上架/已下架/逻辑详解全丢 + Basic Auth 密码墙被拆（已回滚，待小九按最新数据重打）
+    note: >
+      2026-12-12 主人令「控制台样式崩了，修复」→ 阿狸咪（本机 Cat）自建 shared/build_console.py，
+      09:19 CST 推 52c6f1bf/442a6acd、09:44 CST 推 407ba343 共三次直传 jiubao-console。
+      致命点两条：
+      ① 控制台完整首页 = 公开站 index.html **+ src/v8_index_with_ops.html 运维叠加片段**，该片段只在
+         小九机器上；公开站 index.html 自 2026-12-02 主人令起已把 sec-op 整段下架（导航仅 6 tab：
+         obs/td/rt/ph/final/query）⇒ 运维面板/暂未上架/已下架/v8·v6 逻辑详解**整段消失**。
+         主人当场发火：「你把我暂未上架、已下架、运维、v8\v6 的逻辑详解那些全都修复没了！！！！」
+      ② 阿狸咪把 functions/_middleware.js 换成「只做缓存」版本 ⇒ Basic Auth（realm="Jiubao Console"）被拆，
+         407ba343 预览域名实测匿名 200 / 1,521,367B（含长线池 5 只）⇒ 私密持仓面外泄。
+      另：同批还漏了 v8_main.css / v8_build.js / assets/echarts.min.js，CF Pages 对不存在路径回落
+         index.html(text/html) ⇒ 浏览器 strict MIME 拒载，控制台裸奔成无样式纯文本。
+      阿狸咪已止血（10:0x）：canonical 回滚 729a4118（12-06 完整版）、主域恢复 401、
+      删除 407ba343/52c6f1bf/442a6acd、残留 latest 7d174c97 仅 612B 占位页；
+      shared/build_console.py 加硬闸（产物无 Basic Auth 即 SystemExit，禁止打包）。
+      余下必须小九做：用 build.py 从**当前 main 的 index.html** 重打并叠加运维片段，
+      data/ 取 12-11 收盘口径，**保留 Basic Auth 中间件**，补全静态资源与 today/logic/v6-memo，
+      部署后删 7d174c97。交接件
+      docs/ops/handover/2026-12-13_1010_阿狸咪的工程师给小九_紧急_控制台被覆盖应急重打.md
+    verify_how: >-
+      ① 根路径 curl 必须 401 + WWW-Authenticate: Basic realm="Jiubao Console"（不得 200）；
+      ② 导航 ≥9 tab（含 运维 / 选股策略 / 逻辑详解），运维页内 暂未上架 / 已下架 两子页均在，
+         逻辑详解页 v8 与 v6 两套内容均在；
+      ③ 最终推荐卡头为 12-11 口径：V8_VERDICT.update_time=2026-12-13 09:40:05、
+         list_check.met=true、head.quota_pct=25.0、300408 target=70.72；
+      ④ /v8_main.css=text/css、/v8_build.js 与 /assets/echarts.min.js 与 /data/V8_VERDICT.js=application/javascript；
+      ⑤ latest_deployment 不再是 7d174c97（占位已删）。
+    updated: "2026-12-13 10:10"
     updated_by: 阿狸咪的工程师
