@@ -866,7 +866,8 @@ def _content_ts(content: bytes):
 #     ① 头部读不到时间戳 ⇒ **放开到 8MB 重取一次全文**再判；重取仍无戳才放行，且必须
 #        记日志 + 计数（不让盲区重新变静默）；重取失败 / 重取后仍是截断前缀 ⇒ 按 guard_miss
 #        （宁可不推，绝不倒退）。
-#     ② 池类不再整条跳过，改用 data_date（YYYY-MM-DD，日级）兜底比对 —— 见 _regression_verdict。
+#     ② 池类不再整条跳过：改用**成员集合超集判定**（远端 ⊆ 本地 ⇒ 放行；本地 ⊊ 远端 ⇒
+#        倒退），集合不可比时回落 data_date（YYYY-MM-DD）—— 见 _regression_verdict。
 # ═══════════════════════════════════════════════════════════════════════════
 _DATE_KEYS = ("data_date", "trade_date", "dataDate")
 _DATE_RE = re.compile(
@@ -929,6 +930,91 @@ def _looks_truncated(text, expect_len=None):
     return True
 
 
+_POOL_LIST_KEYS = ("stocks", "data", "members")
+_POOL_ID_KEYS = ("code", "symbol", "ts_code", "stock_code")
+
+
+def _pool_index(content):
+    """池类产物 → {成员标识: 成员体 dict}；解析不出成员返回 None。
+
+    取列表优先级：顶层 `stocks` → `data` → `members`。该列表可能是
+      · **dict**（键=成员标识、值=成员体 —— 实测 raw_data/gold_pool.json 的
+        `stocks` 就是 `{"sz_301487": {...}}`），此时 dict 键本身也当标识用；
+      · **list**（每项一个成员体）。
+    成员标识键优先级：`code` → `symbol` → `ts_code` → `stock_code`；都取不到则
+      dict 键兜底，仍取不到就跳过该元素（按约定）。
+    ⚠️ 两侧结构若不同（一侧只给键、一侧带 code），标识会互不相交 ⇒ 判定自动回落到
+       data_date 比对，绝不因口径不一致而误判倒退。
+    """
+    if not content:
+        return None
+    try:
+        obj = json.loads(content.decode("utf-8"))
+    except Exception:
+        return None
+    if not isinstance(obj, dict):
+        return None
+    seq = None
+    for k in _POOL_LIST_KEYS:
+        v = obj.get(k)
+        if isinstance(v, dict) and v:
+            seq = list(v.items())
+            break
+        if isinstance(v, list) and v:
+            seq = [(None, it) for it in v]
+            break
+    if not seq:
+        return None
+    idx = {}
+    for key, item in seq:
+        mid = None
+        if isinstance(item, dict):
+            for ik in _POOL_ID_KEYS:
+                v = item.get(ik)
+                if isinstance(v, (str, int)) and str(v).strip():
+                    mid = str(v).strip()
+                    break
+        elif isinstance(item, str) and item.strip():
+            mid = item.strip()
+        if not mid and isinstance(key, str) and key.strip():
+            mid = key.strip()
+        if mid:
+            idx[mid] = item if isinstance(item, dict) else {}
+    return idx or None
+
+
+def _pool_members(content):
+    """池类产物 → 成员标识集合（set[str]）；解析不出成员返回 None（_pool_index 的键集）。"""
+    idx = _pool_index(content)
+    return set(idx) if idx else None
+
+
+def _pool_last_dates(idx):
+    """{成员标识: 该成员「最近一次信号日期」YYYY-MM-DD}（history 里的 max(date)，无则 first_date）。
+
+    🔴 为什么只看**最近一次**、而不是 history 的全量日期集合：实测 gold_pool 的 history 是
+       **滚动窗口**（最长 31 条、104 只恰为 30 条、全局仅 36 个交易日）⇒ 合法的新版本会裁掉
+       最老的一天。若用「本地日期集合 ⊇ 远端」，正常前进也会被判倒退 ⇒ **永久自锁**。
+       最新日期只增不减，滚动裁剪永远不动它，故用它做退化信号。
+    """
+    out = {}
+    for mid, body in (idx or {}).items():
+        if not isinstance(body, dict):
+            continue
+        best = None
+        for h in (body.get("history") or []):
+            if isinstance(h, dict):
+                d = _norm_date(h.get("date"))
+                if d and (best is None or d > best):
+                    best = d
+        if not best:
+            best = _norm_date(body.get("first_date"))
+        if best:
+            out[mid] = best
+    return out
+
+
+
 def _regression_verdict(path, content, remote_sha, base_sha, pool_paths=frozenset()):
     """🛡 防倒退判定**唯一入口**（抽成模块级函数便于夹具单测：monkeypatch _blob_text 即可跑）。
 
@@ -938,32 +1024,73 @@ def _regression_verdict(path, content, remote_sha, base_sha, pool_paths=frozense
       ("guard_miss", None)            远端通道失败 / 重取后仍是截断前缀 ⇒ 无法核验（累计计数，超阈值中止整轮）
       ("noverify", (本地值, 原因))     远端**确实**没有可识别时间戳（已重取全文）⇒ 放行，但必须打日志计数
 
-    🔴 池类（pool_paths）为何用 data_date 而不是 update_time（2026-09-13 自锁 vs 12-13 事故）：
+    🔴 池类（pool_paths）为何用「成员集合」而不是 update_time / 光看 data_date
+       （2026-09-13 自锁 vs 2026-12-13 事故，两轮修订后的结论）：
        · 09-13 的豁免理由：scanner.py 侧落盘**不设顶层 update_time**，产出继承 prev 旧值 ⇒
          用 update_time 比 ⇒ 本地永远 < 远端 ⇒ 永久拒推自锁。
-       · 但「整条豁免」又放行了 12-13 的倒退（gold_pool update_time 12-13 04:32:55 被
+       · 「整条豁免」又放行了 12-13 的倒退（gold_pool update_time 12-13 04:32:55 被
          12-12 10:47:32 顶掉）。
-       · data_date 是扫描链按**交易日**写入的，与会继承的 update_time 无关 ⇒ 既能拦「旧 checkout
-         推旧池」这类倒退，又不会自锁。代价是日级精度（同日内的倒退拦不住）——见报告「残留风险」。
+       · 第一版改成 data_date：能拦「跨日倒退」，但 12-13 那对真实性两侧 data_date 都是
+         2026-12-11 ⇒ **仍然拦不住**（日级精度不够）。
+       · 现版：比对**成员集合** + 每只的**最近信号日**（池类「只增不减」是设计前提）。
+         远端成员本地缺 ⇒ regressed；成员齐但某只最近信号日本地更早 ⇒ regressed（12-13 实测
+         3 只：远端 2026-12-11 / 本地停在 12-04 等）；远端 ⊆ 本地且都不落后 ⇒ 放行
+         （覆盖 09-13 的合法合并场景，不自锁）。data_date 只在成员解析不出时兜底。
     """
     if not remote_sha or not path.endswith((".json", ".js")):
         return ("pass", None)
 
-    # ── 池类：data_date 比对（任一侧取不到 ⇒ 放行，不新增自锁）────────────────
+    # ── 池类：**成员集合 + 每只「最近信号日」判定**（核心）→ 回落 data_date ──────
+    #   🔴 2026-12-13 事故第二轮（team-lead 令）：data_date 只有日级精度，12-13 那对
+    #      gold_pool 两侧 data_date 都是 2026-12-11 ⇒ 日级比对**拦不住真事故**。
+    #      池类的本质约束是「只增不减」，故按成员判定（三层，从严到宽）：
+    #        ① 远端成员 ∉ 本地（local 真子集 / 缺成员）⇒ **regressed**：推上去就是丢信号。
+    #        ② 成员齐了，但某只的**最近信号日** 本地 < 远端 ⇒ **regressed**：说明远端已有更新
+    #           的信号记录，本地是陈旧副本（12-13 实测：3 只 远端 2026-12-11 / 本地停在 12-04 等）。
+    #        ③ 远端 ⊆ 本地且每只都不落后 ⇒ **pass**：这正是 2026-09-13 那条豁免要保护的正经
+    #           合并场景（scanner 不写 update_time ⇒ update_time 继承旧值 ⇒ 比 update_time 会自锁）。
+    #      ⚠️ 只比「最近信号日」而不比 history 全量日期集合：history 是滚动窗口（实测最长 31 条
+    #         / 104 只恰为 30 条），合法新版本会裁掉最老一天 ⇒ 全量集合判据会永久自锁。
+    #      成员/日期都解析不出 ⇒ 回落 data_date；再不行 ⇒ 放行但记 noverify（不静默）。
     if path in pool_paths:
-        ldd = _content_date(content)
-        if not ldd:
-            return ("pass", None)
-        rtext, _chan = _blob_text(base_sha, path, remote_sha, max_bytes=256 * 1024)
+        lidx = _pool_index(content)
+        # 远端必须**拿全**（池类 3MB 级）：一次 8MB 上限读；截断 ⇒ guard_miss，不许当「无法解析」放行
+        rtext, _chan = _blob_text(base_sha, path, remote_sha, max_bytes=8 * 1024 * 1024,
+                                  local_size=len(content))
         if not rtext:
-            # 远端读不到：按现状放行（不新增自锁），但必须留痕
-            return ("noverify", (ldd, "池类远端读取失败，data_date 无法核对"))
+            return ("guard_miss", None)          # 读不到 ≠ 无法解析（沿用既有语义：宁可不推）
+        if _looks_truncated(rtext, None):        # 池类 JSON 必然以 } 收尾 ⇒ 不闭合即截断
+            return ("guard_miss", None)
+        ridx = _pool_index(rtext.encode("utf-8"))
+        if lidx and ridx:
+            lset, rset = set(lidx), set(ridx)
+            missing = rset - lset                # ① 远端有、本地没有 ⇒ 丢成员
+            if missing:
+                return ("regressed", ("成员%d只" % len(lset),
+                                      "成员%d只（缺 %d 只）" % (len(rset), len(missing))))
+            llast, rlast = _pool_last_dates(lidx), _pool_last_dates(ridx)
+            stale = sorted(c for c, d in rlast.items() if llast.get(c) and llast[c] < d)   # ②
+            if stale:
+                return ("regressed",
+                        ("最新信号日 %s" % max(llast[c] for c in stale),
+                         "最新信号日 %s（%d 只更靠后）" % (max(rlast[c] for c in stale),
+                                                          len(stale))))
+            if lset == rset:
+                # 集合完全相等（无缺、无落后）⇒ 再借 data_date 兜一层（捕捉跨日倒退而不动成员）
+                ldd = _content_date(content)
+                rdd = _content_date(rtext.encode("utf-8"))
+                if ldd and rdd and ldd < rdd:
+                    return ("regressed", (ldd, rdd))
+            return ("pass", None)                # ③ 超集且不落后 ⇒ 合法合并，放行
+        # 成员解析不出 ⇒ 回落 data_date
+        ldd = _content_date(content)
         rdd = _content_date(rtext.encode("utf-8"))
-        if not rdd:
-            return ("noverify", (ldd, "池类远端无 data_date，无法核验"))
-        if ldd < rdd:
-            return ("regressed", (ldd, rdd))
-        return ("pass", None)
+        if ldd and rdd:
+            if ldd < rdd:
+                return ("regressed", (ldd, rdd))
+            return ("pass", None)
+        # 成员与日期都核不出 ⇒ 可用性优先放行，但必须留痕（不静默）
+        return ("noverify", (ldd or "-", "池类成员集合/日期均无法核验"))
 
     # ── 普通产物：update_time / last_update 等分钟级时间戳 ────────────────────
     lts = _content_ts(content)
@@ -1692,7 +1819,7 @@ def main():
     if regressed:
         for p, lts, rts in regressed:
             # 池类是按 data_date 比的（日级），其余是 update_time 等（分钟级）—— 标注口径便于排查
-            _kind = "data_date" if p in _NO_REGRESSION_GUARD else "时间戳"
+            _kind = "池类成员" if p in _NO_REGRESSION_GUARD else "时间戳"
             print(f"  🛡️ 防倒退跳过 {p}: 本地({lts}) < 远端({rts}) [{_kind}]")
     if _guard_noverify:
         # 🛡 2026-12-13 事故修复：盲区不得再静默 —— 无法核验的文件名逐条打出
@@ -1827,7 +1954,7 @@ def main():
                 if _v == "regressed":
                     _dropped += 1
                     regressed.append((_p, _vx[0], _vx[1]))
-                    _kind = "data_date" if _p in _NO_REGRESSION_GUARD else "时间戳"
+                    _kind = "池类成员" if _p in _NO_REGRESSION_GUARD else "时间戳"
                     print(f"  🛡️ 防倒退跳过（新基线复验） {_p}: 本地({_vx[0]}) < 远端({_vx[1]}) [{_kind}]")
                     continue
                 if _v == "guard_miss":
