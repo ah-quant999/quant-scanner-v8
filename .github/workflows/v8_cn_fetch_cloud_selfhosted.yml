@@ -333,6 +333,25 @@ jobs:
             fi
           fi
 
+      # 🔴🔴 2026-12-14 覆盖事故根治（guard-fix · 取证 run 49050383093 实证）：
+      #   本 job 跑在**持久工作区**（alimi-cn），而 :172「经 GitHub API 同步源码」只同步
+      #   `algorithms/ scripts/ .github/scripts/` + 根级 *.py，**完全不动 raw_data/**。
+      #   ⇒ 本轮没重抓的文件，raw_data/ 里留着**上一次谁写的旧副本**（实测 12-13 09:29 那次：
+      #      stock_names.json 推的是 12-12 03:07 的旧字节、gold_pool.json 是 12-12 10:47 版，
+      #      19 个文件里 9 个 = 12-12 03:07 版），而当时线上（head_sha 0bb0aeec89d1）已是新版。
+      #   配合 :451 那步原本的**裸** `python api_push_raw.py`（无 PUSH_FILES）⇒ 把整个
+      #   本地 raw_data/ 与 main 的差异全推 ⇒ 旧副本静默顶掉新版。
+      #   修法（与 :536 data 推送步同款范式）：在**所有**会写 raw_data 的步骤之前落一个
+      #   起点标记，推送步只推「比标记新」的文件。
+      #   ⚠️ 必须独立成步、且早于 :336：塞进已有 step 内部会改变它的 continue-on-error/
+      #      软失败语义（那套是 09-08 主人令的既有设计，不得扰动）。
+      - name: "🕐 落盘本轮抓取起点（供推送面收敛用）"
+        shell: bash
+        run: |
+          echo "RAW_FETCH_MARK=$GITHUB_WORKSPACE/.raw_fetch_mark" >> $GITHUB_ENV
+          date +%s > "$GITHUB_WORKSPACE/.raw_fetch_mark"
+          echo "✅ 起点标记 $(date '+%F %T')（$GITHUB_WORKSPACE/.raw_fetch_mark）"
+
       - name: "📡 抓中国数据 → raw_data/（selective）"
         # 🛡️ 2026-08-12 曾移除 continue-on-error（防空壳推送）。
         # 🔴 2026-09-09 盘中更新审计·一劳永逸：反转——本步失败不再令整 job 失败。
@@ -460,7 +479,31 @@ jobs:
         timeout-minutes: 40
         shell: bash
         run: |
-          python api_push_raw.py
+          # 🔴🔴 2026-12-14 推送面收敛（guard-fix · 12-13 覆盖事故根治）：
+          #   原来这里是**裸** `python api_push_raw.py`（无 PUSH_FILES）⇒ 把持久工作区里
+          #   整个 raw_data/ 与 main 的差异全推。而本 runner 的 raw_data/ 是跨 run 累积的
+          #   （:172 源码同步只碰 *.py，**不碰 raw_data/**）⇒ 本轮没重抓的文件推的是旧副本。
+          #   实测（run 49050383093，事故提交 54bf1eb480）：19 个文件中 9 个 = 12-12 03:07 版，
+          #   而当时线上 head_sha 0bb0aeec89d1 的 stock_names/gold_pool 已是 12-13 新版。
+          #   现改为「只推本轮真正写过（mtime 晚于起点标记）的 raw_data/*.json」。
+          #   ⚠️ 刻意不用 `git status --porcelain raw_data/` 当清单：本 runner 的 git index
+          #      本身就陈旧（:172 只同步 *.py），用它会把旧差异再捞回来 —— 那正是 09-21
+          #      「删了又被推回」与 12-13「旧副本顶新版」的共同通道。
+          #   ⚠️ 标记缺失时**回退全量**（保持可用性），但必须打 warning，不许静默退回旧行为。
+          MARK="${RAW_FETCH_MARK:-}"
+          if [ -z "$MARK" ] || [ ! -f "$MARK" ]; then
+            echo "::warning title=v8-raw-push::起点标记缺失（$MARK），回退为全量推送（本轮推送面未收敛）"
+            python api_push_raw.py
+          else
+            RAW_MANIFEST=$(find raw_data -name '*.json' -newer "$MARK" | sort | tr '\n' ',')
+            RAW_N=$(printf '%s' "$RAW_MANIFEST" | tr ',' '\n' | grep -c . || true)
+            if [ -z "$RAW_MANIFEST" ]; then
+              echo "ℹ️ 本轮无 raw_data 写入（起点 $(date -d @$(cat "$MARK") '+%F %T' 2>/dev/null || echo 未知)），跳过推送"
+            else
+              echo "📦 本轮实际写入 $RAW_N 个 raw 文件，仅推这些：$RAW_MANIFEST"
+              PUSH_FILES="$RAW_MANIFEST" python api_push_raw.py
+            fi
+          fi
 
           # 🔴 2026-09-08 主人令「软失败但强制告警」：本步 continue-on-error 保留（不阻断 job），
           #   但失败必须显式打 ::error:: annotation —— 否则与 H_AUTO_BUY 断更 3 天
