@@ -108,7 +108,7 @@
   "sector-news-doc-block-1209",
   "console-ops-overwrite-1213"
  ],
- "updated": "2026-12-13 10:10",
+ "updated": "2026-12-13 10:13",
  "generated_by": "阿狸咪的工程师",
  "note": "[13/13] 交接状态源守卫的外部锚（只增不减）。推 docs/ops/HANDOFF.yaml 时须同一提交刷新本文件：追加新 id、抬高 max_next_id_seq；每月清理已完成项时同批更新 ids。门禁断言：当前 HANDOFF.yaml 的 ids ⊇ 本文件 ids 且 next_id_seq >= max_next_id_seq。设计理由：单文件下 next_id_seq 与条目序号会一起回滚，「文件内部自洽性」永远检查不出被旧版本覆盖 ⇒ 必须外部锚。",
  "id_content_hashes": {
@@ -142,6 +142,7 @@
   "cnfetch-step22-raw-unpushed-alert-dead-0929": "0aa507b5f60e1b4a",
   "cnfetch-targeted-stale-refresh-1027": "bb4579189bc1095e",
   "concurrency-block-bucket": "251f099c425a0ae0",
+  "console-ops-overwrite-1213": "0663056bf4c9932a",
   "cred-ledger-js-build-race-deleted-1115": "74332b2f0a2696ee",
   "creds-panel-live-probe-1014": "18573c754191c65c",
   "crosslayer-deploy-block-1125": "2f41ad75b484d349",
