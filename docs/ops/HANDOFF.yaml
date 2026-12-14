@@ -26,7 +26,7 @@
 # ============================================================================
 
 meta:
-  updated: "2026-12-13 10:10"
+  updated: "2026-12-14 20:05"
   updated_by: 阿狸咪的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
@@ -4803,4 +4803,54 @@ items:
       ③ algo_run_report.json failed_scripts 不再含 fetch_sector_leaders。
       三者同时成立即可闭环标 done；若 12-15 仍空壳 ⇒ 按 note 落码修源。
     updated: "2026-12-14 19:16"
+    updated_by: 阿狸咪的工程师
+  - id: final-top3-date-normalize-and-stability-watch-1214
+    owner: 阿狸咪的工程师
+    priority: P0
+    status: done
+    created: 2026-12-14
+    title: 选股算法四根因一劳永逸（交易日归一 / 归档假行 / 两卡矛盾 / 红线监控缺失），主人令「全给我改好了」
+    note: >-
+      起因：主人「审计一遍 v8 主站和控制台，我总觉得选股和算法有问题」。只读审计（走 origin/main 真身，
+      不以本地工作树判断）实测四条硬证据，全部为**代码级根因**而非产物补数：
+      ① 日期口径两套并存：final_recommend.py `_set_close()` 用 datetime.now() 自然日做价格闸门并写
+         close_date，而 `_quote_snapshot()` 的 STOCK_QUOTE 分支 2026-10-24 已改 v8_date.data_session_date()，
+         CANDIDATE_QUOTES 分支仍用 `_d2 == today` ⇒ 周末跑批产出 close_date=2026-12-13（周日）、
+         price_snapshot_date=12-13，实价是 12-11 周五收盘，hold_days/入选日期/新鲜度整链漂移。
+      ② 归档假行：gen_final_recommend_history.attributed_date 与 gen_final_recommend_backtest._attributed_date
+         直接返回自然日 ⇒ 12-12（周六）、12-13（周日）与 12-11 内容相同却被记成 3 个独立归因日，
+         既虚增「连续不变天数」，又让回测把同一信号当多次独立观测（胜率/期望置信度虚高）。
+      ③ 两卡矛盾：V8_VERDICT(12-14 19:07) 已判「榜单陈旧 12-11、validity=degraded、分辩度 6.2<10
+         ⇒ 今天额度 0、不买」，而 FINAL_RECOMMEND_DATA.stocks 仍 action="买入" ⇒ 同站点两张卡互相打架。
+      ④ 铁律欠账：AGENTS.md 第 8 条承诺的 automation `v8-top3-stability-watch` 在控制台 41 个任务、
+         .github/workflows、.github/scripts 中**均不存在**，故榜单连续不变无人报。
+      另实测（非本次改动范围，另项处理）：FINAL_RECOMMEND_DATA 停在 12-13 09:16 时
+      FRESHNESS_STATUS(12-14 16:21) 仍 core_stale=[] 报平安 —— 已同批修（见 ⑤）。
+      改动清单（5 文件，全部源码级，无产物补数）：
+      ⑤ algorithms/final_recommend.py：_set_close 与 _quote_snapshot(CANDIDATE_QUOTES) 统一走
+         v8_date.data_session_date()；validity≠ok 或 data_degraded 时 stocks/consensus_stocks 的
+         action 自动降级为「观察（榜单无效/降级，不构成买入信号）」并落 action_downgraded 可追溯，
+         榜单恢复自动回到原档位（无人工开关、无第二套口径；前端 index.html 只做文本展示，零改动）。
+      ⑥ guard_v8_freshness.py：CORE_SOURCES_ALGO 增 FINAL_RECOMMEND_DATA:48（此前只在 ALGO_VARS
+         自愈面、不在 CORE 红灯面 ⇒ 假阴性）。取 48h 而非 24h：FINAL 21:00 前后才产出，24h 会在
+         每日产出前结构性恒红（本文件既有「结构性恒红灯」批评同类）。
+      ⑦ gen_final_recommend_history.py + gen_final_recommend_backtest.py：归因统一
+         v8_date.last_trading_day（交易日保持、非交易日回退最近交易日），同批同函数、禁单边改。
+         夜切（hour<9）与闸门 chain_day 仍同源；但「非交易日回退」属**归档口径**，闸门 chain_day
+         是「今天跑哪批」的跑批归属语义，两者不可混改（此前混为同源正是病灶之一）。
+      ⑧ 新增 scripts/check_top3_stability.py + 挂进 v8_daily_audit.yml 一个 step（22:30 CST 既有体检，
+         **不新增 cron、不新增 LLM 自动化＝省 token**，复用 v8_send_alert.py 统一出口 level=stale）。
+         检查三项：连续不变（**交易日口径**，非日历：血证 12-11~12-13 三日相同但仅 1 个交易日）、
+         单源垄断（stocks 是否 100% 同源）、非交易日重复归档计数。
+      反转记录（诚实纠偏）：审计初稿曾判「Top3 连续 4 个归因日不变」，实测 12-10 第 2 名为中巨芯，
+      真实为 3 归因日/1 交易日，已按交易日口径更正，不沿用过度解读结论。
+    verify_how: >-
+      ① python scripts/check_top3_stability.py → 输出「1 个交易日 / 3 个归因日 + 重复归档 2」
+         且判定"✅ 正常"，同时单源垄断告警「因子榜」→ 退出码 2（证明脚本能抓到真问题）。
+      ② python -c "import v8_date;print(v8_date.data_session_date('2026-12-13 09:16:00'))" → 2026-12-11。
+      ③ 归因两函数同值：_attributed_date / attributed_date 对 12-12、12-13 均返回 2026-12-11。
+      ④ 下次盘后算法链产出后复核：FINAL_RECOMMEND_DATA 的 close_date 必须落在交易日、
+         data_degraded=true 时 stocks[].action 全为「观察」。
+      ⑤ 次日 22:30 后 v8_daily_audit 的 step「📌 最终推荐 Top3 稳定性红线」出现在 run 日志。
+    updated: "2026-12-14 20:05"
     updated_by: 阿狸咪的工程师

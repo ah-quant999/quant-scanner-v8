@@ -31,6 +31,13 @@ import datetime as dt
 #   返回 1 被上层 `|| echo` 静默吞掉 ⇒ FINAL_RECOMMEND_HISTORY 自生成以来永久冻结。
 #   改为从 __file__ 推导仓库根，任何 checkout/CWD 都能正确定位（云端零网络、纯本地汇总，无需联网）。
 REPO = os.environ.get("V8_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# 🔴 2026-12-14：接入仓库唯一交易日口径（归档日期键归一用）
+if REPO not in sys.path:
+    sys.path.insert(0, REPO)
+try:
+    import v8_date  # noqa: WPS433
+except Exception:  # 极端情况下退回自然日，绝不因 import 失败而中断汇总
+    v8_date = None
 RAW = os.path.join(REPO, "raw_data")
 DATA = os.path.join(REPO, "data")
 HIST = os.path.join(RAW, "history")
@@ -53,6 +60,18 @@ def attributed_date(update_time, file_date):
     d = dt.date.fromisoformat(file_date)
     if h < 9:
         d = d - dt.timedelta(days=1)
+    # 🔴 2026-12-14 修复（非交易日重复归档假行·主人令「一劳永逸」）：
+    #   原直接返回**自然日** ⇒ 周六/周日跑批各占一个归因日。线上实证：
+    #   12-12（周六）、12-13（周日）与 12-11 的 Top3 内容**完全相同**，
+    #   同一个榜单被记成 3 份独立样本 ⇒ ①「连续不变天数」虚增（假红线）；
+    #   ② 回测把同一信号当多次独立观测，胜率/期望的置信度被虚高。
+    #   现归一：交易日保持当天，非交易日回退最近交易日 ⇒ 下游「同一归因日多份归档
+    #   只认最新」自动生效，假行结构性消失，无需按文件名特判周末。
+    if v8_date is not None:
+        try:
+            return v8_date.last_trading_day(d)
+        except Exception:
+            pass
     return d.isoformat()
 
 

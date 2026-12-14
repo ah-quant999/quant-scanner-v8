@@ -68,6 +68,31 @@ jobs:
           echo "AUDIT_EXIT=$?"
           echo "PYTHON_EXIT=$?"
 
+      - name: "📌 最终推荐 Top3 稳定性红线（AGENTS 第8条：连续不变 + 单源垄断）"
+        id: top3_stab
+        continue-on-error: true
+        env:
+          V8_ALERT_HOST: 云端每日审计
+        run: |
+          # 🔴 2026-12-14 落地：AGENTS.md 第 8 条承诺的 `v8-top3-stability-watch` 在
+          #   控制台 41 个 automation 与 .github 下**均不存在**（铁律写了、监控没建），
+          #   导致 12-11~12-13 榜单连续不变无人发现。
+          #   此处挂进既有每日审计（22:30 CST，不新增 cron、不新增 LLM 自动化 = 省 token），
+          #   复用统一告警出口 v8_send_alert.py（level=stale：周末/节假日静默）。
+          set -o pipefail
+          python scripts/check_top3_stability.py > top3_stability.txt 2>&1
+          rc=$?
+          cat top3_stability.txt
+          echo "TOP3_EXIT=$rc"
+          if [ "$rc" -eq 2 ]; then
+            _body="$(tr '\n' ' ' < top3_stability.txt) —— 按 AGENTS.md 第 8 条四项自查：已下架源回流 / 门控整源跳过 / 上游 raw_data 过期 / 因子榜单源垄断。"
+            python v8_send_alert.py \
+              "[v8] 最终推荐 Top3 红线：连续不变 / 单源垄断" \
+              "$_body" \
+              stale || true
+          fi
+          exit "$rc"
+
       - name: "🔒 ?v 真失配 + 受保护文件核验（audit_weekly --cloud）"
         continue-on-error: true
         run: |

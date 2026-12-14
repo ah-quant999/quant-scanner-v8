@@ -47,6 +47,16 @@ DATA = ROOT / "data"
 HIST = RAW / "history"
 KC = RAW / "kline_cache"
 
+# 🔴 2026-12-14：接入仓库唯一交易日口径（信号日归因归一用，见 _attributed_date）
+import sys as _sys  # noqa: E402
+
+if str(ROOT) not in _sys.path:
+    _sys.path.insert(0, str(ROOT))
+try:
+    import v8_date as _v8_date  # noqa: E402
+except Exception:  # 极端情况退回自然日，绝不中断回测
+    _v8_date = None
+
 # ── 口径常量（与 backtest_life_cards.py 同源，禁单方面修改）────────────────────
 COST_PCT = 0.30                       # 双边总成本（%）= 15bps x 2
 HORIZONS = [1, 2, 3, 5, 10, 20, 30, 45, 60, 75, 90, 180, 250]   # 与 IMA 卡同 ladder
@@ -202,10 +212,13 @@ def build_periods(signals, horizons=HORIZONS):
 
 # ── 信号流装载与归因 ─────────────────────────────────────────────────────────
 def _attributed_date(update_time: str, file_date: str) -> str:
-    """update_time → 数据日（夜切：小时 < NIGHT_CUT 归前一自然日）。
+    """update_time → 数据日（夜切：小时 < NIGHT_CUT 归前一自然日；**再归一到交易日**）。
 
-    与 gen_backtest_all_algos._cand / 闸门 chain_day 同源。缺 update_time 时
-    按文件日期 + 23 时（保守视为当晚跑批）处理。
+    夜切部分与 gen_backtest_all_algos._cand / 闸门 chain_day 同源；但**非交易日回退**
+    是本函数 2026-12-14 新增的**归档口径**，不属于跑批归属语义 —— 闸门 chain_day 决定
+    「今天该跑哪一批」，本函数决定「这条信号属于哪个交易日」，两者不可混改。
+
+    缺 update_time 时按文件日期 + 23 时（保守视为当晚跑批）处理。
     """
     s = (update_time or "").strip()
     if len(s) >= 13 and s[4] == "-" and s[10] in " T":
@@ -214,10 +227,19 @@ def _attributed_date(update_time: str, file_date: str) -> str:
             hh = int(s[11:13])
             if hh < NIGHT_CUT:
                 d = d - dt.timedelta(days=1)
-            return d.isoformat()
+            # 🔴 2026-12-14 修复：周末/假日跑批会各占一个数据日，同一榜单被当多次独立
+            #   观测（线上实证 12-12/12-13 与 12-11 内容完全相同）⇒ 回测胜率/期望置信度
+            #   被虚高。归一：交易日保持当天，非交易日回退最近交易日。
+            try:
+                return _v8_date.last_trading_day(d)
+            except Exception:
+                return d.isoformat()
         except Exception:
             pass
-    return file_date
+    try:
+        return _v8_date.last_trading_day(file_date)
+    except Exception:
+        return file_date
 
 
 def load_versions():

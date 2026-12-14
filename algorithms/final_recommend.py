@@ -442,7 +442,11 @@ def _set_close(r, price, pct, src, date=None):
     p = num_or_none(price)
     if not p:
         return False
-    _today = datetime.now().strftime("%Y-%m-%d")
+    _today = v8_date.data_session_date() if hasattr(v8_date, "data_session_date") else datetime.now().strftime("%Y-%m-%d")
+    # 🔴 2026-12-14 修复（交易日归一·主人令「一劳永逸」）：原 `datetime.now()` 取**自然日**，
+    #   周末/假日跑批必与快照日错配 —— 要么整批判假（价格全 null），要么把周五收盘价盖上周日戳
+    #   （线上实证 close_date=2026-12-13，12-13 为周日）。统一走 v8_date.data_session_date()
+    #   （已完成交易日口径，非交易日自动回退上一交易日），与 _quote_snapshot 全链同源。
     if not date or str(date)[:10] != _today:
         r.setdefault("_price_rejected", []).append(
             "%s:%s" % (src, "无日期" if not date else str(date)[:10]))
@@ -503,7 +507,13 @@ def _quote_snapshot():
     if not snap["map"]:
         _cq = load_js("CANDIDATE_QUOTES.js", "CANDIDATE_QUOTES") or {}
         _d2 = str(_cq.get("update_time") or "")[:10]
-        if _d2 == today:
+        # 🔴 2026-12-14 修复（口径统一·主人令「按我宗旨」）：原判 `_d2 == today` 用**运行自然日**，
+        #   与上方 STOCK_QUOTE 分支（2026-10-24 已改 data_session_date）形成两套日期口径并存。
+        #   实锤（线上 FINAL_RECOMMEND_DATA 12-13 产物）：close_date=2026-12-13（周日，非交易日）、
+        #   price_snapshot_date=12-13，而实际价是 12-11 周五收盘 ⇒ hold_days / 入选日期 /
+        #   新鲜度整链按自然日漂移，主站「选股看着不对」的直接来源之一。
+        #   现与 STOCK_QUOTE 同口径：快照日 == 应归属【已完成交易日】才放行，杜绝某模块特立独行。
+        if _d2 and _sess and _d2 == _sess:
             _m = {}
             for _it in (_cq.get("items") or []):
                 if not isinstance(_it, dict):
@@ -2076,6 +2086,29 @@ def main():
         "ima_pool_total": _ima_pool,
         "assessed_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
+
+    # 🔴 2026-12-14 主人令「按你建议，全给我改好了」：两卡口径矛盾一劳永逸根治。
+    #   事故实锤（12-14 19:20 线上真身）：V8_VERDICT 已按「榜单陈旧 + validity=degraded +
+    #   分辩度不足」判「今天可买额度 0、别手痒」，而本产物 stocks 仍 action="买入"
+    #   ⇒ 同一主站两张卡互相打架，按「买入」操作即等于反向执行裁决。
+    #   规则：榜单降级/无效 或 数据降级放行 ⇒ action 一律降为「观察」，并落 action_downgraded
+    #   与原因（可追溯）；榜单恢复正常后自动回到原档位，不设人工开关、不留第二套口径。
+    #   前端 index.html 只做 action 文本展示（19649 行，无颜色/分支依赖）⇒ 无需改前端。
+    _vd_reason = None
+    if result["validity"]["status"] != "ok":
+        _vd_reason = "榜单有效度降级（%s）" % ("；".join(_vr) or "未知")
+    elif result.get("data_degraded"):
+        _vd_reason = "数据降级放行（%s）" % (str(result.get("degrade_note") or "因子实验室未达数据日")[:100])
+    if _vd_reason:
+        _vd_n = 0
+        for _sk in ("stocks", "consensus_stocks"):
+            for _sx in (result.get(_sk) or []):
+                if _sx.get("action") == "买入":
+                    _sx["action"] = "观察（榜单无效/降级，不构成买入信号）"
+                    _sx["action_downgraded"] = True
+                    _sx["action_downgrade_reason"] = _vd_reason
+                    _vd_n += 1
+        print("  [闸门⛔] %s ⇒ %d 只 action 已降级为「观察」" % (_vd_reason, _vd_n))
     # 🛡 建票源诊断（2026-11-30）：空榜时能一眼看出是哪一路建票源断了，
     #   不再需要靠产物里的间接现象反推（raw 侧读空 / 因子榜 0 只 / IMA 陈旧）。
     try:
