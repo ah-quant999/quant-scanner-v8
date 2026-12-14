@@ -1,27 +1,12 @@
 {
- "update_time": "2026-12-14 21:21:57",
- "data_date": "2026-12-14",
+ "update_time": "2026-12-14 23:52:57",
+ "data_date": "2026-09-08",
  "universe": {
   "total": 173,
   "scanned": 173
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
-  {
-   "code": "300487",
-   "name": "蓝晓科技",
-   "case": false,
-   "price": 62.9,
-   "above_ma20": true,
-   "vol_ratio": 0.8,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-12-14",
-    "days_ago": 0,
-    "vol_ratio": 0.8
-   }
-  },
   {
    "code": "688309",
    "name": "恒誉科技",
@@ -56,14 +41,14 @@
    "code": "300119",
    "name": "瑞普生物",
    "case": false,
-   "price": 17.19,
+   "price": 16.76,
    "above_ma20": true,
-   "vol_ratio": 0.945,
+   "vol_ratio": 0.895,
    "off_high20": 0.0,
    "hit_now": false,
    "recent": {
     "date": "2026-12-08",
-    "days_ago": 4,
+    "days_ago": 3,
     "vol_ratio": 0.832
    }
   },
