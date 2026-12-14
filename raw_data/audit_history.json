@@ -1,75 +1,5 @@
 [
  {
-  "date": "2026-09-12",
-  "time": "01:49:57",
-  "tz": "Asia/Shanghai",
-  "overall": "ok",
-  "summary": {
-   "ok": 111,
-   "warn": 11,
-   "fail": 0,
-   "total": 122
-  },
-  "warn_items": [
-   {
-    "id": "RPS_BACKTEST",
-    "name": "RPS A档回测",
-    "message": "需 baostock 拉前复权K线计算 T+1/T+20 持有期收益。本机 baostock 被风控黑名单(err=10001011匿名用户)，无凭据。阿狸咪走 v8/backtest_rps_offline.py 离线半残版（kline_"
-   },
-   {
-    "id": "H_AUTO_BUY",
-    "name": "精确自动买入(H反推)",
-    "message": "需 gtimg 日K(腾讯 urllib HTTPS) 反推涨幅≥3%+量比≥1.2 选股。本机实测 gtimg HTTPS=HTTP 501（腾讯waf反爬虫JS challenge拦截 urllib 类爬虫），无浏览器UA绕不开。本机无"
-   },
-   {
-    "id": "local_sync",
-    "name": "本地与 origin/main 同步",
-    "message": "git fetch origin 失败（网络/认证）：TimeoutExpired，跳过同步检查"
-   },
-   {
-    "id": "dom_taskScheduleBody",
-    "name": "DOM #taskScheduleBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttBackBody",
-    "name": "DOM #ttBackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttThrBody",
-    "name": "DOM #ttThrBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttSvlBody",
-    "name": "DOM #ttSvlBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttTrackBody",
-    "name": "DOM #ttTrackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsAdvBody",
-    "name": "DOM #stcrdsAdvBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsEliteBody",
-    "name": "DOM #stcrdsEliteBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_healthCheckBody",
-    "name": "DOM #healthCheckBody",
-    "message": "静态占位符(JS渲染)"
-   }
-  ],
-  "fail_items": []
- },
- {
   "date": "2026-09-13",
   "time": "01:21:11",
   "tz": "Asia/Shanghai",
@@ -3148,6 +3078,70 @@
     "id": "SECTOR_LEADERS",
     "name": "主升/启动板块·龙头股",
     "message": "更新于 12-11 02:18；超过阈值 3326 分钟"
+   },
+   {
+    "id": "all_ALPHA_TRACK",
+    "name": "ALPHA_TRACK",
+    "message": "ALPHA_TRACK.js 更新于 2026-12-03 19:46:46；超过低频红线 12960 分钟（9 天，按生产者节拍） —— 请检查周末批是否执行（run_algorithms.py weekend stage / v8_we"
+   },
+   {
+    "id": "all_LONGLINE_POOL",
+    "name": "LONGLINE_POOL",
+    "message": "LONGLINE_POOL.js 更新于 12-09 16:30；超过通用红线 4500 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
+   },
+   {
+    "id": "all_SECTOR_RESONANCE",
+    "name": "SECTOR_RESONANCE",
+    "message": "SECTOR_RESONANCE.js 更新于 12-10 09:06；超过通用红线 4500 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "time": "13:14:45",
+  "tz": "Asia/Shanghai",
+  "overall": "fail",
+  "summary": {
+   "ok": 132,
+   "warn": 2,
+   "fail": 7,
+   "limited": 0,
+   "info": 2,
+   "other": 0,
+   "total": 143
+  },
+  "warn_items": [
+   {
+    "id": "runner_local",
+    "name": "runner 本地检测",
+    "message": "runner进程=正常; 服务=NOT_FOUND; 日志=最近日志无错误; GitHub=self-hosted 最近 15 条中连续失败 1 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1"
+   },
+   {
+    "id": "runner",
+    "name": "self-hosted runner",
+    "message": "runner 本地检测:warn-runner进程=正常; 服务=NOT_FOUND; 日志=最近日志无错误; GitHub=self-hosted 最近 15 条中连续失败 1 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数"
+   }
+  ],
+  "fail_items": [
+   {
+    "id": "SECTOR_TECH_JUDG",
+    "name": "板块技术研判",
+    "message": "更新于 12-07 15:00；超过阈值 4364 分钟"
+   },
+   {
+    "id": "DO_NOT_DELETE",
+    "name": "防误删清单",
+    "message": "更新于 12-07 06:11；超过阈值 10080 分钟"
+   },
+   {
+    "id": "NATIONAL_TEAM",
+    "name": "国家队活跃度",
+    "message": "更新于 12-11 08:52；超过阈值 4364 分钟"
+   },
+   {
+    "id": "MARKET_THERMO",
+    "name": "未来预测·牛转熊观测台",
+    "message": "更新于 12-11 09:48；超过阈值 4364 分钟"
    },
    {
     "id": "all_ALPHA_TRACK",
