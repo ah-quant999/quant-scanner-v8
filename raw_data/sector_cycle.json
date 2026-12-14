@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-14 15:02:08",
+  "update_time": "2026-12-14 15:11:33",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -24,7 +24,7 @@
       "hot_days": 25,
       "peak": 35,
       "peak_date": "11/30",
-      "total": 326,
+      "total": 330,
       "ongoing": true
     },
     {
@@ -35,9 +35,9 @@
       "end_idx": 29,
       "days": 30,
       "hot_days": 30,
-      "peak": 83,
-      "peak_date": "11/04",
-      "total": 1511,
+      "peak": 120,
+      "peak_date": "12/14",
+      "total": 1605,
       "ongoing": true
     },
     {
@@ -63,7 +63,7 @@
       "hot_days": 27,
       "peak": 24,
       "peak_date": "11/30",
-      "total": 253,
+      "total": 262,
       "ongoing": true
     },
     {
@@ -76,7 +76,7 @@
       "hot_days": 28,
       "peak": 40,
       "peak_date": "11/30",
-      "total": 445,
+      "total": 469,
       "ongoing": true
     },
     {
@@ -89,7 +89,7 @@
       "hot_days": 29,
       "peak": 28,
       "peak_date": "11/30",
-      "total": 354,
+      "total": 366,
       "ongoing": true
     },
     {
@@ -160,14 +160,14 @@
     {
       "sector": "医药",
       "start": "11/25",
-      "end": "12/11",
+      "end": "12/14",
       "start_idx": 16,
-      "end_idx": 28,
-      "days": 13,
-      "hot_days": 12,
-      "peak": 18,
-      "peak_date": "12/08",
-      "total": 104,
+      "end_idx": 29,
+      "days": 14,
+      "hot_days": 13,
+      "peak": 28,
+      "peak_date": "12/14",
+      "total": 132,
       "ongoing": true
     },
     {
@@ -178,9 +178,9 @@
       "end_idx": 29,
       "days": 14,
       "hot_days": 13,
-      "peak": 27,
-      "peak_date": "12/10",
-      "total": 163,
+      "peak": 29,
+      "peak_date": "12/14",
+      "total": 188,
       "ongoing": true
     },
     {
@@ -206,20 +206,20 @@
       "hot_days": 12,
       "peak": 10,
       "peak_date": "12/11",
-      "total": 65,
+      "total": 70,
       "ongoing": true
     },
     {
       "sector": "通信设备",
       "start": "11/27",
-      "end": "12/11",
+      "end": "12/14",
       "start_idx": 18,
-      "end_idx": 28,
-      "days": 11,
-      "hot_days": 10,
+      "end_idx": 29,
+      "days": 12,
+      "hot_days": 11,
       "peak": 16,
       "peak_date": "11/30",
-      "total": 81,
+      "total": 84,
       "ongoing": true
     },
     {
@@ -243,9 +243,9 @@
       "end_idx": 29,
       "days": 11,
       "hot_days": 11,
-      "peak": 17,
+      "peak": 11,
       "peak_date": "12/14",
-      "total": 60,
+      "total": 54,
       "ongoing": true
     }
   ]
