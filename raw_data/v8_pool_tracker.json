@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-14 21:30:00",
+  "update_time": "2026-12-15 03:01:43",
   "pool_size": 0,
   "raw_pool_size": 0,
   "selected_size": 0,
@@ -9,8 +9,8 @@
   "items": [],
   "sentiment_meta": {
     "phase": "狂热",
-    "score": 88.0,
-    "delta_pct": -3.39,
+    "score": 82.5,
+    "delta_pct": -12.28,
     "advice": "🔥 情绪狂热：警惕追高，等待分歧后的二波机会",
     "source": "LIMIT_UP_HEATMAP"
   },

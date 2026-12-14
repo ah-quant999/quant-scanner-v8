@@ -1,18 +1,13 @@
 {
-"update_time": "2026-12-14 23:43:24",
+"update_time": "2026-12-15 04:19:30",
 "total": 9694,
 "new_listings_count": 0,
-"delisted_count": 4,
+"delisted_count": 0,
 "new_listings": [],
-"delisted": [
-"002717 *ST岭南",
-"00708 恒大汽车",
-"02964 IDT INT'L-18K",
-"08172 拉近网娱"
-],
+"delisted": [],
 "meta_enriched": 0,
 "guard_tripped": false,
 "guard_reasons": [],
-"old_universe": 9698,
+"old_universe": 9694,
 "fresh_universe": 9694
 }
