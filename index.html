@@ -151,7 +151,7 @@ window.__domReadyFns=[];
     <script src="data/SECTOR_FUND_FLOW.js?v=11e0bcd672" defer></script>
     <script src="data/SECTOR_NEWS.js?v=813b6b7e5b" defer></script>
     <script src="data/ETF_NET_SUBSCRIPTION.js?v=fe5839e8b4" defer></script>
-    <script src="data/ETF_SUBSCRIPTION_TYPE.js?v=e416099128" defer></script>
+    <script src="data/ETF_SUBSCRIPTION_TYPE.js?v=b69ddab6c9" defer></script>
 
     <script src="data/SECTOR_FUND_FLOW_TREND.js?v=9918aeaf45" defer></script>
     <script src="data/SECTOR_FUND_FLOW_INTRADAY.js?v=a9c2803a11" defer></script>
@@ -181,7 +181,7 @@ window.__domReadyFns=[];
 <script src="data/FUTURES_REALTIME.js?v=d28e65811c" defer></script>
 <script src="data/BOND_FUTURES.js?v=2be0fc67a0" defer></script>
 <script src="data/SECTOR_TECH_JUDG.js?v=fd1e0079cf" defer></script>
-<script src="data/IPO_DATA.js?v=0674160980" defer></script>
+<script src="data/IPO_DATA.js?v=79b1ab6ffd" defer></script>
     <script src="data/CRISIS_DATA.js?v=282103fb3c" defer></script>
     <script src="data/JUDGMENT_DATA.js?v=59acd524d5" defer></script>
     <script src="data/OVERSEAS_MARKETS.js?v=f1c1d7af1f" defer></script>
@@ -219,7 +219,7 @@ window.__domReadyFns=[];
         <!-- 🛡 2026-08-31 一劳永逸：以下 4 个文件此前「后端已生成、前端从未注入」，
          导致对应 window 变量永远 undefined、卡片静默空壳（不报错只显空）。现补齐注入。 -->
     <script src="data/MARKET_REGIME.js?v=0cfddd9776" defer></script><!-- 1.7 KB · 市场状态（11669 行读取） -->
-    <script src="data/RISK_GAUGE.js?v=86bd21522c" defer></script><!-- 2.4 KB · 风险仪表（8985 行读取） -->
+    <script src="data/RISK_GAUGE.js?v=2ee9a09d0d" defer></script><!-- 2.4 KB · 风险仪表（8985 行读取） -->
     <script src="data/SECTOR_RECOMMENDATION.js?v=449d37eba9" defer></script><!-- 3.8 KB · 板块推荐（11706 行读取） -->
     <script src="data/WEEKEND_META_REPORT.js?v=bcaa87f8fe" defer></script><!-- 0.2 KB · 周末元报告（8996 行读取） -->
     <!-- 2026-09-13 CN runner2号机的工程师：补注入 FRESHNESS_STATUS（2.7 KB）。
@@ -1481,7 +1481,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/EQBOND_ATTRACTION.js?v=3e61d4ec84" defer></script>
 <script src="data/FUNDAMENTAL_QUALITY.js?v=133ddc2944" defer></script>
 <!-- 2026-08-31 精简：data/CANDIDATE_QUOTES.js（31.5 KB）前端零引用，停止注入（省 31.5 KB） -->
-<script src="data/RUNNER_STATUS.js?v=b0c94c626a" defer></script>
+<script src="data/RUNNER_STATUS.js?v=af30ac4a46" defer></script>
 <script src="data/HB_XIAOJIU.js?v=301a3e9f18" defer></script>
     <script src="data/AUDIT_TRAIL.js?v=6b8eaeec84" defer></script>
 <script src="data/HEALTH_CHECK.js?v=f55fcb76e9" defer></script>
@@ -9352,11 +9352,11 @@ window.__renderLimitUpHeatmap = renderLimitUpHeatmap;
          现以 script 标签为唯一真源，fetch 永远跟随它，与注入数据同版本。 */
       var _ipoUrl=(function(){
         try{
-          var el=document.querySelector('script[src*="data/IPO_DATA.js?v=0674160980"]');
+          var el=document.querySelector('script[src*="data/IPO_DATA.js?v=79b1ab6ffd"]');
           var s=el?el.getAttribute('src'):'';
           if(s) return s;
         }catch(e){}
-        return 'data/IPO_DATA.js?v=0674160980';
+        return 'data/IPO_DATA.js?v=79b1ab6ffd';
       })();
       // 优先 fetch data/IPO_DATA.js（缓存戳复用注入标签），其次 data/ipo_score.json（兼容旧路径）
       fetch(_ipoUrl)
