@@ -1,14 +1,14 @@
 /* 最终推荐 · 每日 Top3 历史 — gen_final_recommend_history.py 产出 */
 window.FINAL_RECOMMEND_HISTORY = {
-  "generated": "2026-12-13 13:36:44",
-  "update_time": "2026-12-13 13:36:44",
+  "generated": "2026-12-14 21:04:27",
+  "update_time": "2026-12-14 21:04:27",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
   "n_top": 3,
-  "days": 62,
+  "days": 63,
   "date_from": "2026-09-03",
-  "date_to": "2026-12-13",
+  "date_to": "2026-12-14",
   "by_date": {
     "2026-09-03": {
       "date": "2026-09-03",
@@ -2657,6 +2657,38 @@ window.FINAL_RECOMMEND_HISTORY = {
           "close": 67.2,
           "close_date": "2026-12-13",
           "final_score": 4.1,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        }
+      ]
+    },
+    "2026-12-14": {
+      "date": "2026-12-14",
+      "update_time": "2026-12-14 21:04:26",
+      "file": "final_recommend_20261214.json",
+      "degraded": true,
+      "top3": [
+        {
+          "rank": 1,
+          "code": "688059",
+          "name": "华锐精密",
+          "close": 68.69,
+          "close_date": "2026-12-14",
+          "final_score": 7.0,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        },
+        {
+          "rank": 2,
+          "code": "688797",
+          "name": "臻宝科技",
+          "close": 192.59,
+          "close_date": "2026-12-14",
+          "final_score": 6.7,
           "resonance": 1,
           "sources": [
             "因子榜"

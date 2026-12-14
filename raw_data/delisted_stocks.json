@@ -124,5 +124,33 @@
 "delisted_date": "2026-12-09",
 "last_board": "",
 "last_industry": ""
+},
+{
+"code": "002717",
+"name": "*ST岭南",
+"delisted_date": "2026-12-14",
+"last_board": "主板",
+"last_industry": "生态保护和环境治理业"
+},
+{
+"code": "00708",
+"name": "恒大汽车",
+"delisted_date": "2026-12-14",
+"last_board": "",
+"last_industry": ""
+},
+{
+"code": "02964",
+"name": "IDT INT'L-18K",
+"delisted_date": "2026-12-14",
+"last_board": "",
+"last_industry": ""
+},
+{
+"code": "08172",
+"name": "拉近网娱",
+"delisted_date": "2026-12-14",
+"last_board": "",
+"last_industry": ""
 }
 ]

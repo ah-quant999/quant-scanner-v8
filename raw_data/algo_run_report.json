@@ -1,8 +1,8 @@
 {
-  "update_time": "2026-12-13 05:19:10",
-  "run_start": "2026-12-13 03:42:51",
-  "ok": 36,
-  "fail": 3,
+  "update_time": "2026-12-14 21:06:46",
+  "run_start": "2026-12-14 19:02:04",
+  "ok": 46,
+  "fail": 5,
   "failed_scripts": [
     {
       "script": "scripts/fetch_sector_leaders.py",
@@ -13,22 +13,17 @@
       "reason": "超时 >40min"
     },
     {
+      "script": "v8/factor_lab_gen.py",
+      "reason": "退出码 1 | logout failed!"
+    },
+    {
+      "script": "fetch_orphan_sector_fund_flow.py",
+      "reason": "监督器静默杀(>15min 无输出)"
+    },
+    {
       "script": "v8/fetch_citic_pe.py",
       "reason": "退出码 1 | [citic-pe-fetch] ❌ 增量无数据，退出"
     }
   ],
-  "skipped_by_time_gate": [
-    "fetch_fundamental_quality.py",
-    "fetch_stock_names.py",
-    "fetch_stock_quote_v8.py",
-    "fetch_sh_index_fib.py",
-    "fetch_inst_trade.py",
-    "fetch_sector_rs.py",
-    "fetch_lhb.py",
-    "fetch_orphan_suspension.py",
-    "fetch_orphan_market_alerts.py",
-    "fetch_orphan_nt_data.py",
-    "fetch_orphan_sector_fund_flow.py",
-    "fetch_weekend_run.py"
-  ]
+  "skipped_by_time_gate": []
 }
