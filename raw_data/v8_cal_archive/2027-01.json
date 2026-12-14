@@ -1,6 +1,6 @@
 {
  "month": "2027年1月",
- "update_time": "2026-12-13 22:04",
+ "update_time": "2026-12-14 08:28",
  "legend": [
   {
    "title": "重要政策",
@@ -287,7 +287,7 @@
       {
        "text": "🇺🇸 美国CPI",
        "cls": "us",
-       "released": false
+       "released": true
       }
      ]
     },
