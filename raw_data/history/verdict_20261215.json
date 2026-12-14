@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-14",
+ "generated": "2026-12-15 00:47:10",
+ "verdict": {
+  "cap_pct": 50,
+  "label": "攻"
+ },
+ "inputs": {
+  "tactic_score": 2,
+  "tactic_exposure": 0.95,
+  "senti_phase": "狂热",
+  "senti_score": 82.5,
+  "zt": 269,
+  "max_ladder": 6,
+  "up": 1558,
+  "down": 729,
+  "breadth": 0.6812418014866638,
+  "crisis": 41.5,
+  "sh_close": 3632.59,
+  "sh_chg": 0.1,
+  "zz1000_close": 6173.74,
+  "flow_in_cnt": 40,
+  "top_sectors": [
+   "减速器",
+   "中韩自贸区",
+   "服装家纺"
+  ],
+  "top_stocks": [
+   "华锐精密",
+   "宏发股份",
+   "三环集团"
+  ]
+ },
+ "checks_hit": 6,
+ "checks_total": 8,
+ "list_gate_ok": false,
+ "list_gate_why": "榜单陈旧12-14",
+ "forward_ref": {
+  "sh_close": 3632.59,
+  "date": "2026-12-14"
+ }
+}

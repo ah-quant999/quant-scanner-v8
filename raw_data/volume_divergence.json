@@ -1,25 +1,85 @@
 {
- "update_time": "2026-12-14 23:52:57",
- "data_date": "2026-09-08",
+ "update_time": "2026-12-15 00:47:07",
+ "data_date": "2026-09-03",
  "universe": {
-  "total": 173,
-  "scanned": 173
+  "total": 924,
+  "scanned": 920
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
   {
-   "code": "688309",
-   "name": "恒誉科技",
+   "code": "688612",
+   "name": "威迈斯",
    "case": false,
-   "price": 81.65,
+   "price": 36.15,
    "above_ma20": true,
-   "vol_ratio": 0.833,
+   "vol_ratio": 0.615,
    "off_high20": 0.0,
    "hit_now": true,
    "recent": {
-    "date": "2026-09-08",
+    "date": "2026-09-03",
     "days_ago": 0,
-    "vol_ratio": 0.833
+    "vol_ratio": 0.615
+   }
+  },
+  {
+   "code": "688611",
+   "name": "杭州柯林",
+   "case": false,
+   "price": 73.0,
+   "above_ma20": true,
+   "vol_ratio": 0.796,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-12-11",
+    "days_ago": 0,
+    "vol_ratio": 0.796
+   }
+  },
+  {
+   "code": "300487",
+   "name": "蓝晓科技",
+   "case": false,
+   "price": 62.9,
+   "above_ma20": true,
+   "vol_ratio": 0.8,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-12-14",
+    "days_ago": 0,
+    "vol_ratio": 0.8
+   }
+  },
+  {
+   "code": "603799",
+   "name": "华友钴业",
+   "case": false,
+   "price": 33.98,
+   "above_ma20": true,
+   "vol_ratio": 0.727,
+   "off_high20": -0.03,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-10",
+    "days_ago": 2,
+    "vol_ratio": 0.813
+   }
+  },
+  {
+   "code": "688331",
+   "name": "荣昌生物",
+   "case": false,
+   "price": 96.88,
+   "above_ma20": true,
+   "vol_ratio": 0.881,
+   "off_high20": -3.49,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-10",
+    "days_ago": 2,
+    "vol_ratio": 0.827
    }
   },
   {
@@ -38,18 +98,78 @@
    }
   },
   {
+   "code": "688702",
+   "name": "盛科通信-U",
+   "case": false,
+   "price": 220.2,
+   "above_ma20": true,
+   "vol_ratio": 0.959,
+   "off_high20": -10.24,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-09",
+    "days_ago": 3,
+    "vol_ratio": 0.832
+   }
+  },
+  {
+   "code": "603268",
+   "name": "恒力重工",
+   "case": false,
+   "price": 190.98,
+   "above_ma20": true,
+   "vol_ratio": 1.023,
+   "off_high20": -2.99,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-09",
+    "days_ago": 3,
+    "vol_ratio": 0.755
+   }
+  },
+  {
    "code": "300119",
    "name": "瑞普生物",
    "case": false,
-   "price": 16.76,
+   "price": 17.19,
    "above_ma20": true,
-   "vol_ratio": 0.895,
+   "vol_ratio": 0.945,
    "off_high20": 0.0,
    "hit_now": false,
    "recent": {
     "date": "2026-12-08",
-    "days_ago": 3,
+    "days_ago": 4,
     "vol_ratio": 0.832
+   }
+  },
+  {
+   "code": "600428",
+   "name": "中远海特",
+   "case": false,
+   "price": 11.94,
+   "above_ma20": true,
+   "vol_ratio": 0.947,
+   "off_high20": -0.42,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-08",
+    "days_ago": 4,
+    "vol_ratio": 0.828
+   }
+  },
+  {
+   "code": "688697",
+   "name": "纽威数控",
+   "case": false,
+   "price": 15.09,
+   "above_ma20": true,
+   "vol_ratio": 1.275,
+   "off_high20": -3.21,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-08-27",
+    "days_ago": 4,
+    "vol_ratio": 0.763
    }
   },
   {
@@ -65,6 +185,21 @@
     "date": "2026-09-09",
     "days_ago": 5,
     "vol_ratio": 0.819
+   }
+  },
+  {
+   "code": "603699",
+   "name": "纽威股份",
+   "case": false,
+   "price": 45.06,
+   "above_ma20": true,
+   "vol_ratio": 1.197,
+   "off_high20": 0.0,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-07",
+    "days_ago": 5,
+    "vol_ratio": 0.79
    }
   }
  ],
