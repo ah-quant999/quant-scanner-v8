@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-14 17:18",
- "generated": "2026-12-14 17:18",
+ "update_time": "2026-12-14 17:22",
+ "generated": "2026-12-14 17:22",
  "meta": {
-  "generated": "2026-12-14 17:18",
+  "generated": "2026-12-14 17:22",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 1,
   "days_with_consensus": 0,
@@ -14,6 +14,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
    "date": "2026-12-14",
    "categories": {
     "突破": [
+     {
+      "code": "301391",
+      "name": "卡莱特",
+      "change_pct": 4.118,
+      "price": 84.96,
+      "category": "突破"
+     },
      {
       "code": "000978",
       "name": "桂林旅游",
@@ -148,6 +155,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "300766",
+      "name": "每日互动",
+      "change_pct": 20.0,
+      "price": 24.24,
+      "category": "突破"
+     },
+     {
       "code": "000816",
       "name": "智慧农业",
       "change_pct": 3.273,
@@ -162,14 +176,21 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
-      "code": "000679",
-      "name": "大连友谊",
-      "change_pct": 3.731,
-      "price": 5.56,
+      "code": "600658",
+      "name": "电子城",
+      "change_pct": 9.89,
+      "price": 4.0,
       "category": "突破"
      }
     ],
     "加速": [
+     {
+      "code": "301391",
+      "name": "卡莱特",
+      "change_pct": 4.118,
+      "price": 84.96,
+      "category": "加速"
+     },
      {
       "code": "000978",
       "name": "桂林旅游",
@@ -271,6 +292,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
     ],
     "短线选股": [
      {
+      "code": "301391",
+      "name": "卡莱特",
+      "change_pct": 4.118,
+      "price": 84.96,
+      "category": "短线选股"
+     },
+     {
       "code": "000978",
       "name": "桂林旅游",
       "change_pct": 10.015,
@@ -404,6 +432,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "300766",
+      "name": "每日互动",
+      "change_pct": 20.0,
+      "price": 24.24,
+      "category": "短线选股"
+     },
+     {
       "code": "000816",
       "name": "智慧农业",
       "change_pct": 3.273,
@@ -418,10 +453,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
-      "code": "000679",
-      "name": "大连友谊",
-      "change_pct": 3.731,
-      "price": 5.56,
+      "code": "600658",
+      "name": "电子城",
+      "change_pct": 9.89,
+      "price": 4.0,
       "category": "短线选股"
      }
     ],
@@ -462,6 +497,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
+      "code": "300766",
+      "name": "每日互动",
+      "change_pct": 20.0,
+      "price": 24.24,
+      "category": "强势股"
+     },
+     {
       "code": "000816",
       "name": "智慧农业",
       "change_pct": 3.273,
@@ -476,10 +518,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
-      "code": "000679",
-      "name": "大连友谊",
-      "change_pct": 3.731,
-      "price": 5.56,
+      "code": "600658",
+      "name": "电子城",
+      "change_pct": 9.89,
+      "price": 4.0,
       "category": "强势股"
      }
     ]
