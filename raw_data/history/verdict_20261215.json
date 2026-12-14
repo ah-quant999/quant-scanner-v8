@@ -1,12 +1,12 @@
 {
- "date": "2026-12-14",
- "generated": "2026-12-15 02:40:23",
+ "date": "2026-12-15",
+ "generated": "2026-12-15 04:22:23",
  "verdict": {
   "cap_pct": 50,
   "label": "攻"
  },
  "inputs": {
-  "tactic_score": 2,
+  "tactic_score": 3,
   "tactic_exposure": 0.95,
   "senti_phase": "狂热",
   "senti_score": 82.5,
@@ -15,7 +15,7 @@
   "up": 1558,
   "down": 729,
   "breadth": 0.6812418014866638,
-  "crisis": 41.5,
+  "crisis": 34.9,
   "sh_close": 3632.59,
   "sh_chg": 0.1,
   "zz1000_close": 6173.74,
@@ -31,12 +31,12 @@
    "三环集团"
   ]
  },
- "checks_hit": 6,
+ "checks_hit": 7,
  "checks_total": 8,
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-14",
  "forward_ref": {
   "sh_close": 3632.59,
-  "date": "2026-12-14"
+  "date": "2026-12-15"
  }
 }
