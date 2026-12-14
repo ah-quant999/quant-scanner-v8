@@ -10,11 +10,11 @@
 //    已登记于 PROTECTED_FILES.json，由 guard_protected_files.py 守卫。
 //
 // 生成器：build_sector_cycle_archive.py
-// 最后更新：2026-12-14 13:22:10
+// 最后更新：2026-12-14 13:29:38
 // ═══════════════════════════════════════════════════════════════════════
 
 window.SECTOR_CYCLE_ARCHIVE = {
-  "update_time": "2026-12-14 13:22:10",
+  "update_time": "2026-12-14 13:29:38",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -221,7 +221,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 12,
       "peak": 10,
       "peak_date": "12/11",
-      "total": 68,
+      "total": 69,
       "ongoing": true
     },
     {
