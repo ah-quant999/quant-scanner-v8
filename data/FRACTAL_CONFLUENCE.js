@@ -1,5 +1,5 @@
 window.FRACTAL_CONFLUENCE = {
- "update_time": "2026-12-14 11:45:29",
+ "update_time": "2026-12-14 11:45:17",
  "sample": {
   "start": "2005-01-04",
   "end": "2026-12-11",
