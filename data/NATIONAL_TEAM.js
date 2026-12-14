@@ -1,11 +1,11 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-12-14",
   "a_data_date": "2026-12-11",
-  "update_time": "2026-12-14 15:39:39",
-  "source_time": "2026-12-14 15:31:53",
-  "score": 81.0,
-  "verdict": "高活跃·国家队明确托盘",
-  "verdict_color": "#ef5350",
+  "update_time": "2026-12-14 16:10:55",
+  "source_time": "2026-12-14 15:51:44",
+  "score": 65.1,
+  "verdict": "偏活跃",
+  "verdict_color": "#f59e0b",
   "ready_count": 2,
   "subs": [
     {
@@ -14,9 +14,9 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "T+1",
-      "value": 106.9,
+      "value": 52.3,
       "unit": "亿",
-      "detail": "宽基净申购 106.9 亿（4 只宽基ETF·主源五分类）",
+      "detail": "宽基净申购 52.3 亿（4 只宽基ETF·主源五分类）",
       "status": "✅活跃"
     },
     {
@@ -62,5 +62,5 @@ window.NATIONAL_TEAM = {
     "D": "盘中（成交额实时，当日盘后亦可复核）"
   },
   "lag_summary": "盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）（A 路份额披露日 2026-12-11，落后卡面数据日）",
-  "oneline": "综合 81.0（高活跃·国家队明确托盘）：宽基ETF净申购 106.9 亿＝国资托盘指纹明确，大金融资金净流出 21.0 亿。"
+  "oneline": "综合 65.1（偏活跃）：宽基ETF净申购 52.3 亿＝国资托盘指纹明确，大金融资金净流出 21.0 亿。"
 };
