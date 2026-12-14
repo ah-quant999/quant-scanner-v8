@@ -142,9 +142,9 @@ window.__domReadyFns=[];
     <script src="data/ETF_PACE.js?v=316ccb11a4" defer></script>
     <!-- 🆕 2026-11-24 主人拍板：市场攻防档位·五信号合成（gen_market_regime.py，实验卡链重算；口径见逻辑详解页）。
          ⚠️ 命名=MARKET_TACTIC：MARKET_REGIME 已被利率板块推荐框架占用（gen_invest_avoid.py），勿撞。 -->
-    <script src="data/MARKET_TACTIC.js?v=a113f84208" defer></script>
+    <script src="data/MARKET_TACTIC.js?v=b7f886f606" defer></script>
     <!-- 🔍 2026-11-24 主人拍板：全站综合解析·15源加权合成（gen_market_verdict.py，实验卡链重算；口径见逻辑详解页） -->
-    <script src="data/MARKET_VERDICT.js?v=645a5418c5" defer></script>
+    <script src="data/MARKET_VERDICT.js?v=003254a836" defer></script>
     <!-- 🎯 2026-11-26 主人拍板：今日作战指令·唯一裁决卡（gen_verdict.py，纯合成器零新预测；
          仓位 = min(攻防档位, 情绪闸门, 风控系数)；数据落 raw_data/verdict.json，口径见逻辑详解页） -->
     <script src="data/V8_VERDICT.js?v=dad01277f0" defer></script>
@@ -1483,7 +1483,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <!-- 2026-08-31 精简：data/CANDIDATE_QUOTES.js（31.5 KB）前端零引用，停止注入（省 31.5 KB） -->
 <script src="data/RUNNER_STATUS.js?v=d8ab667b82" defer></script>
 <script src="data/HB_XIAOJIU.js?v=301a3e9f18" defer></script>
-    <script src="data/AUDIT_TRAIL.js?v=59a74e8d3a" defer></script>
+    <script src="data/AUDIT_TRAIL.js?v=6c864d0c5c" defer></script>
 <script src="data/HEALTH_CHECK.js?v=5fbfca429b" defer></script>
     <script src="data/COMMODITY_ELASTICITY.js?v=d86dc66c58" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
@@ -2198,7 +2198,7 @@ window.STRATEGY_WALKFORWARD = {
          供「🧮 每日指标计算」卡读 P5 段闸门真值（指标库页唯一消费者）。
          映射见 update_v8.py DATA_SOURCES: factor_walkforward.json → FACTOR_WALKFORWARD。 -->
     <script src="data/FACTOR_WALKFORWARD.js?v=6fa52894d7" defer></script>
-    <script src="data/SENTIMENT_CYCLE.js?v=6a899be157" defer></script>
+    <script src="data/SENTIMENT_CYCLE.js?v=9691e2c6a7" defer></script>
     <!-- 🗑 2026-11-30 主人令：政策事件路径卡已删 ⇒ data/INDEX_HISTORY.js 注入一并摘除（原仅本卡消费）。 -->
     <script src="data/STOCK_MOMENTUM_STATE.js?v=a8b37ce488" defer></script>
     <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=199d65220c" defer></script>
@@ -8388,7 +8388,7 @@ window.renderDoTSpace = function(code){
       if(!window.__doTLoading){
         window.__doTLoading = 1;
         var _ds = document.createElement('script');
-        _ds.src = 'data/DO_T_SPACE.js?v=a0a9b627a7' + Math.floor(Date.now()/600000);
+        _ds.src = 'data/DO_T_SPACE.js?v=ccc519f985' + Math.floor(Date.now()/600000);
         _ds.onload = function(){ window.__doTLoading = 0; try{ window.renderDoTSpace(code); }catch(e){} };
         _ds.onerror = function(){ window.__doTLoading = 0; console.warn('[renderDoTSpace] DO_T_SPACE 加载失败'); };
         document.head.appendChild(_ds);
