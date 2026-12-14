@@ -11,29 +11,29 @@
   },
   "optimized": {
     "label": "🎯 优化策略(≥3共振+regime+5~10d)",
-    "total_signals": 29904,
+    "total_signals": 31534,
     "periods": {
       "T+5": {
-        "win_rate_pct": 48.2,
-        "avg_return_pct": -0.15
+        "win_rate_pct": 48.5,
+        "avg_return_pct": -0.1
       },
       "T+10": {
-        "win_rate_pct": 48.3,
-        "avg_return_pct": -0.06
+        "win_rate_pct": 48.8,
+        "avg_return_pct": 0.02
       }
     },
     "data_ok": true
   },
   "baseline_ge3": {
     "T+5": {
-      "win_rate_pct": 46.4,
-      "avg_return_pct": -0.45
+      "win_rate_pct": 46.6,
+      "avg_return_pct": -0.41
     },
     "T+10": {
-      "win_rate_pct": 47.7,
-      "avg_return_pct": -0.37
+      "win_rate_pct": 48.0,
+      "avg_return_pct": -0.32
     },
-    "total_signals": 77167
+    "total_signals": 84217
   },
   "config": {
     "enabled": true,

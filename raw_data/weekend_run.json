@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-14 21:03:20",
-  "generated": "2026-12-14 21:03:20",
+  "update_time": "2026-12-14 23:43:27",
+  "generated": "2026-12-14 23:43:27",
   "period_start": "2026-12-07",
   "period_end": "2026-12-13",
   "stats": {
@@ -23,14 +23,14 @@
       "file": "top10_daily.json",
       "label": "TOP10推荐池",
       "status": "ok",
-      "update_time": "2026-12-14 20:04:37",
+      "update_time": "2026-12-14 22:44:24",
       "size_kb": 39.9
     },
     {
       "file": "sector_rs.json",
       "label": "板块相对强度",
       "status": "ok",
-      "update_time": "2026-12-14 19:10",
+      "update_time": "2026-12-14 21:40",
       "size_kb": 0.5
     },
     {
@@ -44,8 +44,8 @@
       "file": "gold_pool.json",
       "label": "黄金池",
       "status": "ok",
-      "update_time": "2026-12-14 19:58:18",
-      "size_kb": 5412.1
+      "update_time": "2026-12-14 22:37:16",
+      "size_kb": 5412.0
     },
     {
       "file": "candidate.json",

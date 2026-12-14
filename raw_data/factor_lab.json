@@ -1,13 +1,13 @@
 {
-  "update_time": "2026-12-13 04:29:36",
-  "data_date": "2026-12-11",
+  "update_time": "2026-12-14 22:33:53",
+  "data_date": "2026-12-14",
   "meta": {
-    "data_date": "2026-12-11",
+    "data_date": "2026-12-14",
     "close_semantics": "⚠️ 记录里的 close 是「上次算到这只票那天」的快照（roe 按季 asof_q / abn 按月 asof_ym 缓存），**不是当日报价**；需要当日价请查 STOCK_QUOTE.js 或 CANDIDATE_QUOTES.js。同时看 close_date 字段。",
     "liquid_def": "liquid=false 表示最新K线日 != 数据日 或 当月换手率为 0（停牌/零成交），已从榜单剔除",
     "universe": "重点池(持仓+候选+黄金)·异常换手率 / 全市场主板·ROE",
-    "n_universe": 1380,
-    "n_at_valid": 1951,
+    "n_universe": 1367,
+    "n_at_valid": 1958,
     "n_roe_large": 657,
     "abnormal_def": "当月换手率÷过去12月均值; 缩量=因子高=强势",
     "roe_def": "全市场主板·大市值档(成交额代理top1/3)按 ROE_TTM 降序 Top30（TTM=近4个单季 roeAvg 差分求和，单位%）",
@@ -280,18 +280,6 @@
         "asof_ym": "2026-12"
       },
       {
-        "code": "sh.688719",
-        "name": "爱科赛博",
-        "close": 41.53,
-        "close_date": "2026-11-02",
-        "liquid": true,
-        "abn": 0.024,
-        "factor_at": -0.0244,
-        "roe_ttm": null,
-        "size_proxy": 4131498926.1,
-        "asof_ym": "2026-11"
-      },
-      {
         "code": "sz.301251",
         "name": "威尔高",
         "close": 78.75,
@@ -373,6 +361,18 @@
         "factor_at": -0.0263,
         "roe_ttm": null,
         "size_proxy": 4854851855.6,
+        "asof_ym": "2026-12"
+      },
+      {
+        "code": "sz.000546",
+        "name": "金圆股份",
+        "close": 3.59,
+        "close_date": "2026-12-02",
+        "liquid": true,
+        "abn": 0.027,
+        "factor_at": -0.0265,
+        "roe_ttm": null,
+        "size_proxy": 4399156922.4,
         "asof_ym": "2026-12"
       }
     ],
@@ -1132,7 +1132,7 @@
     ]
   },
   "yield_rank": {
-    "update_time": "2026-12-13 04:29:36",
+    "update_time": "2026-12-14 22:33:53",
     "meta": {
       "cost_pct_roundtrip": 0.3,
       "entry": "信号日次一交易日开盘",
@@ -1607,27 +1607,6 @@
         "n_t60": 189
       },
       {
-        "code": "sh.603629",
-        "name": "利通电子",
-        "n_klines": 800,
-        "available": true,
-        "yield_t5": 6.549,
-        "win_t5": 64.6,
-        "n_t5": 189,
-        "yield_t10": 13.008,
-        "win_t10": 65.1,
-        "n_t10": 189,
-        "yield_t20": 27.513,
-        "win_t20": 68.8,
-        "n_t20": 189,
-        "yield_t30": 43.072,
-        "win_t30": 71.4,
-        "n_t30": 189,
-        "yield_t60": 87.798,
-        "win_t60": 58.2,
-        "n_t60": 189
-      },
-      {
         "code": "sh.688419",
         "name": "耐科装备",
         "n_klines": 96,
@@ -1647,6 +1626,27 @@
         "yield_t60": -5.055,
         "win_t60": 37.1,
         "n_t60": 35
+      },
+      {
+        "code": "sh.603629",
+        "name": "利通电子",
+        "n_klines": 800,
+        "available": true,
+        "yield_t5": 6.572,
+        "win_t5": 64.6,
+        "n_t5": 189,
+        "yield_t10": 13.006,
+        "win_t10": 64.6,
+        "n_t10": 189,
+        "yield_t20": 27.147,
+        "win_t20": 67.2,
+        "n_t20": 189,
+        "yield_t30": 42.343,
+        "win_t30": 69.8,
+        "n_t30": 189,
+        "yield_t60": 85.241,
+        "win_t60": 56.6,
+        "n_t60": 189
       },
       {
         "code": "sz.301232",
@@ -1712,45 +1712,24 @@
         "n_t60": 35
       },
       {
-        "code": "sz.002931",
-        "name": "锋龙股份",
-        "n_klines": 800,
-        "available": true,
-        "yield_t5": 3.796,
-        "win_t5": 45.5,
-        "n_t5": 189,
-        "yield_t10": 9.844,
-        "win_t10": 42.3,
-        "n_t10": 189,
-        "yield_t20": 26.298,
-        "win_t20": 41.3,
-        "n_t20": 189,
-        "yield_t30": 40.461,
-        "win_t30": 35.4,
-        "n_t30": 189,
-        "yield_t60": 38.054,
-        "win_t60": 32.3,
-        "n_t60": 189
-      },
-      {
         "code": "sh.600396",
         "name": "华电辽能",
         "n_klines": 800,
         "available": true,
-        "yield_t5": 6.648,
-        "win_t5": 57.7,
+        "yield_t5": 6.571,
+        "win_t5": 56.6,
         "n_t5": 189,
-        "yield_t10": 12.869,
-        "win_t10": 61.9,
+        "yield_t10": 12.823,
+        "win_t10": 62.4,
         "n_t10": 189,
-        "yield_t20": 26.213,
+        "yield_t20": 25.972,
         "win_t20": 64.6,
         "n_t20": 189,
-        "yield_t30": 40.078,
+        "yield_t30": 39.614,
         "win_t30": 66.7,
         "n_t30": 189,
-        "yield_t60": 97.726,
-        "win_t60": 61.9,
+        "yield_t60": 96.919,
+        "win_t60": 60.3,
         "n_t60": 189
       },
       {
@@ -1772,6 +1751,27 @@
         "n_t30": 189,
         "yield_t60": 53.164,
         "win_t60": 80.4,
+        "n_t60": 189
+      },
+      {
+        "code": "sz.002931",
+        "name": "锋龙股份",
+        "n_klines": 800,
+        "available": true,
+        "yield_t5": 3.551,
+        "win_t5": 43.9,
+        "n_t5": 189,
+        "yield_t10": 9.618,
+        "win_t10": 40.7,
+        "n_t10": 189,
+        "yield_t20": 25.641,
+        "win_t20": 39.7,
+        "n_t20": 189,
+        "yield_t30": 39.841,
+        "win_t30": 33.9,
+        "n_t30": 189,
+        "yield_t60": 31.853,
+        "win_t60": 32.3,
         "n_t60": 189
       }
     ]
