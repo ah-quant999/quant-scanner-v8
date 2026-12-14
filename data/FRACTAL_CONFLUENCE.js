@@ -1,5 +1,5 @@
 window.FRACTAL_CONFLUENCE = {
- "update_time": "2026-12-14 19:51:30",
+ "update_time": "2026-12-14 19:54:07",
  "sample": {
   "start": "2005-01-04",
   "end": "2026-12-14",
@@ -162,13 +162,13 @@ window.FRACTAL_CONFLUENCE = {
  ],
  "today": {
   "date": "2026-12-14",
-  "close": 3632.585,
+  "close": 3632.59,
   "above_ma60": false,
   "kdj_j": 45.8,
   "dev250": -14.71,
   "vol_shrink": true,
   "live": true,
-  "as_of": "19:51",
+  "as_of": "19:54",
   "last_bottom": "2026-12-11",
   "last_top": "2026-12-10"
  },
