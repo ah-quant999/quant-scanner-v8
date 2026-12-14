@@ -1,6 +1,6 @@
 {
  "month": "2027年1月",
- "update_time": "2026-12-14 22:43",
+ "update_time": "2026-12-15 02:02",
  "legend": [
   {
    "title": "重要政策",
@@ -136,6 +136,11 @@
       {
        "text": "🇨🇳 官方制造业PMI",
        "cls": "data",
+       "released": false
+      },
+      {
+       "text": "🇨🇳 年末收官 · 跨年资金面考核",
+       "cls": "data2",
        "released": false
       }
      ]
@@ -294,17 +299,17 @@
       {
        "text": "🇺🇸 美国PPI数据",
        "cls": "us",
-       "released": false
+       "released": true
       },
       {
        "text": "🇺🇸 美国零售销售",
        "cls": "us",
-       "released": false
+       "released": true
       },
       {
        "text": "台积电Q4财报",
        "cls": "tw",
-       "released": false
+       "released": true
       }
      ]
     },
