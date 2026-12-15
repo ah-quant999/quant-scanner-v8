@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "generated": "2026-12-15 18:56:57",
+ "generated": "2026-12-15 21:21:52",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
@@ -12,18 +12,18 @@
   "senti_score": 56.5,
   "zt": 201,
   "max_ladder": 3,
-  "up": 1007,
-  "down": 1273,
-  "breadth": 0.44166666666666665,
+  "up": 1017,
+  "down": 1261,
+  "breadth": 0.44644424934152765,
   "crisis": 34.9,
-  "sh_close": 3627.77,
-  "sh_chg": -0.13,
+  "sh_close": 3627.56,
+  "sh_chg": -0.14,
   "zz1000_close": 7945.96,
-  "flow_in_cnt": 40,
+  "flow_in_cnt": 31,
   "top_sectors": [
-   "减速器",
-   "中韩自贸区",
-   "服装家纺"
+   "次新股",
+   "基金增仓",
+   "机器人执行器"
   ],
   "top_stocks": [
    "优刻得",
@@ -36,7 +36,7 @@
  "list_gate_ok": true,
  "list_gate_why": "榜单有效",
  "forward_ref": {
-  "sh_close": 3627.77,
+  "sh_close": 3627.56,
   "date": "2026-12-15"
  }
 }

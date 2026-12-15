@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-15 09:31:06",
+ "update_time": "2026-12-15 20:09:25",
  "meta": {
   "method": "信号日次一交易日开盘买入，持有N日收盘卖出；扣双边0.30%；真实日K",
   "cost_pct_roundtrip": 0.3,
@@ -1152,14 +1152,14 @@
      "avg_shrunk": 4.26
     },
     "20": {
-     "n": 7,
-     "win": 57.1,
-     "avg": -2.46,
-     "med": 2.82,
+     "n": 8,
+     "win": 50.0,
+     "avg": -3.86,
+     "med": -5.42,
      "best": 20.6,
      "worst": -17.18,
-     "win_shrunk": 52.9,
-     "avg_shrunk": -1.01
+     "win_shrunk": 50.0,
+     "avg_shrunk": -1.72
     }
    },
    "winrate_score": 17.55,
@@ -5978,24 +5978,24 @@
    "is_final": false,
    "horizons": {
     "1": {
-     "n": 2,
-     "win": 50.0,
-     "avg": 5.54,
-     "med": 5.54,
+     "n": 3,
+     "win": 33.3,
+     "avg": 2.83,
+     "med": -2.58,
      "best": 16.77,
      "worst": -5.68,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 0.92
+     "win_shrunk": 46.2,
+     "avg_shrunk": 0.65
     },
     "3": {
-     "n": 1,
+     "n": 2,
      "win": 0.0,
-     "avg": -1.06,
-     "med": -1.06,
+     "avg": -2.51,
+     "med": -2.51,
      "best": -1.06,
-     "worst": -1.06,
-     "win_shrunk": 45.5,
-     "avg_shrunk": -0.1
+     "worst": -3.96,
+     "win_shrunk": 41.7,
+     "avg_shrunk": -0.42
     },
     "5": {
      "n": 1,
@@ -6033,13 +6033,13 @@
      "avg_shrunk": -0.64
     },
     "3": {
-     "n": 2,
-     "win": 50.0,
-     "avg": 4.88,
-     "med": 4.88,
+     "n": 3,
+     "win": 66.7,
+     "avg": 3.5,
+     "med": 0.74,
      "best": 13.91,
      "worst": -4.15,
-     "win_shrunk": 50.0,
+     "win_shrunk": 53.8,
      "avg_shrunk": 0.81
     },
     "5": {
