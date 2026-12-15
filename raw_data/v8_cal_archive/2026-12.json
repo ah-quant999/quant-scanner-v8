@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-15 09:02",
+ "update_time": "2026-12-15 12:06",
  "legend": [
   {
    "title": "重要政策",
@@ -208,12 +208,6 @@
        "text": "CSP Q4财报",
        "cls": "us_earnings",
        "released": true
-      },
-      {
-       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
       }
      ]
     },
@@ -226,12 +220,6 @@
        "text": "🇨🇳 CPI/PPI数据",
        "cls": "data2",
        "released": true
-      },
-      {
-       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）（第2天）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
       }
      ]
     },
@@ -301,6 +289,12 @@
        "text": "🇨🇳 MLF操作",
        "cls": "cb",
        "released": false
+      },
+      {
+       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
+       "cls": "imp",
+       "released": false,
+       "confirmed": true
       }
      ]
     },
