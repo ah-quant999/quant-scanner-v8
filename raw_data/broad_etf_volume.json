@@ -1,12 +1,1 @@
-{
-  "data_date": "2026-12-15",
-  "update_time": "2026-12-15 19:12:23",
-  "ratio_max": 0.66,
-  "ratio_etf": "华夏科创50ETF",
-  "amount_max_yi": 74.71,
-  "down_day": true,
-  "index_chg_pct": -0.14,
-  "ok_count": 6,
-  "source": "东方财富 push2his K线（6只头部宽基ETF 当日成交额/前20日均额）",
-  "note": "下跌日放量计护盘分；非下跌日中性50。D 路为护盘公开指纹，详见 gen_national_team.py 文档头。"
-}
+{"update_time":"2026-12-15 19:54:00","data_date":"2026-12-15","down_day":true,"index_chg_pct":-0.14,"index_date":"2026-12-15","ratio_max":0.66,"ratio_etf":"科创50ETF华夏(588000)","amount_max_yi":74.71,"base20_max_yi":113.19,"ok_count":6,"etfs":[{"code":"510300","name":"沪深300ETF华泰柏瑞","date":"2026-12-15","amount_yi":36.45,"base20_yi":75.11,"ratio":0.485},{"code":"510050","name":"上证50ETF华夏","date":"2026-12-15","amount_yi":11.8,"base20_yi":36.64,"ratio":0.322},{"code":"510330","name":"沪深300ETF华夏","date":"2026-12-15","amount_yi":2.82,"base20_yi":22.05,"ratio":0.128},{"code":"510310","name":"沪深300ETF易方达","date":"2026-12-15","amount_yi":8.0,"base20_yi":25.11,"ratio":0.319},{"code":"159919","name":"沪深300ETF嘉实","date":"2026-12-15","amount_yi":6.01,"base20_yi":25.56,"ratio":0.235},{"code":"588000","name":"科创50ETF华夏","date":"2026-12-15","amount_yi":74.71,"base20_yi":113.19,"ratio":0.66}]}
