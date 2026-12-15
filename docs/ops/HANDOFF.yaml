@@ -4979,3 +4979,29 @@ items:
       ② 人为触发失败场景时 tick 日志显示 失败项=[INDEX_QUOTES]（可见，不再静默）。
     updated: "2026-12-15 10:42"
     updated_by: 小九的工程师
+  - id: verdict-stale-overwrite-guard-1215
+    owner: 小九的工程师
+    priority: P0
+    status: pending-verify
+    created: 2026-12-15
+    title: 裁决卡被云端慢跑旧榜覆盖（11:03 degraded 12-11）+ 涨跌家数 0/0 —— 自愈 + 拒降级护栏
+    note: >-
+      2026-12-15 11:03 Pages V8_VERDICT 被写成「榜单陈旧 12-11、validity=degraded、乘子前 6.2、额度 0」，
+      而真实 data/TOP10_DAILY.js 为 12-14 22:44 / ok / 乘子前 13.3；11:12 tick 改回「榜单有效」⇒ 线上来回跳。
+      根因（行为层）：v8_cn_fetch_cloud_selfhosted run 49444835967（10:12 发起、11:03 才推）用自己工作区旧榜
+      重算裁决卡并覆盖 tick 新产物（慢跑旧消费者覆盖快跑新产物），属典型 stale-writer 竞态。
+      另：11:12 实测裁决卡「个股普涨」项显示 0 涨/0 跌 —— build_checks 读 tactic.dims.breadth（缺失），
+      与 plain 文案读的 INDEX_QUOTES 宽度（855/1412）不同源，违反「全卡同源」。
+    fix: >-
+      gen_verdict.py：① refresh_fresh_top10() —— 本机 TOP10 缺失/陈旧/非 ok 时从 GitHub main 取已发布
+      data/TOP10_DAILY.js 自愈覆盖本地（正常路径零网络，失败静默沿用）；② 防降级写护栏 —— 新裁决榜单
+      (update_time 日期, validity 是否 ok) 劣于本工作区已有裁决则拒绝写入并打印警告；③ build_checks 增加
+      up/down 入参，由 main() 统一用 INDEX_QUOTES 宽度（缺失才回落 tactic）传入，第 1 条显示与文案同源。
+      单测（隔离 V8_ROOT）：正常路径 item1=855 涨/1412 跌；人为置旧榜后自愈采用 main 12-14 ok；断网时拒写且裁决不变。
+    verify_how: >-
+      ① 线上 Pages data/V8_VERDICT.js：list_check.date=2026-12-14/status=ok；triggers.add.items[0].now 非「0 涨 / 0 跌」
+         （应为当日真实涨跌家数）；且连续两档 tick 后 update_time 前进、理由不再出现「榜单陈旧 12-11」。
+      ② 故意保留本机旧 TOP10_DAILY 跑 gen_verdict：日志出现「↻ TOP10 自愈」，产物 list_check 仍为 12-14 ok。
+      ③ 待盘后验证：FINAL_RECOMMEND_DATA validity.board_* 生效（同 verdict-board-expect-p0-fix-1215 ②）。
+    updated: "2026-12-15 11:38"
+    updated_by: 小九的工程师

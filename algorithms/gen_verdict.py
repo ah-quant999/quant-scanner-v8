@@ -29,6 +29,7 @@ gen_verdict.py — 今日作战指令（唯一裁决卡）· 2026-11-26 主人�
   raw_data/history/verdict_YYYYMMDD.json → 每日留痕（不注入前端）
 """
 import os, re, json, sys
+import urllib.request
 from datetime import datetime, timezone, timedelta
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -199,6 +200,87 @@ def check_list_validity(top10, expect_date=None):
         "max_score": ms, "raw_max_score": round(raw, 1), "gate_multiplier": round(_gm, 4),
         "data_missing": missing,
     }
+
+
+# ────────────────────────── 防陈旧 / 防降级（2026-12-15 12:xx）──────────────────────────
+REPO_SLUG = os.environ.get("GITHUB_REPOSITORY") or "ah-quant999/quant-scanner-v8"
+
+
+def _gh_get_published(path, timeout=6):
+    """从 GitHub main 取已发布文件原字节（Contents API，base64，同域 api.github.com）。失败返回 None。"""
+    import base64 as _b64
+    try:
+        url = "https://api.github.com/repos/%s/contents/%s?ref=main" % (REPO_SLUG, path)
+        req = urllib.request.Request(url, headers={
+            "Accept": "application/vnd.github+json", "User-Agent": "v8-gen-verdict"})
+        tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        if tok:
+            req.add_header("Authorization", "token " + tok)
+        with urllib.request.urlopen(req, timeout=timeout) as f:
+            d = json.loads(f.read().decode("utf-8"))
+        if not isinstance(d, dict) or d.get("encoding") != "base64":
+            return None
+        raw = _b64.b64decode(d.get("content") or "")
+        return raw or None
+    except Exception:
+        return None
+
+
+def _top10_rank(t):
+    """榜单新鲜度排序键：(update_time 日期, validity 是否 ok)。"""
+    v = (t or {}).get("validity") if isinstance((t or {}).get("validity"), dict) else {}
+    return (_datestr((t or {}).get("update_time")) or "",
+            1 if str(v.get("status") or "").strip().lower() == "ok" else 0)
+
+
+def refresh_fresh_top10(top10, expect_date=None):
+    """本机 TOP10_DAILY 缺失/陈旧/非 ok 时，用 main 已发布的最新榜自愈覆盖本地并返回之。"""
+    ut, ok = _top10_rank(top10)
+    exp = _as_trading_day(expect_date or EXPECT_DATE)
+    stale = (not ut) or (ut < exp) or (ok == 0)
+    if not stale:
+        return top10, False
+    raw = _gh_get_published("data/TOP10_DAILY.js")
+    if not raw:
+        print("  ! TOP10 自愈：取 main 失败，沿用本机 %s（ok=%d）" % (ut or "缺失", ok))
+        return top10, False
+    try:
+        s = raw.decode("utf-8", "ignore")
+        m = re.search(r"window\.TOP10_DAILY\s*=\s*(\{.*\})\s*;?\s*$", s, re.S)
+        if not m:
+            return top10, False
+        rt = json.loads(m.group(1))
+        rut, rok = _top10_rank(rt)
+        if not rut or (rut, rok) <= (ut, ok):
+            return top10, False
+        with open(os.path.join(DATA, "TOP10_DAILY.js"), "wb") as f:
+            f.write(raw)
+        print("  ↻ TOP10 自愈：本机 %s(ok=%d) 陈旧 → 采用 main 最新 %s(ok=%d)"
+              % (ut or "缺失", ok, rut, rok))
+        return rt, True
+    except Exception as e:
+        print("  ! TOP10 自愈解析失败: %s" % str(e)[:80])
+        return top10, False
+
+
+def _existing_verdict_rank():
+    """本工作区已存在的裁决卡榜单新鲜度键（用于防降级覆盖）。"""
+    for p in (OUT, os.path.join(DATA, "V8_VERDICT.js")):
+        try:
+            s = open(p, encoding="utf-8", errors="ignore").read()
+            if p.endswith(".js"):
+                m = re.search(r"window\.V8_VERDICT\s*=\s*(\{.*\})\s*;?\s*$", s, re.S)
+                if not m:
+                    continue
+                d = json.loads(m.group(1))
+            else:
+                d = json.loads(s)
+            lc = d.get("list_check") or {}
+            if lc.get("date"):
+                return (lc.get("date"), 1 if str(lc.get("status") or "").lower() == "ok" else 0)
+        except Exception:
+            continue
+    return ("", 0)
 
 
 # ────────────────────────── 仓位闸门 ──────────────────────────
@@ -412,10 +494,14 @@ def build_avoid(flow, trend):
 
 
 # ────────────────────────── 加仓检查表 ──────────────────────────
-def build_checks(tactic, senti, flow, trend, idx, crisis, top10=None):
+def build_checks(tactic, senti, flow, trend, idx, crisis, top10=None, up=None, down=None):
     d = tactic.get("dims") or {}
     br = d.get("breadth") or {}
-    up, down = _i(br.get("up")), _i(br.get("down"))
+    # 🔴 2026-12-15 修复：原读 tactic.dims.breadth（常为 0/0 缺失）⇒ 第 1 条显示「0 涨 / 0 跌」；
+    #   改为直接用 main() 统一解析好的宽度（INDEX_QUOTES 优先、缺失才回落 tactic），全卡同源。
+    if up is None or down is None:
+        up, down = _i(br.get("up")), _i(br.get("down"))
+    up, down = _i(up), _i(down)
     zt = _i((d.get("zt") or {}).get("zt"))
     zt_ratio = _f((d.get("zt") or {}).get("zt_ratio"))
     ratio = _f(br.get("ratio"))
@@ -491,6 +577,11 @@ def main():
     crisis = load("CRISIS_DATA")
     rg = load("RISK_GUARD")
     top10 = load("TOP10_DAILY")
+    # 🔴 2026-12-15 12:xx 防陈旧（血证：云端 cn fetch 慢跑 10:12 发起 / 11:03 才提交，用自己工作区
+    #   12-11 旧榜 degraded(6.2) 重算，把 tick 用真榜 12-14 ok(13.3) 写的裁决卡覆盖成「榜单陈旧/无效」）。
+    #   修法：本机榜陈旧/非 ok 时，尝试从 GitHub main 取已发布最新 data/TOP10_DAILY.js 自愈覆盖本地；
+    #   取不到就保持原样（fail-safe 不阻断）。仅在「本机确实陈旧/降级」时才发请求，正常路径零网络。
+    top10, _top10_healed = refresh_fresh_top10(top10)
     # 🔴 2026-11-26：不再读 PORTFOLIO（主人令「不用管我的持仓，只要给我判断」）
     sl = load("SECTOR_LEADERS")
     etfm = load("CONCEPT_ETF_MAP")
@@ -513,7 +604,7 @@ def main():
     avoid = build_avoid(flow, trend)
     avoid_names = [a["name"] for a in avoid]
     buy = build_buy(trend, flow, top10, avoid_names, sl, etfm)
-    checks, hit = build_checks(tac, senti, flow, trend, idx, crisis, top10)
+    checks, hit = build_checks(tac, senti, flow, trend, idx, crisis, top10, up=up, down=down)
     triggers = build_triggers(checks, cap)
 
     # ── 能不能买：由加仓条件命中数决定，不看心情 ──
@@ -792,6 +883,15 @@ def main():
                     "senti": senti.get("update_time"), "flow": flow.get("update_time"),
                     "trend": trend.get("update_time")},
     }
+
+    # 🔴 2026-12-15 12:xx 防降级覆盖护栏：新算出的榜单日期/有效性劣于本工作区已有裁决 → 拒绝写入。
+    #   （云端慢跑旧工作区即便自愈失败，也不能把 tick 用真榜写好的卡改回「榜单陈旧」）
+    _new_rk = _top10_rank(top10)
+    _old_rk = _existing_verdict_rank()
+    if _old_rk[0] and _new_rk[0] and _new_rk < _old_rk:
+        print("⚠️ 拒绝降级覆盖：新裁决榜单 %s(ok=%d) 劣于已有 %s(ok=%d)，保留既有裁决不写。"
+              % (_new_rk[0], _new_rk[1], _old_rk[0], _old_rk[1]))
+        return
 
     os.makedirs(RAW, exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
