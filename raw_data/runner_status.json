@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-15 09:50:26",
+  "update_time": "2026-12-15 09:52:00",
   "run_time": "2026-12-15 09:45:25",
   "category": "all",
   "hostname": "LEMONCAT",
@@ -52,10 +52,10 @@
     "latest_run_id": 49431341147,
     "latest_failed": false,
     "latest_status": "in_progress",
-    "stuck_min": 69,
+    "stuck_min": 70,
     "is_fail": false,
     "is_warn": true,
-    "message": "self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 69 分)"
+    "message": "self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 70 分)"
   },
   "runner_env": {
     "ok": true,
@@ -63,5 +63,5 @@
     "message": "阈值=2000（一劳永逸目标 2000）"
   },
   "actions_taken": [],
-  "message": "runner进程=正常; 服务=NOT_FOUND; 日志=扫描 2 份日志，发现 1 类错误（git退出码128）; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 69 分)"
+  "message": "runner进程=正常; 服务=NOT_FOUND; 日志=扫描 2 份日志，发现 1 类错误（git退出码128）; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 70 分)"
 }
