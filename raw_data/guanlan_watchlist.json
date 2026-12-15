@@ -1,11 +1,22 @@
 {
   "version": "2.0",
-  "updated": "2026-12-15 20:46:50",
+  "updated": "2026-12-15 21:31:41",
   "sources": [
     "guanlan"
   ],
-  "total": 19,
+  "total": 20,
   "stocks": [
+    {
+      "name": "机器人",
+      "code": "300024",
+      "full_code": "sz300024",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "摩根大通",
+      "rating": "增持",
+      "source": "外资研投",
+      "added_date": "2026-12-15"
+    },
     {
       "name": "农产品",
       "code": "000061",
