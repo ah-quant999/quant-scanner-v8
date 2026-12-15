@@ -1,16 +1,16 @@
 {
  "date": "2026-12-15",
- "generated": "2026-12-15 08:35:10",
+ "generated": "2026-12-15 10:01:43",
  "verdict": {
   "cap_pct": 50,
-  "label": "攻"
+  "label": "观"
  },
  "inputs": {
-  "tactic_score": 3,
-  "tactic_exposure": 0.95,
+  "tactic_score": 1,
+  "tactic_exposure": 0.5,
   "senti_phase": "狂热",
   "senti_score": 82.5,
-  "zt": 269,
+  "zt": 0,
   "max_ladder": 6,
   "up": 1558,
   "down": 729,
@@ -31,7 +31,7 @@
    "三环集团"
   ]
  },
- "checks_hit": 7,
+ "checks_hit": 6,
  "checks_total": 8,
  "list_gate_ok": false,
  "list_gate_why": "榜单陈旧12-14",

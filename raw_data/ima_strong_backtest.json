@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15 08:34:57",
+ "generated": "2026-12-15 10:01:27",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
  "cost_bps_per_side": 15,
@@ -53,16 +53,16 @@
  "backtest_representative": true,
  "periods": {
   "1d": {
-   "samples": 155,
+   "samples": 159,
    "immature": false,
    "win": 79,
-   "loss": 76,
-   "win_rate": 51.0,
-   "avg_return": 0.42,
-   "median_return": 0.04,
+   "loss": 80,
+   "win_rate": 49.7,
+   "avg_return": 0.35,
+   "median_return": -0.04,
    "best_return": 28.59,
    "worst_return": -15.06,
-   "max_drawdown": -1.38,
+   "max_drawdown": -1.39,
    "bench_avg_return": -0.1788,
    "bench_win_rate": 44.97,
    "bench_days": 54
@@ -243,7 +243,7 @@
   }
  },
  "oos_segment": {
-  "generated": "2026-12-15 08:34 CST",
+  "generated": "2026-12-15 10:01 CST",
   "method": "信号日次一交易日开盘买入，T+5/T+10/T+20 收盘卖出，扣双边 0.30%",
   "split_rule": "按信号日时间顺序取 60% 分位为切点；first_selected < split = 样本内，>= split = 样本外；不在 OOS 重拟合",
   "min_oos_required": 30,
