@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-15 15:42:26",
+  "fetched_at": "2026-12-15 17:02:20",
   "fetched_tz": "CST+8",
   "title": "短线情绪选股 2026-12-15",
   "media_id": "note_cls1_85134884db3b8b9fc366f1c5dcf8fab3_75385058529377577500816604757970",
@@ -8,6 +8,5 @@
   "kb_creator": "梧谷枫灯",
   "folder_id": "folder_7507701210837524",
   "folder_name": "短线情绪选股",
-  "channel": "member-full-text-snapshot",
-  "note": "本机 ima 登录态连接器代取当日全文快照；源笔记 15:36 更新，标题恰为「短线情绪选股 2026-12-15」，已排除竞价校验系列；供 15:45 云端 workflow 消费。"
+  "channel": "member-full-text-snapshot"
 }
