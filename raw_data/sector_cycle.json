@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-15 09:31:58",
+  "update_time": "2026-12-15 10:03:32",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -24,7 +24,7 @@
       "hot_days": 16,
       "peak": 35,
       "peak_date": "11/30",
-      "total": 280,
+      "total": 281,
       "ongoing": true
     },
     {
@@ -37,7 +37,7 @@
       "hot_days": 16,
       "peak": 109,
       "peak_date": "12/14",
-      "total": 796,
+      "total": 834,
       "ongoing": true
     },
     {
@@ -50,7 +50,7 @@
       "hot_days": 16,
       "peak": 24,
       "peak_date": "11/30",
-      "total": 145,
+      "total": 148,
       "ongoing": true
     },
     {
@@ -63,7 +63,7 @@
       "hot_days": 16,
       "peak": 41,
       "peak_date": "11/30",
-      "total": 298,
+      "total": 304,
       "ongoing": true
     },
     {
@@ -76,7 +76,7 @@
       "hot_days": 16,
       "peak": 27,
       "peak_date": "11/30",
-      "total": 201,
+      "total": 208,
       "ongoing": true
     },
     {
@@ -102,7 +102,7 @@
       "hot_days": 14,
       "peak": 26,
       "peak_date": "12/14",
-      "total": 136,
+      "total": 147,
       "ongoing": true
     },
     {
@@ -115,7 +115,7 @@
       "hot_days": 14,
       "peak": 27,
       "peak_date": "12/10",
-      "total": 188,
+      "total": 195,
       "ongoing": true
     },
     {
@@ -141,20 +141,20 @@
       "hot_days": 13,
       "peak": 10,
       "peak_date": "12/11",
-      "total": 72,
+      "total": 75,
       "ongoing": true
     },
     {
       "sector": "通信设备",
       "start": "11/27",
-      "end": "12/14",
+      "end": "12/15",
       "start_idx": 3,
-      "end_idx": 14,
-      "days": 12,
-      "hot_days": 11,
+      "end_idx": 15,
+      "days": 13,
+      "hot_days": 12,
       "peak": 16,
       "peak_date": "11/30",
-      "total": 87,
+      "total": 91,
       "ongoing": true
     },
     {
@@ -180,7 +180,7 @@
       "hot_days": 12,
       "peak": 9,
       "peak_date": "12/14",
-      "total": 56,
+      "total": 60,
       "ongoing": true
     }
   ]
