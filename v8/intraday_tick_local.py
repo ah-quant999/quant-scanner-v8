@@ -23,8 +23,15 @@ import os, re, sys, json, time, hashlib, base64, ssl, subprocess, argparse, date
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-os.environ.setdefault("NO_PROXY", "*")
-os.environ.setdefault("no_proxy", "*")
+# 🔴 2026-12-15 修复（指数快览 10:00 起冻住·静默沿用旧值）：宿主环境注入了
+#   HTTP(S)_PROXY=127.0.0.1:xxxxx，requests 走该代理连东财 push2delay 被 RemoteDisconnected
+#   ⇒ f_index_quotes 返回空 ⇒ 沿用上一版产物（update_time 停 10:00:52），tick 仍计成功。
+#   旧代码 setdefault 无效（NO_PROXY 已被宿主设为 127.0.0.1,...）。现强制清代理 + NO_PROXY=*，
+#   本机直连东财实测 200 / 0.4s。
+for _pk in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"):
+    os.environ.pop(_pk, None)
+os.environ["NO_PROXY"] = "*"
+os.environ["no_proxy"] = "*"
 
 REPO_DIR = r"E:/qs_workspaces/quant-scanner-v8"
 REPO = "ah-quant999/quant-scanner-v8"
@@ -194,7 +201,8 @@ def run_one(var):
                            cwd=REPO_DIR, capture_output=True, text=True, env=env,
                            timeout=FETCH_TIMEOUT, encoding="utf-8", errors="ignore")
         out = (p.stdout or "") + (p.stderr or "")
-        bad = [l for l in out.splitlines() if "❌" in l or "Traceback" in l]
+        # 2026-12-15：把「返回空/沿用上一版」也算失败（原先静默计 ok ⇒ 停更 40 分钟无人知）
+        bad = [l for l in out.splitlines() if "❌" in l or "Traceback" in l or "返回空" in l or "沿用" in l]
         return var, time.time() - t0, (bad[-1][:120] if bad else "ok")
     except subprocess.TimeoutExpired:
         return var, time.time() - t0, "TIMEOUT"
