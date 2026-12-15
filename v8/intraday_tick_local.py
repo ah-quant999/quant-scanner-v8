@@ -433,6 +433,47 @@ def write_state(d):
         json.dump(d, f)
 
 
+# 🔴 2026-12-15 小九 · 盘中 tick 裁决输入防陈旧（血证：09:27/09:32 tick 用本机 12-10 旧工作区的
+#   TOP10_DAILY(12-09 degraded) + 12-10 alpha 重算 V8_VERDICT，把 09:18 云端正确裁决卡覆盖成
+#   「榜单陈旧12-09、validity=degraded、乘子前最高分4.5」，与线上 TOP10_DAILY(12-14/ok/13.3) 打架）。
+#   根因：本机工作区停在 12-10，兜底云 build 在交易时段被 gate 跳过 ⇒ tick 的 gen_verdict 独占写入，
+#   却读的是本机旧 data/*.js。修法：gen_verdict 前先把「裁决输入 + gen_verdict.py」按 origin/main
+#   最新已上线版本同步到本机（gen_verdict 本就只读已上线产物）；任一失败只记日志不阻断 tick。
+VERDICT_INPUT_PATHS = [
+    "algorithms/gen_verdict.py",
+    "data/MARKET_TACTIC.js", "data/MARKET_VERDICT.js", "data/SENTIMENT_CYCLE.js",
+    "data/INDEX_QUOTES.js", "data/SECTOR_FUND_FLOW.js", "data/SECTOR_FUND_FLOW_TREND.js",
+    "data/CRISIS_DATA.js", "data/RISK_GUARD.js", "data/TOP10_DAILY.js",
+    "data/SECTOR_LEADERS.js", "data/CONCEPT_ETF_MAP.js", "data/LIMIT_UP_HEATMAP.js",
+    "raw_data/stock_forward_alpha.json",
+]
+
+
+def sync_verdict_inputs():
+    """把裁决输入从 origin/main 同步到本机（仅内容不同才写，返回写入文件数）。"""
+    import base64
+    n = 0
+    for p in VERDICT_INPUT_PATHS:
+        st, d = api("GET", f"/repos/{REPO}/contents/{p}?ref=main")
+        if st != 200 or not isinstance(d, dict) or d.get("encoding") != "base64":
+            continue
+        raw = base64.b64decode(d.get("content") or "")
+        if not raw:
+            continue
+        fp = os.path.join(REPO_DIR, p.replace("/", os.sep))
+        try:
+            with open(fp, "rb") as f:
+                if f.read() == raw:
+                    continue
+        except OSError:
+            pass
+        os.makedirs(os.path.dirname(fp), exist_ok=True)
+        with open(fp, "wb") as f:
+            f.write(raw)
+        n += 1
+    return n
+
+
 # ---------------------------------------------------------------- main
 def run_tick(a, dt0=None):
     """一个完整 tick：抓取 → 生成 → 原子推送。返回实际耗时秒数。"""
@@ -493,6 +534,11 @@ def run_tick(a, dt0=None):
     #   修法：build 之后**单独直跑** gen_verdict（纯合成器，只读已上线产物，秒级），
     #        不依赖 build 是否走完；产出写 raw_data/verdict.json + data/V8_VERDICT.js，随本轮原子提交。
     if not a.push_only:
+        try:
+            _ns = sync_verdict_inputs()
+            log(f"裁决输入同步 remote main：写入 {_ns}/{len(VERDICT_INPUT_PATHS)} 文件")
+        except Exception as e:
+            log(f"裁决输入同步异常（忽略，用本机副本）{repr(e)[:120]}")
         try:
             _env = CHILD_ENV
             _t0 = time.time()
