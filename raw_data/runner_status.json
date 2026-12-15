@@ -1,10 +1,10 @@
 {
-  "update_time": "2026-12-15 10:13:34",
-  "run_time": "2026-12-15 10:13:10",
+  "update_time": "2026-12-15 10:58:00",
+  "run_time": "2026-12-15 10:56:59",
   "category": "all",
   "hostname": "LEMONCAT",
   "modules": {
-    "ETF_INTRADAY_HEAT": {
+    "CANDIDATE_QUOTES": {
       "status": "ok",
       "msg": "成功"
     }
@@ -19,10 +19,9 @@
   "process": {
     "ok": true,
     "listener": true,
-    "worker": true,
+    "worker": false,
     "details": [
-      "runner.listener",
-      "runner.worker"
+      "runner.listener"
     ]
   },
   "service": {
@@ -32,30 +31,21 @@
   },
   "worker_logs": {
     "ok": true,
-    "errors": [
-      {
-        "file": "Worker_20261215-012856-utc.log",
-        "pattern": "exit code 128",
-        "desc": "git退出码128",
-        "level": "warn",
-        "count": 2,
-        "mtime": "2026-12-15 10:01:18"
-      }
-    ],
-    "scanned": 2,
-    "message": "扫描 2 份日志，发现 1 类错误（git退出码128）"
+    "errors": [],
+    "scanned": 1,
+    "message": "最近日志无错误"
   },
   "github": {
     "ok": false,
     "consecutive_failures": 0,
     "checkout_failures": 0,
-    "latest_run_id": 49443079909,
+    "latest_run_id": 49444835967,
     "latest_failed": false,
     "latest_status": "in_progress",
-    "stuck_min": 13,
+    "stuck_min": 45,
     "is_fail": false,
     "is_warn": true,
-    "message": "self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 13 分)"
+    "message": "self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 45 分)"
   },
   "runner_env": {
     "ok": true,
@@ -63,5 +53,5 @@
     "message": "阈值=2000（一劳永逸目标 2000）"
   },
   "actions_taken": [],
-  "message": "runner进程=正常; 服务=NOT_FOUND; 日志=扫描 2 份日志，发现 1 类错误（git退出码128）; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 13 分)"
+  "message": "runner进程=正常; 服务=NOT_FOUND; 日志=最近日志无错误; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) in_progress (已卡住 45 分)"
 }
