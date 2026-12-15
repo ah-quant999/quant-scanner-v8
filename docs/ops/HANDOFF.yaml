@@ -5005,3 +5005,22 @@ items:
       ③ 待盘后验证：FINAL_RECOMMEND_DATA validity.board_* 生效（同 verdict-board-expect-p0-fix-1215 ②）。
     updated: "2026-12-15 11:38"
     updated_by: 小九的工程师
+  - id: tick-close-window-hk-1615-1215
+    owner: 小九的工程师
+    priority: P1
+    status: pending-verify
+    created: 2026-12-15
+    title: 盘中 tick 收盘定稿窗口 15:35 → 16:15（覆盖港股 16:10 收盘）
+    note: >-
+      2026-12-15 15:04 主人令「港股16点10分才结束，15点后可以放宽到20分钟一次，所以要跑到16点15分」。
+      原 PM_END=15:35 ⇒ 15:00 后 20min 节流只跑到 15:43 档（实测 last_ok 15:43:48 后停跑），
+      港股 16:10 收盘定稿缺最后一档，含港股的海外行情在停跑后不再刷新。
+    fix: >-
+      v8/intraday_tick_local.py：PM_END "15:35"→"16:15"（in_window 下午窗口 13:00-16:15）；节流不变，
+      15:00 后照旧 CLOSE_SETTLE_GAP=20min ⇒ 15:25 / 15:45 / 16:05 档；同步窗口注释与守护启动日志文案。
+      打补丁后重启本机 --loop 守护进程使其生效。
+    verify_how: >-
+      ① tick.log 出现 15:45 / 16:05 档 start 且 tick done、last_ok 推到 16:10 左右；
+      ② Pages data/OVERSEAS_MARKETS.js 等 update_time 晚于 16:10；③ 16:16 后不再新起档。
+    updated: "2026-12-15 16:10"
+    updated_by: 小九的工程师
