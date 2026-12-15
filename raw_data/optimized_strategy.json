@@ -7,33 +7,33 @@
     "gold_pool_size": 1303,
     "survivor_bias_warning": true,
     "entry_caliber_ver": 3,
-    "signal_window": "2023-08-21~2026-12-11"
+    "signal_window": "2022-02-07~2026-12-11"
   },
   "optimized": {
     "label": "🎯 优化策略(≥3共振+regime+5~10d)",
-    "total_signals": 31623,
+    "total_signals": 39004,
     "periods": {
       "T+5": {
-        "win_rate_pct": 48.4,
-        "avg_return_pct": -0.11
+        "win_rate_pct": 49.5,
+        "avg_return_pct": 0.06
       },
       "T+10": {
-        "win_rate_pct": 48.7,
-        "avg_return_pct": -0.0
+        "win_rate_pct": 50.7,
+        "avg_return_pct": 0.32
       }
     },
     "data_ok": true
   },
   "baseline_ge3": {
     "T+5": {
-      "win_rate_pct": 46.4,
-      "avg_return_pct": -0.42
+      "win_rate_pct": 47.1,
+      "avg_return_pct": -0.32
     },
     "T+10": {
-      "win_rate_pct": 47.9,
-      "avg_return_pct": -0.34
+      "win_rate_pct": 48.9,
+      "avg_return_pct": -0.17
     },
-    "total_signals": 83190
+    "total_signals": 117131
   },
   "config": {
     "enabled": true,
