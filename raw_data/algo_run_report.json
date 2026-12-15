@@ -1,12 +1,16 @@
 {
-  "update_time": "2026-12-15 07:39:59",
-  "run_start": "2026-12-15 07:02:18",
-  "ok": 13,
-  "fail": 1,
+  "update_time": "2026-12-15 08:33:15",
+  "run_start": "2026-12-15 08:03:30",
+  "ok": 14,
+  "fail": 2,
   "failed_scripts": [
     {
-      "script": "v8/fetch_citic_pe.py",
-      "reason": "退出码 1 | [citic-pe-fetch] ❌ 增量无数据，退出"
+      "script": "scripts/fetch_sector_leaders.py",
+      "reason": "退出码 1 | ::error title=v8-sector-leaders-no-data::SECTOR_LEADERS 构建返回空（SECTOR_RS 无 sectors 或全部板块均未产出）——本轮不写盘，卡片保持上一次成功日期；请检查上游 fetch_sector_rs 是否正常产出。"
+    },
+    {
+      "script": "fetch_orphan_sector_fund_flow.py",
+      "reason": "监督器静默杀(>15min 无输出)"
     }
   ],
   "skipped_by_time_gate": []
