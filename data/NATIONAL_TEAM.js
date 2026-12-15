@@ -1,8 +1,8 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-12-15",
   "a_data_date": "2026-12-14",
-  "update_time": "2026-12-15 20:42:03",
-  "source_time": "2026-12-15 20:09:34",
+  "update_time": "2026-12-15 21:12:28",
+  "source_time": "2026-12-15 21:12:23",
   "score": 53.7,
   "verdict": "中性",
   "verdict_color": "#38bdf8",
@@ -49,7 +49,7 @@ window.NATIONAL_TEAM = {
       "freq": "盘中",
       "value": 0.66,
       "unit": "×",
-      "detail": "科创50ETF华夏(588000) 当日成交 74.7 亿 = 20日均 0.66×（大盘跌 -0.14%），覆盖 6/6 只",
+      "detail": "华夏科创50ETF 当日成交 74.7 亿 = 20日均 0.66×（大盘跌 -0.14%），覆盖 6/6 只",
       "status": "❌缩量"
     }
   ],
