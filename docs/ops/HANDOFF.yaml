@@ -26,7 +26,7 @@
 # ============================================================================
 
 meta:
-  updated: "2026-12-14 20:05"
+  updated: "2026-12-15 08:50"
   updated_by: 阿狸咪的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
@@ -34,7 +34,7 @@ meta:
   #   D 🔴 API 路径（本仓主用）：推单文件前重取该文件 blob sha；与读取时不一致
   #     ⇒ 不是 abort，而是**基于新内容重放**（追加语义天然可重放）
   #   E 推本文件时同一提交同步刷新 docs/ops/HANDOFF.ledger.json（[13/13] 门禁的外部锚）
-  next_id_seq: 199
+  next_id_seq: 202
   # 🔴 2026-11-06 瘦身：done/dropped 共 192 项归档至 docs/ops/HANDOFF.archive.yaml；活跃项仅留 68 项。同提交刷新 ledger.ids。
 items:
   - id: cred-ledger-js-build-race-deleted-1115
@@ -4853,4 +4853,83 @@ items:
          data_degraded=true 时 stocks[].action 全为「观察」。
       ⑤ 次日 22:30 后 v8_daily_audit 的 step「📌 最终推荐 Top3 稳定性红线」出现在 run 日志。
     updated: "2026-12-14 20:05"
+    updated_by: 阿狸咪的工程师
+  - id: final-top3-sticky-winrate-rc3-dead-1215
+    owner: 小九的工程师（主人 12-15 令：交单位机小九白天完成）
+    priority: P0
+    status: todo
+    created: 2026-12-15
+    title: 最终推荐 Top3 连日常驻（华锐精密/宏发股份两只未动）：评分被静态胜率因子垄断 + RC3 无信号下沉空转 + 金钻缠论共振标签失真
+    note: >-
+      主人 12-15 06:55 截图问「三只怎么还是两只未动？不对吧」。阿狸咪只读取证（origin/main，未改任何文件）：
+      ① TOP10_DAILY.top10（update_time=2026-12-14 22:44:24）前三 = 华锐精密 7.0 / 臻宝科技 6.7 / 宏发股份 6.5，
+         对比 12-11 那份（华锐精密 5.0 / 宏发股份 4.1 / 三环集团 4.0）两只仍在。
+      ② 评分分量实测（top10[] 每条自带 score_* 字段）：华锐精密 total=7.0 = score_winrate 9.9 + score_winrate_fusion 4.8
+         + score_backtest -1.0，而 base/enhance/form/fund/sector/inst/quality/breakout/research/p4/p5 全部 = 0；
+         臻宝科技同为 winrate 6.7 + fusion 4.7；宏发股份 winrate 4.0 + fusion 4.6 + breakout 5。
+         => 排序几乎 100% 由静态「个股历史胜率/期望」因子决定。
+      ③ RC3 无信号下沉空转：gen_top10.py:2609 的 activity_factor(sig_count)（无信号 ×0.35，注释写明为治「总这几只」）
+         只乘在 quality_effective 上；而 2026-10-25 因子清账把 quality_score 列入 DELIST_DIMS（该处 quality_effective=0）
+         => 0×0.35=0，机制形同虚设，sig_count=0 的常驻票不再被打沉。
+      ④ 标签失真：TOP10 top10 20/20 只 sig_count=0、signals 五项全 false；selection_mode=top_by_expected_return（按总分排序）。
+         但 index.html 的 _normTop10 硬写 sources:[金钻+缠论共振]，卡面口径与选股依据不一致。
+         对照：GOLD_POOL 1280 只里 333 只带信号字段、261 只至少一信号为真（缠论 101 / 金钻黄柱 9 / 机构变红 208 / 上涨趋势 59），
+         源数据并非没有信号。
+      ⑤ 疑似次生问题：前三 win_rate 同为 40.5（截图显示「历史胜率 41%」），需核实 win5 是否落到同一默认桶。
+      影响：动态信号层实际不参与选股，榜单日更粘住；多源共振形同单因排序。
+    fix: >-
+      待小九按主人拍板落码（A/B 二选一或都做）：
+      A. 让 RC3 真正生效——activity_factor 作用于 total_score（或设独立负分项），不再乘已置 0 的 quality_effective；
+         并给静态胜率分设占比上限（避免单一静态因子决定排名）。
+      B. 口径二选一：B1 若「最终推荐=金钻+缠论共振」是铁口径 ⇒ TOP10 入选加信号闸门（sig_count≥1 且至少金钻/缠论之一），
+         并同步核控制台文案；B2 若维持预期收益总分排序 ⇒ 把前端 _normTop10 的 sources 标签与控制台文案改成真实口径，
+         不再写「金钻+缠论共振」。
+      改完须同批对齐四方（云端 index.html / 双机 / 控制台 src/v8_index_with_ops.html / 逻辑详解页），并按协议直接上线。
+    verify_how: >-
+      ① 重跑盘后算法链后读 origin/main:data/TOP10_DAILY.js：top10 的 sig_count 不再 20/20 全 0（若选 B1），
+         且 top10[] 各条 score_* 分量不再是「只有 winrate 两项非 0」。
+      ② 次日同法回读：前 3 名与前一交易日重合 ＞2 只时，能给出可解释的分量变化（不再是静态分数不动）。
+      ③ 卡面口径断言：前端/控制台展示的选股依据文字与 selection_mode 一致（不得再有与口径不符的硬写标签）。
+      ④ python scripts/check_top3_stability.py 对最新数据判定正常且连续不变天数下降。
+    updated: "2026-12-15 08:50"
+    updated_by: 阿狸咪的工程师
+  - id: console-validity-threshold10-stale-1215
+    owner: 小九（控制台 src/v8_index_with_ops.html + build.py 唯一持有者）
+    priority: P1
+    status: todo
+    created: 2026-12-15
+    title: 控制台仍按固定阈值 10 复判榜单 validity ⇒ 与 TOP10_DAILY.validity.status=ok 口径打架
+    note: >-
+      12-15 06:55 主人截图（控制台最终推荐卡）告警「今日榜单降级：最高分 7.0 < 健康阈值 10（榜单有效（相对判据样本累积中 1/10））」；
+      实测 origin/main:data/TOP10_DAILY.js 的 validity = status ok、reason「榜单有效（相对判据样本累积中 1/10）」、
+      max_score 7.0、raw_max_score 13.3、gate_multiplier 0.5249、gate_suppressed true（12-13 已改自校准：
+      绝对地板 3.0 + 近 20 日 raw_max 中位数 ×0.75；主站 index.html 已改为只消费 validity.status）。
+      => 后端与主站已切自校准，控制台这一份仍用旧固定阈值 10 自行复判出「降级」，同屏两个结论相反。
+    fix: >-
+      小九在控制台源（src/v8_index_with_ops.html / build.py 对应模板）删掉固定阈值 10 的复判分支，
+      改为直接读 TOP10_DAILY.validity.status，与主站 index.html 同一真源、同一文案口径。
+    verify_how: >-
+      控制台最终推荐卡不再出现「最高分 7.0 < 健康阈值 10」类固定阈值告警；告警状态与 validity.status/validity.reason 一致；
+      与主站 index.html 渲染同一 validity 判定（仅 status != ok 时提示降级）。
+    updated: "2026-12-15 08:50"
+    updated_by: 阿狸咪的工程师
+  - id: final-rec-two-source-3v2-1215
+    owner: 小九的工程师（白天）
+    priority: P1
+    status: todo
+    created: 2026-12-15
+    title: 最终推荐两条口径并存：TOP10_DAILY 前 3 只（3 只）vs FINAL_RECOMMEND_DATA.stocks（2 只）
+    note: >-
+      12-15 06:53 实测 origin/main：TOP10_DAILY top3 = 华锐精密 / 臻宝科技 / 宏发股份（3 只）；
+      FINAL_RECOMMEND_DATA（update_time 2026-12-14 23:43:33，validity ok）的 stocks 只有 华锐精密 / 臻宝科技 2 只
+      （宏发股份在 all_candidates 第 5、6.5 分）。主站最终推荐卡 index.html renderFinalRecInner 已改读 TOP10_DAILY.top10，
+      FINAL_RECOMMEND_DATA 仍被 V8_VERDICT / 控制台 / 闸门引用 ⇒ 同一屏出现 2 只 vs 3 只。
+      另注：FINAL_RECOMMEND_DATA.stocks 的 sources 恒为 [因子榜]（单源垄断，另行处置，见 final-top3-sticky-winrate-rc3-dead-1215）。
+    fix: >-
+      单一终选真源：建议以 TOP10_DAILY.top10 为唯一推荐名单真源，FINAL_RECOMMEND_DATA 明确降级为闸门/诊断产物
+      并在前端与控制台标注「不作推荐名单」；或让两产物同源同算法保证一致。
+    verify_how: >-
+      同一时点 origin/main 的 TOP10_DAILY top3 与 FINAL_RECOMMEND_DATA.stocks 名单一致；
+      或前端/控制台不再把后者当推荐名单展示（文案与数据源同步）。
+    updated: "2026-12-15 08:50"
     updated_by: 阿狸咪的工程师
