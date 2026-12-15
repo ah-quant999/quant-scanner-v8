@@ -1,12 +1,12 @@
 {
-  "update_time": "2026-12-15 08:05:05",
-  "total": 1537,
+  "update_time": "2026-12-15 16:41:57",
+  "total": 1647,
   "grade_summary": {
     "A": 29,
-    "B": 33,
-    "C": 327,
-    "D": 922,
-    "no_data": 226
+    "B": 34,
+    "C": 344,
+    "D": 987,
+    "no_data": 253
   },
   "stocks": {
     "hk_00002": {
@@ -45,6 +45,13 @@
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
     "hk_00081": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_00083": {
       "score": 0,
       "grade": "",
       "roe": null,
@@ -107,6 +114,13 @@
       "revenue_growth": null,
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
+    "hk_00316": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
     "hk_00358": {
       "score": 0,
       "grade": "",
@@ -149,6 +163,13 @@
       "revenue_growth": null,
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
+    "hk_00546": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
     "hk_00625": {
       "score": 0,
       "grade": "",
@@ -177,6 +198,13 @@
       "revenue_growth": null,
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
+    "hk_00710": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
     "hk_00728": {
       "score": 0,
       "grade": "",
@@ -198,6 +226,13 @@
       "revenue_growth": null,
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
+    "hk_00780": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
     "hk_00817": {
       "score": 0,
       "grade": "",
@@ -206,6 +241,13 @@
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
     "hk_00826": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_00856": {
       "score": 0,
       "grade": "",
       "roe": null,
@@ -275,6 +317,13 @@
       "revenue_growth": null,
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
+    "hk_00975": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
     "hk_00981": {
       "score": 0,
       "grade": "",
@@ -311,6 +360,13 @@
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
     "hk_01038": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_01052": {
       "score": 0,
       "grade": "",
       "roe": null,
@@ -360,6 +416,13 @@
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
     "hk_01112": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_01113": {
       "score": 0,
       "grade": "",
       "roe": null,
@@ -416,6 +479,13 @@
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
     "hk_01299": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_01308": {
       "score": 0,
       "grade": "",
       "roe": null,
@@ -479,6 +549,13 @@
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
     "hk_01658": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_01672": {
       "score": 0,
       "grade": "",
       "roe": null,
@@ -555,6 +632,27 @@
       "revenue_growth": null,
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
+    "hk_01910": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_01913": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_01929": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
     "hk_01952": {
       "score": 0,
       "grade": "",
@@ -597,6 +695,13 @@
       "revenue_growth": null,
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
+    "hk_02057": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
     "hk_02076": {
       "score": 0,
       "grade": "",
@@ -612,6 +717,13 @@
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
     "hk_02162": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_02198": {
       "score": 0,
       "grade": "",
       "roe": null,
@@ -681,6 +793,13 @@
       "revenue_growth": null,
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
+    "hk_02333": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
     "hk_02343": {
       "score": 0,
       "grade": "",
@@ -710,6 +829,13 @@
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
     "hk_02423": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_02437": {
       "score": 0,
       "grade": "",
       "roe": null,
@@ -765,7 +891,21 @@
       "revenue_growth": null,
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
+    "hk_02688": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
     "hk_02696": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_02720": {
       "score": 0,
       "grade": "",
       "roe": null,
@@ -947,7 +1087,21 @@
       "revenue_growth": null,
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
+    "hk_03993": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
     "hk_06031": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_06051": {
       "score": 0,
       "grade": "",
       "roe": null,
@@ -1045,6 +1199,13 @@
       "revenue_growth": null,
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
+    "hk_06881": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
     "hk_06990": {
       "score": 0,
       "grade": "",
@@ -1053,6 +1214,13 @@
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
     "hk_09611": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_09615": {
       "score": 0,
       "grade": "",
       "roe": null,
@@ -1136,6 +1304,13 @@
       "revenue_growth": null,
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
+    "hk_09901": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
     "hk_09903": {
       "score": 0,
       "grade": "",
@@ -1158,6 +1333,20 @@
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
     "hk_09961": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_09969": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_09973": {
       "score": 0,
       "grade": "",
       "roe": null,
@@ -15211,45 +15400,113 @@
         ]
       }
     },
-    "sz_399006": {
-      "score": 0,
-      "grade": "",
-      "roe": null,
-      "revenue_growth": null,
-      "reason": "无基本面数据",
+    "sh_600126": {
+      "score": 30,
+      "grade": "D",
+      "roe": 0.0645,
+      "revenue_growth": 40.8495,
+      "reason": "ROE差(0.1%) | 营收高增(40.8%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 2.41,
+      "cfo_to_or": 0.059,
+      "asset_turn": 0.4085,
+      "cf_queried": true,
+      "news": {
+        "score": 15,
+        "tags": [
+          "中报扭亏"
+        ]
+      }
+    },
+    "sh_600719": {
+      "score": 60,
+      "grade": "B",
+      "roe": 15.052999999999999,
+      "revenue_growth": 15.7298,
+      "reason": "ROE良好(15.1%) | 营收增长(15.7%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -7.53,
+      "cfo_to_or": -0.4786,
+      "asset_turn": 0.1573,
+      "cf_queried": true,
+      "news": {
+        "score": 15,
+        "tags": [
+          "中报扭亏"
+        ]
+      }
+    },
+    "sh_603370": {
+      "score": 30,
+      "grade": "D",
+      "roe": 3.4421,
+      "revenue_growth": 26.375500000000002,
+      "reason": "ROE差(3.4%) | 营收高增(26.4%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -0.64,
+      "cfo_to_or": -0.0241,
+      "asset_turn": 0.2638,
       "cf_queried": true
     },
-    "sz_513550": {
-      "score": 0,
-      "grade": "",
-      "roe": null,
-      "revenue_growth": null,
-      "reason": "无基本面数据",
+    "sh_688148": {
+      "score": 45,
+      "grade": "C",
+      "roe": 8.8511,
+      "revenue_growth": 45.4906,
+      "reason": "ROE偏低(8.9%) | 营收高增(45.5%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 1.17,
+      "cfo_to_or": 0.0257,
+      "asset_turn": 0.4549,
       "cf_queried": true
     },
-    "sz_516780": {
-      "score": 0,
-      "grade": "",
-      "roe": null,
-      "revenue_growth": null,
-      "reason": "无基本面数据",
+    "sh_688551": {
+      "score": 25,
+      "grade": "D",
+      "roe": 1.1464,
+      "revenue_growth": 12.9701,
+      "reason": "ROE差(1.1%) | 营收增长(13.0%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 1.23,
+      "cfo_to_or": 0.0948,
+      "asset_turn": 0.1297,
       "cf_queried": true
     },
-    "sz_530000": {
-      "score": 0,
-      "grade": "",
-      "roe": null,
-      "revenue_growth": null,
-      "reason": "无基本面数据",
-      "cf_queried": true
+    "sz_002467": {
+      "score": 30,
+      "grade": "D",
+      "roe": -1.2284,
+      "revenue_growth": 21.614900000000002,
+      "reason": "ROE差(-1.2%) | 营收高增(21.6%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 3.26,
+      "cfo_to_or": 0.1508,
+      "asset_turn": 0.2161,
+      "cf_queried": true,
+      "news": {
+        "score": -15,
+        "tags": [
+          "中报预减"
+        ]
+      }
     },
-    "sz_562030": {
-      "score": 0,
-      "grade": "",
-      "roe": null,
-      "revenue_growth": null,
-      "reason": "无基本面数据",
-      "cf_queried": true
+    "sz_300859": {
+      "score": 15,
+      "grade": "D",
+      "roe": 0.48360000000000003,
+      "revenue_growth": 9.8747,
+      "reason": "ROE差(0.5%) | 营收持平(9.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 3.45,
+      "cfo_to_or": 0.3493,
+      "asset_turn": 0.0987,
+      "cf_queried": true,
+      "news": {
+        "score": -15,
+        "tags": [
+          "中报预减"
+        ]
+      }
     },
     "sz_510200": {
       "score": 0,
@@ -15289,6 +15546,90 @@
       "roe": null,
       "revenue_growth": null,
       "reason": "无基本面数据",
+      "cf_queried": true
+    },
+    "sh_600172": {
+      "score": 25,
+      "grade": "D",
+      "roe": -49.4915,
+      "revenue_growth": 10.940999999999999,
+      "reason": "ROE差(-49.5%) | 营收增长(10.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 1.33,
+      "cfo_to_or": 0.1216,
+      "asset_turn": 0.1094,
+      "cf_queried": true
+    },
+    "sh_600726": {
+      "score": 55,
+      "grade": "C",
+      "roe": 12.5975,
+      "revenue_growth": 24.6632,
+      "reason": "ROE一般(12.6%) | 营收高增(24.7%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 0.59,
+      "cfo_to_or": 0.0239,
+      "asset_turn": 0.2466,
+      "cf_queried": true
+    },
+    "sh_603496": {
+      "score": 30,
+      "grade": "D",
+      "roe": 1.5802,
+      "revenue_growth": 23.5178,
+      "reason": "ROE差(1.6%) | 营收高增(23.5%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 1.59,
+      "cfo_to_or": 0.0676,
+      "asset_turn": 0.2352,
+      "cf_queried": true
+    },
+    "sh_688182": {
+      "score": 30,
+      "grade": "D",
+      "roe": 2.4643,
+      "revenue_growth": 21.0564,
+      "reason": "ROE差(2.5%) | 营收高增(21.1%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -4.9,
+      "cfo_to_or": -0.2328,
+      "asset_turn": 0.2106,
+      "cf_queried": true
+    },
+    "sh_688557": {
+      "score": 30,
+      "grade": "D",
+      "roe": 3.5711,
+      "revenue_growth": 26.906000000000002,
+      "reason": "ROE差(3.6%) | 营收高增(26.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -14.08,
+      "cfo_to_or": -0.5234,
+      "asset_turn": 0.2691,
+      "cf_queried": true
+    },
+    "sz_300052": {
+      "score": 15,
+      "grade": "D",
+      "roe": -8.583499999999999,
+      "revenue_growth": 8.8148,
+      "reason": "ROE差(-8.6%) | 营收持平(8.8%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -1.01,
+      "cfo_to_or": -0.1149,
+      "asset_turn": 0.0881,
+      "cf_queried": true
+    },
+    "sz_300949": {
+      "score": 25,
+      "grade": "D",
+      "roe": -2.2582999999999998,
+      "revenue_growth": 19.084799999999998,
+      "reason": "ROE差(-2.3%) | 营收增长(19.1%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -1.6,
+      "cfo_to_or": -0.084,
+      "asset_turn": 0.1908,
       "cf_queried": true
     },
     "sz_510380": {
@@ -15331,6 +15672,102 @@
       "reason": "无基本面数据",
       "cf_queried": true
     },
+    "sh_600223": {
+      "score": 30,
+      "grade": "D",
+      "roe": 1.9266999999999999,
+      "revenue_growth": 32.3767,
+      "reason": "ROE差(1.9%) | 营收高增(32.4%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 0.58,
+      "cfo_to_or": 0.018,
+      "asset_turn": 0.3238,
+      "cf_queried": true
+    },
+    "sh_600797": {
+      "score": 30,
+      "grade": "D",
+      "roe": -1.7967,
+      "revenue_growth": 26.0723,
+      "reason": "ROE差(-1.8%) | 营收高增(26.1%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -2.63,
+      "cfo_to_or": -0.101,
+      "asset_turn": 0.2607,
+      "cf_queried": true
+    },
+    "sh_603608": {
+      "score": 30,
+      "grade": "D",
+      "roe": 2.4543,
+      "revenue_growth": 33.839200000000005,
+      "reason": "ROE差(2.5%) | 营收高增(33.8%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 3.26,
+      "cfo_to_or": 0.0963,
+      "asset_turn": 0.3384,
+      "cf_queried": true,
+      "news": {
+        "score": 15,
+        "tags": [
+          "中报预增"
+        ]
+      }
+    },
+    "sh_688190": {
+      "score": 30,
+      "grade": "D",
+      "roe": 4.735799999999999,
+      "revenue_growth": 29.203400000000002,
+      "reason": "ROE差(4.7%) | 营收高增(29.2%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 2.51,
+      "cfo_to_or": 0.0859,
+      "asset_turn": 0.292,
+      "cf_queried": true
+    },
+    "sh_688580": {
+      "score": 40,
+      "grade": "C",
+      "roe": 5.9171000000000005,
+      "revenue_growth": 12.2292,
+      "reason": "ROE偏低(5.9%) | 营收增长(12.2%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 3.2,
+      "cfo_to_or": 0.2617,
+      "asset_turn": 0.1223,
+      "cf_queried": true
+    },
+    "sz_300179": {
+      "score": 40,
+      "grade": "C",
+      "roe": 6.5457,
+      "revenue_growth": 16.936,
+      "reason": "ROE偏低(6.5%) | 营收增长(16.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 2.87,
+      "cfo_to_or": 0.1695,
+      "asset_turn": 0.1694,
+      "cf_queried": true,
+      "news": {
+        "score": 15,
+        "tags": [
+          "中报预增"
+        ]
+      }
+    },
+    "sz_300977": {
+      "score": 25,
+      "grade": "D",
+      "roe": 0.4712,
+      "revenue_growth": 15.9831,
+      "reason": "ROE差(0.5%) | 营收增长(16.0%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -3.39,
+      "cfo_to_or": -0.2118,
+      "asset_turn": 0.1598,
+      "cf_queried": true
+    },
     "sz_510410": {
       "score": 0,
       "grade": "",
@@ -15369,6 +15806,109 @@
       "roe": null,
       "revenue_growth": null,
       "reason": "无基本面数据",
+      "cf_queried": true
+    },
+    "sh_600255": {
+      "score": 30,
+      "grade": "D",
+      "roe": 2.8778,
+      "revenue_growth": 59.425200000000004,
+      "reason": "ROE差(2.9%) | 营收高增(59.4%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -8.4,
+      "cfo_to_or": -0.1414,
+      "asset_turn": 0.5943,
+      "cf_queried": true,
+      "news": {
+        "score": 15,
+        "tags": [
+          "中报预增"
+        ]
+      }
+    },
+    "sh_600821": {
+      "score": 15,
+      "grade": "D",
+      "roe": 0.9073,
+      "revenue_growth": 4.234,
+      "reason": "ROE差(0.9%) | 营收持平(4.2%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 1.96,
+      "cfo_to_or": 0.462,
+      "asset_turn": 0.0423,
+      "cf_queried": true,
+      "news": {
+        "score": -5,
+        "tags": [
+          "中报预减",
+          "收购"
+        ]
+      }
+    },
+    "sh_603773": {
+      "score": 30,
+      "grade": "D",
+      "roe": -11.6552,
+      "revenue_growth": 27.591900000000003,
+      "reason": "ROE差(-11.7%) | 营收高增(27.6%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 0.84,
+      "cfo_to_or": 0.0305,
+      "asset_turn": 0.2759,
+      "cf_queried": true,
+      "news": {
+        "score": 5,
+        "tags": [
+          "中报略增"
+        ]
+      }
+    },
+    "sh_688246": {
+      "score": 15,
+      "grade": "D",
+      "roe": -6.3289,
+      "revenue_growth": 8.3733,
+      "reason": "ROE差(-6.3%) | 营收持平(8.4%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -2.56,
+      "cfo_to_or": -0.3059,
+      "asset_turn": 0.0837,
+      "cf_queried": true
+    },
+    "sh_688677": {
+      "score": 40,
+      "grade": "C",
+      "roe": 5.6814,
+      "revenue_growth": 19.517300000000002,
+      "reason": "ROE偏低(5.7%) | 营收增长(19.5%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 4.39,
+      "cfo_to_or": 0.2248,
+      "asset_turn": 0.1952,
+      "cf_queried": true
+    },
+    "sz_300313": {
+      "score": 55,
+      "grade": "C",
+      "roe": 12.0938,
+      "revenue_growth": 76.6126,
+      "reason": "ROE一般(12.1%) | 营收高增(76.6%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -3.91,
+      "cfo_to_or": -0.051,
+      "asset_turn": 0.7661,
+      "cf_queried": true
+    },
+    "sz_300991": {
+      "score": 30,
+      "grade": "D",
+      "roe": -2.726,
+      "revenue_growth": 22.1156,
+      "reason": "ROE差(-2.7%) | 营收高增(22.1%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 3.69,
+      "cfo_to_or": 0.1671,
+      "asset_turn": 0.2212,
       "cf_queried": true
     },
     "sz_510670": {
@@ -15411,6 +15951,108 @@
       "reason": "无基本面数据",
       "cf_queried": true
     },
+    "sh_600376": {
+      "score": 15,
+      "grade": "D",
+      "roe": -24.399,
+      "revenue_growth": 6.1612,
+      "reason": "ROE差(-24.4%) | 营收持平(6.2%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 0.54,
+      "cfo_to_or": 0.088,
+      "asset_turn": 0.0616,
+      "cf_queried": true,
+      "news": {
+        "score": -15,
+        "tags": [
+          "中报续亏"
+        ]
+      }
+    },
+    "sh_601127": {
+      "score": 30,
+      "grade": "D",
+      "roe": -4.3802,
+      "revenue_growth": 42.234,
+      "reason": "ROE差(-4.4%) | 营收高增(42.2%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -9.09,
+      "cfo_to_or": -0.2153,
+      "asset_turn": 0.4223,
+      "cf_queried": true,
+      "news": {
+        "score": -15,
+        "tags": [
+          "中报首亏"
+        ]
+      }
+    },
+    "sh_603915": {
+      "score": 30,
+      "grade": "D",
+      "roe": 3.6594,
+      "revenue_growth": 26.419199999999996,
+      "reason": "ROE差(3.7%) | 营收高增(26.4%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 2.64,
+      "cfo_to_or": 0.1,
+      "asset_turn": 0.2642,
+      "cf_queried": true
+    },
+    "sh_688253": {
+      "score": 15,
+      "grade": "D",
+      "roe": 1.525,
+      "revenue_growth": 6.3938,
+      "reason": "ROE差(1.5%) | 营收持平(6.4%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -2.83,
+      "cfo_to_or": -0.4433,
+      "asset_turn": 0.0639,
+      "cf_queried": true
+    },
+    "sh_688683": {
+      "score": 30,
+      "grade": "D",
+      "roe": 2.1071,
+      "revenue_growth": 33.9375,
+      "reason": "ROE差(2.1%) | 营收高增(33.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -0.8,
+      "cfo_to_or": -0.0235,
+      "asset_turn": 0.3394,
+      "cf_queried": true
+    },
+    "sz_300315": {
+      "score": 15,
+      "grade": "D",
+      "roe": 0.7821,
+      "revenue_growth": 6.655600000000001,
+      "reason": "ROE差(0.8%) | 营收持平(6.7%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -1.46,
+      "cfo_to_or": -0.2189,
+      "asset_turn": 0.0666,
+      "cf_queried": true
+    },
+    "sz_301071": {
+      "score": 15,
+      "grade": "D",
+      "roe": 1.6877,
+      "revenue_growth": 6.522799999999999,
+      "reason": "ROE差(1.7%) | 营收持平(6.5%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 3.08,
+      "cfo_to_or": 0.4725,
+      "asset_turn": 0.0652,
+      "cf_queried": true,
+      "news": {
+        "score": 15,
+        "tags": [
+          "中报预增"
+        ]
+      }
+    },
     "sz_510810": {
       "score": 0,
       "grade": "",
@@ -15449,6 +16091,96 @@
       "roe": null,
       "revenue_growth": null,
       "reason": "无基本面数据",
+      "cf_queried": true
+    },
+    "sh_600408": {
+      "score": 30,
+      "grade": "D",
+      "roe": -6.335,
+      "revenue_growth": 61.267300000000006,
+      "reason": "ROE差(-6.3%) | 营收高增(61.3%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 3.19,
+      "cfo_to_or": 0.052,
+      "asset_turn": 0.6127,
+      "cf_queried": true
+    },
+    "sh_603051": {
+      "score": 30,
+      "grade": "D",
+      "roe": 2.6137,
+      "revenue_growth": 30.6386,
+      "reason": "ROE差(2.6%) | 营收高增(30.6%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 0.71,
+      "cfo_to_or": 0.0231,
+      "asset_turn": 0.3064,
+      "cf_queried": true,
+      "news": {
+        "score": 15,
+        "tags": [
+          "中报预增"
+        ]
+      }
+    },
+    "sh_603919": {
+      "score": 45,
+      "grade": "C",
+      "roe": 6.266299999999999,
+      "revenue_growth": 34.840700000000005,
+      "reason": "ROE偏低(6.3%) | 营收高增(34.8%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 4.07,
+      "cfo_to_or": 0.1167,
+      "asset_turn": 0.3484,
+      "cf_queried": true
+    },
+    "sh_688272": {
+      "score": 25,
+      "grade": "D",
+      "roe": -6.583,
+      "revenue_growth": 15.504100000000001,
+      "reason": "ROE差(-6.6%) | 营收增长(15.5%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -0.82,
+      "cfo_to_or": -0.053,
+      "asset_turn": 0.155,
+      "cf_queried": true
+    },
+    "sh_688699": {
+      "score": 45,
+      "grade": "C",
+      "roe": 6.8704,
+      "revenue_growth": 28.0194,
+      "reason": "ROE偏低(6.9%) | 营收高增(28.0%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 2.76,
+      "cfo_to_or": 0.0986,
+      "asset_turn": 0.2802,
+      "cf_queried": true
+    },
+    "sz_300427": {
+      "score": 25,
+      "grade": "D",
+      "roe": -1.3694,
+      "revenue_growth": 14.6925,
+      "reason": "ROE差(-1.4%) | 营收增长(14.7%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -3.5,
+      "cfo_to_or": -0.2383,
+      "asset_turn": 0.1469,
+      "cf_queried": true
+    },
+    "sz_301120": {
+      "score": 25,
+      "grade": "D",
+      "roe": 0.714,
+      "revenue_growth": 14.3962,
+      "reason": "ROE差(0.7%) | 营收增长(14.4%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 2.94,
+      "cfo_to_or": 0.2042,
+      "asset_turn": 0.144,
       "cf_queried": true
     },
     "sz_510850": {
@@ -15491,6 +16223,102 @@
       "reason": "无基本面数据",
       "cf_queried": true
     },
+    "sh_600505": {
+      "score": 25,
+      "grade": "D",
+      "roe": 0.5361,
+      "revenue_growth": 17.6759,
+      "reason": "ROE差(0.5%) | 营收增长(17.7%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 3.66,
+      "cfo_to_or": 0.2071,
+      "asset_turn": 0.1768,
+      "cf_queried": true,
+      "news": {
+        "score": 15,
+        "tags": [
+          "中报预增"
+        ]
+      }
+    },
+    "sh_603103": {
+      "score": 30,
+      "grade": "D",
+      "roe": -5.1039,
+      "revenue_growth": 22.3601,
+      "reason": "ROE差(-5.1%) | 营收高增(22.4%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 0.3,
+      "cfo_to_or": 0.0135,
+      "asset_turn": 0.2236,
+      "cf_queried": true,
+      "news": {
+        "score": -15,
+        "tags": [
+          "中报首亏"
+        ]
+      }
+    },
+    "sh_605011": {
+      "score": 30,
+      "grade": "D",
+      "roe": 3.8904,
+      "revenue_growth": 36.8881,
+      "reason": "ROE差(3.9%) | 营收高增(36.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 0.75,
+      "cfo_to_or": 0.0202,
+      "asset_turn": 0.3689,
+      "cf_queried": true
+    },
+    "sh_688275": {
+      "score": 55,
+      "grade": "C",
+      "roe": 11.225100000000001,
+      "revenue_growth": 54.8214,
+      "reason": "ROE一般(11.2%) | 营收高增(54.8%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -12.49,
+      "cfo_to_or": -0.2277,
+      "asset_turn": 0.5482,
+      "cf_queried": true
+    },
+    "sh_688708": {
+      "score": 15,
+      "grade": "D",
+      "roe": 1.9404000000000001,
+      "revenue_growth": 6.6091999999999995,
+      "reason": "ROE差(1.9%) | 营收持平(6.6%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -1.54,
+      "cfo_to_or": -0.2327,
+      "asset_turn": 0.0661,
+      "cf_queried": true
+    },
+    "sz_300494": {
+      "score": 30,
+      "grade": "D",
+      "roe": -8.6191,
+      "revenue_growth": 36.5754,
+      "reason": "ROE差(-8.6%) | 营收高增(36.6%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -3.92,
+      "cfo_to_or": -0.1072,
+      "asset_turn": 0.3658,
+      "cf_queried": true
+    },
+    "sz_301172": {
+      "score": 25,
+      "grade": "D",
+      "roe": 1.0831,
+      "revenue_growth": 14.660400000000001,
+      "reason": "ROE差(1.1%) | 营收增长(14.7%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -2.9,
+      "cfo_to_or": -0.1975,
+      "asset_turn": 0.1466,
+      "cf_queried": true
+    },
     "sz_510900": {
       "score": 0,
       "grade": "",
@@ -15531,6 +16359,102 @@
       "reason": "无基本面数据",
       "cf_queried": true
     },
+    "sh_600506": {
+      "score": 55,
+      "grade": "C",
+      "roe": 14.605099999999998,
+      "revenue_growth": 85.9321,
+      "reason": "ROE一般(14.6%) | 营收高增(85.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 5.11,
+      "cfo_to_or": 0.0594,
+      "asset_turn": 0.8593,
+      "cf_queried": true,
+      "news": {
+        "score": 15,
+        "tags": [
+          "中报预增"
+        ]
+      }
+    },
+    "sh_603112": {
+      "score": 45,
+      "grade": "C",
+      "roe": 5.8513,
+      "revenue_growth": 29.082400000000003,
+      "reason": "ROE偏低(5.9%) | 营收高增(29.1%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -1.18,
+      "cfo_to_or": -0.0406,
+      "asset_turn": 0.2908,
+      "cf_queried": true
+    },
+    "sh_605179": {
+      "score": 30,
+      "grade": "D",
+      "roe": 3.401,
+      "revenue_growth": 49.6315,
+      "reason": "ROE差(3.4%) | 营收高增(49.6%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 1.77,
+      "cfo_to_or": 0.0357,
+      "asset_turn": 0.4963,
+      "cf_queried": true
+    },
+    "sh_688289": {
+      "score": 15,
+      "grade": "D",
+      "roe": 1.3892,
+      "revenue_growth": 8.7076,
+      "reason": "ROE差(1.4%) | 营收持平(8.7%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -0.16,
+      "cfo_to_or": -0.0188,
+      "asset_turn": 0.0871,
+      "cf_queried": true
+    },
+    "sz_000721": {
+      "score": 30,
+      "grade": "D",
+      "roe": -40.2436,
+      "revenue_growth": 21.8519,
+      "reason": "ROE差(-40.2%) | 营收高增(21.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -2.02,
+      "cfo_to_or": -0.0923,
+      "asset_turn": 0.2185,
+      "cf_queried": true,
+      "news": {
+        "score": -15,
+        "tags": [
+          "中报续亏"
+        ]
+      }
+    },
+    "sz_300508": {
+      "score": 30,
+      "grade": "D",
+      "roe": 0.698,
+      "revenue_growth": 25.895400000000002,
+      "reason": "ROE差(0.7%) | 营收高增(25.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 2.08,
+      "cfo_to_or": 0.0803,
+      "asset_turn": 0.259,
+      "cf_queried": true
+    },
+    "sz_301287": {
+      "score": 25,
+      "grade": "D",
+      "roe": 0.9886,
+      "revenue_growth": 15.668899999999999,
+      "reason": "ROE差(1.0%) | 营收增长(15.7%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 1.77,
+      "cfo_to_or": 0.1131,
+      "asset_turn": 0.1567,
+      "cf_queried": true
+    },
     "sz_512030": {
       "score": 0,
       "grade": "",
@@ -15561,6 +16485,115 @@
       "roe": null,
       "revenue_growth": null,
       "reason": "无基本面数据",
+      "cf_queried": true
+    },
+    "sh_600571": {
+      "score": 30,
+      "grade": "D",
+      "roe": -6.471399999999999,
+      "revenue_growth": 43.8686,
+      "reason": "ROE差(-6.5%) | 营收高增(43.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -16.95,
+      "cfo_to_or": -0.3864,
+      "asset_turn": 0.4387,
+      "cf_queried": true
+    },
+    "sh_603166": {
+      "score": 45,
+      "grade": "C",
+      "roe": 5.8209,
+      "revenue_growth": 21.881999999999998,
+      "reason": "ROE偏低(5.8%) | 营收高增(21.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 3.84,
+      "cfo_to_or": 0.1756,
+      "asset_turn": 0.2188,
+      "cf_queried": true
+    },
+    "sh_605255": {
+      "score": 15,
+      "grade": "D",
+      "roe": -1.7766,
+      "revenue_growth": 8.338099999999999,
+      "reason": "ROE差(-1.8%) | 营收持平(8.3%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 2.05,
+      "cfo_to_or": 0.2458,
+      "asset_turn": 0.0834,
+      "cf_queried": true,
+      "news": {
+        "score": -20,
+        "tags": [
+          "中报首亏",
+          "立案"
+        ]
+      }
+    },
+    "sh_688309": {
+      "score": 55,
+      "grade": "C",
+      "roe": 10.0793,
+      "revenue_growth": 29.4045,
+      "reason": "ROE一般(10.1%) | 营收高增(29.4%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 0.35,
+      "cfo_to_or": 0.0119,
+      "asset_turn": 0.294,
+      "cf_queried": true,
+      "news": {
+        "score": 15,
+        "tags": [
+          "中报预增"
+        ]
+      }
+    },
+    "sz_000818": {
+      "score": 25,
+      "grade": "D",
+      "roe": 2.3023,
+      "revenue_growth": 19.0887,
+      "reason": "ROE差(2.3%) | 营收增长(19.1%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 4.37,
+      "cfo_to_or": 0.2288,
+      "asset_turn": 0.1909,
+      "cf_queried": true,
+      "news": {
+        "score": 15,
+        "tags": [
+          "中报扭亏"
+        ]
+      }
+    },
+    "sz_300533": {
+      "score": 30,
+      "grade": "D",
+      "roe": -1.6169,
+      "revenue_growth": 43.891000000000005,
+      "reason": "ROE差(-1.6%) | 营收高增(43.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 3.43,
+      "cfo_to_or": 0.0781,
+      "asset_turn": 0.4389,
+      "cf_queried": true,
+      "news": {
+        "score": -15,
+        "tags": [
+          "三季报首亏"
+        ]
+      }
+    },
+    "sz_301513": {
+      "score": 30,
+      "grade": "D",
+      "roe": 2.1977,
+      "revenue_growth": 22.1278,
+      "reason": "ROE差(2.2%) | 营收高增(22.1%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 12.38,
+      "cfo_to_or": 0.5594,
+      "asset_turn": 0.2213,
       "cf_queried": true
     },
     "sz_512090": {
@@ -15595,6 +16628,102 @@
       "reason": "无基本面数据",
       "cf_queried": true
     },
+    "sh_600576": {
+      "score": 25,
+      "grade": "D",
+      "roe": 1.7978999999999998,
+      "revenue_growth": 10.6212,
+      "reason": "ROE差(1.8%) | 营收增长(10.6%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 2.3,
+      "cfo_to_or": 0.2168,
+      "asset_turn": 0.1062,
+      "cf_queried": true
+    },
+    "sh_603169": {
+      "score": 25,
+      "grade": "D",
+      "roe": -7.8485,
+      "revenue_growth": 17.627599999999997,
+      "reason": "ROE差(-7.8%) | 营收增长(17.6%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -2.23,
+      "cfo_to_or": -0.1265,
+      "asset_turn": 0.1763,
+      "cf_queried": true,
+      "news": {
+        "score": -15,
+        "tags": [
+          "中报首亏"
+        ]
+      }
+    },
+    "sh_605580": {
+      "score": 45,
+      "grade": "C",
+      "roe": 9.1491,
+      "revenue_growth": 25.799,
+      "reason": "ROE偏低(9.1%) | 营收高增(25.8%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 4.36,
+      "cfo_to_or": 0.1691,
+      "asset_turn": 0.258,
+      "cf_queried": true
+    },
+    "sh_688330": {
+      "score": 30,
+      "grade": "D",
+      "roe": 6.4704,
+      "revenue_growth": 7.785200000000001,
+      "reason": "ROE偏低(6.5%) | 营收持平(7.8%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 4.09,
+      "cfo_to_or": 0.5253,
+      "asset_turn": 0.0779,
+      "cf_queried": true
+    },
+    "sz_000993": {
+      "score": 15,
+      "grade": "D",
+      "roe": 1.1545,
+      "revenue_growth": 6.5664,
+      "reason": "ROE差(1.2%) | 营收持平(6.6%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 0.83,
+      "cfo_to_or": 0.127,
+      "asset_turn": 0.0657,
+      "cf_queried": true,
+      "news": {
+        "score": -15,
+        "tags": [
+          "中报预减"
+        ]
+      }
+    },
+    "sz_300577": {
+      "score": 45,
+      "grade": "C",
+      "roe": 9.871599999999999,
+      "revenue_growth": 43.7524,
+      "reason": "ROE偏低(9.9%) | 营收高增(43.8%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 1.97,
+      "cfo_to_or": 0.045,
+      "asset_turn": 0.4375,
+      "cf_queried": true
+    },
+    "sz_301575": {
+      "score": 30,
+      "grade": "D",
+      "roe": 4.2039,
+      "revenue_growth": 33.4875,
+      "reason": "ROE差(4.2%) | 营收高增(33.5%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 3.15,
+      "cfo_to_or": 0.094,
+      "asset_turn": 0.3349,
+      "cf_queried": true
+    },
     "sz_512910": {
       "score": 0,
       "grade": "",
@@ -15627,6 +16756,103 @@
       "reason": "无基本面数据",
       "cf_queried": true
     },
+    "sh_600633": {
+      "score": 25,
+      "grade": "D",
+      "roe": 2.9289,
+      "revenue_growth": 13.2713,
+      "reason": "ROE差(2.9%) | 营收增长(13.3%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 1.4,
+      "cfo_to_or": 0.1055,
+      "asset_turn": 0.1327,
+      "cf_queried": true
+    },
+    "sh_603171": {
+      "score": 30,
+      "grade": "D",
+      "roe": 3.6844,
+      "revenue_growth": 23.8927,
+      "reason": "ROE差(3.7%) | 营收高增(23.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -7.04,
+      "cfo_to_or": -0.2945,
+      "asset_turn": 0.2389,
+      "cf_queried": true
+    },
+    "sh_688053": {
+      "score": 15,
+      "grade": "D",
+      "roe": 0.6688999999999999,
+      "revenue_growth": 6.1297999999999995,
+      "reason": "ROE差(0.7%) | 营收持平(6.1%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 0.9,
+      "cfo_to_or": 0.1464,
+      "asset_turn": 0.0613,
+      "cf_queried": true
+    },
+    "sh_688511": {
+      "score": 15,
+      "grade": "D",
+      "roe": 0.1963,
+      "revenue_growth": 3.1025,
+      "reason": "ROE差(0.2%) | 营收持平(3.1%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 8.47,
+      "cfo_to_or": 2.7287,
+      "asset_turn": 0.031,
+      "cf_queried": true,
+      "news": {
+        "score": -5,
+        "tags": [
+          "中报预减",
+          "收购"
+        ]
+      }
+    },
+    "sz_001896": {
+      "score": 25,
+      "grade": "D",
+      "roe": 1.8381999999999998,
+      "revenue_growth": 14.987200000000001,
+      "reason": "ROE差(1.8%) | 营收增长(15.0%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 1.54,
+      "cfo_to_or": 0.1028,
+      "asset_turn": 0.1499,
+      "cf_queried": true
+    },
+    "sz_300617": {
+      "score": 15,
+      "grade": "D",
+      "roe": 2.535,
+      "revenue_growth": 9.836599999999999,
+      "reason": "ROE差(2.5%) | 营收持平(9.8%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -1.96,
+      "cfo_to_or": -0.1994,
+      "asset_turn": 0.0984,
+      "cf_queried": true
+    },
+    "sz_301638": {
+      "score": 25,
+      "grade": "D",
+      "roe": 1.8178,
+      "revenue_growth": 14.430399999999999,
+      "reason": "ROE差(1.8%) | 营收增长(14.4%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -2.54,
+      "cfo_to_or": -0.1758,
+      "asset_turn": 0.1443,
+      "cf_queried": true,
+      "news": {
+        "score": 15,
+        "tags": [
+          "中报预增"
+        ]
+      }
+    },
     "sz_513150": {
       "score": 0,
       "grade": "",
@@ -15652,6 +16878,130 @@
       "cf_queried": true
     },
     "sz_561930": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "无基本面数据",
+      "cf_queried": true
+    },
+    "sh_600712": {
+      "score": 30,
+      "grade": "D",
+      "roe": 0.1875,
+      "revenue_growth": 20.8305,
+      "reason": "ROE差(0.2%) | 营收高增(20.8%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -0.77,
+      "cfo_to_or": -0.0372,
+      "asset_turn": 0.2083,
+      "cf_queried": true,
+      "news": {
+        "score": 15,
+        "tags": [
+          "中报扭亏"
+        ]
+      }
+    },
+    "sh_603191": {
+      "score": 30,
+      "grade": "D",
+      "roe": 0.765,
+      "revenue_growth": 26.0712,
+      "reason": "ROE差(0.8%) | 营收高增(26.1%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -1.67,
+      "cfo_to_or": -0.0641,
+      "asset_turn": 0.2607,
+      "cf_queried": true,
+      "news": {
+        "score": -15,
+        "tags": [
+          "中报预减"
+        ]
+      }
+    },
+    "sh_688128": {
+      "score": 45,
+      "grade": "C",
+      "roe": 7.3645000000000005,
+      "revenue_growth": 29.255300000000002,
+      "reason": "ROE偏低(7.4%) | 营收高增(29.3%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": 2.83,
+      "cfo_to_or": 0.0967,
+      "asset_turn": 0.2926,
+      "cf_queried": true
+    },
+    "sh_688517": {
+      "score": 30,
+      "grade": "D",
+      "roe": 2.3363,
+      "revenue_growth": 23.0764,
+      "reason": "ROE差(2.3%) | 营收高增(23.1%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -1.37,
+      "cfo_to_or": -0.0594,
+      "asset_turn": 0.2308,
+      "cf_queried": true
+    },
+    "sz_002364": {
+      "score": 30,
+      "grade": "D",
+      "roe": 2.2214,
+      "revenue_growth": 27.9189,
+      "reason": "ROE差(2.2%) | 营收高增(27.9%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -5.94,
+      "cfo_to_or": -0.2129,
+      "asset_turn": 0.2792,
+      "cf_queried": true
+    },
+    "sz_300657": {
+      "score": 45,
+      "grade": "C",
+      "roe": 8.5711,
+      "revenue_growth": 39.088699999999996,
+      "reason": "ROE偏低(8.6%) | 营收高增(39.1%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -5.41,
+      "cfo_to_or": -0.1385,
+      "asset_turn": 0.3909,
+      "cf_queried": true
+    },
+    "sz_399006": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "无基本面数据",
+      "cf_queried": true
+    },
+    "sz_513550": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "无基本面数据",
+      "cf_queried": true
+    },
+    "sz_516780": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "无基本面数据",
+      "cf_queried": true
+    },
+    "sz_530000": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "无基本面数据",
+      "cf_queried": true
+    },
+    "sz_562030": {
       "score": 0,
       "grade": "",
       "roe": null,
