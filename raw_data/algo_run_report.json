@@ -1,8 +1,13 @@
 {
-  "update_time": "2026-12-16 00:01:14",
-  "run_start": "2026-12-15 23:39:28",
-  "ok": 14,
-  "fail": 0,
-  "failed_scripts": [],
+  "update_time": "2026-12-16 00:59:45",
+  "run_start": "2026-12-16 00:19:55",
+  "ok": 13,
+  "fail": 1,
+  "failed_scripts": [
+    {
+      "script": "v8/fetch_citic_pe.py",
+      "reason": "退出码 1 | [citic-pe-fetch] ❌ 增量无数据，退出"
+    }
+  ],
   "skipped_by_time_gate": []
 }
