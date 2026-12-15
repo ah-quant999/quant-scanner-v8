@@ -1,13 +1,13 @@
 {
-  "update_time": "2026-12-15 12:06:41",
+  "update_time": "2026-12-15 15:43:02",
   "source": "ima",
   "note_url": "https://ima.qq.com/wiki/?shareId=32c01f1da52044f743a01e4aa995d72e7940cc8e99cf413cc5f4c2eb39b4d389&folderId=folder_7507701210837524",
   "source_kind": "wiki",
   "detail_channel": "full-snapshot",
-  "source_title": "短线情绪选股 2026-12-14",
+  "source_title": "短线情绪选股 2026-12-15",
   "source_updated_at": "",
-  "data_date": "2026-12-14",
-  "stale_days": 1,
+  "data_date": "2026-12-15",
+  "stale_days": 0,
   "source_stale": false,
   "snapshot_expired": false,
   "snapshot_meta_mismatch": false,
@@ -16,44 +16,44 @@
   "position_advice": "20-40%",
   "themes_top": [
     [
-      "DeepSeek概念",
-      5
-    ],
-    [
       "人形机器人",
-      4
+      8
     ],
     [
       "机器人",
-      4
-    ],
-    [
-      "热电联产",
       3
     ],
     [
-      "次新股",
+      "固态电池",
       2
     ],
     [
-      "体育产业",
+      "北京国资",
       2
     ],
     [
-      "数据中心",
+      "半导体材料",
       2
     ],
     [
-      "资产出售",
+      "先进封装",
       2
     ],
     [
-      "国企改革",
+      "汽车整车",
       2
     ],
     [
-      "电力",
-      2
+      "热电联产",
+      1
+    ],
+    [
+      "大连国资",
+      1
+    ],
+    [
+      "董事变动",
+      1
     ]
   ],
   "summary": {
@@ -63,13 +63,13 @@
     "rows_parsed": 8,
     "expected": null,
     "source_channel": "full-snapshot",
-    "snapshot_fetched_at": "2026-12-14 16:41:06",
-    "snapshot_age_h": 19.43,
+    "snapshot_fetched_at": "2026-12-15 15:42:26",
+    "snapshot_age_h": 0.01,
     "truncated": false,
     "note": "v2 换代水源「短线情绪选股」主报告全文快照（成员连接器）；introduction 兜底通道受 ~300 字硬墙（如实降级 detail_complete=false）。"
   },
   "detail_complete": true,
-  "wiki_latest": "短线情绪选股 2026-12-14",
+  "wiki_latest": "短线情绪选股 2026-12-15",
   "parse_health": {
     "total": 8,
     "no_score": 0,
@@ -78,132 +78,132 @@
   },
   "stocks": [
     {
-      "rank": 8,
-      "code": "600576",
-      "market": "SH",
-      "name": "祥源文旅",
-      "score": 65,
-      "turnover_pct": 12.1,
-      "vol_ratio": 5.55,
-      "mktcap_yi": 37.2,
-      "seal_yi": 0.21,
-      "theme": "冰雪旅游/低空文旅",
-      "note": "题材有跟随（合计 3 家）；换手 12.1%（尚可）；量比 5.55（显著放量）；非一字板，可参与",
-      "_parse_missing": [],
-      "first_selected": "2026-12-14",
-      "trade_date": "2026-12-14"
-    },
-    {
-      "rank": 4,
-      "code": "002467",
-      "market": "SZ",
-      "name": "二六三",
-      "score": 73,
-      "turnover_pct": 23.2,
-      "vol_ratio": 2.07,
-      "mktcap_yi": 79.2,
-      "seal_yi": 0.66,
-      "theme": "网络安全/海缆",
-      "note": "题材有跟随（合计 4 家）；换手 23.2%（心法优质区间）；量比 2.07（温和放量）；封单 0.66 亿；非一字板，可参与",
-      "_parse_missing": [],
-      "first_selected": "2026-12-14",
-      "trade_date": "2026-12-14"
-    },
-    {
-      "rank": 5,
-      "code": "001232",
-      "market": "SZ",
-      "name": "嘉立创",
-      "score": 72,
-      "turnover_pct": 10.2,
-      "vol_ratio": 2.99,
-      "mktcap_yi": 83.3,
-      "seal_yi": 0.23,
-      "theme": "PCB/高多层板",
-      "note": "主流题材核心（所属题材合计 8 家涨停）；换手 10.2%（尚可）；量比 2.99（温和放量）；非一字板，可参与",
-      "_parse_missing": [],
-      "first_selected": "2026-12-14",
-      "trade_date": "2026-12-14"
-    },
-    {
-      "rank": 6,
-      "code": "603191",
-      "market": "SH",
-      "name": "望变电气",
-      "score": 71,
-      "turnover_pct": 12.7,
-      "vol_ratio": 3.04,
-      "mktcap_yi": 44.6,
-      "seal_yi": 0.38,
-      "theme": "数据中心变压器/重卡超充",
-      "note": "题材有跟随（合计 3 家）；换手 12.7%（尚可）；量比 3.04（显著放量）；封单 0.38 亿；非一字板，可参与",
-      "_parse_missing": [],
-      "first_selected": "2026-12-14",
-      "trade_date": "2026-12-14"
-    },
-    {
-      "rank": 7,
-      "code": "000409",
-      "market": "SZ",
-      "name": "云鼎科技",
-      "score": 66,
-      "turnover_pct": 15.0,
-      "vol_ratio": 1.46,
-      "mktcap_yi": 65.8,
-      "seal_yi": 0.37,
-      "theme": "DeepSeek概念/华为昇腾",
-      "note": "主流题材核心（所属题材合计 8 家涨停）；换手 15.0%（尚可）；封单 0.37 亿；非一字板，可参与",
-      "_parse_missing": [],
-      "first_selected": "2026-12-14",
-      "trade_date": "2026-12-14"
-    },
-    {
       "rank": 1,
-      "code": "000721",
-      "market": "SZ",
-      "name": "西安饮食",
-      "score": 81,
-      "turnover_pct": 31.6,
-      "vol_ratio": 6.0,
-      "mktcap_yi": 51.5,
-      "seal_yi": 0.56,
-      "theme": "餐饮/资产出售",
-      "note": "题材有跟随（合计 6 家）；换手 31.6%（心法优质区间）；量比 6.00（显著放量）；封单 0.56 亿；非一字板，可参与",
+      "code": "605488",
+      "market": "SH",
+      "name": "福莱新材",
+      "score": 78,
+      "turnover_pct": 14.9,
+      "vol_ratio": 1.61,
+      "mktcap_yi": 165.2,
+      "seal_yi": 0.85,
+      "theme": "人形机器人/柔性传感",
+      "note": "主流题材核心（所属题材合计 11 家涨停）；换手 14.9%（尚可）；量比 1.61（温和放量）；封单 0.85 亿；非一字板，可参与",
       "_parse_missing": [],
-      "first_selected": "2026-12-14",
-      "trade_date": "2026-12-14"
+      "first_selected": "2026-12-15",
+      "trade_date": "2026-12-15"
     },
     {
       "rank": 2,
-      "code": "603448",
-      "market": "SH",
-      "name": "天博智能",
-      "score": 76,
-      "turnover_pct": 16.6,
-      "vol_ratio": 4.13,
-      "mktcap_yi": 11.7,
-      "seal_yi": 0.82,
-      "theme": "机器人/六维力传感器",
-      "note": "主流题材核心（所属题材合计 8 家涨停）；换手 16.6%（尚可）；量比 4.13（显著放量）；封单 0.82 亿；非一字板，可参与；流通市值 11.7 亿（偏离游资偏好区间）",
+      "code": "002031",
+      "market": "SZ",
+      "name": "巨轮智能",
+      "score": 75,
+      "turnover_pct": 9.9,
+      "vol_ratio": 4.51,
+      "mktcap_yi": 112.2,
+      "seal_yi": 1.41,
+      "theme": "人形机器人/减速器",
+      "note": "主流题材核心（所属题材合计 10 家涨停）；量比 4.51（显著放量）；封单 1.41 亿（封板坚决）；非一字板，可参与",
       "_parse_missing": [],
-      "first_selected": "2026-12-14",
-      "trade_date": "2026-12-14"
+      "first_selected": "2026-12-15",
+      "trade_date": "2026-12-15"
     },
     {
       "rank": 3,
-      "code": "001230",
+      "code": "002364",
       "market": "SZ",
-      "name": "劲旅环境",
+      "name": "中恒电气",
       "score": 75,
-      "turnover_pct": 10.7,
-      "vol_ratio": 4.71,
-      "mktcap_yi": 17.9,
-      "seal_yi": 3.25,
-      "theme": "无人环卫/环卫装备",
-      "note": "题材有跟随（合计 6 家）；换手 10.7%（尚可）；量比 4.71（显著放量）；封单 3.25 亿（封板坚决）；非一字板，可参与",
+      "turnover_pct": 14.4,
+      "vol_ratio": 8.56,
+      "mktcap_yi": 145.1,
+      "seal_yi": 1.51,
+      "theme": "深证成指调入/数据中心电源",
+      "note": "题材有跟随（合计 3 家）；换手 14.4%（尚可）；量比 8.56（显著放量）；封单 1.51 亿（封板坚决）；非一字板，可参与",
       "_parse_missing": [],
-      "first_selected": "2026-12-14",
-      "trade_date": "2026-12-14"
+      "first_selected": "2026-12-15",
+      "trade_date": "2026-12-15"
+    },
+    {
+      "rank": 4,
+      "code": "000572",
+      "market": "SZ",
+      "name": "海马汽车",
+      "score": 71,
+      "turnover_pct": 10.5,
+      "vol_ratio": 3.73,
+      "mktcap_yi": 56.0,
+      "seal_yi": 0.6,
+      "theme": "汽车整车/氢能汽车",
+      "note": "题材有跟随（合计 4 家）；换手 10.5%（尚可）；量比 3.73（显著放量）；封单 0.60 亿；非一字板，可参与",
+      "_parse_missing": [],
+      "first_selected": "2026-12-15",
+      "trade_date": "2026-12-15"
+    },
+    {
+      "rank": 5,
+      "code": "002576",
+      "market": "SZ",
+      "name": "通达动力",
+      "score": 65,
+      "turnover_pct": 8.6,
+      "vol_ratio": 5.23,
+      "mktcap_yi": 23.8,
+      "seal_yi": 0.2,
+      "theme": "人形机器人/伺服电机铁芯",
+      "note": "主流题材核心（所属题材合计 10 家涨停）；量比 5.23（显著放量）；非一字板，可参与",
+      "_parse_missing": [],
+      "first_selected": "2026-12-15",
+      "trade_date": "2026-12-15"
+    },
+    {
+      "rank": 6,
+      "code": "603135",
+      "market": "SH",
+      "name": "中重科技",
+      "score": 63,
+      "turnover_pct": 3.5,
+      "vol_ratio": 2.13,
+      "mktcap_yi": 56.2,
+      "seal_yi": 0.35,
+      "theme": "人形机器人/冶金装备",
+      "note": "主流题材核心（所属题材合计 10 家涨停）；量比 2.13（温和放量）；封单 0.35 亿；非一字板，可参与",
+      "_parse_missing": [],
+      "first_selected": "2026-12-15",
+      "trade_date": "2026-12-15"
+    },
+    {
+      "rank": 7,
+      "code": "605555",
+      "market": "SH",
+      "name": "德昌股份",
+      "score": 63,
+      "turnover_pct": 2.1,
+      "vol_ratio": 1.51,
+      "mktcap_yi": 57.9,
+      "seal_yi": 0.34,
+      "theme": "人形机器人/汽车电机",
+      "note": "主流题材核心（所属题材合计 10 家涨停）；量比 1.51（温和放量）；封单 0.34 亿；非一字板，可参与",
+      "_parse_missing": [],
+      "first_selected": "2026-12-15",
+      "trade_date": "2026-12-15"
+    },
+    {
+      "rank": 8,
+      "code": "301502",
+      "market": "SZ",
+      "name": "华阳智能",
+      "score": 63,
+      "turnover_pct": 27.9,
+      "vol_ratio": 2.09,
+      "mktcap_yi": 14.9,
+      "seal_yi": 0.33,
+      "theme": "机器人关节模组/无框电机",
+      "note": "题材有跟随（合计 3 家）；换手 27.9%（心法优质区间）；量比 2.09（温和放量）；封单 0.33 亿；非一字板，可参与；流通市值 14.9 亿（偏离游资偏好区间）",
+      "_parse_missing": [],
+      "first_selected": "2026-10-26",
+      "trade_date": "2026-12-15"
     }
   ],
   "kb": {
