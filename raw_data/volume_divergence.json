@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-15 21:21:39",
+ "update_time": "2026-12-15 23:02:05",
  "data_date": "2026-12-15",
  "universe": {
   "total": 925,
@@ -7,6 +7,21 @@
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
+  {
+   "code": "605080",
+   "name": "浙江自然",
+   "case": false,
+   "price": 21.75,
+   "above_ma20": true,
+   "vol_ratio": 0.538,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-12-15",
+    "days_ago": 0,
+    "vol_ratio": 0.538
+   }
+  },
   {
    "code": "605050",
    "name": "福然德",
@@ -20,6 +35,21 @@
     "date": "2026-12-15",
     "days_ago": 0,
     "vol_ratio": 0.591
+   }
+  },
+  {
+   "code": "300487",
+   "name": "蓝晓科技",
+   "case": false,
+   "price": 63.12,
+   "above_ma20": true,
+   "vol_ratio": 0.757,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-12-15",
+    "days_ago": 0,
+    "vol_ratio": 0.757
    }
   },
   {
@@ -53,18 +83,18 @@
    }
   },
   {
-   "code": "300487",
-   "name": "蓝晓科技",
+   "code": "300193",
+   "name": "佳士科技",
    "case": false,
-   "price": 62.9,
+   "price": 7.13,
    "above_ma20": true,
-   "vol_ratio": 0.8,
+   "vol_ratio": 0.796,
    "off_high20": 0.0,
    "hit_now": true,
    "recent": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "days_ago": 0,
-    "vol_ratio": 0.8
+    "vol_ratio": 0.796
    }
   },
   {
@@ -143,6 +173,21 @@
    }
   },
   {
+   "code": "002996",
+   "name": "顺博合金",
+   "case": false,
+   "price": 5.49,
+   "above_ma20": true,
+   "vol_ratio": 0.743,
+   "off_high20": -0.36,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-14",
+    "days_ago": 1,
+    "vol_ratio": 0.757
+   }
+  },
+  {
    "code": "600724",
    "name": "宁波富达",
    "case": false,
@@ -161,14 +206,14 @@
    "code": "603799",
    "name": "华友钴业",
    "case": false,
-   "price": 33.98,
+   "price": 33.84,
    "above_ma20": true,
-   "vol_ratio": 0.727,
-   "off_high20": -0.03,
+   "vol_ratio": 0.667,
+   "off_high20": -0.44,
    "hit_now": false,
    "recent": {
     "date": "2026-12-10",
-    "days_ago": 2,
+    "days_ago": 3,
     "vol_ratio": 0.813
    }
   },
@@ -218,21 +263,6 @@
    }
   },
   {
-   "code": "300119",
-   "name": "瑞普生物",
-   "case": false,
-   "price": 17.19,
-   "above_ma20": true,
-   "vol_ratio": 0.945,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-08",
-    "days_ago": 4,
-    "vol_ratio": 0.832
-   }
-  },
-  {
    "code": "603268",
    "name": "恒力重工",
    "case": false,
@@ -260,6 +290,21 @@
     "date": "2026-09-09",
     "days_ago": 5,
     "vol_ratio": 0.819
+   }
+  },
+  {
+   "code": "300119",
+   "name": "瑞普生物",
+   "case": false,
+   "price": 17.15,
+   "above_ma20": true,
+   "vol_ratio": 0.911,
+   "off_high20": -0.23,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-08",
+    "days_ago": 5,
+    "vol_ratio": 0.832
    }
   },
   {
