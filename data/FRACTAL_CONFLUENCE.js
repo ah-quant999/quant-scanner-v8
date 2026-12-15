@@ -1,5 +1,5 @@
 window.FRACTAL_CONFLUENCE = {
- "update_time": "2026-12-15 23:50:36",
+ "update_time": "2026-12-16 00:07:44",
  "sample": {
   "start": "2005-01-04",
   "end": "2026-12-15",
@@ -161,15 +161,15 @@ window.FRACTAL_CONFLUENCE = {
   }
  ],
  "today": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "close": 3627.56,
   "above_ma60": false,
-  "kdj_j": 39.5,
+  "kdj_j": 37.5,
   "dev250": -14.82,
   "vol_shrink": true,
   "live": true,
-  "as_of": "23:50",
-  "last_bottom": "2026-12-11",
+  "as_of": "00:07",
+  "last_bottom": "2026-12-15",
   "last_top": "2026-12-14"
  },
  "boundary": "样本内统计≠未来承诺；指数日线口径；分型确认滞后1根K线已计入；不构成投资建议"
