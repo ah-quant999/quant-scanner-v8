@@ -111,9 +111,12 @@
   "final-top3-date-normalize-and-stability-watch-1214",
   "final-top3-sticky-winrate-rc3-dead-1215",
   "console-validity-threshold10-stale-1215",
-  "final-rec-two-source-3v2-1215"
+  "final-rec-two-source-3v2-1215",
+  "verdict-board-expect-p0-fix-1215",
+  "tick-proxy-index-quotes-freeze-1215",
+  "verdict-stale-overwrite-guard-1215"
  ],
- "updated": "2026-12-15 08:51",
+ "updated": "2026-12-15 12:16",
  "generated_by": "阿狸咪的工程师",
  "note": "[13/13] 交接状态源守卫的外部锚（只增不减）。推 docs/ops/HANDOFF.yaml 时须同一提交刷新本文件：追加新 id、抬高 max_next_id_seq；每月清理已完成项时同批更新 ids。门禁断言：当前 HANDOFF.yaml 的 ids ⊇ 本文件 ids 且 next_id_seq >= max_next_id_seq。设计理由：单文件下 next_id_seq 与条目序号会一起回滚，「文件内部自洽性」永远检查不出被旧版本覆盖 ⇒ 必须外部锚。",
  "id_content_hashes": {
@@ -214,6 +217,7 @@
   "stockquote-noon-gap-relay-cancel": "6396a4cf87e4c52b",
   "theme-value-concept-layer-zero": "ed9f717475ff5378",
   "threecard-fundflow-anchor-0929": "8700bd2befbe5afa",
+  "tick-proxy-index-quotes-freeze-1215": "b4dbbc8cc91c49bf",
   "trading-day-gate-predeps-fallback": "881f7ee93cc12691",
   "travel-fallback-dual-machine-1108": "203b1a340ba7342c",
   "tri-backtest-table-1020": "7cf3ae3a39a61780",
@@ -225,7 +229,9 @@
   "v8-replay-switch-1115": "89a93f3d1d0ffcf1",
   "v8-slim-cleanup-1129-xiaojiu": "8e928ceb57cc3ac5",
   "v8-slim-residual-decisions-1129-xiaojiu": "377dba3a8a2ed183",
+  "verdict-board-expect-p0-fix-1215": "3fe1940f31c19d3d",
   "verdict-list-gate-oos-1126-xiaojiu": "64cd39191d310df1",
+  "verdict-stale-overwrite-guard-1215": "173cc55586d820c0",
   "watchdog-schedule-deregistered-4th-1110": "f2a17e940ed98990",
   "yearflow-delta-cols-1019": "7363cf5c87a8176a"
  },
