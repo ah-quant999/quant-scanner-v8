@@ -58,17 +58,22 @@ try:
         sys.path.insert(0, ROOT)
 except Exception:
     pass
+# 🔴 2026-12-15 修复（P0-1 盘前额度恒 0）：原 EXPECT_DATE = today_data_date()（= 今天交易日），
+#   而 TOP10_DAILY 是每个交易日盘后（约 22:44）用当日收盘数据生成的（update_time = 前一交易日）
+#   ⇒ 交易日全天（00:00 至当晚榜单产出前）恒判「榜单陈旧」⇒ 一票否决 ⇒ quota_pct=0「今天不买」，
+#   只有当晚 22:44 算完榜才放行（已收盘，无法交易）。
+#   现改用「此刻应有日期」：交易日 23:00 前 = 上一交易日；之后 = 当日；非交易日 = 最近交易日。
 try:
-    from v8_date import today_data_date as _today_data_date
-    EXPECT_DATE = _today_data_date()
+    from v8_date import expected_board_date as _expected_board_date
+    EXPECT_DATE = _expected_board_date(NOW)
 except Exception as _e:
     # 回落时也先走交易日历，仍不行才用日历日。⚠️ 警告只写 stderr（stdout 被 workflow $(...) 捕获，
     # 多一行警告就 'Invalid format'，见 v8_date.py:55-69 历史 P0 注释）。
     try:
         from v8_date import last_trading_day as _ltd
-        EXPECT_DATE = _ltd(TODAY_CN)
-        print("  ! v8_date.today_data_date 异常(%s)，回落 last_trading_day(%s)=%s"
-              % (_e, TODAY_CN, EXPECT_DATE), file=sys.stderr)
+        EXPECT_DATE = _ltd((NOW - timedelta(days=1)).strftime("%Y-%m-%d"))
+        print("  ! v8_date.expected_board_date 异常(%s)，回落 last_trading_day(昨起)=%s"
+              % (_e, EXPECT_DATE), file=sys.stderr)
     except Exception as _e2:
         EXPECT_DATE = TODAY_CN
         print("  ! v8_date 完全不可用(%s / %s)，expect_date 回落日历日 %s"
@@ -172,8 +177,11 @@ def check_list_validity(top10, expect_date=None):
     reasons = []
     if not ut:
         reasons.append("榜单日期缺失")
-    elif ut != exp:
+    elif ut < exp:
         reasons.append("榜单陈旧%s" % ut[5:])
+    elif ut > exp:
+        # 2026-12-15：今晚榜已产出（更新日晚于应有日）→ 更新鲜，放行；不再用 != 判死
+        pass
     _st = str(v.get("status") or "").strip().lower()
     if _st != "ok":
         reasons.append("validity=%s" % (v.get("status") or "缺失"))

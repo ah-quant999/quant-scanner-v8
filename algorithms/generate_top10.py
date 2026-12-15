@@ -959,13 +959,27 @@ def _validity_history_load():
 
 
 def _validity_history_save(hist, key, raw_max, max_score, n):
-    """幂等落盘（同日覆盖）+ 只留最近 60 天。失败只告警不阻断主流程。"""
+    """首写即定稿落盘 + 只留最近 60 天。失败只告警不阻断主流程。
+
+    🔴 2026-12-15 修复（P1-3 历史覆盖）：旧版「同日覆盖」让 12-15 04:21 非定稿补跑
+    把 12-14 22:44 已发布（TOP10_DAILY 13.3/7.0）的基线改写为 12.96/6.8，历史基线
+    与线上产物打架。现改为：当日键已存在则不再改写，仅打印告警留痕。
+    """
     try:
-        hist[str(key)] = {
+        key = str(key)
+        entry = {
             "raw_max": round(float(raw_max), 2),
             "max_score": round(float(max_score), 2),
             "n": int(n),
         }
+        if isinstance(hist.get(key), dict):
+            old = hist.get(key)
+            if (round(float(old.get("raw_max") or 0), 2) != entry["raw_max"]
+                    or round(float(old.get("max_score") or 0), 2) != entry["max_score"]):
+                print(f"  [info] validity_history {key} 已定稿(raw_max={old.get('raw_max')})，"
+                      f"本次重算(raw_max={entry['raw_max']})不改写")
+            return
+        hist[key] = entry
         for k in sorted(hist.keys())[:-VALIDITY_HIST_KEEP_DAYS]:
             hist.pop(k, None)
         os.makedirs(DATA_DIR, exist_ok=True)

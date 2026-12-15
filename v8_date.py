@@ -207,6 +207,43 @@ def data_session_date(
     return last_trading_day(ref2)
 
 
+def expected_board_date(
+    ref: Optional[datetime.date | datetime.datetime | str] = None,
+    publish_hour: int = 23,
+) -> str:
+    """因子榜 TOP10_DAILY「此刻应有的最新榜单日期」——榜单新鲜度闸门的统一期望日。
+
+    TOP10_DAILY 由 generate_top10 在每个交易日盘后（约 22:30-23:00）用当日收盘数据
+    生成，update_time 落在该交易日当天。因此：
+      - 交易日 publish_hour 前：当日榜尚未产出，最新权威榜 = 上一交易日 -> 期望上一交易日；
+      - 交易日 publish_hour 后：当日榜应已产出 -> 期望当日；
+      - 非交易日：期望最近一个交易日（周五/节前最后交易日）。
+
+    2026-12-15 根因修复（P0-1）：gen_verdict 旧 EXPECT_DATE=today_data_date()，12-15
+    盘前/盘中恒等于 12-15，而榜单 update_time=12-14 22:44 -> 恒判「榜单陈旧 12-14」
+    -> 一票否决 -> quota_pct=0 今天不买；要等当晚 22:44 榜产出才放行（已收盘）。
+    """
+    if ref is None:
+        dt = now_cst()
+    elif isinstance(ref, datetime.datetime):
+        dt = ref
+    elif isinstance(ref, datetime.date):
+        dt = datetime.datetime.combine(ref, datetime.time(12, 0))
+    else:
+        _s = str(ref).strip()
+        try:
+            dt = datetime.datetime.strptime(_s[:19], "%Y-%m-%d %H:%M:%S")
+        except Exception:
+            dt = datetime.datetime.strptime(_s[:10], "%Y-%m-%d").replace(hour=12)
+    d = dt.date()
+    ds = d.strftime("%Y-%m-%d")
+    if _is_trading_day_impl(ds):
+        if dt.time() >= datetime.time(publish_hour, 0):
+            return ds
+        return last_trading_day(d - datetime.timedelta(days=1))
+    return last_trading_day(d)
+
+
 def trading_days_between(start: str, end: str) -> int:
     """统计 [start, end] 之间（含端点）的交易日数量；要求日期格式 YYYY-MM-DD。"""
     s = datetime.datetime.strptime(start, "%Y-%m-%d").date()

@@ -2079,11 +2079,39 @@ def main():
                    % (_ima_dd, _ima_lag if _ima_lag >= 0 else "?", _ima_pool))
     elif _ima_pool == 0:
         _vr.append("观澜台/IMA 候选池为空（源当日新鲜但 0 只入选）")
+    # 🔴 2026-12-15 修复（P0-2 同名不同源 · 假修复）：上一轮「降级禁买」读的 result["validity"]
+    #   是此处刚由 IMA 候选源构造的 validity（恒 ok），**不是**因子榜 TOP10_DAILY 的 validity，
+    #   也没做榜单新旧校验 ⇒ 12-14「裁决卡判榜单降级→额度 0，本卡 action=买入」照样发生。
+    #   现改为与 gen_verdict.check_list_validity 同源同口径：直接读 top10 的 validity 与
+    #   update_time，期望日走 v8_date.expected_board_date()；任一不满足即 degraded → 下方禁买。
+    _bv = (top10 or {}).get("validity") if isinstance((top10 or {}).get("validity"), dict) else {}
+    _but = str((top10 or {}).get("update_time") or "")
+    _bm = re.search(r"(\d{4})-(\d{2})-(\d{2})", _but)
+    _bdate = ("%s-%s-%s" % _bm.groups()) if _bm else ""
+    try:
+        _bexp = v8_date.expected_board_date()
+    except Exception:
+        _bexp = v8_date.data_session_date()
+    _bvr = []
+    if not _bdate:
+        _bvr.append("因子榜日期缺失")
+    elif _bdate < _bexp:
+        _bvr.append("因子榜陈旧（%s，应有 %s）" % (_bdate, _bexp))
+    _bst = str(_bv.get("status") or "").strip().lower()
+    if _bst != "ok":
+        _bvr.append("因子榜 validity=%s%s" % (_bv.get("status") or "缺失",
+                    ("（%s）" % _bv.get("reason")) if _bv.get("reason") else ""))
+    _vr.extend(_bvr)
     result["validity"] = {
         "status": "ok" if not _vr else "degraded",
-        "reason": ("候选源正常" if not _vr else "；".join(_vr)),
+        "reason": ("候选源与因子榜正常" if not _vr else "；".join(_vr)),
         "ima_data_date": _ima_dd,
         "ima_pool_total": _ima_pool,
+        "board_status": _bst or "missing",
+        "board_date": _bdate,
+        "board_expect_date": _bexp,
+        "board_update_time": _but[:19],
+        "board_reason": ("；".join(_bvr) if _bvr else "因子榜有效"),
         "assessed_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
 
