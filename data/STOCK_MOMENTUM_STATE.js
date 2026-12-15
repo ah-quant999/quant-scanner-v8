@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-16 00:47",
- "generated": "2026-12-16 00:47",
+ "update_time": "2026-12-16 01:07",
+ "generated": "2026-12-16 01:07",
  "meta": {
-  "generated": "2026-12-16 00:47",
+  "generated": "2026-12-16 01:07",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 3,
   "days_with_consensus": 0,
@@ -680,6 +680,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "603080",
+      "name": "新疆火炬",
+      "change_pct": 8.583,
+      "price": 27.58,
+      "category": "突破"
+     },
+     {
       "code": "002988",
       "name": "豪美新材",
       "change_pct": 3.051,
@@ -722,10 +729,10 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
-      "code": "600712",
-      "name": "南宁百货",
-      "change_pct": 9.96,
-      "price": 5.52,
+      "code": "600658",
+      "name": "电子城",
+      "change_pct": 10.026,
+      "price": 4.17,
       "category": "突破"
      }
     ],
@@ -738,6 +745,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "加速"
      },
      {
+      "code": "603080",
+      "name": "新疆火炬",
+      "change_pct": 8.583,
+      "price": 27.58,
+      "category": "加速"
+     },
+     {
       "code": "002988",
       "name": "豪美新材",
       "change_pct": 3.051,
@@ -777,6 +791,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "协和电子",
       "change_pct": 3.119,
       "price": 39.68,
+      "category": "加速"
+     },
+     {
+      "code": "600658",
+      "name": "电子城",
+      "change_pct": 10.026,
+      "price": 4.17,
       "category": "加速"
      }
     ],
@@ -789,6 +810,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "603080",
+      "name": "新疆火炬",
+      "change_pct": 8.583,
+      "price": 27.58,
+      "category": "短线选股"
+     },
+     {
       "code": "002988",
       "name": "豪美新材",
       "change_pct": 3.051,
@@ -831,20 +859,11 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
-      "code": "600712",
-      "name": "南宁百货",
-      "change_pct": 9.96,
-      "price": 5.52,
+      "code": "600658",
+      "name": "电子城",
+      "change_pct": 10.026,
+      "price": 4.17,
       "category": "短线选股"
-     }
-    ],
-    "强势股": [
-     {
-      "code": "600712",
-      "name": "南宁百货",
-      "change_pct": 9.96,
-      "price": 5.52,
-      "category": "强势股"
      }
     ]
    },

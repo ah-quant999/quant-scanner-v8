@@ -1,12 +1,42 @@
 {
- "update_time": "2026-12-15 23:37:53",
+ "update_time": "2026-12-16 01:08:10",
  "data_date": "2026-12-15",
  "universe": {
-  "total": 925,
-  "scanned": 921
+  "total": 1018,
+  "scanned": 1014
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
+  {
+   "code": "605080",
+   "name": "浙江自然",
+   "case": false,
+   "price": 21.75,
+   "above_ma20": true,
+   "vol_ratio": 0.538,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-12-15",
+    "days_ago": 0,
+    "vol_ratio": 0.538
+   }
+  },
+  {
+   "code": "603919",
+   "name": "金徽酒",
+   "case": false,
+   "price": 17.88,
+   "above_ma20": true,
+   "vol_ratio": 0.561,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-09-02",
+    "days_ago": 0,
+    "vol_ratio": 0.561
+   }
+  },
   {
    "code": "605050",
    "name": "福然德",
@@ -20,6 +50,36 @@
     "date": "2026-12-15",
     "days_ago": 0,
     "vol_ratio": 0.591
+   }
+  },
+  {
+   "code": "688612",
+   "name": "威迈斯",
+   "case": false,
+   "price": 36.15,
+   "above_ma20": true,
+   "vol_ratio": 0.615,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-09-03",
+    "days_ago": 0,
+    "vol_ratio": 0.615
+   }
+  },
+  {
+   "code": "300487",
+   "name": "蓝晓科技",
+   "case": false,
+   "price": 63.12,
+   "above_ma20": true,
+   "vol_ratio": 0.757,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-12-15",
+    "days_ago": 0,
+    "vol_ratio": 0.757
    }
   },
   {
@@ -38,33 +98,33 @@
    }
   },
   {
-   "code": "688611",
-   "name": "杭州柯林",
+   "code": "300193",
+   "name": "佳士科技",
    "case": false,
-   "price": 73.0,
+   "price": 7.13,
    "above_ma20": true,
    "vol_ratio": 0.796,
    "off_high20": 0.0,
    "hit_now": true,
    "recent": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "days_ago": 0,
     "vol_ratio": 0.796
    }
   },
   {
-   "code": "300487",
-   "name": "蓝晓科技",
+   "code": "301287",
+   "name": "康力源",
    "case": false,
-   "price": 62.9,
+   "price": 45.0,
    "above_ma20": true,
-   "vol_ratio": 0.8,
+   "vol_ratio": 0.806,
    "off_high20": 0.0,
    "hit_now": true,
    "recent": {
-    "date": "2026-12-14",
+    "date": "2026-09-08",
     "days_ago": 0,
-    "vol_ratio": 0.8
+    "vol_ratio": 0.806
    }
   },
   {
@@ -98,6 +158,21 @@
    }
   },
   {
+   "code": "688289",
+   "name": "圣湘生物",
+   "case": false,
+   "price": 16.53,
+   "above_ma20": true,
+   "vol_ratio": 0.812,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-09-21",
+    "days_ago": 0,
+    "vol_ratio": 0.812
+   }
+  },
+  {
    "code": "001965",
    "name": "招商公路",
    "case": false,
@@ -128,6 +203,21 @@
    }
   },
   {
+   "code": "688696",
+   "name": "极米科技",
+   "case": false,
+   "price": 124.45,
+   "above_ma20": true,
+   "vol_ratio": 0.836,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-12-15",
+    "days_ago": 0,
+    "vol_ratio": 0.836
+   }
+  },
+  {
    "code": "601816",
    "name": "京沪高铁",
    "case": false,
@@ -143,32 +233,92 @@
    }
   },
   {
-   "code": "600724",
-   "name": "宁波富达",
+   "code": "002996",
+   "name": "顺博合金",
    "case": false,
-   "price": 4.4,
+   "price": 5.49,
    "above_ma20": true,
-   "vol_ratio": 0.794,
-   "off_high20": -0.9,
+   "vol_ratio": 0.743,
+   "off_high20": -0.36,
    "hit_now": false,
    "recent": {
     "date": "2026-12-14",
     "days_ago": 1,
-    "vol_ratio": 0.849
+    "vol_ratio": 0.757
+   }
+  },
+  {
+   "code": "002432",
+   "name": "九安医疗",
+   "case": false,
+   "price": 56.28,
+   "above_ma20": true,
+   "vol_ratio": 1.161,
+   "off_high20": -6.99,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-14",
+    "days_ago": 1,
+    "vol_ratio": 0.825
+   }
+  },
+  {
+   "code": "002364",
+   "name": "中恒电气",
+   "case": false,
+   "price": 26.0,
+   "above_ma20": true,
+   "vol_ratio": 1.368,
+   "off_high20": 0.0,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-14",
+    "days_ago": 1,
+    "vol_ratio": 0.675
+   }
+  },
+  {
+   "code": "688611",
+   "name": "杭州柯林",
+   "case": false,
+   "price": 79.46,
+   "above_ma20": true,
+   "vol_ratio": 0.98,
+   "off_high20": 0.0,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-11",
+    "days_ago": 2,
+    "vol_ratio": 0.796
+   }
+  },
+  {
+   "code": "600396",
+   "name": "华电辽能",
+   "case": false,
+   "price": 10.06,
+   "above_ma20": true,
+   "vol_ratio": 1.693,
+   "off_high20": -0.69,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-11",
+    "days_ago": 2,
+    "vol_ratio": 0.819
    }
   },
   {
    "code": "603799",
    "name": "华友钴业",
    "case": false,
-   "price": 33.98,
+   "price": 33.84,
    "above_ma20": true,
-   "vol_ratio": 0.727,
-   "off_high20": -0.03,
+   "vol_ratio": 0.667,
+   "off_high20": -0.44,
    "hit_now": false,
    "recent": {
     "date": "2026-12-10",
-    "days_ago": 2,
+    "days_ago": 3,
     "vol_ratio": 0.813
    }
   },
@@ -218,18 +368,18 @@
    }
   },
   {
-   "code": "300119",
-   "name": "瑞普生物",
+   "code": "601601",
+   "name": "中国太保",
    "case": false,
-   "price": 17.19,
+   "price": 32.98,
    "above_ma20": true,
-   "vol_ratio": 0.945,
+   "vol_ratio": 0.955,
    "off_high20": 0.0,
    "hit_now": false,
    "recent": {
-    "date": "2026-12-08",
+    "date": "2026-11-16",
     "days_ago": 4,
-    "vol_ratio": 0.832
+    "vol_ratio": 0.806
    }
   },
   {
@@ -248,6 +398,21 @@
    }
   },
   {
+   "code": "688697",
+   "name": "纽威数控",
+   "case": false,
+   "price": 15.09,
+   "above_ma20": true,
+   "vol_ratio": 1.275,
+   "off_high20": -3.21,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-08-27",
+    "days_ago": 4,
+    "vol_ratio": 0.763
+   }
+  },
+  {
    "code": "688069",
    "name": "德林海",
    "case": false,
@@ -260,6 +425,21 @@
     "date": "2026-09-09",
     "days_ago": 5,
     "vol_ratio": 0.819
+   }
+  },
+  {
+   "code": "300119",
+   "name": "瑞普生物",
+   "case": false,
+   "price": 17.15,
+   "above_ma20": true,
+   "vol_ratio": 0.911,
+   "off_high20": -0.23,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-08",
+    "days_ago": 5,
+    "vol_ratio": 0.832
    }
   },
   {
