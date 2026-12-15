@@ -1,24 +1,24 @@
 {
  "date": "2026-12-15",
- "generated": "2026-12-15 10:01:43",
+ "generated": "2026-12-15 18:56:57",
  "verdict": {
-  "cap_pct": 50,
-  "label": "观"
+  "cap_pct": 30,
+  "label": "守"
  },
  "inputs": {
-  "tactic_score": 1,
-  "tactic_exposure": 0.5,
-  "senti_phase": "狂热",
-  "senti_score": 82.5,
-  "zt": 0,
-  "max_ladder": 6,
-  "up": 1558,
-  "down": 729,
-  "breadth": 0.6812418014866638,
+  "tactic_score": -2,
+  "tactic_exposure": 0.3,
+  "senti_phase": "回暖",
+  "senti_score": 56.5,
+  "zt": 201,
+  "max_ladder": 3,
+  "up": 1007,
+  "down": 1273,
+  "breadth": 0.44166666666666665,
   "crisis": 34.9,
-  "sh_close": 3632.59,
-  "sh_chg": 0.1,
-  "zz1000_close": 6173.74,
+  "sh_close": 3627.77,
+  "sh_chg": -0.13,
+  "zz1000_close": 7945.96,
   "flow_in_cnt": 40,
   "top_sectors": [
    "减速器",
@@ -26,17 +26,17 @@
    "服装家纺"
   ],
   "top_stocks": [
-   "华锐精密",
+   "优刻得",
    "宏发股份",
    "三环集团"
   ]
  },
- "checks_hit": 6,
+ "checks_hit": 4,
  "checks_total": 8,
- "list_gate_ok": false,
- "list_gate_why": "榜单陈旧12-14",
+ "list_gate_ok": true,
+ "list_gate_why": "榜单有效",
  "forward_ref": {
-  "sh_close": 3632.59,
+  "sh_close": 3627.77,
   "date": "2026-12-15"
  }
 }

@@ -1,1 +1,64 @@
-{"update_time":"2026-12-15 16:32:56","summary":"上证指数跌0.14%，涨停40只、跌停0只。情绪积极。","indices":[{"name":"上证指数","pct":-0.14},{"name":"深证成指","pct":0.21},{"name":"创业板指","pct":0.28},{"name":"科创50","pct":0.8},{"name":"恒生指数","pct":-0.92},{"name":"恒生科技指数","pct":-1.0},{"name":"韩国KOSPI","pct":-2.36},{"name":"日经225","pct":-0.9}],"us_indices":[{"name":"道琼斯","price":48499.55,"pct":-1.01},{"name":"纳斯达克","price":23308.75,"pct":-1.18},{"name":"标普500","price":6984.58,"pct":-1.15}],"top_sectors":[],"bottom_sectors":[],"mood":{"up":2049,"down":3077,"flat":170,"limit_up":40,"limit_down":0}}
+{
+  "update_time": "2026-12-15 18:04:25",
+  "summary": "上证指数跌0.14%，涨停40只、跌停0只。情绪积极。",
+  "indices": [
+    {
+      "name": "上证指数",
+      "pct": -0.14
+    },
+    {
+      "name": "深证成指",
+      "pct": 0.21
+    },
+    {
+      "name": "创业板指",
+      "pct": 0.28
+    },
+    {
+      "name": "科创50",
+      "pct": 0.8
+    },
+    {
+      "name": "恒生指数",
+      "pct": -0.92
+    },
+    {
+      "name": "恒生科技指数",
+      "pct": -1.0
+    },
+    {
+      "name": "韩国KOSPI",
+      "pct": -2.36
+    },
+    {
+      "name": "日经225",
+      "pct": -0.9
+    }
+  ],
+  "us_indices": [
+    {
+      "name": "道琼斯",
+      "price": 48499.55,
+      "pct": -1.01
+    },
+    {
+      "name": "纳斯达克",
+      "price": 23308.75,
+      "pct": -1.18
+    },
+    {
+      "name": "标普500",
+      "price": 6984.58,
+      "pct": -1.15
+    }
+  ],
+  "top_sectors": [],
+  "bottom_sectors": [],
+  "mood": {
+    "up": 2049,
+    "down": 3077,
+    "flat": 170,
+    "limit_up": 40,
+    "limit_down": 0
+  }
+}

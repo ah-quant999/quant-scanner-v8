@@ -29,14 +29,14 @@
   {
    "date": "2026-12-15",
    "stance": "watch",
-   "score_norm": -0.135,
+   "score_norm": -0.219,
    "crisis": 34.9,
-   "zt": 0,
-   "zt_ratio": null,
+   "zt": 201,
+   "zt_ratio": 1.12,
    "sh_net5": 68.5,
-   "tactic_score": 1,
-   "pace_hot": 2,
-   "pace_cool": 22,
+   "tactic_score": -2,
+   "pace_hot": 4,
+   "pace_cool": 12,
    "res_win": 41.3
   }
  ]

@@ -1,43 +1,41 @@
 {
-  "update_time": "2026-12-15 09:42:01",
+  "update_time": "2026-12-15 18:56:16",
   "data_date": "2026-12-15",
   "source": "LIMIT_UP_HEATMAP",
-  "phase": "狂热",
-  "color": "#ef4444",
-  "score": 82.5,
-  "delta_pct": 0.0,
-  "advice": "🔥 情绪狂热：警惕追高，等待分歧后的二波机会",
+  "phase": "回暖",
+  "color": "#10b981",
+  "score": 56.5,
+  "delta_pct": -20.0,
+  "advice": "🌱 情绪回暖：可适度参与，盯紧最高板扩展",
   "metrics": {
-    "total_up": 50,
-    "max_ladder": 6,
-    "high_ladder_count": 5,
+    "total_up": 40,
+    "max_ladder": 3,
+    "high_ladder_count": 1,
     "sectors_count": 12
   },
   "ladder_dist": {
-    "1": 35,
-    "2": 10,
-    "3": 3,
-    "4": 1,
-    "6": 1
+    "1": 34,
+    "2": 5,
+    "3": 1
   },
   "leaders": [
     {
-      "code": "000721",
-      "name": "西安饮食",
-      "lbc": 6,
-      "chg": 9.96
-    },
-    {
-      "code": "603370",
-      "name": "华新精科",
-      "lbc": 4,
-      "chg": 9.99
-    },
-    {
-      "code": "600797",
-      "name": "浙大网新",
+      "code": "600719",
+      "name": "大连热电",
       "lbc": 3,
-      "chg": 9.96
+      "chg": 10.03
+    },
+    {
+      "code": "001259",
+      "name": "利仁科技",
+      "lbc": 2,
+      "chg": 10.01
+    },
+    {
+      "code": "600376",
+      "name": "首开股份",
+      "lbc": 2,
+      "chg": 9.92
     }
   ],
   "prev_total": 50,

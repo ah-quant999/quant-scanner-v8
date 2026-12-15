@@ -3,37 +3,37 @@
   "update_time": "2026-12-15",
   "method": "①持仓周期≤10d + ②≥3信号共振 + ③市场regime门控(grind/panic)",
   "backtest_sample": {
-    "stocks_analyzed": 1280,
-    "gold_pool_size": 1280,
+    "stocks_analyzed": 1303,
+    "gold_pool_size": 1303,
     "survivor_bias_warning": true,
     "entry_caliber_ver": 3,
-    "signal_window": "2022-01-28~2026-12-10"
+    "signal_window": "2023-08-04~2026-12-11"
   },
   "optimized": {
     "label": "🎯 优化策略(≥3共振+regime+5~10d)",
-    "total_signals": 38245,
+    "total_signals": 31694,
     "periods": {
       "T+5": {
-        "win_rate_pct": 49.4,
-        "avg_return_pct": 0.04
+        "win_rate_pct": 48.4,
+        "avg_return_pct": -0.11
       },
       "T+10": {
-        "win_rate_pct": 50.6,
-        "avg_return_pct": 0.31
+        "win_rate_pct": 48.7,
+        "avg_return_pct": 0.0
       }
     },
     "data_ok": true
   },
   "baseline_ge3": {
     "T+5": {
-      "win_rate_pct": 47.1,
-      "avg_return_pct": -0.32
+      "win_rate_pct": 46.4,
+      "avg_return_pct": -0.42
     },
     "T+10": {
-      "win_rate_pct": 48.9,
-      "avg_return_pct": -0.17
+      "win_rate_pct": 47.9,
+      "avg_return_pct": -0.34
     },
-    "total_signals": 114704
+    "total_signals": 83534
   },
   "config": {
     "enabled": true,
@@ -68,7 +68,7 @@
     "note": "数据驱动：仅在市场状态为 grind/panic 时开仓"
   },
   "current_regime": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "regime": "rebound_diverge",
     "open_position": false,
     "ok": true,

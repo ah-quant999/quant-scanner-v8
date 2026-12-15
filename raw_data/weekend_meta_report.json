@@ -1,19 +1,13 @@
 {
-"update_time": "2026-12-15 09:59:24",
+"update_time": "2026-12-15 18:37:48",
 "total": 9696,
-"new_listings_count": 3,
-"delisted_count": 1,
-"new_listings": [
-"02437 坦博尔",
-"02931 中国智能健康",
-"08589 嘉鼎国际集团股权"
-],
-"delisted": [
-"00348 中国智能健康"
-],
+"new_listings_count": 0,
+"delisted_count": 0,
+"new_listings": [],
+"delisted": [],
 "meta_enriched": 0,
 "guard_tripped": false,
 "guard_reasons": [],
-"old_universe": 9694,
+"old_universe": 9696,
 "fresh_universe": 9696
 }
