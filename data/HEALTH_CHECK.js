@@ -1,5 +1,5 @@
 window.HEALTH_CHECK = {
-  "updated": "2026-12-15 20:46:45",
+  "updated": "2026-12-15 20:46:46",
   "overall": "fail",
   "summary": {
     "ok": 137,
@@ -62,7 +62,7 @@ window.HEALTH_CHECK = {
       "freq": "每日盘后(算法链)",
       "status": "ok",
       "last_update": "2026-12-15 18:54:44",
-      "age_min": 111.9,
+      "age_min": 112.0,
       "message": "更新于 今日 18:54",
       "heal_cat": "algo_run",
       "order": 4
@@ -164,7 +164,7 @@ window.HEALTH_CHECK = {
       "freq": "盘中实时（每30分）",
       "status": "ok",
       "last_update": "2026-12-15 18:54:44",
-      "age_min": 111.9,
+      "age_min": 112.0,
       "message": "更新于 今日 18:54",
       "heal_cat": "intraday",
       "order": 13
@@ -176,7 +176,7 @@ window.HEALTH_CHECK = {
       "freq": "盘后两档 16:00/20:00",
       "status": "ok",
       "last_update": "2026-12-15 17:26:03",
-      "age_min": 200.6,
+      "age_min": 200.7,
       "message": "更新于 今日 17:26",
       "heal_cat": "intraday",
       "order": 14
@@ -188,7 +188,7 @@ window.HEALTH_CHECK = {
       "freq": "盘中每30分",
       "status": "ok",
       "last_update": "2026-12-15 14:32:16",
-      "age_min": 374.4,
+      "age_min": 374.5,
       "message": "盘前已清空，等待开盘后刷新（预期行为）；今日 14:32",
       "heal_cat": "futures",
       "order": 15
@@ -224,7 +224,7 @@ window.HEALTH_CHECK = {
       "freq": "交易日19:20(云端专链v8_eqbond_attraction)",
       "status": "ok",
       "last_update": "2026-12-15 20:42:27",
-      "age_min": 4.2,
+      "age_min": 4.3,
       "message": "更新于 今日 20:42",
       "heal_cat": "algo_run",
       "order": 18
@@ -248,7 +248,7 @@ window.HEALTH_CHECK = {
       "freq": "收盘后1次",
       "status": "ok",
       "last_update": "2026-12-15 20:18:28",
-      "age_min": 28.2,
+      "age_min": 28.3,
       "message": "更新于 今日 20:18",
       "heal_cat": "post_close",
       "order": 20
@@ -260,7 +260,7 @@ window.HEALTH_CHECK = {
       "freq": "盘中每30分 + 收盘后定稿",
       "status": "ok",
       "last_update": "2026-12-15 15:59:45",
-      "age_min": 286.9,
+      "age_min": 287.0,
       "message": "盘前已清空，等待开盘后刷新（预期行为）；今日 15:59",
       "heal_cat": "intraday",
       "order": 21
@@ -272,7 +272,7 @@ window.HEALTH_CHECK = {
       "freq": "每日盘后(挂链)",
       "status": "ok",
       "last_update": "2026-12-15 10:01:09",
-      "age_min": 645.5,
+      "age_min": 645.6,
       "message": "更新于 今日 10:01",
       "heal_cat": "algo_run",
       "order": 22
@@ -344,7 +344,7 @@ window.HEALTH_CHECK = {
       "freq": "收盘后1次",
       "status": "ok",
       "last_update": "2026-12-15 20:18:28",
-      "age_min": 28.2,
+      "age_min": 28.3,
       "message": "更新于 今日 20:18",
       "heal_cat": "algo_run",
       "order": 28
@@ -379,7 +379,7 @@ window.HEALTH_CHECK = {
       "page": "选股策略",
       "freq": "收盘后(算法链)",
       "status": "ok",
-      "last_update": "2026-12-15 20:46:38",
+      "last_update": "2026-12-15 20:46:40",
       "age_min": 0.1,
       "message": "更新于 今日 20:46",
       "heal_cat": "algo_run",
@@ -392,7 +392,7 @@ window.HEALTH_CHECK = {
       "freq": "收盘后(算法链)",
       "status": "ok",
       "last_update": "2026-12-15 18:40:46",
-      "age_min": 125.9,
+      "age_min": 126.0,
       "message": "更新于 今日 18:40",
       "heal_cat": "algo_run",
       "order": 32
@@ -428,7 +428,7 @@ window.HEALTH_CHECK = {
       "freq": "盘中每30分",
       "status": "ok",
       "last_update": "2026-12-15 16:33:04",
-      "age_min": 253.6,
+      "age_min": 253.7,
       "message": "更新于 今日 16:33",
       "heal_cat": "intraday",
       "order": 35
@@ -440,7 +440,7 @@ window.HEALTH_CHECK = {
       "freq": "盘后",
       "status": "ok",
       "last_update": "2026-12-15 09:41:57",
-      "age_min": 664.7,
+      "age_min": 664.8,
       "message": "更新于 今日 09:41",
       "heal_cat": "algo_run",
       "order": 36
@@ -452,7 +452,7 @@ window.HEALTH_CHECK = {
       "freq": "盘中每30分",
       "status": "ok",
       "last_update": "2026-12-15 16:33:04",
-      "age_min": 253.6,
+      "age_min": 253.7,
       "message": "更新于 今日 16:33",
       "heal_cat": "intraday",
       "order": 37
@@ -474,9 +474,9 @@ window.HEALTH_CHECK = {
       "page": "实时数据",
       "freq": "收盘后1次",
       "status": "ok",
-      "last_update": "2026-12-15 20:45:50",
-      "age_min": 0.9,
-      "message": "更新于 今日 20:45",
+      "last_update": "2026-12-15 20:46:03",
+      "age_min": 0.7,
+      "message": "更新于 今日 20:46",
       "heal_cat": "post_close",
       "order": 39
     },
@@ -499,7 +499,7 @@ window.HEALTH_CHECK = {
       "freq": "每交易日盘前(07:15~08:45)",
       "status": "ok",
       "last_update": "2026-12-15 20:18:28",
-      "age_min": 28.2,
+      "age_min": 28.3,
       "message": "更新于 今日 20:18",
       "heal_cat": "post_close",
       "order": 41
@@ -523,7 +523,7 @@ window.HEALTH_CHECK = {
       "freq": "收盘后1次",
       "status": "ok",
       "last_update": "2026-12-15 20:18:28",
-      "age_min": 28.2,
+      "age_min": 28.3,
       "message": "更新于 今日 20:18",
       "heal_cat": "post_close",
       "order": 43
@@ -535,7 +535,7 @@ window.HEALTH_CHECK = {
       "freq": "每日盘前",
       "status": "ok",
       "last_update": "2026-12-15 20:18:28",
-      "age_min": 28.2,
+      "age_min": 28.3,
       "message": "更新于 今日 20:18",
       "heal_cat": "premarket",
       "order": 44
@@ -559,7 +559,7 @@ window.HEALTH_CHECK = {
       "freq": "每日盘前",
       "status": "ok",
       "last_update": "2026-12-15 20:18:28",
-      "age_min": 28.2,
+      "age_min": 28.3,
       "message": "更新于 今日 20:18",
       "heal_cat": "premarket",
       "order": 46
@@ -696,7 +696,7 @@ window.HEALTH_CHECK = {
       "page": "暂未上架",
       "freq": "每交易日盘后(随板块RS)",
       "status": "ok",
-      "last_update": "2026-12-15 20:46:39",
+      "last_update": "2026-12-15 20:46:41",
       "age_min": 0.1,
       "message": "更新于 今日 20:46",
       "heal_cat": "local_gen",
@@ -721,7 +721,7 @@ window.HEALTH_CHECK = {
       "freq": "收盘后1次",
       "status": "ok",
       "last_update": "2026-12-15 18:40",
-      "age_min": 126.7,
+      "age_min": 126.8,
       "message": "更新于 今日 18:40",
       "heal_cat": "algo_run",
       "order": 60
@@ -733,7 +733,7 @@ window.HEALTH_CHECK = {
       "freq": "每日盘后(挂链)",
       "status": "ok",
       "last_update": "2026-12-15 20:09:18",
-      "age_min": 37.4,
+      "age_min": 37.5,
       "message": "更新于 今日 20:09",
       "heal_cat": "algo_run",
       "order": 61
@@ -745,7 +745,7 @@ window.HEALTH_CHECK = {
       "freq": "每日盘后(挂链)",
       "status": "ok",
       "last_update": "2026-12-15 20:09:18",
-      "age_min": 37.4,
+      "age_min": 37.5,
       "message": "更新于 今日 20:09",
       "heal_cat": "algo_run",
       "order": 62
@@ -769,7 +769,7 @@ window.HEALTH_CHECK = {
       "freq": "每日盘前(T+1)",
       "status": "ok",
       "last_update": "2026-12-15 20:09:18",
-      "age_min": 37.4,
+      "age_min": 37.5,
       "message": "更新于 今日 20:09",
       "heal_cat": "post_close",
       "order": 64
@@ -781,7 +781,7 @@ window.HEALTH_CHECK = {
       "freq": "每日盘后(日更)",
       "status": "ok",
       "last_update": "2026-12-15 13:22:54",
-      "age_min": 443.8,
+      "age_min": 443.9,
       "message": "更新于 今日 13:22",
       "heal_cat": "algo_run",
       "order": 65
@@ -816,7 +816,7 @@ window.HEALTH_CHECK = {
       "page": "个股查询",
       "freq": "随部署链刷新（build 尾部派生）",
       "status": "ok",
-      "last_update": "2026-12-15 20:46:39",
+      "last_update": "2026-12-15 20:46:41",
       "age_min": 0.1,
       "message": "更新于 今日 20:46",
       "heal_cat": "post_close",
@@ -944,7 +944,7 @@ window.HEALTH_CHECK = {
       "page": "全量数据",
       "freq": "—",
       "status": "ok",
-      "last_update": "2026-12-15 20:46:39",
+      "last_update": "2026-12-15 20:46:41",
       "age_min": 0.1,
       "heal_cat": "algo_run",
       "message": "AUDIT_TRAIL.js 更新于 今日 20:46",
@@ -957,7 +957,7 @@ window.HEALTH_CHECK = {
       "freq": "—",
       "status": "ok",
       "last_update": "2026-12-15 17:34:29",
-      "age_min": 192.2,
+      "age_min": 192.3,
       "heal_cat": "algo_run",
       "message": "BACKTEST_EXPECTANCY.js 更新于 今日 17:34",
       "order": 84
@@ -1016,7 +1016,7 @@ window.HEALTH_CHECK = {
       "page": "全量数据",
       "freq": "—",
       "status": "ok",
-      "last_update": "2026-12-15 20:46:37",
+      "last_update": "2026-12-15 20:46:40",
       "age_min": 0.1,
       "heal_cat": "algo_run",
       "message": "ETF_PACE.js 更新于 今日 20:46",
@@ -1041,7 +1041,7 @@ window.HEALTH_CHECK = {
       "freq": "—",
       "status": "ok",
       "last_update": "2026-12-15 18:39:11",
-      "age_min": 127.5,
+      "age_min": 127.6,
       "heal_cat": "algo_run",
       "message": "FACTOR_AUDIT.js 更新于 今日 18:39",
       "order": 91
@@ -1065,7 +1065,7 @@ window.HEALTH_CHECK = {
       "freq": "—",
       "status": "ok",
       "last_update": "2026-12-15 19:53:12",
-      "age_min": 53.5,
+      "age_min": 53.6,
       "heal_cat": "algo_run",
       "message": "FINAL_RECOMMEND_REPLAY.js 静态归档产物（回放口径 · 一次性产出 · 无周期生产者），更新于 2026-12-15 19:53:12；按设计不套 24h 通用红线（归档后不再刷新属预期，非故障），仅校验存在性与可装载性",
       "order": 93
@@ -1076,7 +1076,7 @@ window.HEALTH_CHECK = {
       "page": "全量数据",
       "freq": "—",
       "status": "ok",
-      "last_update": "2026-12-15 20:46:26",
+      "last_update": "2026-12-15 20:46:29",
       "age_min": 0.3,
       "heal_cat": "algo_run",
       "message": "FRACTAL_CONFLUENCE.js 更新于 今日 20:46",
@@ -1088,7 +1088,7 @@ window.HEALTH_CHECK = {
       "page": "全量数据",
       "freq": "—",
       "status": "ok",
-      "last_update": "2026-12-15 20:46:39",
+      "last_update": "2026-12-15 20:46:41",
       "age_min": 0.1,
       "heal_cat": "algo_run",
       "message": "FRESHNESS_STATUS.js 更新于 今日 20:46",
@@ -1127,7 +1127,7 @@ window.HEALTH_CHECK = {
       "last_update": "2026-12-15 17:26:14",
       "age_min": 200.5,
       "heal_cat": "peer",
-      "message": "小九心跳 last=2026-12-15 17:26:14（沉默 200min）—— 小九非在岗窗口/自托管 runner 离线时心跳陈旧为**设计预期**（双机分时：对方已接管；详见 RUNNER_STATUS）。真实活体由 v8_peer_monitor 双机互看负责，健康巡检不重复判此文件",
+      "message": "小九心跳 last=2026-12-15 17:26:14（沉默 201min）—— 小九非在岗窗口/自托管 runner 离线时心跳陈旧为**设计预期**（双机分时：对方已接管；详见 RUNNER_STATUS）。真实活体由 v8_peer_monitor 双机互看负责，健康巡检不重复判此文件",
       "order": 98
     },
     {
@@ -1136,7 +1136,7 @@ window.HEALTH_CHECK = {
       "page": "全量数据",
       "freq": "—",
       "status": "ok",
-      "last_update": "2026-12-15 20:45:45",
+      "last_update": "2026-12-15 20:45:57",
       "age_min": null,
       "heal_cat": "algo_run",
       "message": "HEALTH_CHECK.js 低频/手动维护文件（白名单内，无时间戳属正常，37KB）",
@@ -1149,7 +1149,7 @@ window.HEALTH_CHECK = {
       "freq": "—",
       "status": "ok",
       "last_update": "2026-12-15 20:42",
-      "age_min": 4.7,
+      "age_min": 4.8,
       "heal_cat": "algo_run",
       "message": "HUIJIN_HOLDINGS.js 低频产物，更新于 2026-12-15 20:42（按生产者节拍红线 90 天；未套用 24h 通用红线）",
       "order": 100
@@ -1197,7 +1197,7 @@ window.HEALTH_CHECK = {
       "freq": "—",
       "status": "ok",
       "last_update": "2026-12-15 20:13:47",
-      "age_min": 32.9,
+      "age_min": 33.0,
       "heal_cat": "algo_run",
       "message": "KEY_NOTICES.js 更新于 今日 20:13",
       "order": 104
@@ -1245,7 +1245,7 @@ window.HEALTH_CHECK = {
       "freq": "—",
       "status": "fail",
       "last_update": "2026-12-14 16:30",
-      "age_min": 1696.7,
+      "age_min": 1696.8,
       "heal_cat": "algo_run",
       "message": "LONGLINE_POOL.js 更新于 昨日 16:30；超过通用红线 1440 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）",
       "order": 108
@@ -1257,7 +1257,7 @@ window.HEALTH_CHECK = {
       "freq": "—",
       "status": "ok",
       "last_update": "2026-12-15 14:55:00",
-      "age_min": 351.7,
+      "age_min": 351.8,
       "heal_cat": "algo_run",
       "message": "MACRO_BRIEF.js 更新于 今日 14:55",
       "order": 109
@@ -1268,7 +1268,7 @@ window.HEALTH_CHECK = {
       "page": "全量数据",
       "freq": "—",
       "status": "ok",
-      "last_update": "2026-12-15 20:46:37",
+      "last_update": "2026-12-15 20:46:40",
       "age_min": 0.1,
       "heal_cat": "algo_run",
       "message": "MARKET_TACTIC.js 更新于 今日 20:46",
@@ -1280,7 +1280,7 @@ window.HEALTH_CHECK = {
       "page": "全量数据",
       "freq": "—",
       "status": "ok",
-      "last_update": "2026-12-15 20:46:37",
+      "last_update": "2026-12-15 20:46:40",
       "age_min": 0.1,
       "heal_cat": "algo_run",
       "message": "MARKET_VERDICT.js 更新于 今日 20:46",
@@ -1401,7 +1401,7 @@ window.HEALTH_CHECK = {
       "freq": "—",
       "status": "ok",
       "last_update": "2026-12-15 15:40:06",
-      "age_min": 306.6,
+      "age_min": 306.7,
       "heal_cat": "algo_run",
       "message": "SECTOR_CYCLE_ARCHIVE.js 更新于 今日 15:40",
       "order": 121
@@ -1449,7 +1449,7 @@ window.HEALTH_CHECK = {
       "freq": "—",
       "status": "ok",
       "last_update": "2026-12-15 20:02",
-      "age_min": 44.7,
+      "age_min": 44.8,
       "heal_cat": "algo_run",
       "message": "SECTOR_RS.js 更新于 今日 20:02",
       "order": 125
@@ -1460,10 +1460,10 @@ window.HEALTH_CHECK = {
       "page": "全量数据",
       "freq": "—",
       "status": "ok",
-      "last_update": "2026-12-15 20:45:50",
-      "age_min": 0.9,
+      "last_update": "2026-12-15 20:46:03",
+      "age_min": 0.7,
       "heal_cat": "algo_run",
-      "message": "SENTIMENT_CYCLE.js 更新于 今日 20:45",
+      "message": "SENTIMENT_CYCLE.js 更新于 今日 20:46",
       "order": 126
     },
     {
@@ -1485,7 +1485,7 @@ window.HEALTH_CHECK = {
       "freq": "—",
       "status": "ok",
       "last_update": "2026-12-15 18:14",
-      "age_min": 152.7,
+      "age_min": 152.8,
       "heal_cat": "algo_run",
       "message": "SHAREHOLDER_CHANGE.js 低频产物，更新于 2026-12-15 18:14（按生产者节拍红线 3 天；未套用 24h 通用红线）",
       "order": 128
@@ -1521,7 +1521,7 @@ window.HEALTH_CHECK = {
       "freq": "—",
       "status": "ok",
       "last_update": "2026-12-15 18:41:06",
-      "age_min": 125.6,
+      "age_min": 125.7,
       "heal_cat": "algo_run",
       "message": "STOCK_LIST.js 低频产物，更新于 2026-12-15 18:41:06（按生产者节拍红线 30 天；未套用 24h 通用红线）",
       "order": 131
@@ -1569,7 +1569,7 @@ window.HEALTH_CHECK = {
       "freq": "—",
       "status": "ok",
       "last_update": "2026-12-15 16:48",
-      "age_min": 238.7,
+      "age_min": 238.8,
       "heal_cat": "algo_run",
       "message": "SZ_FIB.js 更新于 今日 16:48",
       "order": 135
@@ -1616,7 +1616,7 @@ window.HEALTH_CHECK = {
       "page": "全量数据",
       "freq": "—",
       "status": "ok",
-      "last_update": "2026-12-15 20:46:37",
+      "last_update": "2026-12-15 20:46:40",
       "age_min": 0.1,
       "heal_cat": "algo_run",
       "message": "V8_VERDICT.js 更新于 今日 20:46",
@@ -1628,8 +1628,8 @@ window.HEALTH_CHECK = {
       "page": "全量数据",
       "freq": "—",
       "status": "ok",
-      "last_update": "2026-12-15 20:46:35",
-      "age_min": 0.2,
+      "last_update": "2026-12-15 20:46:38",
+      "age_min": 0.1,
       "heal_cat": "algo_run",
       "message": "VOLUME_DIVERGENCE.js 更新于 今日 20:46",
       "order": 140
