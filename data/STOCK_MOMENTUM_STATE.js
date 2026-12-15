@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-15 19:06",
- "generated": "2026-12-15 19:06",
+ "update_time": "2026-12-15 19:09",
+ "generated": "2026-12-15 19:09",
  "meta": {
-  "generated": "2026-12-15 19:06",
+  "generated": "2026-12-15 19:09",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 2,
   "days_with_consensus": 0,
@@ -512,13 +512,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
-      "code": "300567",
-      "name": "精测电子",
-      "change_pct": 15.177,
-      "price": 133.49,
-      "category": "突破"
-     },
-     {
       "code": "600857",
       "name": "宁波中百",
       "change_pct": 6.328,
@@ -537,13 +530,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "协和电子",
       "change_pct": 3.119,
       "price": 39.68,
-      "category": "突破"
-     },
-     {
-      "code": "600712",
-      "name": "南宁百货",
-      "change_pct": 9.96,
-      "price": 5.52,
       "category": "突破"
      }
     ],
@@ -567,13 +553,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "百亚股份",
       "change_pct": 5.511,
       "price": 19.91,
-      "category": "加速"
-     },
-     {
-      "code": "300567",
-      "name": "精测电子",
-      "change_pct": 15.177,
-      "price": 133.49,
       "category": "加速"
      },
      {
@@ -621,13 +600,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
-      "code": "300567",
-      "name": "精测电子",
-      "change_pct": 15.177,
-      "price": 133.49,
-      "category": "短线选股"
-     },
-     {
       "code": "600857",
       "name": "宁波中百",
       "change_pct": 6.328,
@@ -647,22 +619,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "change_pct": 3.119,
       "price": 39.68,
       "category": "短线选股"
-     },
-     {
-      "code": "600712",
-      "name": "南宁百货",
-      "change_pct": 9.96,
-      "price": 5.52,
-      "category": "短线选股"
-     }
-    ],
-    "强势股": [
-     {
-      "code": "600712",
-      "name": "南宁百货",
-      "change_pct": 9.96,
-      "price": 5.52,
-      "category": "强势股"
      }
     ]
    },
