@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-15 17:43:44",
+  "update_time": "2026-12-15 20:15:22",
   "selection_mode": "top_by_expected_return",
   "hc_cap": null,
   "hc_count": null,
@@ -15,28 +15,28 @@
     "confidence": "低",
     "market_trend": "unknown",
     "recommended_sectors": [
-      "公用事业",
-      "贵金属",
       "保险",
-      "油气",
-      "银行",
-      "医疗服务",
-      "煤炭",
-      "通信设备",
-      "计算机设备",
       "中药",
+      "通信运营",
+      "计算机设备",
+      "银行",
+      "油气",
       "半导体",
+      "通信设备",
+      "贵金属",
+      "煤炭",
       "化学制药",
-      "通信运营"
+      "医疗服务",
+      "公用事业"
     ],
     "avoid_sectors": [
-      "食品饮料",
       "白酒",
-      "通信设备",
-      "半导体",
-      "家用电器",
       "计算机",
-      "电子元件"
+      "半导体",
+      "通信设备",
+      "家用电器",
+      "电子元件",
+      "食品饮料"
     ],
     "strategy_weights": {
       "triple_consensus": 1.0,
@@ -1595,7 +1595,7 @@
       "rel_ratio": 0.75,
       "rel_sample_ok": false
     },
-    "assessed_at": "2026-12-15 17:43:44"
+    "assessed_at": "2026-12-15 20:15:22"
   },
   "kline_gate": {
     "base_date": "2026-12-15",

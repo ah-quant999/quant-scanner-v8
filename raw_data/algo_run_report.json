@@ -1,8 +1,8 @@
 {
-  "update_time": "2026-12-15 18:41:06",
-  "run_start": "2026-12-15 16:38:03",
-  "ok": 46,
-  "fail": 5,
+  "update_time": "2026-12-15 21:12:36",
+  "run_start": "2026-12-15 19:06:38",
+  "ok": 47,
+  "fail": 4,
   "failed_scripts": [
     {
       "script": "scripts/fetch_sector_leaders.py",
@@ -15,10 +15,6 @@
     {
       "script": "v8/factor_lab_gen.py",
       "reason": "退出码 1 | logout failed!"
-    },
-    {
-      "script": "fetch_orphan_sector_fund_flow.py",
-      "reason": "监督器静默杀(>15min 无输出)"
     },
     {
       "script": "v8/fetch_citic_pe.py",
