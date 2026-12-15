@@ -1,667 +1,275 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-16 03:50",
- "generated": "2026-12-16 03:50",
+ "update_time": "2026-12-16 03:52",
+ "generated": "2026-12-16 03:52",
  "meta": {
-  "generated": "2026-12-16 03:50",
+  "generated": "2026-12-16 03:52",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
-  "total_days": 3,
+  "total_days": 2,
   "days_with_consensus": 0,
   "total_consensus_stocks": 0
  },
  "days": [
   {
-   "date": "2026-12-14",
-   "categories": {
-    "突破": [
-     {
-      "code": "605577",
-      "name": "龙版传媒",
-      "change_pct": 4.415,
-      "price": 19.63,
-      "category": "突破"
-     },
-     {
-      "code": "300464",
-      "name": "星徽股份",
-      "change_pct": 5.858,
-      "price": 7.77,
-      "category": "突破"
-     },
-     {
-      "code": "000993",
-      "name": "闽东电力",
-      "change_pct": 9.966,
-      "price": 13.13,
-      "category": "突破"
-     },
-     {
-      "code": "603421",
-      "name": "鼎信通讯",
-      "change_pct": 5.536,
-      "price": 5.91,
-      "category": "突破"
-     },
-     {
-      "code": "605580",
-      "name": "恒盛能源",
-      "change_pct": 5.19,
-      "price": 15.2,
-      "category": "突破"
-     },
-     {
-      "code": "301287",
-      "name": "康力源",
-      "change_pct": 20.0,
-      "price": 52.98,
-      "category": "突破"
-     },
-     {
-      "code": "603667",
-      "name": "五洲新春",
-      "change_pct": 10.002,
-      "price": 61.04,
-      "category": "突破"
-     },
-     {
-      "code": "603595",
-      "name": "东尼电子",
-      "change_pct": 10.0,
-      "price": 29.26,
-      "category": "突破"
-     },
-     {
-      "code": "603051",
-      "name": "鹿山新材",
-      "change_pct": 6.848,
-      "price": 29.49,
-      "category": "突破"
-     },
-     {
-      "code": "688719",
-      "name": "爱科赛博",
-      "change_pct": 5.822,
-      "price": 41.08,
-      "category": "突破"
-     },
-     {
-      "code": "603886",
-      "name": "元祖股份",
-      "change_pct": 3.015,
-      "price": 14.01,
-      "category": "突破"
-     },
-     {
-      "code": "002285",
-      "name": "世联行",
-      "change_pct": 3.509,
-      "price": 2.36,
-      "category": "突破"
-     },
-     {
-      "code": "301234",
-      "name": "五洲医疗",
-      "change_pct": 3.463,
-      "price": 103.98,
-      "category": "突破"
-     },
-     {
-      "code": "301149",
-      "name": "隆华新材",
-      "change_pct": 3.46,
-      "price": 6.28,
-      "category": "突破"
-     },
-     {
-      "code": "300766",
-      "name": "每日互动",
-      "change_pct": 4.868,
-      "price": 25.42,
-      "category": "突破"
-     },
-     {
-      "code": "002913",
-      "name": "奥士康",
-      "change_pct": 3.944,
-      "price": 67.2,
-      "category": "突破"
-     },
-     {
-      "code": "000679",
-      "name": "大连友谊",
-      "change_pct": 3.058,
-      "price": 5.73,
-      "category": "突破"
-     },
-     {
-      "code": "000928",
-      "name": "中钢国际",
-      "change_pct": 3.416,
-      "price": 5.45,
-      "category": "突破"
-     },
-     {
-      "code": "002512",
-      "name": "ST达华",
-      "change_pct": 3.166,
-      "price": 3.91,
-      "category": "突破"
-     },
-     {
-      "code": "002300",
-      "name": "太阳电缆",
-      "change_pct": 3.676,
-      "price": 7.05,
-      "category": "突破"
-     },
-     {
-      "code": "002614",
-      "name": "奥佳华",
-      "change_pct": 3.13,
-      "price": 6.92,
-      "category": "突破"
-     },
-     {
-      "code": "603600",
-      "name": "永艺股份",
-      "change_pct": 3.025,
-      "price": 12.26,
-      "category": "突破"
-     }
-    ],
-    "加速": [
-     {
-      "code": "605577",
-      "name": "龙版传媒",
-      "change_pct": 4.415,
-      "price": 19.63,
-      "category": "加速"
-     },
-     {
-      "code": "300464",
-      "name": "星徽股份",
-      "change_pct": 5.858,
-      "price": 7.77,
-      "category": "加速"
-     },
-     {
-      "code": "000993",
-      "name": "闽东电力",
-      "change_pct": 9.966,
-      "price": 13.13,
-      "category": "加速"
-     },
-     {
-      "code": "603421",
-      "name": "鼎信通讯",
-      "change_pct": 5.536,
-      "price": 5.91,
-      "category": "加速"
-     },
-     {
-      "code": "605580",
-      "name": "恒盛能源",
-      "change_pct": 5.19,
-      "price": 15.2,
-      "category": "加速"
-     },
-     {
-      "code": "301287",
-      "name": "康力源",
-      "change_pct": 20.0,
-      "price": 52.98,
-      "category": "加速"
-     }
-    ],
-    "短线选股": [
-     {
-      "code": "605577",
-      "name": "龙版传媒",
-      "change_pct": 4.415,
-      "price": 19.63,
-      "category": "短线选股"
-     },
-     {
-      "code": "300464",
-      "name": "星徽股份",
-      "change_pct": 5.858,
-      "price": 7.77,
-      "category": "短线选股"
-     },
-     {
-      "code": "000993",
-      "name": "闽东电力",
-      "change_pct": 9.966,
-      "price": 13.13,
-      "category": "短线选股"
-     },
-     {
-      "code": "603421",
-      "name": "鼎信通讯",
-      "change_pct": 5.536,
-      "price": 5.91,
-      "category": "短线选股"
-     },
-     {
-      "code": "605580",
-      "name": "恒盛能源",
-      "change_pct": 5.19,
-      "price": 15.2,
-      "category": "短线选股"
-     },
-     {
-      "code": "301287",
-      "name": "康力源",
-      "change_pct": 20.0,
-      "price": 52.98,
-      "category": "短线选股"
-     },
-     {
-      "code": "603667",
-      "name": "五洲新春",
-      "change_pct": 10.002,
-      "price": 61.04,
-      "category": "短线选股"
-     },
-     {
-      "code": "603595",
-      "name": "东尼电子",
-      "change_pct": 10.0,
-      "price": 29.26,
-      "category": "短线选股"
-     },
-     {
-      "code": "603051",
-      "name": "鹿山新材",
-      "change_pct": 6.848,
-      "price": 29.49,
-      "category": "短线选股"
-     },
-     {
-      "code": "688719",
-      "name": "爱科赛博",
-      "change_pct": 5.822,
-      "price": 41.08,
-      "category": "短线选股"
-     },
-     {
-      "code": "603886",
-      "name": "元祖股份",
-      "change_pct": 3.015,
-      "price": 14.01,
-      "category": "短线选股"
-     },
-     {
-      "code": "002285",
-      "name": "世联行",
-      "change_pct": 3.509,
-      "price": 2.36,
-      "category": "短线选股"
-     },
-     {
-      "code": "301234",
-      "name": "五洲医疗",
-      "change_pct": 3.463,
-      "price": 103.98,
-      "category": "短线选股"
-     },
-     {
-      "code": "301149",
-      "name": "隆华新材",
-      "change_pct": 3.46,
-      "price": 6.28,
-      "category": "短线选股"
-     },
-     {
-      "code": "300766",
-      "name": "每日互动",
-      "change_pct": 4.868,
-      "price": 25.42,
-      "category": "短线选股"
-     },
-     {
-      "code": "002913",
-      "name": "奥士康",
-      "change_pct": 3.944,
-      "price": 67.2,
-      "category": "短线选股"
-     },
-     {
-      "code": "000679",
-      "name": "大连友谊",
-      "change_pct": 3.058,
-      "price": 5.73,
-      "category": "短线选股"
-     },
-     {
-      "code": "000928",
-      "name": "中钢国际",
-      "change_pct": 3.416,
-      "price": 5.45,
-      "category": "短线选股"
-     },
-     {
-      "code": "002512",
-      "name": "ST达华",
-      "change_pct": 3.166,
-      "price": 3.91,
-      "category": "短线选股"
-     },
-     {
-      "code": "002300",
-      "name": "太阳电缆",
-      "change_pct": 3.676,
-      "price": 7.05,
-      "category": "短线选股"
-     },
-     {
-      "code": "002614",
-      "name": "奥佳华",
-      "change_pct": 3.13,
-      "price": 6.92,
-      "category": "短线选股"
-     },
-     {
-      "code": "603600",
-      "name": "永艺股份",
-      "change_pct": 3.025,
-      "price": 12.26,
-      "category": "短线选股"
-     }
-    ],
-    "强势股": [
-     {
-      "code": "603667",
-      "name": "五洲新春",
-      "change_pct": 10.002,
-      "price": 61.04,
-      "category": "强势股"
-     },
-     {
-      "code": "603595",
-      "name": "东尼电子",
-      "change_pct": 10.0,
-      "price": 29.26,
-      "category": "强势股"
-     },
-     {
-      "code": "603051",
-      "name": "鹿山新材",
-      "change_pct": 6.848,
-      "price": 29.49,
-      "category": "强势股"
-     },
-     {
-      "code": "688719",
-      "name": "爱科赛博",
-      "change_pct": 5.822,
-      "price": 41.08,
-      "category": "强势股"
-     },
-     {
-      "code": "603886",
-      "name": "元祖股份",
-      "change_pct": 3.015,
-      "price": 14.01,
-      "category": "强势股"
-     },
-     {
-      "code": "002285",
-      "name": "世联行",
-      "change_pct": 3.509,
-      "price": 2.36,
-      "category": "强势股"
-     },
-     {
-      "code": "301234",
-      "name": "五洲医疗",
-      "change_pct": 3.463,
-      "price": 103.98,
-      "category": "强势股"
-     },
-     {
-      "code": "301149",
-      "name": "隆华新材",
-      "change_pct": 3.46,
-      "price": 6.28,
-      "category": "强势股"
-     },
-     {
-      "code": "300766",
-      "name": "每日互动",
-      "change_pct": 4.868,
-      "price": 25.42,
-      "category": "强势股"
-     },
-     {
-      "code": "002913",
-      "name": "奥士康",
-      "change_pct": 3.944,
-      "price": 67.2,
-      "category": "强势股"
-     },
-     {
-      "code": "000679",
-      "name": "大连友谊",
-      "change_pct": 3.058,
-      "price": 5.73,
-      "category": "强势股"
-     },
-     {
-      "code": "000928",
-      "name": "中钢国际",
-      "change_pct": 3.416,
-      "price": 5.45,
-      "category": "强势股"
-     },
-     {
-      "code": "002512",
-      "name": "ST达华",
-      "change_pct": 3.166,
-      "price": 3.91,
-      "category": "强势股"
-     },
-     {
-      "code": "002300",
-      "name": "太阳电缆",
-      "change_pct": 3.676,
-      "price": 7.05,
-      "category": "强势股"
-     },
-     {
-      "code": "002614",
-      "name": "奥佳华",
-      "change_pct": 3.13,
-      "price": 6.92,
-      "category": "强势股"
-     },
-     {
-      "code": "603600",
-      "name": "永艺股份",
-      "change_pct": 3.025,
-      "price": 12.26,
-      "category": "强势股"
-     }
-    ]
-   },
-   "consensus": []
-  },
-  {
    "date": "2026-12-15",
    "categories": {
     "突破": [
      {
+      "code": "003013",
+      "name": "地铁设计",
+      "change_pct": 6.789,
+      "price": 23.28,
+      "category": "突破"
+     },
+     {
+      "code": "603370",
+      "name": "华新精科",
+      "change_pct": 9.99,
+      "price": 33.25,
+      "category": "突破"
+     },
+     {
+      "code": "603080",
+      "name": "新疆火炬",
+      "change_pct": 5.002,
+      "price": 25.4,
+      "category": "突破"
+     },
+     {
       "code": "300464",
       "name": "星徽股份",
-      "change_pct": 7.722,
-      "price": 8.37,
+      "change_pct": 5.858,
+      "price": 7.77,
       "category": "突破"
      },
      {
-      "code": "002988",
-      "name": "豪美新材",
-      "change_pct": 3.051,
-      "price": 30.4,
+      "code": "688623",
+      "name": "双元科技",
+      "change_pct": 4.353,
+      "price": 65.2,
       "category": "突破"
      },
      {
-      "code": "003006",
-      "name": "百亚股份",
-      "change_pct": 5.511,
-      "price": 19.91,
+      "code": "600719",
+      "name": "大连热电",
+      "change_pct": 10.065,
+      "price": 6.78,
       "category": "突破"
      },
      {
-      "code": "300567",
-      "name": "精测电子",
-      "change_pct": 15.177,
-      "price": 133.49,
+      "code": "603357",
+      "name": "设计总院",
+      "change_pct": 5.172,
+      "price": 6.1,
       "category": "突破"
      },
      {
-      "code": "600857",
-      "name": "宁波中百",
-      "change_pct": 6.328,
-      "price": 13.61,
+      "code": "605208",
+      "name": "永茂泰",
+      "change_pct": 4.662,
+      "price": 11.45,
       "category": "突破"
      },
      {
-      "code": "920690",
-      "name": "捷众科技",
-      "change_pct": 10.046,
-      "price": 21.58,
+      "code": "001212",
+      "name": "中旗新材",
+      "change_pct": 10.02,
+      "price": 27.01,
       "category": "突破"
      },
      {
-      "code": "605258",
-      "name": "协和电子",
-      "change_pct": 3.119,
-      "price": 39.68,
+      "code": "002364",
+      "name": "中恒电气",
+      "change_pct": 10.005,
+      "price": 23.64,
       "category": "突破"
      },
      {
-      "code": "600712",
-      "name": "南宁百货",
-      "change_pct": 9.96,
-      "price": 5.52,
+      "code": "300091",
+      "name": "*ST金灵",
+      "change_pct": 3.382,
+      "price": 2.14,
+      "category": "突破"
+     },
+     {
+      "code": "600376",
+      "name": "首开股份",
+      "change_pct": 10.084,
+      "price": 2.62,
       "category": "突破"
      }
     ],
     "加速": [
      {
+      "code": "003013",
+      "name": "地铁设计",
+      "change_pct": 6.789,
+      "price": 23.28,
+      "category": "加速"
+     },
+     {
+      "code": "603370",
+      "name": "华新精科",
+      "change_pct": 9.99,
+      "price": 33.25,
+      "category": "加速"
+     },
+     {
+      "code": "603080",
+      "name": "新疆火炬",
+      "change_pct": 5.002,
+      "price": 25.4,
+      "category": "加速"
+     },
+     {
       "code": "300464",
       "name": "星徽股份",
-      "change_pct": 7.722,
-      "price": 8.37,
+      "change_pct": 5.858,
+      "price": 7.77,
       "category": "加速"
      },
      {
-      "code": "002988",
-      "name": "豪美新材",
-      "change_pct": 3.051,
-      "price": 30.4,
+      "code": "688623",
+      "name": "双元科技",
+      "change_pct": 4.353,
+      "price": 65.2,
       "category": "加速"
      },
      {
-      "code": "003006",
-      "name": "百亚股份",
-      "change_pct": 5.511,
-      "price": 19.91,
-      "category": "加速"
-     },
-     {
-      "code": "300567",
-      "name": "精测电子",
-      "change_pct": 15.177,
-      "price": 133.49,
-      "category": "加速"
-     },
-     {
-      "code": "600857",
-      "name": "宁波中百",
-      "change_pct": 6.328,
-      "price": 13.61,
-      "category": "加速"
-     },
-     {
-      "code": "920690",
-      "name": "捷众科技",
-      "change_pct": 10.046,
-      "price": 21.58,
-      "category": "加速"
-     },
-     {
-      "code": "605258",
-      "name": "协和电子",
-      "change_pct": 3.119,
-      "price": 39.68,
+      "code": "600719",
+      "name": "大连热电",
+      "change_pct": 10.065,
+      "price": 6.78,
       "category": "加速"
      }
     ],
     "短线选股": [
      {
+      "code": "003013",
+      "name": "地铁设计",
+      "change_pct": 6.789,
+      "price": 23.28,
+      "category": "短线选股"
+     },
+     {
+      "code": "603370",
+      "name": "华新精科",
+      "change_pct": 9.99,
+      "price": 33.25,
+      "category": "短线选股"
+     },
+     {
+      "code": "603080",
+      "name": "新疆火炬",
+      "change_pct": 5.002,
+      "price": 25.4,
+      "category": "短线选股"
+     },
+     {
       "code": "300464",
       "name": "星徽股份",
-      "change_pct": 7.722,
-      "price": 8.37,
+      "change_pct": 5.858,
+      "price": 7.77,
       "category": "短线选股"
      },
      {
-      "code": "002988",
-      "name": "豪美新材",
-      "change_pct": 3.051,
-      "price": 30.4,
+      "code": "688623",
+      "name": "双元科技",
+      "change_pct": 4.353,
+      "price": 65.2,
       "category": "短线选股"
      },
      {
-      "code": "003006",
-      "name": "百亚股份",
-      "change_pct": 5.511,
-      "price": 19.91,
+      "code": "600719",
+      "name": "大连热电",
+      "change_pct": 10.065,
+      "price": 6.78,
       "category": "短线选股"
      },
      {
-      "code": "300567",
-      "name": "精测电子",
-      "change_pct": 15.177,
-      "price": 133.49,
+      "code": "603357",
+      "name": "设计总院",
+      "change_pct": 5.172,
+      "price": 6.1,
       "category": "短线选股"
      },
      {
-      "code": "600857",
-      "name": "宁波中百",
-      "change_pct": 6.328,
-      "price": 13.61,
+      "code": "605208",
+      "name": "永茂泰",
+      "change_pct": 4.662,
+      "price": 11.45,
       "category": "短线选股"
      },
      {
-      "code": "920690",
-      "name": "捷众科技",
-      "change_pct": 10.046,
-      "price": 21.58,
+      "code": "001212",
+      "name": "中旗新材",
+      "change_pct": 10.02,
+      "price": 27.01,
       "category": "短线选股"
      },
      {
-      "code": "605258",
-      "name": "协和电子",
-      "change_pct": 3.119,
-      "price": 39.68,
+      "code": "002364",
+      "name": "中恒电气",
+      "change_pct": 10.005,
+      "price": 23.64,
       "category": "短线选股"
      },
      {
-      "code": "600712",
-      "name": "南宁百货",
-      "change_pct": 9.96,
-      "price": 5.52,
+      "code": "300091",
+      "name": "*ST金灵",
+      "change_pct": 3.382,
+      "price": 2.14,
+      "category": "短线选股"
+     },
+     {
+      "code": "600376",
+      "name": "首开股份",
+      "change_pct": 10.084,
+      "price": 2.62,
       "category": "短线选股"
      }
     ],
     "强势股": [
      {
-      "code": "600712",
-      "name": "南宁百货",
-      "change_pct": 9.96,
-      "price": 5.52,
+      "code": "603357",
+      "name": "设计总院",
+      "change_pct": 5.172,
+      "price": 6.1,
+      "category": "强势股"
+     },
+     {
+      "code": "605208",
+      "name": "永茂泰",
+      "change_pct": 4.662,
+      "price": 11.45,
+      "category": "强势股"
+     },
+     {
+      "code": "001212",
+      "name": "中旗新材",
+      "change_pct": 10.02,
+      "price": 27.01,
+      "category": "强势股"
+     },
+     {
+      "code": "002364",
+      "name": "中恒电气",
+      "change_pct": 10.005,
+      "price": 23.64,
+      "category": "强势股"
+     },
+     {
+      "code": "300091",
+      "name": "*ST金灵",
+      "change_pct": 3.382,
+      "price": 2.14,
+      "category": "强势股"
+     },
+     {
+      "code": "600376",
+      "name": "首开股份",
+      "change_pct": 10.084,
+      "price": 2.62,
       "category": "强势股"
      }
     ]
@@ -673,197 +281,262 @@ window.STOCK_MOMENTUM_STATE = (function() {
    "categories": {
     "突破": [
      {
-      "code": "300464",
-      "name": "星徽股份",
-      "change_pct": 7.722,
-      "price": 8.37,
+      "code": "003013",
+      "name": "地铁设计",
+      "change_pct": 6.789,
+      "price": 23.28,
+      "category": "突破"
+     },
+     {
+      "code": "603370",
+      "name": "华新精科",
+      "change_pct": 9.99,
+      "price": 33.25,
       "category": "突破"
      },
      {
       "code": "603080",
       "name": "新疆火炬",
-      "change_pct": 8.583,
-      "price": 27.58,
+      "change_pct": 5.002,
+      "price": 25.4,
       "category": "突破"
      },
      {
-      "code": "002988",
-      "name": "豪美新材",
-      "change_pct": 3.051,
-      "price": 30.4,
+      "code": "300464",
+      "name": "星徽股份",
+      "change_pct": 5.858,
+      "price": 7.77,
       "category": "突破"
      },
      {
-      "code": "003006",
-      "name": "百亚股份",
-      "change_pct": 5.511,
-      "price": 19.91,
+      "code": "688623",
+      "name": "双元科技",
+      "change_pct": 4.353,
+      "price": 65.2,
       "category": "突破"
      },
      {
-      "code": "300567",
-      "name": "精测电子",
-      "change_pct": 15.177,
-      "price": 133.49,
+      "code": "600719",
+      "name": "大连热电",
+      "change_pct": 10.065,
+      "price": 6.78,
       "category": "突破"
      },
      {
-      "code": "600857",
-      "name": "宁波中百",
-      "change_pct": 6.328,
-      "price": 13.61,
+      "code": "603357",
+      "name": "设计总院",
+      "change_pct": 5.172,
+      "price": 6.1,
       "category": "突破"
      },
      {
-      "code": "920690",
-      "name": "捷众科技",
-      "change_pct": 10.046,
-      "price": 21.58,
+      "code": "605208",
+      "name": "永茂泰",
+      "change_pct": 4.662,
+      "price": 11.45,
       "category": "突破"
      },
      {
-      "code": "605258",
-      "name": "协和电子",
-      "change_pct": 3.119,
-      "price": 39.68,
+      "code": "001212",
+      "name": "中旗新材",
+      "change_pct": 10.02,
+      "price": 27.01,
       "category": "突破"
      },
      {
-      "code": "600658",
-      "name": "电子城",
-      "change_pct": 10.026,
-      "price": 4.17,
+      "code": "002364",
+      "name": "中恒电气",
+      "change_pct": 10.005,
+      "price": 23.64,
+      "category": "突破"
+     },
+     {
+      "code": "300091",
+      "name": "*ST金灵",
+      "change_pct": 3.382,
+      "price": 2.14,
+      "category": "突破"
+     },
+     {
+      "code": "600376",
+      "name": "首开股份",
+      "change_pct": 10.084,
+      "price": 2.62,
       "category": "突破"
      }
     ],
     "加速": [
      {
-      "code": "300464",
-      "name": "星徽股份",
-      "change_pct": 7.722,
-      "price": 8.37,
+      "code": "003013",
+      "name": "地铁设计",
+      "change_pct": 6.789,
+      "price": 23.28,
+      "category": "加速"
+     },
+     {
+      "code": "603370",
+      "name": "华新精科",
+      "change_pct": 9.99,
+      "price": 33.25,
       "category": "加速"
      },
      {
       "code": "603080",
       "name": "新疆火炬",
-      "change_pct": 8.583,
-      "price": 27.58,
+      "change_pct": 5.002,
+      "price": 25.4,
       "category": "加速"
      },
      {
-      "code": "002988",
-      "name": "豪美新材",
-      "change_pct": 3.051,
-      "price": 30.4,
+      "code": "300464",
+      "name": "星徽股份",
+      "change_pct": 5.858,
+      "price": 7.77,
       "category": "加速"
      },
      {
-      "code": "003006",
-      "name": "百亚股份",
-      "change_pct": 5.511,
-      "price": 19.91,
+      "code": "688623",
+      "name": "双元科技",
+      "change_pct": 4.353,
+      "price": 65.2,
       "category": "加速"
      },
      {
-      "code": "300567",
-      "name": "精测电子",
-      "change_pct": 15.177,
-      "price": 133.49,
-      "category": "加速"
-     },
-     {
-      "code": "600857",
-      "name": "宁波中百",
-      "change_pct": 6.328,
-      "price": 13.61,
-      "category": "加速"
-     },
-     {
-      "code": "920690",
-      "name": "捷众科技",
-      "change_pct": 10.046,
-      "price": 21.58,
-      "category": "加速"
-     },
-     {
-      "code": "605258",
-      "name": "协和电子",
-      "change_pct": 3.119,
-      "price": 39.68,
-      "category": "加速"
-     },
-     {
-      "code": "600658",
-      "name": "电子城",
-      "change_pct": 10.026,
-      "price": 4.17,
+      "code": "600719",
+      "name": "大连热电",
+      "change_pct": 10.065,
+      "price": 6.78,
       "category": "加速"
      }
     ],
     "短线选股": [
      {
-      "code": "300464",
-      "name": "星徽股份",
-      "change_pct": 7.722,
-      "price": 8.37,
+      "code": "003013",
+      "name": "地铁设计",
+      "change_pct": 6.789,
+      "price": 23.28,
+      "category": "短线选股"
+     },
+     {
+      "code": "603370",
+      "name": "华新精科",
+      "change_pct": 9.99,
+      "price": 33.25,
       "category": "短线选股"
      },
      {
       "code": "603080",
       "name": "新疆火炬",
-      "change_pct": 8.583,
-      "price": 27.58,
+      "change_pct": 5.002,
+      "price": 25.4,
       "category": "短线选股"
      },
      {
-      "code": "002988",
-      "name": "豪美新材",
-      "change_pct": 3.051,
-      "price": 30.4,
+      "code": "300464",
+      "name": "星徽股份",
+      "change_pct": 5.858,
+      "price": 7.77,
       "category": "短线选股"
      },
      {
-      "code": "003006",
-      "name": "百亚股份",
-      "change_pct": 5.511,
-      "price": 19.91,
+      "code": "688623",
+      "name": "双元科技",
+      "change_pct": 4.353,
+      "price": 65.2,
       "category": "短线选股"
      },
      {
-      "code": "300567",
-      "name": "精测电子",
-      "change_pct": 15.177,
-      "price": 133.49,
+      "code": "600719",
+      "name": "大连热电",
+      "change_pct": 10.065,
+      "price": 6.78,
       "category": "短线选股"
      },
      {
-      "code": "600857",
-      "name": "宁波中百",
-      "change_pct": 6.328,
-      "price": 13.61,
+      "code": "603357",
+      "name": "设计总院",
+      "change_pct": 5.172,
+      "price": 6.1,
       "category": "短线选股"
      },
      {
-      "code": "920690",
-      "name": "捷众科技",
-      "change_pct": 10.046,
-      "price": 21.58,
+      "code": "605208",
+      "name": "永茂泰",
+      "change_pct": 4.662,
+      "price": 11.45,
       "category": "短线选股"
      },
      {
-      "code": "605258",
-      "name": "协和电子",
-      "change_pct": 3.119,
-      "price": 39.68,
+      "code": "001212",
+      "name": "中旗新材",
+      "change_pct": 10.02,
+      "price": 27.01,
       "category": "短线选股"
      },
      {
-      "code": "600658",
-      "name": "电子城",
-      "change_pct": 10.026,
-      "price": 4.17,
+      "code": "002364",
+      "name": "中恒电气",
+      "change_pct": 10.005,
+      "price": 23.64,
       "category": "短线选股"
+     },
+     {
+      "code": "300091",
+      "name": "*ST金灵",
+      "change_pct": 3.382,
+      "price": 2.14,
+      "category": "短线选股"
+     },
+     {
+      "code": "600376",
+      "name": "首开股份",
+      "change_pct": 10.084,
+      "price": 2.62,
+      "category": "短线选股"
+     }
+    ],
+    "强势股": [
+     {
+      "code": "603357",
+      "name": "设计总院",
+      "change_pct": 5.172,
+      "price": 6.1,
+      "category": "强势股"
+     },
+     {
+      "code": "605208",
+      "name": "永茂泰",
+      "change_pct": 4.662,
+      "price": 11.45,
+      "category": "强势股"
+     },
+     {
+      "code": "001212",
+      "name": "中旗新材",
+      "change_pct": 10.02,
+      "price": 27.01,
+      "category": "强势股"
+     },
+     {
+      "code": "002364",
+      "name": "中恒电气",
+      "change_pct": 10.005,
+      "price": 23.64,
+      "category": "强势股"
+     },
+     {
+      "code": "300091",
+      "name": "*ST金灵",
+      "change_pct": 3.382,
+      "price": 2.14,
+      "category": "强势股"
+     },
+     {
+      "code": "600376",
+      "name": "首开股份",
+      "change_pct": 10.084,
+      "price": 2.62,
+      "category": "强势股"
      }
     ]
    },
