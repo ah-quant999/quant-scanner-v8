@@ -4933,3 +4933,49 @@ items:
       或前端/控制台不再把后者当推荐名单展示（文案与数据源同步）。
     updated: "2026-12-15 08:50"
     updated_by: 阿狸咪的工程师
+  - id: verdict-board-expect-p0-fix-1215
+    owner: 小九的工程师
+    priority: P0
+    status: pending-verify
+    created: 2026-12-15
+    title: 裁决卡盘前额度恒 0 + final_recommend 降级假修复 + validity_history 被补跑覆盖（12-15 已改上线，待盘后链复核）
+    note: >-
+      12-15 审计（小九·只读 origin/main）发现阿狸咪 12-14/15 修复三处未真正生效：
+      ① P0-1：gen_verdict EXPECT_DATE=today_data_date()（=当天交易日），而 TOP10_DAILY 是前一交易日盘后 22:44 生成
+         ⇒ 交易日全天（00:00 至当晚榜产出前）恒判「榜单陈旧 12-14」→ 一票否决 → quota_pct=0「今天不买」。
+      ② P0-2：final_recommend「降级禁买」读的是 result["validity"]（IMA 候选源 validity，恒 ok），
+         不是因子榜 TOP10_DAILY 的 validity，也没做榜单陈旧校验（同名不同源）⇒ 两卡矛盾照旧。
+      ③ P1-3：validity_history 同日覆盖；12-15 04:21 非定稿补跑把 12-14 已发布基线 13.3/7.0 改写成 12.96/6.8。
+    fix: >-
+      commit 50a3e8f4f289：v8_date.py 新增 expected_board_date()（交易日 23:00 前=上一交易日、之后=当日、非交易=最近交易日）；
+      gen_verdict 改用它并把日期判据 != 改 <（今晚榜 ut>exp 视为更新鲜）；
+      final_recommend 直接读 top10 validity + update_time 对照 expected_board_date() 写进 result["validity"].board_* 并纳入降级禁买；
+      generate_top10._validity_history_save 改首写定稿（已有键不覆盖），validity_history.json 12-14 回正 13.3/7.0。
+    verify_how: >-
+      ① 已验：12-15 10:33 Pages V8_VERDICT list_check={date 12-14, expect_date 12-14, status ok, met true, why 榜单有效}；
+         当日额度仍 0 是因为加仓条件 1/7（市场弱，属规则本身），不再因榜单陈旧误杀。
+      ② 待验：下次盘后算法链后 FINAL_RECOMMEND_DATA 的 validity 含 board_status/board_date/board_expect_date，
+         且榜单降级/陈旧时 stocks.action 全为观察、action_downgraded=true。
+      ③ 待验：次日 validity_history.json 的 12-14 仍为 13.3/7.0，补跑改不动已存在键。
+    updated: "2026-12-15 10:42"
+    updated_by: 小九的工程师
+  - id: tick-proxy-index-quotes-freeze-1215
+    owner: 小九的工程师
+    priority: P0
+    status: pending-verify
+    created: 2026-12-15
+    title: 盘中指数快览 10:00 起冻住 —— 宿主代理导致东财抓取 ProxyError 且 tick 静默计成功
+    note: >-
+      12-15 10:35 实测 Pages data/INDEX_QUOTES.js 仍停 update_time 10:00:52；tick 日志「成功15 失败0」但 raw 未更新。
+      根因：宿主环境注入 HTTP(S)_PROXY=127.0.0.1:xxxxx，requests 走代理连 push2delay 被 RemoteDisconnected；
+      f_index_quotes 返回空 → 沿用上一版产物；tick.run_one 只把 ❌/Traceback 计失败 → 「返回空/沿用」被静默算成功。
+      tick 顶部旧代码 setdefault("NO_PROXY","*") 因宿主已设 NO_PROXY=127.0.0.1,... 不生效。
+    fix: >-
+      commit 8fc35f20f5：intraday_tick_local.py 顶部强制 pop 大小写 6 个代理变量 + NO_PROXY=*；
+      run_one 把「返回空/沿用」也计入失败（失败项会打印在 tick 日志）。
+    verify_how: >-
+      ① 下一档 tick 日志「失败0」且无「沿用」；raw_data/index_quotes.json 与 Pages data/INDEX_QUOTES.js 的
+         update_time 随档位前进（超过 10:40），price 随行情变化。
+      ② 人为触发失败场景时 tick 日志显示 失败项=[INDEX_QUOTES]（可见，不再静默）。
+    updated: "2026-12-15 10:42"
+    updated_by: 小九的工程师
