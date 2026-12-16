@@ -1,1 +1,1 @@
-window.HB_ALIMI = {"last_time":"2026-12-16 08:49:09","status":"ok","machine":"alimi-cn","source":"alimi_heartbeat","mail_channel":"ok","mail_channel_detail":"flag: last_success_at=2026-12-14T19:25:36","update_time":"2026-12-16 08:49:09","republish_time":"2026-12-16 08:49:51"};
+window.HB_ALIMI = {"last_time":"2026-12-16 10:55:54","status":"ok","machine":"alimi-cn","source":"alimi_heartbeat","mail_channel":"ok","mail_channel_detail":"flag: last_success_at=2026-12-16T10:11:06","update_time":"2026-12-16 10:55:54","republish_time":"2026-12-16 11:25:40"};
