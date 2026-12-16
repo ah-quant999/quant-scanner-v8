@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-16 03:49",
+ "update_time": "2026-12-16 08:51",
  "legend": [
   {
    "title": "重要政策",
@@ -289,12 +289,6 @@
        "text": "🇨🇳 MLF操作",
        "cls": "cb",
        "released": true
-      },
-      {
-       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
       }
      ]
     },
@@ -307,6 +301,12 @@
        "text": "🇺🇸 FOMC利率决议",
        "cls": "fomc",
        "released": false
+      },
+      {
+       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
+       "cls": "imp",
+       "released": false,
+       "confirmed": true
       }
      ]
     },
