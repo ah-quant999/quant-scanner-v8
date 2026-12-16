@@ -1,6 +1,6 @@
 {
-  "check_time": "2026-12-15 16:11:52",
-  "last_trade_close": "2026-12-15 15:30:00",
+  "check_time": "2026-12-16 15:49:01",
+  "last_trade_close": "2026-12-16 15:30:00",
   "is_trading_day": true,
   "core_stale": [],
   "warn_stale": [
@@ -67,6 +67,7 @@
     "LHB_DATA": "post_close",
     "LHB_HISTORY": "post_close",
     "SECTOR_RS": "post_close",
+    "SECTOR_LEADERS": "post_close",
     "SH_FIB": "post_close",
     "SZ_FIB": "post_close",
     "INST_TRADE": "post_close",
