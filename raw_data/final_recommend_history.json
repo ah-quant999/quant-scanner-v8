@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16 19:28:31",
-  "update_time": "2026-12-16 19:28:31",
+  "generated": "2026-12-17 01:10:02",
+  "update_time": "2026-12-17 01:10:02",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
@@ -2220,8 +2220,8 @@
     },
     "2026-12-16": {
       "date": "2026-12-16",
-      "update_time": "2026-12-16 19:04:08",
-      "file": "final_recommend_20261216.json",
+      "update_time": "2026-12-17 01:07:02",
+      "file": "final_recommend_20261217.json",
       "degraded": true,
       "top3": [
         {
@@ -2230,7 +2230,7 @@
           "name": "华虹宏力",
           "close": 184.95,
           "close_date": "2026-12-16",
-          "final_score": 7.3,
+          "final_score": 7.4,
           "resonance": 1,
           "sources": [
             "因子榜"

@@ -1,8 +1,8 @@
 {
-  "update_time": "2026-12-16 19:14:58",
-  "run_start": "2026-12-16 16:41:21",
-  "ok": 49,
-  "fail": 2,
+  "update_time": "2026-12-17 01:12:32",
+  "run_start": "2026-12-16 22:38:19",
+  "ok": 48,
+  "fail": 3,
   "failed_scripts": [
     {
       "script": "refresh_kline_freshness.py",
@@ -10,7 +10,11 @@
     },
     {
       "script": "v8/factor_lab_gen.py",
-      "reason": "退出码 1 | ⛔ 主板 universe 异常过少 ⇒ 本轮不产出任何产物（保留上次真实 FACTOR_LAB），以退出码 1 上报失败"
+      "reason": "退出码 1 | logout failed!"
+    },
+    {
+      "script": "v8/fetch_citic_pe.py",
+      "reason": "退出码 1 | [citic-pe-fetch] ❌ 增量无数据，退出"
     }
   ],
   "skipped_by_time_gate": []
