@@ -1,22 +1,11 @@
 {
   "version": "2.0",
-  "updated": "2026-12-16 20:44:24",
+  "updated": "2026-12-17 02:25:04",
   "sources": [
     "guanlan"
   ],
-  "total": 26,
+  "total": 10,
   "stocks": [
-    {
-      "name": "盛美上海",
-      "code": "688082",
-      "full_code": "sh688082",
-      "exchange": "SH",
-      "market": "沪市",
-      "institution": "花旗",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
     {
       "name": "机器人",
       "code": "300024",
@@ -25,6 +14,17 @@
       "market": "深市",
       "institution": "未知机构",
       "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-16"
+    },
+    {
+      "name": "盛美上海",
+      "code": "688082",
+      "full_code": "sh688082",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "花旗",
+      "rating": "未评级",
       "source": "外资研投",
       "added_date": "2026-12-16"
     },
@@ -112,182 +112,6 @@
       "exchange": "SZ",
       "market": "深市",
       "institution": "德意志银行",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "保利发展",
-      "code": "600048",
-      "full_code": "sh600048",
-      "exchange": "SH",
-      "market": "沪市",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "招商蛇口",
-      "code": "001979",
-      "full_code": "sz001979",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "中国金茂",
-      "code": "00817",
-      "full_code": "00817.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "绿城中国",
-      "code": "03900",
-      "full_code": "03900.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "华润置地",
-      "code": "01109",
-      "full_code": "01109.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "贵州茅台",
-      "code": "600519",
-      "full_code": "sh600519",
-      "exchange": "SH",
-      "market": "沪市",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "山西汾酒",
-      "code": "600809",
-      "full_code": "sh600809",
-      "exchange": "SH",
-      "market": "沪市",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "东鹏饮料",
-      "code": "605499",
-      "full_code": "sh605499",
-      "exchange": "SH",
-      "market": "沪市",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "泸州老窖",
-      "code": "000568",
-      "full_code": "sz000568",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "蒙牛乳业",
-      "code": "02319",
-      "full_code": "02319.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "农夫山泉",
-      "code": "09633",
-      "full_code": "09633.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "五粮液",
-      "code": "000858",
-      "full_code": "sz000858",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "哔哩哔哩",
-      "code": "09626",
-      "full_code": "09626.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "贝壳",
-      "code": "02423",
-      "full_code": "02423.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "智谱",
-      "code": "02513",
-      "full_code": "02513.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "美团",
-      "code": "03690",
-      "full_code": "03690.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
       "rating": "未评级",
       "source": "外资研投",
       "added_date": "2026-12-16"
