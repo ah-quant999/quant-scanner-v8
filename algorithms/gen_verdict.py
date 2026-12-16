@@ -133,6 +133,15 @@ def _datestr(x):
     return "%s-%s-%s" % (m.group(1), m.group(2), m.group(3)) if m else ""
 
 
+def _as_iso_date(x):
+    """'12/15' / '2026-12-15 ...' → 'YYYY-MM-DD'（年份缺省取 TODAY 年）。"""
+    s = str(x or "").strip()
+    m = re.match(r"^(\d{1,2})/(\d{1,2})$", s)
+    if m:
+        return "%s-%02d-%02d" % (TODAY[:4], int(m.group(1)), int(m.group(2)))
+    return _datestr(s)
+
+
 def _as_trading_day(ds):
     """把 'YYYY-MM-DD' 归一到「当天或往前最近的 A 股交易日」；取不到就原值返回。
 
@@ -382,7 +391,7 @@ def _match_sector(name, pool):
     return best
 
 
-def build_buy(trend, flow, top10, avoid_names, sl, etfm):
+def build_buy(trend, flow, top10, avoid_names, sl, etfm, stop_map=None):
     # 持续净流入板块：5 日净流入 > 0 且 连流入天数 ≥ 3
     cands = []
     pool = trend.get("trend_5d") or trend.get("sectors_in") or []
@@ -431,20 +440,53 @@ def build_buy(trend, flow, top10, avoid_names, sl, etfm):
             continue
         same = any(k and (_nm(ind) in k or k in _nm(ind)) for k in ind_sets)
         chg = _f(s.get("pct_chg"))
+        sig_n = _i(s.get("sig_count"))
+        close_px = s.get("close")
+        stop_px = s.get("stop_loss")
+        target_px = s.get("target_price")
+        rr_px = s.get("risk_reward")
+        price_src = "TOP10_DAILY"
+        # 🔴 2026-12-16 取价同源修复：TOP10 的 close/stop 曾取到早盘旧快照（优刻得 25.78/23.20，
+        #   而全站单一真源 STOCK_STOP_DATA 收盘为 26.12/23.51）。凡真源有该票，展示价/止损/目标一律以它为准。
+        _sm = (stop_map or {}).get(str(s.get("code")))
+        if _sm:
+            if _sm.get("close"):
+                close_px = _sm["close"]
+            if _sm.get("stop_loss"):
+                stop_px = _sm["stop_loss"]
+            if _sm.get("target_price"):
+                target_px = _sm["target_price"]
+            if _sm.get("risk_reward") is not None:
+                rr_px = _sm["risk_reward"]
+            price_src = "STOCK_STOP_DATA"
+        _ok_px = chg >= -1.0
+        _ok_sig = sig_n >= 1
+        _why = "今日因子榜第 %s 名 · 信号 %s 个" % (s.get("rank"), s.get("sig_count"))
+        if not _ok_px:
+            _why += " · 当日 %+.1f%% 在跌，等企稳" % chg
+        if not _ok_sig:
+            _why += " · 今日无信号命中"
         stocks.append({
             "code": s.get("code"), "name": s.get("name"), "rank": _i(s.get("rank")),
-            "close": s.get("close"), "chg": chg,
-            "stop": s.get("stop_loss"), "target": s.get("target_price"),
-            "rr": s.get("risk_reward"), "industry": ind, "same_theme": same,
-            "buyable": chg >= -1.0,
-            "why": "今日因子榜第 %s 名 · 信号 %s 个" % (s.get("rank"), s.get("sig_count"))
-                   + ("" if chg >= -1.0 else " · 当日 %+.1f%% 在跌，等企稳" % chg),
+            "close": close_px, "chg": chg, "close_source": price_src,
+            "stop": stop_px, "target": target_px,
+            "rr": rr_px, "industry": ind, "same_theme": same,
+            "sig_count": sig_n,
+            # 🔴 2026-12-16 标签口径修复：「可买」≠ 当日跌幅 < 1%；须当日有信号命中且不与资金主线打架。
+            "buyable": bool(_ok_px and _ok_sig),
+            "why": _why,
         })
         if len(stocks) >= 3:
             break
 
     # 两条线是否打架：因子榜前 3 有没有跟资金主线同向的
     conflict = bool(stocks) and not any(x["same_theme"] for x in stocks)
+    if conflict:
+        # 打架时因子榜个股只是「名单里有」，不构成今日买入标的（撤「可买」标，理由同文）
+        for x in stocks:
+            x["buyable"] = False
+            if "与资金主线不同向" not in x["why"]:
+                x["why"] += " · 与资金主线不同向，别急着买"
 
     # 第三层：今日涨停最集中的板块 + 龙头（有具体票，但属于追高，防守档只等回调）
     chase = []
@@ -502,8 +544,11 @@ def build_checks(tactic, senti, flow, trend, idx, crisis, top10=None, up=None, d
     if up is None or down is None:
         up, down = _i(br.get("up")), _i(br.get("down"))
     up, down = _i(up), _i(down)
-    zt = _i((d.get("zt") or {}).get("zt"))
-    zt_ratio = _f((d.get("zt") or {}).get("zt_ratio"))
+    _zt_det = d.get("zt") or {}
+    zt = _i(_zt_det.get("zt"))
+    zt_ratio = _f(_zt_det.get("zt_ratio"))
+    zt_is_prev = bool(_zt_det.get("zt_is_prev"))
+    zt_date = _as_iso_date(_zt_det.get("zt_date"))
     ratio = _f(br.get("ratio"))
     in_cnt = _i((trend.get("summary") or {}).get("in_count"))
     phase = senti.get("phase") or "—"
@@ -521,7 +566,8 @@ def build_checks(tactic, senti, flow, trend, idx, crisis, top10=None, up=None, d
          "now": "%+d 分 · %s" % (_i(tactic.get("score")), tactic.get("label") or "—"),
          "met": _i(tactic.get("score")) >= 0},
         {"name": "涨停有量", "need": "涨停 ≥ 80 家 且 不低于近10日均值",
-         "now": "%d 家（均值比 %.2f）" % (zt, zt_ratio), "met": zt >= 80 and zt_ratio >= 1.0},
+         "now": "%s%d 家（均值比 %.2f）" % (("上一交易日(%s) " % zt_date[5:]) if (zt_is_prev and zt_date) else "", zt, zt_ratio),
+         "met": zt >= 80 and zt_ratio >= 1.0},
         {"name": "资金有主线", "need": "至少 10 个板块连续净流入",
          "now": "%d 个板块流入" % in_cnt, "met": in_cnt >= 10},
         {"name": "情绪不衰退", "need": "情绪阶段不是退潮/冰点",
@@ -583,27 +629,76 @@ def main():
     #   取不到就保持原样（fail-safe 不阻断）。仅在「本机确实陈旧/降级」时才发请求，正常路径零网络。
     top10, _top10_healed = refresh_fresh_top10(top10)
     # 🔴 2026-11-26：不再读 PORTFOLIO（主人令「不用管我的持仓，只要给我判断」）
-    sl = load("SECTOR_LEADERS")
+    # 🔴 2026-12-16 过期龙头榜闸门：SECTOR_LEADERS 实际 data_date=2026-12-09（上游 SECTOR_RS 断供四天），
+    #   旧版无任何新鲜度校验仍当今日「主线龙头」，输出「等回调买 冰山冷热（机器人执行器）」
+    #   （该股 12-10 收 11.72 后 12-15 已跌停收 12.37）。规定：data_date 必须 ≥ 应有榜单日 EXPECT_DATE，
+    #   否则整份弃用、不输出个股龙头标的，并把原因写进卡面。
+    _sl_exp = _as_trading_day(EXPECT_DATE)
+    _sl_raw = load("SECTOR_LEADERS")
+    _sl_date = _datestr(_sl_raw.get("data_date")) or _datestr(_sl_raw.get("update_time"))
+    _sl_missing = not _sl_raw
+    _sl_stale = bool(_sl_raw) and (not _sl_date or _sl_date < _sl_exp)
+    if _sl_stale:
+        sl = {}
+        print("  ! SECTOR_LEADERS 已过期（data_date=%s < 期望 %s）→ 弃用，不输出龙头标的"
+              % (_sl_date or "缺失", _sl_exp))
+    else:
+        sl = _sl_raw
+    _sl_note = ""
+    if _sl_stale:
+        _sl_note = ("板块龙头榜数据已过期（数据日 %s，应为 %s）→ 今日不输出个股龙头标的"
+                    % (_sl_date or "缺失", _sl_exp))
+    elif _sl_missing:
+        _sl_note = "板块龙头榜缺失 → 今日不输出个股龙头标的"
+    # 单一真源止损快照（STOCK_STOP_DATA）：因子榜个股的展示价/止损/目标一律对齐它，避免盘中旧快照混入
+    _stop = load("STOCK_STOP_DATA")
+    _stop_map = {}
+    _stop_date = _datestr(_stop.get("update_time"))
+    if _stop_date and (_stop_date >= _sl_exp or _stop_date == TODAY):
+        for _k, _v in (_stop.get("stocks") or {}).items():
+            if not isinstance(_v, dict):
+                continue
+            _c = "".join(ch for ch in str(_k) if ch.isdigit())[-6:]
+            if len(_c) == 6 and _v.get("close") and _v.get("stop_loss"):
+                _stop_map[_c] = _v
     etfm = load("CONCEPT_ETF_MAP")
     heat = load("LIMIT_UP_HEATMAP")
     alpha = load_raw("stock_forward_alpha.json")
 
-    # 宽度
+    # 宽度（🔴 2026-12-16 盘前占位修复：集合竞价时段 INDEX_QUOTES 的 up/down=0 占位 ⇒
+    #   旧版回落 tactic.dims.breadth（同为 0/0）→ 裁决卡第 1 条又出现「0 涨 / 0 跌」。
+    #   现优先级：INDEX_QUOTES(非零) → SH_SZ_HISTORY 最近已收盘交易日两市家数 → 攻防 dims 宽度；
+    #   全程带 breadth_date/breadth_src，文案按真实数据日写「上一交易日（MM-DD）」。）
     items = idx.get("items") or []
     sh = next((x for x in items if str(x.get("code")) == "000001"), {})
     up, down = _i(sh.get("up")), _i(sh.get("down"))
+    breadth_date = _datestr(idx.get("update_time"))
+    breadth_src = "INDEX_QUOTES"
+    if up + down <= 0:
+        _hz = load_raw("sh_sz_history.json")
+        _ud = _hz.get("up_down") or _hz.get("daily_stats") or []
+        if _ud and isinstance(_ud[-1], dict):
+            up, down = _i(_ud[-1].get("up")), _i(_ud[-1].get("down"))
+            breadth_date = _as_iso_date(_ud[-1].get("date")) or breadth_date
+            breadth_src = "SH_SZ_HISTORY"
     breadth = (up / float(up + down)) if (up + down) else None
 
-    # 若 INDEX_QUOTES 无宽度，回落攻防档位的宽度
+    # 若 INDEX_QUOTES / SH_SZ 都无宽度，回落攻防档位的宽度
     if breadth is None:
         br = (tac.get("dims") or {}).get("breadth") or {}
         breadth = br.get("ratio")
         up, down = _i(br.get("up")), _i(br.get("down"))
+        breadth_date = br.get("breadth_date") or breadth_date
+        breadth_src = br.get("breadth_src") or breadth_src
 
     cap, parts, div = compute_cap(tac, senti, rg, breadth)
     avoid = build_avoid(flow, trend)
     avoid_names = [a["name"] for a in avoid]
-    buy = build_buy(trend, flow, top10, avoid_names, sl, etfm)
+    buy = build_buy(trend, flow, top10, avoid_names, sl, etfm, stop_map=_stop_map)
+    buy["leader_stale"] = _sl_stale
+    buy["leader_date"] = _sl_date
+    buy["leader_expect"] = _sl_exp
+    buy["leader_note"] = _sl_note
     checks, hit = build_checks(tac, senti, flow, trend, idx, crisis, top10, up=up, down=down)
     triggers = build_triggers(checks, cap)
 
@@ -620,6 +715,13 @@ def main():
         buy["mode"] = "none"
         buy["mode_txt"] = "今天别买"
         buy["factor"] = 0.0
+    # 🔴 2026-12-16 龙头榜过期/缺失闸门：sl 已弃用 ⇒ 无龙头标的；若也没有「与资金主线同向且可买」
+    #   的因子股，则当日只能不买（mode 同步置 none，避免 advice 说「不买」而 mode_txt 仍「只能试」）。
+    _same_ok = [x for x in buy["stocks"] if x.get("same_theme") and x.get("buyable")]
+    if _sl_note and not _same_ok:
+        buy["mode"] = "none"
+        buy["mode_txt"] = "今天别买"
+        buy["factor"] = 0.0
 
     _sec0 = buy["sectors"][0]["name"] if buy["sectors"] else ""
     _veh = ""
@@ -632,7 +734,13 @@ def main():
             _veh = "不想挑个股就买 %s（%s）" % (_s0["etf"]["name"], _s0["etf"]["code"])
         else:
             _veh = "这个方向 v8 里没有现成标的，要买只能自己挑该方向的票，或买对应行业 ETF"
-    if buy["mode"] == "none":
+    if _sl_note and not _same_ok:
+        buy["advice"] = ("加仓条件只满足 %d/%d 条，且%s —— 今天不买，空仓等；"
+                         "方向「%s」没有可验证的成型标的，不硬凑。"
+                         % (hit, 7, _sl_note, _sec0 or "无"))
+        if buy["conflict"]:
+            buy["advice"] += " 注意：因子榜那几只跟资金主线不是同一条线，别急着买。"
+    elif buy["mode"] == "none":
         buy["advice"] = ("加仓条件只满足 %d/%d 条 —— 今天不买。不是没机会，是赔率不够，"
                          "硬买等于用确定的亏损换不确定的收益。" % (hit, 7))
     elif buy["mode"] == "half":
@@ -641,7 +749,10 @@ def main():
     else:
         buy["advice"] = ("加仓条件满足 %d/%d 条，可以按额买：方向是 %s；%s。"
                          % (hit, 7, _sec0, _veh))
-    if buy["conflict"]:
+    if _sl_note and _same_ok:
+        buy["advice"] += "（注：%s；仅用同向因子股 %s。）" % (
+            _sl_note, "、".join(x["name"] for x in _same_ok))
+    elif buy["mode"] != "none" and buy["conflict"]:
         buy["advice"] += (" 注意：今天因子榜（%s）跟资金主线不是同一条线 —— "
                           "两条线打架时以资金为准，因子榜那几只别急着买。"
                           % "、".join(x["name"] for x in buy["stocks"][:2]))
@@ -664,9 +775,12 @@ def main():
         buy["answer_short"] = "不买（榜单无效：%s）" % _why
 
     # ── 一句话回答「今天到底买不买」：方向与标的必须对得上，否则不硬凑 ──
-    _same_ok = [x for x in buy["stocks"] if x.get("same_theme") and x.get("buyable")]
-    _lead_ok = [x for s in buy["sectors"] for x in (s.get("leaders") or [])]
-    if buy["mode"] == "none" and _gate_ok:
+    # 🔴 2026-12-16 方向与标的错配修复：旧版 `_lead_ok = [x for s in buy["sectors"] for x in s["leaders"]]`
+    #   跨全部方向取龙头，而 advice 只写 sectors[0] ⇒ 出现「方向是次新股（无标的）」+
+    #   「只买主线龙头 冰山冷热（实际来自第 3 个方向 机器人执行器，且数据还陈旧）」。
+    #   现在只认第 1 方向自己的龙头（且 SECTOR_LEADERS 过期时 sl={} 已无龙头）。
+    _lead_ok = (buy["sectors"][0].get("leaders") or []) if buy["sectors"] else []
+    if buy["mode"] == "none" and _gate_ok and not _sl_note:
         buy["answer"] = "今天不买，空仓等。"
         buy["answer_short"] = "不买"
     elif _same_ok:
@@ -677,6 +791,10 @@ def main():
         buy["answer"] = ("只买主线龙头 %s，等它回调、不追当天涨幅，单票 %.1f%% 起步。"
                          % (_lead_ok[0]["name"], round(cap * 20 * buy["factor"], 1)))
         buy["answer_short"] = "等回调买 " + _lead_ok[0]["name"]
+    elif _sl_note:
+        buy["answer"] = ("今天不买。%s；方向「%s」缺少可验证的成型标的，不硬凑。"
+                         % (_sl_note, _sec0 or "无"))
+        buy["answer_short"] = "不买（龙头榜数据过期/缺失）"
     else:
         buy["answer"] = ("今天不买。方向和票对不上 —— 钱在进的方向（%s）没有成型标的，"
                          "有票的方向（%s）又没资金进来。这种日子硬凑就是送钱，空仓等明天。"
@@ -684,21 +802,26 @@ def main():
         buy["answer_short"] = "不买（方向与标的对不上）"
 
     # ── 人话三段 ──
-    zt = _i((tac.get("dims") or {}).get("zt", {}).get("zt"))
+    _zdim = (tac.get("dims") or {}).get("zt") or {}
+    zt = _i(_zdim.get("zt"))
+    _zt_prev = bool(_zdim.get("zt_is_prev"))
+    _zt_d = _as_iso_date(_zdim.get("zt_date"))
     phase = senti.get("phase") or "—"
     tac_lab = tac.get("label") or "—"
     top_sec = buy["sectors"][0]["name"] if buy["sectors"] else "没有明显主线"
+    _zt_rel = ("上一交易日（%s）" % _zt_d[5:]) if (_zt_prev and _zt_d) else "今天"
+    _br_rel = ("上一交易日（%s）" % breadth_date[5:]) if (breadth_date and breadth_date != TODAY) else "今天"
 
     # 🗣 2026-11-26 主人令「不能给我建议的、没必要的可以删除」：删掉「最容易骗人」这类说教；
     #   并把「大盘整体失血」改为条件表述 —— 普涨日不许硬套空头措辞（旧版无条件写死，读起来像编的）。
-    _rd_head = ("今天涨停 %d 家、情绪 %s（%d 分），" % (zt, phase, round(_f(senti.get("score")))))
+    _rd_head = ("%s涨停 %d 家、情绪 %s（%d 分），" % (_zt_rel, zt, phase, round(_f(senti.get("score")))))
     if up > down:
-        read = (_rd_head + "上涨 %d 家、下跌 %d 家 —— 个股是普涨的。五个攻防信号合起来 %+d 分，档位是「%s」。"
-                % (up, down, _i(tac.get("score")), tac_lab))
+        read = (_rd_head + "%s上涨 %d 家、下跌 %d 家 —— 个股是普涨的。五个攻防信号合起来 %+d 分，档位是「%s」。"
+                % (_br_rel, up, down, _i(tac.get("score")), tac_lab))
     else:
-        read = (_rd_head + "但上涨 %d 家、下跌 %d 家 —— 涨停集中在少数题材里，大盘整体是失血的。"
+        read = (_rd_head + "但%s上涨 %d 家、下跌 %d 家 —— 下跌家数多于上涨，个股整体偏弱。"
                 "五个攻防信号合起来 %+d 分，档位是「%s」。"
-                % (up, down, _i(tac.get("score")), tac_lab))
+                % (_br_rel, up, down, _i(tac.get("score")), tac_lab))
 
     # 🔴 榜单闸门最后兜底：上面方向/标的分支会覆盖 answer，这里把「榜单无效」写回判定位
     if not _gate_ok:
@@ -820,6 +943,14 @@ def main():
     verdict = {
         "update_time": NOW.strftime("%Y-%m-%d %H:%M:%S"),
         "data_date": _asof,
+        # 🆕 2026-12-16 盘前/口径标记：前端与审计据此标注真实数据日，不再把上一交易日数据说成今天
+        "data_flags": {
+            "zt_is_prev": _zt_prev, "zt_date": _zt_d,
+            "breadth_date": breadth_date, "breadth_src": breadth_src,
+            "leader_stale": _sl_stale, "leader_date": _sl_date,
+            "leader_expect": _sl_exp, "leader_note": _sl_note,
+            "stop_src": ("STOCK_STOP_DATA" if _stop_map else ""), "stop_date": _stop_date,
+        },
         "head": {
             "label": "%s · 上限 %d 成" % (tac_lab, round(cap * 10)),
             "stance": tac.get("regime") or "",
@@ -863,11 +994,13 @@ def main():
         "evidence": [
             {"name": "攻防档位", "plain": "五个信号打分：%s，合计 %+d"
              % (_dim_txt, _i(tac.get("score"))), "value": "%+d" % _i(tac.get("score"))},
-            {"name": "个股宽度", "plain": "%d 家涨 / %d 家跌，上涨占比 %.0f%%（低于 45%% 就是普跌）"
-             % (up, down, (breadth or 0) * 100), "value": "%.0f%%" % ((breadth or 0) * 100)},
-            {"name": "情绪周期", "plain": "%s（%d 分），涨停 %d 家、最高 %s 板"
-             % (phase, round(_f(senti.get("score"))), zt,
-                (senti.get("metrics") or {}).get("max_ladder", "—")), "value": phase},
+            {"name": "个股宽度", "plain": "%s%d 家涨 / %d 家跌，上涨占比 %.0f%%（低于 45%% 就是普跌；来源 %s）"
+             % (("上一交易日(%s) " % breadth_date[5:]) if (breadth_date and breadth_date != TODAY) else "",
+                up, down, (breadth or 0) * 100, breadth_src), "value": "%.0f%%" % ((breadth or 0) * 100)},
+            {"name": "情绪周期", "plain": "%s（%d 分），%s涨停 %d 家、最高 %s 板"
+             % (phase, round(_f(senti.get("score"))),
+                ("上一交易日(%s) " % _zt_d[5:]) if (_zt_prev and _zt_d) else "今日",
+                zt, (senti.get("metrics") or {}).get("max_ladder", "—")), "value": phase},
             {"name": "危机雷达", "plain": "%s 分（%s），低于 40 不扣分、高于 60 强制降档"
              % (round(_f(crisis.get("score"))), crisis.get("level") or "—"),
              "value": "%.0f" % _f(crisis.get("score"))},

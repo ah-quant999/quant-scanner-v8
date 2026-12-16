@@ -530,6 +530,21 @@ def _code6(raw):
     return digits[-6:] if len(digits) >= 6 else ""
 
 
+def _post_close_snapshot(ts, today):
+    """快照时间戳须为 today 且已收盘（≥15:00:00）。
+
+    🔴 2026-12-16 根因修复：原仅比 `update_time[:10] == today`。当日 22:29 generate_top10 先跑、
+      22:32 gen_stock_stop 才产出终稿（STAGES["B"] 顺序倒挂）⇒ TOP10 取到早盘/盘中的同日旧快照
+      （优刻得 close=25.78/stop=23.20，而收盘真值 26.12/23.51），且 宏发/广发 因不在该快照里回退
+      到另一套 -7%/rr2 口径，同一张榜混用两种止损口径。现要求快照时间 ≥ 收盘，盘中快照一律拒用。
+    """
+    s = str(ts or "")
+    if s[:10] != today:
+        return False
+    hm = s[11:19]
+    return bool(hm) and hm >= "15:00:00"
+
+
 def quote_snapshot():
     """当日有效行情快照 {6位code: {"price","pct"}}，带日期校验；非当日 → 空 map。"""
     global _QUOTE_SNAP_CACHE
@@ -539,7 +554,7 @@ def quote_snapshot():
     snap = {"date": None, "source": None, "map": {}}
 
     _sq = _load_js_obj("STOCK_QUOTE.js")
-    if str(_sq.get("update_time") or "")[:10] == today:
+    if _post_close_snapshot(_sq.get("update_time"), today):
         m = {}
         for k, v in (_sq.get("stocks") or {}).items():
             if not isinstance(v, dict):
@@ -553,7 +568,7 @@ def quote_snapshot():
 
     if not snap["map"]:
         _cq = _load_js_obj("CANDIDATE_QUOTES.js")
-        if str(_cq.get("update_time") or "")[:10] == today:
+        if _post_close_snapshot(_cq.get("update_time"), today):
             m = {}
             for it in (_cq.get("items") or []):
                 if not isinstance(it, dict):
@@ -596,7 +611,7 @@ def stop_snapshot():
     today = v8_date.data_session_date()
     snap = {"date": None, "map": {}}
     _sd = _load_js_obj("STOCK_STOP_DATA.js")
-    if str(_sd.get("update_time") or "")[:10] == today:
+    if _post_close_snapshot(_sd.get("update_time"), today):
         m = {}
         for k, v in (_sd.get("stocks") or {}).items():
             if not isinstance(v, dict):

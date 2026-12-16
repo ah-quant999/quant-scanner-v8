@@ -5024,3 +5024,85 @@ items:
       ② Pages data/OVERSEAS_MARKETS.js 等 update_time 晚于 16:10；③ 16:16 后不再新起档。
     updated: "2026-12-15 16:10"
     updated_by: 小九的工程师
+  - id: premarket-placeholder-verdict-1216
+    owner: 小九的工程师
+    priority: P0
+    status: pending-verify
+    created: 2026-12-16
+    title: 盘前占位被当行情：裁决卡「今天涨停 0 家/大盘失血」+「0 涨 0 跌」+ ETF 放量 4→0 + 涨停口径 201 vs 40
+    note: >-
+      12-16 09:00 主人截图审计（今日操作指南 / V8_VERDICT）：卡面写「今天涨停 0 家…涨停集中在少数题材里，大盘整体是失血的」
+      而同一句里情绪 56 分「回暖」（来自 12-15 真实涨停池 40 家）⇒ 自相矛盾。根因：
+      ① 盘前 LIMIT_UP_HEATMAP 今日列为占位 0（premarket_cleared=true，note 自述盘前占位），
+         gen_market_regime._dim_zt 直接读 totals[-1]=0 → dims.zt.zt=0，gen_verdict / gen_market_verdict 当成今日行情；
+      ② 09:09 盘前 INDEX_QUOTES 刷新后 000001 up/down=0（占位）⇒ 裁决卡宽度回落 tactic.dims.breadth（同为 0/0）
+         → 第 1 条又出现「0 涨 / 0 跌」（12-15 刚刚修过的同症状由另一占位源复发）；
+      ③ ETF_PACE 盘前以当日 data_date 产出 hot/cool=0 空壳，_dim_volume 判 available=True → 综合裁决边际
+         「ETF放量数 4→0 worse」假恶化；
+      ④ 涨停家数双口径：热力图板块累加 201（跨概念重复计）vs 东财涨停池唯一 40（情绪周期用 40），
+         综合裁决边际「涨停家数 201→0（-201）worse」为占位假象，改 201→40 也是跨口径乱比。
+    fix: >-
+      scripts/gen_market_regime.py：_dim_zt 取最后一个 >0 的已收盘列（盘前=上一交易日），唯一家数读 hm["total"]（涨停池口径），
+      均值比仍用同口径板块累计序列，炸板率仅日期匹配时采用，dims.zt 增加 zt_date/zt_is_prev；
+      _dim_breadth 在 INDEX_QUOTES up/down=0 时回落 raw_data/sh_sz_history.json 最近已收盘交易日两市家数并标注 breadth_date/breadth_src；
+      _dim_volume 在 hot+cool<=0 时返回 available=False（不计分）。
+      algorithms/gen_verdict.py：read/evidence/build_checks 全部按 zt_date/zt_is_prev、breadth_date/breadth_src 写「上一交易日（MM-DD）」；
+      scripts/gen_market_verdict.py：sig_zt 文案带日期；历史记录加 zt_mode="unique"，边际比较仅同口径记录参与（旧记录跳过不造假）。
+    verify_how: >-
+      ① 盘前/盘后 Pages data/V8_VERDICT.js：plain.读今天 不再出现「今天涨停 0 家」；triggers.add.items[0].now 为真实家数
+         （非「0 涨 / 0 跌」）；items[3].now 盘前应为「上一交易日(12-15) 40 家（均值比 1.13）」、盘后为今日涨停池家数。
+      ② Pages data/MARKET_TACTIC.js：盘前 dims.zt={zt:40, zt_ratio:1.13, zt_date:"12/15", zt_is_prev:true}；
+         dims.breadth 带 breadth_date=2026-12-15 / breadth_src=SH_SZ_HISTORY（盘前 0/0 时）；dims.volume.available=false（盘前）。
+      ③ Pages data/MARKET_VERDICT.js margins 不再出现「涨停家数 201→0 worse」/「ETF放量数 4→0 worse」；历史记录 zt_mode=unique。
+    updated: "2026-12-16 09:50"
+    updated_by: 小九的工程师
+  - id: leader-stale-and-mismatch-1216
+    owner: 小九的工程师
+    priority: P0
+    status: pending-verify
+    created: 2026-12-16
+    title: 裁决卡「等回调买 冰山冷热」取自过期 4 天的 SECTOR_LEADERS + 跨方向龙头错配（方向次新股无标的）
+    note: >-
+      12-16 截图审计：同一段写「方向是 次新股（v8 里没有现成标的）」又写「只买主线龙头 冰山冷热」。
+      ① SECTOR_LEADERS 实际 data_date=2026-12-09 / update_time=2026-12-10 19:25（上游 SECTOR_RS 断供四天，阿狸咪 12-14 已报），
+         gen_verdict 读它没有任何新鲜度校验；其 11.72/+10.05% 是 12-10 收盘，之后 12-11 +9.98% → 12-15 跌停收 12.37（东财K线核对）。
+      ② gen_verdict `_lead_ok = [x for s in buy["sectors"] for x in s["leaders"]]` 跨全部方向取龙头，
+         而 advice 只写 sectors[0]（次新股无 leaders）⇒ 取到第 3 个方向「机器人执行器」的旧龙头，方向与标的错配。
+    fix: >-
+      algorithms/gen_verdict.py：main() 读 SECTOR_LEADERS 后校验 data_date ≥ expected_board_date（EXPECT_DATE），
+      过期则 sl={} 并把 buy.leader_stale/leader_date/leader_note + data_flags.leader_* 写入裁决卡，advice 追加原因；
+      `_lead_ok` 改为只取 sectors[0].leaders（第 1 方向自己的龙头）；过期/缺失且无同向因子股时 answer 明确写「不买（龙头榜数据过期/缺失）」。
+    verify_how: >-
+      ① Pages data/V8_VERDICT.js：在当前 SECTOR_LEADERS（data_date 12-09 < expect 12-15）下，
+         buy.leader_stale=true、answer_short 不再是「等回调买 冰山冷热」、buy.sectors[0] 与标的来源方向一致；
+         plain/advice 出现「板块龙头榜数据已过期（数据日 2026-12-09，应为 2026-12-15）」。
+      ② 待 SECTOR_RS/SECTOR_LEADERS 修复为当日 data_date=EXPECT_DATE 后：leader_stale=false，
+         龙头仅出现在第 1 方向 sectors[0].leaders 时才会被写进 answer。
+    updated: "2026-12-16 09:50"
+    updated_by: 小九的工程师
+  - id: verdict-buyable-price-fix-1216
+    owner: 小九的工程师
+    priority: P1
+    status: pending-verify
+    created: 2026-12-16
+    title: 「可买」标签误挂（sig_count=0 且 conflict=true）+ 优刻得取价 25.78/23.20 vs 真源 26.12/23.51 + TOP10 与止损链顺序倒挂
+    note: >-
+      12-16 截图审计：因子榜 宏发股份/广发证券 挂「可买」橙标，但三只 sig_count 全为 0（五个信号一个没中）且 conflict=true
+      （文案自己写「因子榜那几只别急着买」）；buyable 原判据只有 pct_chg >= -1.0。
+      优刻得卡片 close=25.78/stop=23.20，而东财 12-15 收盘 26.12(-1.62%)、单一真源 STOCK_STOP_DATA=26.12/23.51；
+      TOP10_DAILY 里该票 close_source=STOCK_STOP_DATA 但值为旧快照，另两只 stop_loss_method=fixed(-7%)/rr2 而它是 fixedP10/prevHighN60
+      ⇒ 同一张榜混用两套止损口径。根因：run_algorithms 的 ORDER/STAGES["B"] 里 generate_top10 排在 gen_stock_stop 之前
+      （22:29 出榜、22:32 止损终稿），stop_snapshot 只校验 update_time 日期==today ⇒ 取到同日早盘旧快照 / 回落兜底口径。
+    fix: >-
+      algorithms/gen_verdict.py：buyable 改为 chg>=-1.0 且 sig_count>=1，conflict 时全部 stocks.buyable=false 并在 why 标注
+      「与资金主线不同向，别急着买」；新增 stop_map 从 STOCK_STOP_DATA（update_time 日期 ≥ EXPECT_DATE 或 == TODAY）
+      覆盖因子榜个股的 close/stop/target/rr 并写 close_source。
+      algorithms/generate_top10.py：quote_snapshot/stop_snapshot 改为 _post_close_snapshot（update_time 日期==today 且时间 ≥15:00:00），盘中/早盘快照一律拒用。
+      algorithms/run_algorithms.py：ORDER 与 STAGES["B"] 同步把 gen_stock_stop.py 前移到 generate_top10.py 之前（ASSERT 集合不变）。
+    verify_how: >-
+      ① Pages data/V8_VERDICT.js：buy.stocks 中 sig_count=0 或 conflict=true 的票 buyable=false、why 含「今日无信号命中」/「与资金主线不同向」；
+         优刻得 close=26.12、stop=23.51（与 STOCK_STOP_DATA 一致），close_source=STOCK_STOP_DATA。
+      ② 下一次盘后算法链（stage B）日志：gen_stock_stop 先于 generate_top10 执行；TOP10_DAILY.top10 全部个股
+         stop_loss_method 统一（同一套口径），优胜票 close/stop/target 与当日 STOCK_STOP_DATA 完全一致。
+    updated: "2026-12-16 09:50"
+    updated_by: 小九的工程师

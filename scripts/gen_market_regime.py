@@ -82,15 +82,36 @@ def _dim_trend():
                         p60=(round(p60, 1) if p60 is not None else None))
 
 
+def _parse_md(md, ymd=None):
+    """'12/15' → '2026-12-15'（年份缺省取 ymd/today 的年份）；'YYYY-MM-DD...' 原样取日期。"""
+    s = str(md or "").strip()
+    m = re.match(r"^(\d{1,2})/(\d{1,2})$", s)
+    if m:
+        y = (ymd or bj_now().strftime("%Y-%m-%d"))[:4]
+        return "%s-%02d-%02d" % (y, int(m.group(1)), int(m.group(2)))
+    m2 = re.match(r"^(\d{4})-(\d{2})-(\d{2})", s)
+    return "%s-%s-%s" % m2.groups() if m2 else ""
+
+
 def _dim_breadth():
     d = _load("raw_data/index_quotes.json")
     it = (d or {}).get("items") or []
     sh = next((x for x in it if x.get("code") == "000001"), None)
-    if not sh:
-        return 0, "涨跌广度：上证家数缺席 → 0", dict(score=0)
-    up, down = sh.get("up") or 0, sh.get("down") or 0
+    up, down, bdate, bsrc = 0, 0, (d or {}).get("update_time", "")[:10], "INDEX_QUOTES"
+    if sh:
+        up, down = int(sh.get("up") or 0), int(sh.get("down") or 0)
     if up + down <= 0:
-        return 0, "涨跌广度：家数异常 → 0", dict(score=0)
+        # 🔴 2026-12-16 盘前占位修复：集合竞价时段 INDEX_QUOTES 的 up/down=0（占位）⇒ 旧版判
+        #   「家数异常 → 0」，裁决卡宽度回落成「0 涨 / 0 跌」。改用 SH_SZ_HISTORY 最近一个已收盘
+        #   交易日的真实两市家数，并带 breadth_date / breadth_src 供前端与裁决卡按真实数据日标注。
+        hz = _load("raw_data/sh_sz_history.json") or {}
+        ud = hz.get("up_down") or hz.get("daily_stats") or []
+        if ud and isinstance(ud[-1], dict):
+            up, down = int(ud[-1].get("up") or 0), int(ud[-1].get("down") or 0)
+            bdate = _parse_md(ud[-1].get("date")) or bdate
+            bsrc = "SH_SZ_HISTORY"
+    if up + down <= 0:
+        return 0, "涨跌广度：家数异常/缺席 → 0", dict(score=0)
     ratio = up / (up + down)
     if ratio > BREADTH_UP:
         s, q = 1, "普涨"
@@ -98,8 +119,11 @@ def _dim_breadth():
         s, q = -1, "普跌"
     else:
         s, q = 0, "分化"
-    return s, f"上涨家数占比 {ratio*100:.0f}%（{up}涨/{down}跌）→ {q}", dict(
-        score=s, ratio=round(ratio, 2), up=up, down=down)
+    day = ("%s 收盘" % bdate) if (bdate and bdate != bj_now().strftime("%Y-%m-%d")) else "今日"
+    pfx = "两市" if bsrc == "SH_SZ_HISTORY" else "上证"
+    return s, f"{day}·{pfx}上涨家数占比 {ratio*100:.0f}%（{up}涨/{down}跌）→ {q}", dict(
+        score=s, ratio=round(ratio, 2), up=up, down=down,
+        breadth_date=bdate, breadth_src=bsrc)
 
 
 def _dim_zt():
@@ -109,29 +133,47 @@ def _dim_zt():
     dates, sectors = hm["dates"], hm["sectors"]
     n = len(dates)
     totals = [sum(int(row["data"][i] or 0) for row in sectors) for i in range(n)]
-    today_zt = totals[-1]
-    base = totals[-11:-1] if n >= 11 else totals[:-1]
-    base = [t for t in base if t > 0]
-    if not base or today_zt <= 0:
-        return 0, f"涨停情绪：样本不足（今日涨停 {today_zt}）→ 0", dict(score=0, zt=today_zt)
+    # 🔴 2026-12-16 盘前占位修复（主人审计实锤）：盘前 LIMIT_UP_HEATMAP 今日列为占位 0
+    #   （premarket_cleared），旧版直接读 totals[-1]=0 ⇒ dims.zt.zt=0 ⇒ 裁决卡写成
+    #   「今天涨停 0 家…大盘整体失血」。改为取最后一个 >0 的已收盘列 k（盘前即上一交易日）；
+    #   唯一家数读取 hm["total"]（东财涨停池口径，40 家），不再用板块累计（201 家，跨概念重复计）；
+    #   均值比仍用同口径的板块累计序列（仅作趋势比例）；炸板率仅在与该列同日时才采用。
+    k = None
+    for i in range(n - 1, -1, -1):
+        if totals[i] > 0:
+            k = i
+            break
+    if k is None:
+        return 0, "涨停情绪：样本不足（无有效历史列）→ 0", dict(score=0)
+    is_prev = (k < n - 1)
+    asof_iso = _parse_md(dates[k])
+    _tot = hm.get("total")
+    zt = int(_tot) if isinstance(_tot, (int, float)) and _tot > 0 else int(totals[k])
+    base = [t for t in totals[max(0, k - 10):k] if t > 0]
+    if not base or zt <= 0:
+        return 0, f"涨停情绪：样本不足（{dates[k]} 涨停 {zt}）→ 0", dict(
+            score=0, zt=zt, zt_date=dates[k], zt_date_iso=asof_iso, zt_is_prev=is_prev)
     avg10 = sum(base) / len(base)
-    ratio = today_zt / avg10
+    ratio = totals[k] / avg10
     s = 1 if ratio > ZT_HOT else (-1 if ratio < ZT_COOL else 0)
-    txt = f"今日涨停 {today_zt} 家（近10日均 {avg10:.0f}，{ratio:.2f}倍）"
+    day_txt = ("上一交易日（%s）" % dates[k]) if is_prev else "今日"
+    txt = f"{day_txt}涨停 {zt} 家（涨停池口径；近10日均值比 {ratio:.2f}）"
     broken_rate = None
     bk = _load("raw_data/limit_up_broken.json")
-    if bk and (bk.get("date") == dates[-1] or True):   # 炸板池同日才精确，异日仅参考
-        broken = bk.get("total") or 0
-        if today_zt + broken > 0:
-            broken_rate = broken / (today_zt + broken)
+    if bk and _parse_md(bk.get("date"), asof_iso) == asof_iso:
+        broken = int(bk.get("total") or 0)
+        if zt + broken > 0:
+            broken_rate = broken / (zt + broken)
             if broken_rate > BROKEN_RATE_CAP and s == 1:
                 s = 0
                 txt += f"；炸板率 {broken_rate*100:.0f}% 偏高 → 情绪折减"
             else:
                 txt += f"；炸板率 {broken_rate*100:.0f}%"
     q = {1: "情绪升温", 0: "情绪中性", -1: "情绪降温"}[s]
-    return s, txt + f" → {q}", dict(score=s, zt=today_zt, zt_ratio=round(ratio, 2),
-                                    broken_rate=(round(broken_rate, 2) if broken_rate is not None else None))
+    return s, txt + f" → {q}", dict(
+        score=s, zt=zt, zt_ratio=round(ratio, 2), zt_sector_sum=int(totals[k]),
+        zt_date=dates[k], zt_date_iso=asof_iso, zt_is_prev=is_prev,
+        broken_rate=(round(broken_rate, 2) if broken_rate is not None else None))
 
 
 def _dim_volume(today):
@@ -147,6 +189,11 @@ def _dim_volume(today):
         return 0, "量能配速：ETF 盘中量能未刷新/陈旧 → 0（不计分）", dict(score=0, available=False)
     summ = d.get("summary") or {}
     hot, cool = summ.get("hot") or 0, summ.get("cool") or 0
+    # 🔴 2026-12-16 盘前修复：盘前 ETF_PACE 会以当日 data_date 产出 0/0 空壳（无样本），
+    #   旧版当成「量能均衡」available=True ⇒ 综合裁决边际出现「ETF放量数 4→0 worse」假恶化。
+    if hot + cool <= 0:
+        return 0, "量能配速：盘前/尚无有效样本（放量 0 / 缩量 0）→ 0（不计分）", dict(
+            score=0, hot=0, cool=0, available=False)
     net = hot - cool
     s = 1 if net >= PACE_NET else (-1 if net <= -PACE_NET else 0)
     q = {1: "量能超前", 0: "量能均衡", -1: "量能收缩"}[s]

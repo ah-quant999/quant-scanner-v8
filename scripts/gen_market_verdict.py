@@ -143,7 +143,10 @@ def sig_zt():
     if not z:
         return 0, 1.0, False, "涨停情绪：复用源缺席", {}
     v = z.get("score") or 0
-    return v, 1.0, True, f"涨停情绪：今日 {z.get('zt')} 家（均值倍 {z.get('zt_ratio')}）", dict(z)
+    # 🔴 2026-12-16：盘前占位已修（dims.zt.zt=上一交易日涨停池家数、zt_is_prev/zt_date 标注），
+    #   文案按真实数据日说「上一交易日(12/15)」，不再把 0 家写成今日行情。
+    _day = ("上一交易日(%s) " % z.get("zt_date")) if (z.get("zt_is_prev") and z.get("zt_date")) else "今日 "
+    return v, 1.0, True, f"涨停情绪：{_day}{z.get('zt')} 家（均值倍 {z.get('zt_ratio')}）", dict(z)
 
 
 def sig_pace():
@@ -291,6 +294,9 @@ def _margins(today_rec, hist):
              ("ETF放量数", "pace_hot", "higher_better"),
              ("共振T+5胜率", "res_win", "higher_better")]
     for name, key, sense in pairs:
+        if key == "zt" and (today_rec.get("zt_mode") != "unique" or prev.get("zt_mode") != "unique"):
+            # 🔴 2026-12-16 口径切换（板块累计 201 → 涨停池唯一家数 40）：旧记录不可比，跳过不造假边际
+            continue
         a, b = prev.get(key), today_rec.get(key)
         if a is None or b is None:
             continue
@@ -507,6 +513,8 @@ def main():
                crisis=round(radar, 1),
                zt=(t.get("dims") or {}).get("zt", {}).get("zt") if t else None,
                zt_ratio=(t.get("dims") or {}).get("zt", {}).get("zt_ratio") if t else None,
+               zt_mode="unique",
+               zt_date=(t.get("dims") or {}).get("zt", {}).get("zt_date") if t else None,
                sh_net5=(sigs["sh_money"]["detail"] or {}).get("net5") if sigs["sh_money"]["available"] else None,
                tactic_score=t.get("tactic_score") if t else None,
                pace_hot=p.get("hot") if p else None,
