@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-16 20:04:17",
+ "update_time": "2026-12-16 23:50:34",
  "data_date": "2026-12-16",
  "data_flags": {
   "zt_is_prev": false,
@@ -8,7 +8,7 @@
   "breadth_src": "INDEX_QUOTES",
   "leader_stale": false,
   "leader_date": "2026-12-16",
-  "leader_expect": "2026-12-15",
+  "leader_expect": "2026-12-16",
   "leader_note": "",
   "stop_src": "STOCK_STOP_DATA",
   "stop_date": "2026-12-16"
@@ -158,7 +158,7 @@
   ],
   "leader_stale": false,
   "leader_date": "2026-12-16",
-  "leader_expect": "2026-12-15",
+  "leader_expect": "2026-12-16",
   "leader_note": "",
   "mode": "half",
   "mode_txt": "只能试",
@@ -167,12 +167,12 @@
   "list_gate": {
    "name": "榜单有效",
    "gate": true,
-   "need": "update_time=2026-12-15 / validity=ok（分辩度过地板且不低于近20日中位数75%、头部有区分、缺失维度<3）",
+   "need": "update_time=2026-12-16 / validity=ok（分辩度过地板且不低于近20日中位数75%、头部有区分、缺失维度<3）",
    "now": "榜单2026-12-16 · validity=ok · 乘子前最高分=13.9 · 择时闸门×0.52",
    "met": true,
    "why": "榜单有效",
    "date": "2026-12-16",
-   "expect_date": "2026-12-15",
+   "expect_date": "2026-12-16",
    "status": "ok",
    "max_score": 7.3,
    "raw_max_score": 13.9,
@@ -240,18 +240,18 @@
     {
      "name": "宏观无警报",
      "need": "危机雷达 < 40",
-     "now": "39.5（关注）",
+     "now": "34.6（关注）",
      "met": true
     },
     {
      "name": "榜单有效",
      "gate": true,
-     "need": "update_time=2026-12-15 / validity=ok（分辩度过地板且不低于近20日中位数75%、头部有区分、缺失维度<3）",
+     "need": "update_time=2026-12-16 / validity=ok（分辩度过地板且不低于近20日中位数75%、头部有区分、缺失维度<3）",
      "now": "榜单2026-12-16 · validity=ok · 乘子前最高分=13.9 · 择时闸门×0.52",
      "met": true,
      "why": "榜单有效",
      "date": "2026-12-16",
-     "expect_date": "2026-12-15",
+     "expect_date": "2026-12-16",
      "status": "ok",
      "max_score": 7.3,
      "raw_max_score": 13.9,
@@ -301,7 +301,7 @@
  },
  "list_check": {
   "date": "2026-12-16",
-  "expect_date": "2026-12-15",
+  "expect_date": "2026-12-16",
   "status": "ok",
   "max_score": 7.3,
   "raw_max_score": 13.9,
@@ -333,8 +333,8 @@
   },
   {
    "name": "危机雷达",
-   "plain": "40 分（关注），低于 40 不扣分、高于 60 强制降档",
-   "value": "40"
+   "plain": "35 分（关注），低于 40 不扣分、高于 60 强制降档",
+   "value": "35"
   },
   {
    "name": "资金主线",
@@ -344,9 +344,9 @@
  ],
  "caveat": "本卡是「把已有 9 个信号收敛成一个动作」的纪律工具，**不是**预测模型。其中「情绪周期当仓位闸门」这条规则**还没有样本外验证**（涨停热力历史只有 30 天），从今天起每天留痕，攒够 3-6 个月再回测。在此之前它只约束你别乱来，不代表能提高收益。",
  "sources": {
-  "tactic": "2026-12-16 19:47:21",
-  "verdict": "2026-12-16 19:47:21",
-  "senti": "2026-12-16 19:46:49",
+  "tactic": "2026-12-16 23:24:38",
+  "verdict": "2026-12-16 23:24:38",
+  "senti": "2026-12-16 23:24:01",
   "flow": "2026-12-16 15:08:47",
   "trend": "2026-12-16 18:36"
  }
