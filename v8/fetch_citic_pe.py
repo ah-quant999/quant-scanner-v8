@@ -122,9 +122,18 @@ def main():
             return
         log(f"🔄 增量模式：{inc_start} ~ {END_DATE}")
         rows = fetch_range(inc_start, END_DATE)
-        if not rows:
-            log("❌ 增量无数据，退出")
+        if rows is None:
+            log("❌ 增量拉取失败（baostock 登录/查询异常），退出")
             sys.exit(1)
+        if not rows:
+            # 🛡 2026-12-17 小九（阿狸咪 02:18 挂账 citic-pe-increment-empty-6of8-1217 根因）：
+            #   原「增量无数据即 sys.exit(1)」把「上游尚无新交易日数据」误判为失败。
+            #   实证：meta.end_date=12-16 后，深夜/清晨每轮 inc_start=12-17 而 baostock 当日尚未出数
+            #   ⇒ 返回 0 行成功响应 → 每轮链尾记 fail（滑窗 6/8）。区分「查询失败(None)」与
+            #   「无新数据([])」：无新数据属正常幂等空转，保留现有档不写盘、正常退出 0。
+            log(f"ℹ️ 增量窗口 {inc_start}~{END_DATE} 无新交易日数据（上游尚未更新/非交易日），"
+                f"保留现有 last_date={last_date} 档不写盘，正常退出")
+            return
         # 读已有 out 把增量并入
         with open(OUT, "r", encoding="utf-8") as f:
             existing = json.load(f)
