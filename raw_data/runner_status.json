@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-16 21:15:06",
+  "update_time": "2026-12-16 23:11:54",
   "run_time": "2026-12-16 20:39:26",
   "category": "post_close",
   "hostname": "",
@@ -87,18 +87,9 @@
   },
   "worker_logs": {
     "ok": true,
-    "errors": [
-      {
-        "file": "Worker_20261216-120950-utc.log",
-        "pattern": "exit code 128",
-        "desc": "git退出码128",
-        "level": "warn",
-        "count": 2,
-        "mtime": "2026-12-16 20:52:29"
-      }
-    ],
-    "scanned": 3,
-    "message": "扫描 3 份日志，发现 1 类错误（git退出码128）"
+    "errors": [],
+    "scanned": 5,
+    "message": "最近日志无错误"
   },
   "github": {
     "ok": true,
@@ -118,5 +109,5 @@
     "message": "阈值=2000（一劳永逸目标 2000）"
   },
   "actions_taken": [],
-  "message": "runner进程=正常; 服务=NOT_FOUND; 日志=扫描 3 份日志，发现 1 类错误（git退出码128）; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) completed"
+  "message": "runner进程=正常; 服务=NOT_FOUND; 日志=最近日志无错误; GitHub=self-hosted 最近 15 条中连续失败 0 次，checkout 失败 0 次，最新 🇨🇳 v8 中国数据抓取(云端·CN runner1号机应急) completed"
 }
