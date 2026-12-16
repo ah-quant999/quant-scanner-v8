@@ -1,19 +1,19 @@
 {
-  "update_time": "2026-12-16 12:03",
-  "republish_time": "2026-12-16 12:09:24",
-  "data_date": "2026-12-16",
+  "update_time": "2026-12-16 15:22",
+  "republish_time": "2026-12-16 19:33:09",
+  "data_date": "2026-12-15",
   "rule_ver": 2,
   "top_n": 5,
   "source": "东方财富(push2delay) 板块成分股 + 同花顺 SECTOR_RS 板块周期",
   "phase": "主升+启动",
-  "sector_count": 29,
+  "sector_count": 36,
   "sectors": [
     {
       "name": "电机",
       "bk": "BK1030",
       "phase": "主升",
-      "pct_5d": 7.0,
-      "pct_20d": 9.57,
+      "pct_5d": 7.86,
+      "pct_20d": 5.95,
       "cons_count": 25,
       "leaders": [
         {
@@ -31,24 +31,24 @@
           "main_net": null
         },
         {
-          "code": "300907",
-          "name": "康平科技",
-          "price": 39.38,
-          "chg": 3.22,
-          "main_net": null
-        },
-        {
           "code": "300660",
           "name": "江苏雷利",
-          "price": 21.99,
-          "chg": 2.85,
+          "price": 22.19,
+          "chg": 3.79,
           "main_net": null
         },
         {
-          "code": "002801",
-          "name": "微光股份",
-          "price": 25.62,
-          "chg": 2.77,
+          "code": "300907",
+          "name": "康平科技",
+          "price": 39.27,
+          "chg": 2.94,
+          "main_net": null
+        },
+        {
+          "code": "600580",
+          "name": "卧龙电驱",
+          "price": 23.84,
+          "chg": 2.76,
           "main_net": null
         }
       ],
@@ -58,43 +58,43 @@
       "name": "自动化设备",
       "bk": "BK1237",
       "phase": "主升",
-      "pct_5d": 3.31,
-      "pct_20d": 6.82,
+      "pct_5d": 3.78,
+      "pct_20d": 5.75,
       "cons_count": 82,
       "leaders": [
         {
+          "code": "002979",
+          "name": "雷赛智能",
+          "price": 57.99,
+          "chg": 10.0,
+          "main_net": null
+        },
+        {
+          "code": "688160",
+          "name": "步科股份",
+          "price": 108.76,
+          "chg": 9.31,
+          "main_net": null
+        },
+        {
+          "code": "688025",
+          "name": "杰普特",
+          "price": 327.23,
+          "chg": 8.13,
+          "main_net": null
+        },
+        {
           "code": "688320",
           "name": "禾川科技",
-          "price": 36.17,
-          "chg": 9.91,
+          "price": 35.4,
+          "chg": 7.57,
           "main_net": null
         },
         {
           "code": "300400",
           "name": "劲拓股份",
-          "price": 21.87,
-          "chg": 8.81,
-          "main_net": null
-        },
-        {
-          "code": "300278",
-          "name": "华昌达",
-          "price": 4.45,
-          "chg": 7.75,
-          "main_net": null
-        },
-        {
-          "code": "002979",
-          "name": "雷赛智能",
-          "price": 56.49,
-          "chg": 7.15,
-          "main_net": null
-        },
-        {
-          "code": "301510",
-          "name": "固高科技",
-          "price": 29.56,
-          "chg": 6.99,
+          "price": 21.51,
+          "chg": 7.01,
           "main_net": null
         }
       ],
@@ -104,47 +104,93 @@
       "name": "小家电",
       "bk": "BK1244",
       "phase": "启动",
-      "pct_5d": 4.67,
-      "pct_20d": 2.5,
+      "pct_5d": 4.92,
+      "pct_20d": 2.74,
       "cons_count": 21,
       "leaders": [
         {
           "code": "003023",
           "name": "彩虹集团",
-          "price": 25.15,
-          "chg": 6.57,
-          "main_net": null
-        },
-        {
-          "code": "002403",
-          "name": "爱仕达",
-          "price": 10.66,
-          "chg": 2.11,
+          "price": 25.24,
+          "chg": 6.95,
           "main_net": null
         },
         {
           "code": "603355",
           "name": "莱克电气",
-          "price": 38.66,
-          "chg": 1.74,
+          "price": 38.79,
+          "chg": 2.08,
+          "main_net": null
+        },
+        {
+          "code": "002403",
+          "name": "爱仕达",
+          "price": 10.65,
+          "chg": 2.01,
           "main_net": null
         },
         {
           "code": "605555",
           "name": "德昌股份",
-          "price": 12.09,
-          "chg": 1.09,
+          "price": 12.1,
+          "chg": 1.17,
           "main_net": null
         },
         {
-          "code": "603219",
-          "name": "富佳股份",
-          "price": 12.83,
-          "chg": 0.23,
+          "code": "300824",
+          "name": "北鼎股份",
+          "price": 9.43,
+          "chg": 0.96,
           "main_net": null
         }
       ],
       "match": "exact"
+    },
+    {
+      "name": "煤炭开采加工",
+      "bk": null,
+      "phase": "启动",
+      "pct_5d": 4.55,
+      "pct_20d": 0.5,
+      "cons_count": 20,
+      "leaders": [
+        {
+          "code": "601001",
+          "name": "晋控煤业",
+          "price": 16.88,
+          "chg": 6.9,
+          "main_net": null
+        },
+        {
+          "code": "600256",
+          "name": "广汇能源",
+          "price": 7.84,
+          "chg": 5.23,
+          "main_net": null
+        },
+        {
+          "code": "600546",
+          "name": "山煤国际",
+          "price": 11.5,
+          "chg": 4.36,
+          "main_net": null
+        },
+        {
+          "code": "600188",
+          "name": "兖矿能源",
+          "price": 18.13,
+          "chg": 3.96,
+          "main_net": null
+        },
+        {
+          "code": "601101",
+          "name": "昊华能源",
+          "price": 11.65,
+          "chg": 3.93,
+          "main_net": null
+        }
+      ],
+      "match": "ths"
     },
     {
       "name": "汽车整车",
@@ -164,86 +210,40 @@
         {
           "code": "600375",
           "name": "汉马科技",
-          "price": 3.26,
-          "chg": 3.16,
+          "price": 3.43,
+          "chg": 8.54,
           "main_net": null
         },
         {
           "code": "000951",
           "name": "中国重汽",
-          "price": 19.84,
-          "chg": 0.86,
+          "price": 19.73,
+          "chg": 0.31,
+          "main_net": null
+        },
+        {
+          "code": "600104",
+          "name": "上汽集团",
+          "price": 9.36,
+          "chg": -0.11,
           "main_net": null
         },
         {
           "code": "000957",
           "name": "中通客车",
-          "price": 9.16,
-          "chg": -0.54,
-          "main_net": null
-        },
-        {
-          "code": "600006",
-          "name": "东风股份",
-          "price": 4.75,
-          "chg": -0.63,
+          "price": 9.1,
+          "chg": -1.19,
           "main_net": null
         }
       ],
       "match": "ths"
     },
     {
-      "name": "汽车服务及其他",
-      "bk": "BK1016",
-      "phase": "启动",
-      "pct_5d": 4.2,
-      "pct_20d": 1.52,
-      "cons_count": 8,
-      "leaders": [
-        {
-          "code": "300825",
-          "name": "阿尔特",
-          "price": 13.47,
-          "chg": 3.14,
-          "main_net": null
-        },
-        {
-          "code": "301215",
-          "name": "中汽股份",
-          "price": 5.53,
-          "chg": 1.47,
-          "main_net": null
-        },
-        {
-          "code": "900927",
-          "name": "物贸Ｂ股",
-          "price": 0.3,
-          "chg": -0.67,
-          "main_net": null
-        },
-        {
-          "code": "600822",
-          "name": "上海物贸",
-          "price": 7.84,
-          "chg": -0.88,
-          "main_net": null
-        },
-        {
-          "code": "000757",
-          "name": "浩物股份",
-          "price": 3.37,
-          "chg": -1.17,
-          "main_net": null
-        }
-      ],
-      "match": "alias:exact"
-    },
-    {
       "name": "汽车零部件",
       "bk": "BK0481",
       "phase": "启动",
-      "pct_5d": 3.91,
-      "pct_20d": 1.39,
+      "pct_5d": 4.25,
+      "pct_20d": 3.31,
       "cons_count": 100,
       "leaders": [
         {
@@ -254,180 +254,88 @@
           "main_net": null
         },
         {
-          "code": "300643",
-          "name": "万通智控",
-          "price": 16.3,
-          "chg": 7.73,
-          "main_net": null
-        },
-        {
           "code": "603119",
           "name": "浙江荣泰",
-          "price": 65.54,
-          "chg": 5.95,
+          "price": 66.72,
+          "chg": 7.86,
           "main_net": null
         },
         {
-          "code": "000700",
-          "name": "模塑科技",
-          "price": 17.71,
-          "chg": 4.92,
+          "code": "301221",
+          "name": "光庭信息",
+          "price": 26.3,
+          "chg": 6.95,
           "main_net": null
         },
         {
-          "code": "002920",
-          "name": "德赛西威",
-          "price": 81.6,
-          "chg": 4.19,
+          "code": "300643",
+          "name": "万通智控",
+          "price": 16.11,
+          "chg": 6.48,
+          "main_net": null
+        },
+        {
+          "code": "002048",
+          "name": "宁波华翔",
+          "price": 20.64,
+          "chg": 6.12,
           "main_net": null
         }
       ],
       "match": "exact"
     },
     {
-      "name": "教育",
-      "bk": "BK0740",
+      "name": "汽车服务及其他",
+      "bk": "BK1016",
       "phase": "启动",
-      "pct_5d": 3.8,
-      "pct_20d": 2.22,
-      "cons_count": 16,
+      "pct_5d": 3.99,
+      "pct_20d": 1.05,
+      "cons_count": 8,
       "leaders": [
         {
-          "code": "300010",
-          "name": "ST豆神",
-          "price": 3.43,
-          "chg": 5.86,
+          "code": "300825",
+          "name": "阿尔特",
+          "price": 13.6,
+          "chg": 4.13,
           "main_net": null
         },
         {
-          "code": "300338",
-          "name": "*ST开元",
-          "price": 1.48,
-          "chg": 4.23,
+          "code": "301215",
+          "name": "中汽股份",
+          "price": 5.49,
+          "chg": 0.73,
           "main_net": null
         },
         {
-          "code": "300688",
-          "name": "创业黑马",
-          "price": 35.93,
-          "chg": 2.8,
-          "main_net": null
-        },
-        {
-          "code": "600730",
-          "name": "*ST高科",
-          "price": 7.12,
-          "chg": 1.28,
-          "main_net": null
-        },
-        {
-          "code": "300192",
-          "name": "科德教育",
-          "price": 17.22,
-          "chg": 0.53,
-          "main_net": null
-        }
-      ],
-      "match": "exact"
-    },
-    {
-      "name": "机场航运",
-      "bk": "BK0420",
-      "phase": "启动",
-      "pct_5d": 3.44,
-      "pct_20d": 0.41,
-      "cons_count": 14,
-      "leaders": [
-        {
-          "code": "900945",
-          "name": "海控B股",
-          "price": 0.18,
+          "code": "900927",
+          "name": "物贸Ｂ股",
+          "price": 0.3,
           "chg": 0.0,
           "main_net": null
         },
         {
-          "code": "600004",
-          "name": "白云机场",
-          "price": 8.19,
-          "chg": -0.49,
+          "code": "000757",
+          "name": "浩物股份",
+          "price": 3.37,
+          "chg": -1.17,
           "main_net": null
         },
         {
-          "code": "000099",
-          "name": "中信海直",
-          "price": 11.19,
-          "chg": -0.53,
-          "main_net": null
-        },
-        {
-          "code": "600897",
-          "name": "厦门空港",
-          "price": 14.08,
-          "chg": -0.98,
-          "main_net": null
-        },
-        {
-          "code": "000089",
-          "name": "深圳机场",
-          "price": 6.67,
-          "chg": -1.04,
+          "code": "600335",
+          "name": "国机汽车",
+          "price": 5.22,
+          "chg": -1.51,
           "main_net": null
         }
       ],
       "match": "alias:exact"
     },
     {
-      "name": "煤炭开采加工",
-      "bk": null,
-      "phase": "启动",
-      "pct_5d": 3.05,
-      "pct_20d": 0.12,
-      "cons_count": 20,
-      "leaders": [
-        {
-          "code": "601001",
-          "name": "晋控煤业",
-          "price": 16.77,
-          "chg": 6.21,
-          "main_net": null
-        },
-        {
-          "code": "600256",
-          "name": "广汇能源",
-          "price": 7.83,
-          "chg": 5.1,
-          "main_net": null
-        },
-        {
-          "code": "600123",
-          "name": "兰花科创",
-          "price": 5.88,
-          "chg": 5.0,
-          "main_net": null
-        },
-        {
-          "code": "600188",
-          "name": "兖矿能源",
-          "price": 18.12,
-          "chg": 3.9,
-          "main_net": null
-        },
-        {
-          "code": "601101",
-          "name": "昊华能源",
-          "price": 11.63,
-          "chg": 3.75,
-          "main_net": null
-        }
-      ],
-      "match": "ths"
-    },
-    {
       "name": "电网设备",
       "bk": "BK0457",
       "phase": "启动",
-      "pct_5d": 2.92,
-      "pct_20d": -0.1,
+      "pct_5d": 3.6,
+      "pct_20d": -0.39,
       "cons_count": 86,
       "leaders": [
         {
@@ -438,31 +346,261 @@
           "main_net": null
         },
         {
-          "code": "300853",
-          "name": "申昊科技",
-          "price": 27.17,
-          "chg": 4.3,
-          "main_net": null
-        },
-        {
           "code": "300933",
           "name": "中辰股份",
-          "price": 6.01,
-          "chg": 3.09,
+          "price": 6.11,
+          "chg": 4.8,
           "main_net": null
         },
         {
-          "code": "300490",
-          "name": "华自科技",
-          "price": 8.85,
-          "chg": 2.08,
+          "code": "300853",
+          "name": "申昊科技",
+          "price": 26.79,
+          "chg": 2.84,
           "main_net": null
         },
         {
-          "code": "002090",
-          "name": "金智科技",
-          "price": 8.48,
-          "chg": 1.8,
+          "code": "688676",
+          "name": "金盘科技",
+          "price": 51.65,
+          "chg": 2.36,
+          "main_net": null
+        },
+        {
+          "code": "603829",
+          "name": "洛凯股份",
+          "price": 12.66,
+          "chg": 1.85,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "机场航运",
+      "bk": "BK0420",
+      "phase": "启动",
+      "pct_5d": 3.21,
+      "pct_20d": 0.92,
+      "cons_count": 14,
+      "leaders": [
+        {
+          "code": "900945",
+          "name": "海控B股",
+          "price": 0.18,
+          "chg": -0.56,
+          "main_net": null
+        },
+        {
+          "code": "600009",
+          "name": "上海机场",
+          "price": 25.01,
+          "chg": -0.91,
+          "main_net": null
+        },
+        {
+          "code": "600004",
+          "name": "白云机场",
+          "price": 8.15,
+          "chg": -0.97,
+          "main_net": null
+        },
+        {
+          "code": "000099",
+          "name": "中信海直",
+          "price": 11.13,
+          "chg": -1.07,
+          "main_net": null
+        },
+        {
+          "code": "601111",
+          "name": "中国国航",
+          "price": 6.26,
+          "chg": -1.42,
+          "main_net": null
+        }
+      ],
+      "match": "alias:exact"
+    },
+    {
+      "name": "互联网电商",
+      "bk": "BK1268",
+      "phase": "启动",
+      "pct_5d": 3.2,
+      "pct_20d": -0.01,
+      "cons_count": 17,
+      "leaders": [
+        {
+          "code": "300518",
+          "name": "新迅达",
+          "price": 15.45,
+          "chg": 4.67,
+          "main_net": null
+        },
+        {
+          "code": "603613",
+          "name": "国联股份",
+          "price": 16.27,
+          "chg": 0.43,
+          "main_net": null
+        },
+        {
+          "code": "002024",
+          "name": "ST易购",
+          "price": 1.02,
+          "chg": 0.0,
+          "main_net": null
+        },
+        {
+          "code": "300792",
+          "name": "壹网壹创",
+          "price": 20.53,
+          "chg": -0.19,
+          "main_net": null
+        },
+        {
+          "code": "002803",
+          "name": "吉宏股份",
+          "price": 13.18,
+          "chg": -0.68,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "家居用品",
+      "bk": "BK0440",
+      "phase": "启动",
+      "pct_5d": 3.05,
+      "pct_20d": 1.61,
+      "cons_count": 73,
+      "leaders": [
+        {
+          "code": "603272",
+          "name": "*ST联翔",
+          "price": 12.15,
+          "chg": 9.86,
+          "main_net": null
+        },
+        {
+          "code": "301193",
+          "name": "家联科技",
+          "price": 17.95,
+          "chg": 4.36,
+          "main_net": null
+        },
+        {
+          "code": "002631",
+          "name": "德尔未来",
+          "price": 8.71,
+          "chg": 2.71,
+          "main_net": null
+        },
+        {
+          "code": "301061",
+          "name": "匠心家居",
+          "price": 53.92,
+          "chg": 2.31,
+          "main_net": null
+        },
+        {
+          "code": "603838",
+          "name": "四通股份",
+          "price": 11.09,
+          "chg": 1.0,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "教育",
+      "bk": "BK0740",
+      "phase": "启动",
+      "pct_5d": 3.03,
+      "pct_20d": 2.38,
+      "cons_count": 16,
+      "leaders": [
+        {
+          "code": "300010",
+          "name": "ST豆神",
+          "price": 3.41,
+          "chg": 5.25,
+          "main_net": null
+        },
+        {
+          "code": "300338",
+          "name": "*ST开元",
+          "price": 1.46,
+          "chg": 2.82,
+          "main_net": null
+        },
+        {
+          "code": "300688",
+          "name": "创业黑马",
+          "price": 35.25,
+          "chg": 0.86,
+          "main_net": null
+        },
+        {
+          "code": "000526",
+          "name": "学大教育",
+          "price": 34.0,
+          "chg": -0.53,
+          "main_net": null
+        },
+        {
+          "code": "300192",
+          "name": "科德教育",
+          "price": 16.99,
+          "chg": -0.82,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "服装家纺",
+      "bk": "BK1225",
+      "phase": "启动",
+      "pct_5d": 2.98,
+      "pct_20d": 3.41,
+      "cons_count": 58,
+      "leaders": [
+        {
+          "code": "603307",
+          "name": "扬州金泉",
+          "price": 26.41,
+          "chg": 1.97,
+          "main_net": null
+        },
+        {
+          "code": "603665",
+          "name": "康隆达",
+          "price": 20.56,
+          "chg": 1.78,
+          "main_net": null
+        },
+        {
+          "code": "603001",
+          "name": "奥康国际",
+          "price": 10.18,
+          "chg": 1.39,
+          "main_net": null
+        },
+        {
+          "code": "605003",
+          "name": "众望布艺",
+          "price": 23.82,
+          "chg": 1.28,
+          "main_net": null
+        },
+        {
+          "code": "603608",
+          "name": "天创股份",
+          "price": 23.55,
+          "chg": 1.03,
           "main_net": null
         }
       ],
@@ -484,31 +622,31 @@
           "main_net": null
         },
         {
-          "code": "688155",
-          "name": "先惠技术",
-          "price": 47.5,
-          "chg": 6.55,
+          "code": "688772",
+          "name": "珠海冠宇",
+          "price": 15.15,
+          "chg": 6.32,
+          "main_net": null
+        },
+        {
+          "code": "001283",
+          "name": "豪鹏科技",
+          "price": 50.9,
+          "chg": 6.31,
           "main_net": null
         },
         {
           "code": "688778",
           "name": "厦钨新能",
-          "price": 41.7,
-          "chg": 6.3,
+          "price": 41.11,
+          "chg": 4.79,
           "main_net": null
         },
         {
-          "code": "301662",
-          "name": "宏工科技",
-          "price": 62.25,
-          "chg": 6.23,
-          "main_net": null
-        },
-        {
-          "code": "688006",
-          "name": "杭可科技",
-          "price": 17.4,
-          "chg": 5.45,
+          "code": "002850",
+          "name": "科达利",
+          "price": 163.52,
+          "chg": 4.15,
           "main_net": null
         }
       ],
@@ -523,38 +661,38 @@
       "cons_count": 29,
       "leaders": [
         {
-          "code": "300483",
-          "name": "首华燃气",
-          "price": 18.57,
-          "chg": 1.81,
+          "code": "600903",
+          "name": "贵州燃气",
+          "price": 6.25,
+          "chg": 1.63,
           "main_net": null
         },
         {
-          "code": "600903",
-          "name": "贵州燃气",
-          "price": 6.26,
-          "chg": 1.79,
+          "code": "300483",
+          "name": "首华燃气",
+          "price": 18.4,
+          "chg": 0.88,
+          "main_net": null
+        },
+        {
+          "code": "000593",
+          "name": "德龙汇能",
+          "price": 20.62,
+          "chg": 0.44,
           "main_net": null
         },
         {
           "code": "900913",
           "name": "国新B股",
           "price": 0.2,
-          "chg": 1.0,
+          "chg": 0.0,
           "main_net": null
         },
         {
           "code": "600803",
           "name": "新奥股份",
-          "price": 21.38,
-          "chg": -0.19,
-          "main_net": null
-        },
-        {
-          "code": "001331",
-          "name": "胜通能源",
-          "price": 28.38,
-          "chg": -0.42,
+          "price": 21.31,
+          "chg": -0.51,
           "main_net": null
         }
       ],
@@ -576,127 +714,127 @@
           "main_net": null
         },
         {
+          "code": "600821",
+          "name": "金开新能",
+          "price": 5.55,
+          "chg": 6.73,
+          "main_net": null
+        },
+        {
           "code": "600719",
           "name": "大连热电",
-          "price": 7.61,
-          "chg": 2.01,
+          "price": 7.74,
+          "chg": 3.75,
           "main_net": null
         },
         {
-          "code": "002218",
-          "name": "拓日新能",
-          "price": 3.1,
-          "chg": 0.98,
-          "main_net": null
-        },
-        {
-          "code": "301046",
-          "name": "能辉科技",
-          "price": 22.74,
-          "chg": 0.93,
+          "code": "001210",
+          "name": "金房能源",
+          "price": 18.65,
+          "chg": 1.97,
           "main_net": null
         },
         {
           "code": "001286",
           "name": "陕西能源",
-          "price": 9.9,
-          "chg": 0.41,
+          "price": 9.94,
+          "chg": 0.81,
           "main_net": null
         }
       ],
       "match": "exact"
     },
     {
-      "name": "家居用品",
-      "bk": "BK0440",
+      "name": "医疗器械",
+      "bk": "BK1041",
       "phase": "启动",
-      "pct_5d": 2.71,
-      "pct_20d": 1.28,
-      "cons_count": 73,
+      "pct_5d": 2.66,
+      "pct_20d": -0.69,
+      "cons_count": 95,
       "leaders": [
         {
-          "code": "603272",
-          "name": "*ST联翔",
-          "price": 12.04,
-          "chg": 8.86,
+          "code": "301234",
+          "name": "五洲医疗",
+          "price": 118.99,
+          "chg": 3.72,
           "main_net": null
         },
         {
-          "code": "002631",
-          "name": "德尔未来",
-          "price": 8.72,
-          "chg": 2.83,
+          "code": "688656",
+          "name": "浩欧博",
+          "price": 121.16,
+          "chg": 2.67,
           "main_net": null
         },
         {
-          "code": "301061",
-          "name": "匠心家居",
-          "price": 53.83,
-          "chg": 2.14,
+          "code": "301363",
+          "name": "美好医疗",
+          "price": 17.0,
+          "chg": 1.55,
           "main_net": null
         },
         {
-          "code": "603226",
-          "name": "菲林格尔",
-          "price": 21.14,
-          "chg": 2.08,
+          "code": "301093",
+          "name": "华兰股份",
+          "price": 45.15,
+          "chg": 1.23,
           "main_net": null
         },
         {
-          "code": "301193",
-          "name": "家联科技",
-          "price": 17.54,
-          "chg": 1.98,
+          "code": "688114",
+          "name": "华大智造",
+          "price": 49.83,
+          "chg": 0.36,
           "main_net": null
         }
       ],
       "match": "exact"
     },
     {
-      "name": "服装家纺",
-      "bk": "BK1225",
+      "name": "游戏",
+      "bk": "BK1046",
       "phase": "启动",
-      "pct_5d": 2.44,
-      "pct_20d": 2.88,
-      "cons_count": 58,
+      "pct_5d": 2.28,
+      "pct_20d": -5.32,
+      "cons_count": 24,
       "leaders": [
         {
-          "code": "603665",
-          "name": "康隆达",
-          "price": 20.8,
-          "chg": 2.97,
+          "code": "002174",
+          "name": "游族网络",
+          "price": 9.41,
+          "chg": 4.56,
           "main_net": null
         },
         {
-          "code": "603307",
-          "name": "扬州金泉",
-          "price": 26.61,
-          "chg": 2.74,
+          "code": "600892",
+          "name": "大晟文化",
+          "price": 4.54,
+          "chg": 1.11,
           "main_net": null
         },
         {
-          "code": "603608",
-          "name": "天创股份",
-          "price": 23.69,
-          "chg": 1.63,
+          "code": "002555",
+          "name": "三七互娱",
+          "price": 14.51,
+          "chg": 0.69,
           "main_net": null
         },
         {
-          "code": "301276",
-          "name": "嘉曼服饰",
-          "price": 15.19,
-          "chg": 1.06,
+          "code": "600633",
+          "name": "浙数文化",
+          "price": 9.71,
+          "chg": 0.52,
           "main_net": null
         },
         {
-          "code": "002193",
-          "name": "ST如意",
-          "price": 3.0,
-          "chg": 1.01,
+          "code": "300031",
+          "name": "宝通科技",
+          "price": 18.22,
+          "chg": 0.44,
           "main_net": null
         }
       ],
-      "match": "exact"
+      "match": "norm"
     },
     {
       "name": "美容护理",
@@ -704,88 +842,42 @@
       "phase": "启动",
       "pct_5d": 2.25,
       "pct_20d": 2.24,
-      "cons_count": 35,
+      "cons_count": 30,
       "leaders": [
-        {
-          "code": "920176",
-          "name": "维琪科技",
-          "price": 35.04,
-          "chg": 0.75,
-          "main_net": 22756.0
-        },
         {
           "code": "301108",
           "name": "洁雅股份",
-          "price": 40.78,
-          "chg": 0.69,
-          "main_net": 1570010.0
+          "price": 40.59,
+          "chg": 0.22,
+          "main_net": null
+        },
+        {
+          "code": "002243",
+          "name": "力合科创",
+          "price": 6.37,
+          "chg": -0.47,
+          "main_net": null
         },
         {
           "code": "300658",
           "name": "延江股份",
-          "price": 7.2,
-          "chg": 0.14,
-          "main_net": -464920.0
+          "price": 7.12,
+          "chg": -0.97,
+          "main_net": null
         },
         {
-          "code": "301059",
-          "name": "金三江",
-          "price": 10.11,
-          "chg": 0.0,
-          "main_net": 310588.0
+          "code": "002511",
+          "name": "中顺洁柔",
+          "price": 7.5,
+          "chg": -1.06,
+          "main_net": null
         },
         {
-          "code": "920982",
-          "name": "锦波生物",
-          "price": 122.88,
-          "chg": -0.1,
-          "main_net": -358515.0
-        }
-      ],
-      "match": "exact"
-    },
-    {
-      "name": "化学纤维",
-      "bk": "BK0471",
-      "phase": "启动",
-      "pct_5d": 2.21,
-      "pct_20d": -2.39,
-      "cons_count": 28,
-      "leaders": [
-        {
-          "code": "600810",
-          "name": "神马股份",
-          "price": 5.31,
-          "chg": 2.31,
-          "main_net": 10578438.0
-        },
-        {
-          "code": "600370",
-          "name": "*ST三房",
-          "price": 1.59,
-          "chg": 1.27,
-          "main_net": 5007911.0
-        },
-        {
-          "code": "002064",
-          "name": "华峰化学",
-          "price": 9.72,
-          "chg": 0.83,
-          "main_net": -2470785.0
-        },
-        {
-          "code": "688722",
-          "name": "同益中",
-          "price": 13.13,
-          "chg": 0.61,
-          "main_net": -172907.0
-        },
-        {
-          "code": "688295",
-          "name": "中复神鹰",
-          "price": 28.92,
-          "chg": 0.42,
-          "main_net": -1658666.0
+          "code": "300955",
+          "name": "嘉亨家化",
+          "price": 23.69,
+          "chg": -1.17,
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -794,44 +886,274 @@
       "name": "包装印刷",
       "bk": "BK1265",
       "phase": "启动",
-      "pct_5d": 1.94,
-      "pct_20d": -1.34,
-      "cons_count": 48,
+      "pct_5d": 2.18,
+      "pct_20d": -0.54,
+      "cons_count": 40,
       "leaders": [
         {
           "code": "301062",
           "name": "上海艾录",
-          "price": 7.77,
-          "chg": 4.16,
-          "main_net": 1615303.0
-        },
-        {
-          "code": "002787",
-          "name": "华源控股",
-          "price": 16.17,
-          "chg": 2.67,
-          "main_net": 4971619.0
-        },
-        {
-          "code": "002969",
-          "name": "嘉美包装",
-          "price": 8.08,
-          "chg": 1.25,
-          "main_net": 16200760.0
-        },
-        {
-          "code": "603429",
-          "name": "*ST集友",
-          "price": 5.2,
-          "chg": 1.17,
-          "main_net": 1492024.0
+          "price": 7.88,
+          "chg": 5.63,
+          "main_net": null
         },
         {
           "code": "002831",
           "name": "裕同科技",
-          "price": 26.08,
-          "chg": 1.12,
-          "main_net": -2909421.0
+          "price": 26.15,
+          "chg": 1.4,
+          "main_net": null
+        },
+        {
+          "code": "002787",
+          "name": "华源控股",
+          "price": 15.95,
+          "chg": 1.27,
+          "main_net": null
+        },
+        {
+          "code": "002969",
+          "name": "嘉美包装",
+          "price": 8.05,
+          "chg": 0.88,
+          "main_net": null
+        },
+        {
+          "code": "301198",
+          "name": "喜悦智行",
+          "price": 11.56,
+          "chg": 0.78,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "农产品加工",
+      "bk": "BK1256",
+      "phase": "启动",
+      "pct_5d": 2.14,
+      "pct_20d": -0.37,
+      "cons_count": 25,
+      "leaders": [
+        {
+          "code": "002086",
+          "name": "东方海洋",
+          "price": 6.98,
+          "chg": 4.49,
+          "main_net": null
+        },
+        {
+          "code": "003030",
+          "name": "祖名股份",
+          "price": 24.06,
+          "chg": 1.48,
+          "main_net": null
+        },
+        {
+          "code": "200019",
+          "name": "深粮B",
+          "price": 3.13,
+          "chg": -0.32,
+          "main_net": null
+        },
+        {
+          "code": "200505",
+          "name": "京粮B",
+          "price": 1.8,
+          "chg": -0.55,
+          "main_net": null
+        },
+        {
+          "code": "000972",
+          "name": "*ST中基",
+          "price": 3.59,
+          "chg": -0.83,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "小金属",
+      "bk": "BK1027",
+      "phase": "启动",
+      "pct_5d": 2.14,
+      "pct_20d": 2.05,
+      "cons_count": 25,
+      "leaders": [
+        {
+          "code": "002182",
+          "name": "宝武镁业",
+          "price": 10.11,
+          "chg": 5.75,
+          "main_net": null
+        },
+        {
+          "code": "000688",
+          "name": "国城矿业",
+          "price": 18.9,
+          "chg": 3.79,
+          "main_net": null
+        },
+        {
+          "code": "002378",
+          "name": "章源钨业",
+          "price": 15.88,
+          "chg": 1.86,
+          "main_net": null
+        },
+        {
+          "code": "000657",
+          "name": "中钨高新",
+          "price": 36.39,
+          "chg": 1.42,
+          "main_net": null
+        },
+        {
+          "code": "600549",
+          "name": "厦门钨业",
+          "price": 33.63,
+          "chg": 1.11,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "中药",
+      "bk": "BK1040",
+      "phase": "启动",
+      "pct_5d": 2.09,
+      "pct_20d": -0.98,
+      "cons_count": 64,
+      "leaders": [
+        {
+          "code": "002728",
+          "name": "特一药业",
+          "price": 8.59,
+          "chg": 4.0,
+          "main_net": null
+        },
+        {
+          "code": "300147",
+          "name": "*ST香雪",
+          "price": 6.04,
+          "chg": 1.34,
+          "main_net": null
+        },
+        {
+          "code": "605199",
+          "name": "ST葫芦娃",
+          "price": 5.09,
+          "chg": 0.0,
+          "main_net": null
+        },
+        {
+          "code": "000623",
+          "name": "吉林敖东",
+          "price": 17.24,
+          "chg": -0.69,
+          "main_net": null
+        },
+        {
+          "code": "600518",
+          "name": "康美药业",
+          "price": 1.22,
+          "chg": -0.81,
+          "main_net": null
+        }
+      ],
+      "match": "norm"
+    },
+    {
+      "name": "金属新材料",
+      "bk": "BK1288",
+      "phase": "启动",
+      "pct_5d": 2.04,
+      "pct_20d": 4.17,
+      "cons_count": 33,
+      "leaders": [
+        {
+          "code": "300224",
+          "name": "正海磁材",
+          "price": 13.49,
+          "chg": 4.17,
+          "main_net": null
+        },
+        {
+          "code": "300811",
+          "name": "铂科新材",
+          "price": 57.09,
+          "chg": 2.33,
+          "main_net": null
+        },
+        {
+          "code": "300748",
+          "name": "金力永磁",
+          "price": 24.05,
+          "chg": 1.82,
+          "main_net": null
+        },
+        {
+          "code": "603124",
+          "name": "江南新材",
+          "price": 71.47,
+          "chg": 0.99,
+          "main_net": null
+        },
+        {
+          "code": "300127",
+          "name": "银河磁体",
+          "price": 21.28,
+          "chg": 0.66,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "化学纤维",
+      "bk": "BK0471",
+      "phase": "启动",
+      "pct_5d": 1.99,
+      "pct_20d": -3.22,
+      "cons_count": 26,
+      "leaders": [
+        {
+          "code": "603073",
+          "name": "彩蝶实业",
+          "price": 18.19,
+          "chg": 2.08,
+          "main_net": null
+        },
+        {
+          "code": "600370",
+          "name": "*ST三房",
+          "price": 1.59,
+          "chg": 1.27,
+          "main_net": null
+        },
+        {
+          "code": "000677",
+          "name": "ST海龙",
+          "price": 1.67,
+          "chg": 0.0,
+          "main_net": null
+        },
+        {
+          "code": "688722",
+          "name": "同益中",
+          "price": 13.03,
+          "chg": -0.15,
+          "main_net": null
+        },
+        {
+          "code": "000949",
+          "name": "新乡化纤",
+          "price": 4.81,
+          "chg": -0.21,
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -842,42 +1164,88 @@
       "phase": "启动",
       "pct_5d": 1.93,
       "pct_20d": 2.54,
-      "cons_count": 11,
+      "cons_count": 12,
       "leaders": [
         {
-          "code": "002668",
-          "name": "TCL智家",
-          "price": 10.3,
-          "chg": 0.78,
-          "main_net": -12279971.0
-        },
-        {
-          "code": "000651",
-          "name": "格力电器",
-          "price": 39.68,
-          "chg": -1.05,
-          "main_net": -110227266.0
-        },
-        {
-          "code": "600690",
-          "name": "海尔智家",
-          "price": 23.47,
-          "chg": -1.1,
-          "main_net": -39156416.0
+          "code": "200016",
+          "name": "*ST康佳B",
+          "price": 0.71,
+          "chg": 0.0,
+          "main_net": null
         },
         {
           "code": "200521",
           "name": "虹美菱B",
-          "price": 2.6,
-          "chg": -1.52,
-          "main_net": 0.0
+          "price": 2.62,
+          "chg": -0.76,
+          "main_net": null
         },
         {
-          "code": "000333",
-          "name": "美的集团",
-          "price": 93.0,
-          "chg": -1.77,
-          "main_net": -118897131.0
+          "code": "600690",
+          "name": "海尔智家",
+          "price": 23.48,
+          "chg": -1.05,
+          "main_net": null
+        },
+        {
+          "code": "002668",
+          "name": "TCL智家",
+          "price": 10.1,
+          "chg": -1.17,
+          "main_net": null
+        },
+        {
+          "code": "000651",
+          "name": "格力电器",
+          "price": 39.62,
+          "chg": -1.2,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "钢铁",
+      "bk": "BK0479",
+      "phase": "启动",
+      "pct_5d": 1.93,
+      "pct_20d": -2.36,
+      "cons_count": 46,
+      "leaders": [
+        {
+          "code": "600126",
+          "name": "杭钢股份",
+          "price": 6.27,
+          "chg": 5.03,
+          "main_net": null
+        },
+        {
+          "code": "001203",
+          "name": "大中矿业",
+          "price": 15.96,
+          "chg": 1.01,
+          "main_net": null
+        },
+        {
+          "code": "600282",
+          "name": "南钢股份",
+          "price": 4.71,
+          "chg": 0.86,
+          "main_net": null
+        },
+        {
+          "code": "000708",
+          "name": "中信特钢",
+          "price": 12.61,
+          "chg": 0.08,
+          "main_net": null
+        },
+        {
+          "code": "200761",
+          "name": "本钢板Ｂ",
+          "price": 0.73,
+          "chg": 0.0,
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -888,42 +1256,42 @@
       "phase": "启动",
       "pct_5d": 1.89,
       "pct_20d": 3.65,
-      "cons_count": 100,
+      "cons_count": 91,
       "leaders": [
         {
-          "code": "688360",
-          "name": "德马科技",
-          "price": 20.35,
-          "chg": 17.09,
-          "main_net": 39231347.0
+          "code": "603667",
+          "name": "五洲新春",
+          "price": 64.6,
+          "chg": 4.9,
+          "main_net": null
         },
         {
-          "code": "600592",
-          "name": "龙溪股份",
-          "price": 16.5,
-          "chg": 7.56,
-          "main_net": 39267487.0
+          "code": "603662",
+          "name": "柯力传感",
+          "price": 64.99,
+          "chg": 4.86,
+          "main_net": null
         },
         {
-          "code": "603400",
-          "name": "华之杰",
-          "price": 36.4,
-          "chg": 6.74,
-          "main_net": 4992237.0
+          "code": "688622",
+          "name": "*ST禾信",
+          "price": 117.45,
+          "chg": 4.13,
+          "main_net": null
         },
         {
-          "code": "300809",
-          "name": "华辰装备",
-          "price": 22.93,
-          "chg": 6.6,
-          "main_net": 53776856.0
+          "code": "603331",
+          "name": "百达精工",
+          "price": 10.09,
+          "chg": 3.59,
+          "main_net": null
         },
         {
-          "code": "688583",
-          "name": "思看科技",
-          "price": 62.38,
-          "chg": 6.27,
-          "main_net": 4311188.0
+          "code": "300257",
+          "name": "开山股份",
+          "price": 12.46,
+          "chg": 2.55,
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -933,89 +1301,89 @@
       "bk": "BK0731",
       "phase": "启动",
       "pct_5d": 1.84,
-      "pct_20d": 0.41,
-      "cons_count": 62,
+      "pct_20d": 0.4,
+      "cons_count": 60,
       "leaders": [
+        {
+          "code": "002538",
+          "name": "ST司特",
+          "price": 6.5,
+          "chg": 1.56,
+          "main_net": null
+        },
         {
           "code": "002539",
           "name": "云图控股",
-          "price": 11.61,
-          "chg": 2.38,
-          "main_net": -26573953.0
+          "price": 11.5,
+          "chg": 1.41,
+          "main_net": null
         },
         {
           "code": "603360",
           "name": "百傲化学",
-          "price": 11.75,
-          "chg": 2.35,
-          "main_net": 3271693.0
-        },
-        {
-          "code": "300804",
-          "name": "广康生化",
-          "price": 42.24,
-          "chg": 1.83,
-          "main_net": 6218499.0
-        },
-        {
-          "code": "002538",
-          "name": "ST司特",
-          "price": 6.51,
-          "chg": 1.72,
-          "main_net": 5209.0
+          "price": 11.64,
+          "chg": 1.39,
+          "main_net": null
         },
         {
           "code": "000408",
           "name": "藏格矿业",
-          "price": 62.39,
-          "chg": 1.71,
-          "main_net": -157415.0
+          "price": 61.92,
+          "chg": 0.95,
+          "main_net": null
+        },
+        {
+          "code": "300804",
+          "name": "广康生化",
+          "price": 41.71,
+          "chg": 0.55,
+          "main_net": null
         }
       ],
       "match": "exact"
     },
     {
-      "name": "医疗器械",
-      "bk": "BK1041",
+      "name": "专用设备",
+      "bk": "BK0910",
       "phase": "启动",
-      "pct_5d": 1.83,
-      "pct_20d": -1.49,
-      "cons_count": 100,
+      "pct_5d": 1.8,
+      "pct_20d": 0.93,
+      "cons_count": 90,
       "leaders": [
         {
-          "code": "301234",
-          "name": "五洲医疗",
-          "price": 121.02,
-          "chg": 5.49,
-          "main_net": 15566439.0
+          "code": "301661",
+          "name": "猎奇智能",
+          "price": 556.0,
+          "chg": 11.42,
+          "main_net": null
         },
         {
-          "code": "002432",
-          "name": "九安医疗",
-          "price": 57.31,
-          "chg": 1.83,
-          "main_net": -78557712.0
+          "code": "603337",
+          "name": "杰克科技",
+          "price": 44.6,
+          "chg": 5.86,
+          "main_net": null
         },
         {
-          "code": "688677",
-          "name": "海泰新光",
-          "price": 46.2,
-          "chg": 1.67,
-          "main_net": -3155069.0
+          "code": "300382",
+          "name": "斯莱克",
+          "price": 10.77,
+          "chg": 3.86,
+          "main_net": null
         },
         {
-          "code": "688114",
-          "name": "华大智造",
-          "price": 50.36,
-          "chg": 1.43,
-          "main_net": 11363069.0
+          "code": "600499",
+          "name": "科达制造",
+          "price": 13.75,
+          "chg": 2.38,
+          "main_net": null
         },
         {
-          "code": "688656",
-          "name": "浩欧博",
-          "price": 119.66,
-          "chg": 1.4,
-          "main_net": 3282519.0
+          "code": "300836",
+          "name": "佰奥智能",
+          "price": 35.93,
+          "chg": 1.93,
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -1026,134 +1394,226 @@
       "phase": "启动",
       "pct_5d": 1.78,
       "pct_20d": 2.83,
-      "cons_count": 35,
+      "cons_count": 28,
       "leaders": [
         {
           "code": "601100",
           "name": "恒立液压",
-          "price": 113.2,
-          "chg": 5.58,
-          "main_net": 106574716.0
-        },
-        {
-          "code": "603298",
-          "name": "杭叉集团",
-          "price": 25.04,
-          "chg": 3.56,
-          "main_net": -2736161.0
+          "price": 112.89,
+          "chg": 5.29,
+          "main_net": null
         },
         {
           "code": "301446",
           "name": "福事特",
-          "price": 50.1,
-          "chg": 3.36,
-          "main_net": 5590483.0
+          "price": 50.01,
+          "chg": 3.18,
+          "main_net": null
         },
         {
-          "code": "920839",
-          "name": "万通液压",
-          "price": 21.61,
-          "chg": 2.47,
-          "main_net": -85415.0
+          "code": "603298",
+          "name": "杭叉集团",
+          "price": 24.76,
+          "chg": 2.4,
+          "main_net": null
+        },
+        {
+          "code": "001226",
+          "name": "拓山重工",
+          "price": 43.58,
+          "chg": 1.35,
+          "main_net": null
         },
         {
           "code": "603611",
           "name": "诺力股份",
-          "price": 14.96,
-          "chg": 2.05,
-          "main_net": 2898410.0
+          "price": 14.85,
+          "chg": 1.3,
+          "main_net": null
         }
       ],
       "match": "exact"
     },
     {
-      "name": "中药",
-      "bk": "BK1040",
+      "name": "医疗服务",
+      "bk": "BK0727",
       "phase": "启动",
-      "pct_5d": 1.76,
-      "pct_20d": -1.31,
-      "cons_count": 66,
+      "pct_5d": 1.73,
+      "pct_20d": -0.69,
+      "cons_count": 53,
       "leaders": [
         {
-          "code": "002728",
-          "name": "特一药业",
-          "price": 8.74,
-          "chg": 5.81,
-          "main_net": 82881025.0
+          "code": "300759",
+          "name": "康龙化成",
+          "price": 45.94,
+          "chg": 4.43,
+          "main_net": null
         },
         {
-          "code": "300147",
-          "name": "*ST香雪",
-          "price": 6.03,
-          "chg": 1.17,
-          "main_net": -196464.0
+          "code": "300363",
+          "name": "博腾股份",
+          "price": 22.45,
+          "chg": 3.94,
+          "main_net": null
         },
         {
-          "code": "920266",
-          "name": "生物谷",
-          "price": 5.87,
-          "chg": 0.17,
-          "main_net": 0.0
+          "code": "688131",
+          "name": "皓元医药",
+          "price": 89.52,
+          "chg": 3.64,
+          "main_net": null
         },
         {
-          "code": "002864",
-          "name": "盘龙药业",
-          "price": 19.61,
-          "chg": -0.05,
-          "main_net": -789587.0
+          "code": "688202",
+          "name": "美迪西",
+          "price": 68.02,
+          "chg": 2.9,
+          "main_net": null
         },
         {
-          "code": "920433",
-          "name": "大唐药业",
-          "price": 3.86,
-          "chg": -0.26,
-          "main_net": 0.0
+          "code": "603259",
+          "name": "药明康德",
+          "price": 150.5,
+          "chg": 2.84,
+          "main_net": null
         }
       ],
-      "match": "norm"
+      "match": "exact"
     },
     {
-      "name": "化学制品",
-      "bk": "BK0538",
+      "name": "环境治理",
+      "bk": "BK1235",
       "phase": "启动",
-      "pct_5d": 1.75,
-      "pct_20d": -0.91,
-      "cons_count": 100,
+      "pct_5d": 1.71,
+      "pct_20d": -2.84,
+      "cons_count": 99,
       "leaders": [
         {
-          "code": "688157",
-          "name": "松井股份",
-          "price": 17.11,
-          "chg": 3.89,
-          "main_net": 1243627.0
+          "code": "300152",
+          "name": "*ST动力",
+          "price": 0.94,
+          "chg": 20.51,
+          "main_net": 13468864.0
         },
         {
-          "code": "688350",
-          "name": "富淼科技",
-          "price": 22.62,
-          "chg": 2.96,
-          "main_net": -967850.0
+          "code": "000068",
+          "name": "华控赛格",
+          "price": 2.92,
+          "chg": 10.19,
+          "main_net": 28876604.0
         },
         {
-          "code": "603683",
-          "name": "晶华新材",
-          "price": 14.66,
-          "chg": 2.66,
-          "main_net": 19635356.0
+          "code": "000546",
+          "name": "金圆股份",
+          "price": 3.93,
+          "chg": 10.08,
+          "main_net": 27599812.0
         },
         {
-          "code": "002497",
-          "name": "雅化集团",
-          "price": 11.97,
-          "chg": 2.4,
-          "main_net": 22231115.0
+          "code": "603686",
+          "name": "福龙马",
+          "price": 13.43,
+          "chg": 6.17,
+          "main_net": 45961199.0
         },
         {
-          "code": "001381",
-          "name": "皇冠新材",
-          "price": 32.74,
-          "chg": 2.31,
-          "main_net": 2486889.0
+          "code": "600187",
+          "name": "*ST国中",
+          "price": 1.09,
+          "chg": 4.81,
+          "main_net": 529114.0
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "医药商业",
+      "bk": "BK1042",
+      "phase": "启动",
+      "pct_5d": 1.68,
+      "pct_20d": -1.31,
+      "cons_count": 32,
+      "leaders": [
+        {
+          "code": "603939",
+          "name": "益丰药房",
+          "price": 28.86,
+          "chg": 0.91,
+          "main_net": -23148370.0
+        },
+        {
+          "code": "301017",
+          "name": "漱玉平民",
+          "price": 12.22,
+          "chg": 0.49,
+          "main_net": 6826286.0
+        },
+        {
+          "code": "603233",
+          "name": "大参林",
+          "price": 23.9,
+          "chg": -0.25,
+          "main_net": -21708926.0
+        },
+        {
+          "code": "200028",
+          "name": "一致Ｂ",
+          "price": 12.58,
+          "chg": -0.79,
+          "main_net": 0.0
+        },
+        {
+          "code": "600713",
+          "name": "南京医药",
+          "price": 4.98,
+          "chg": -0.8,
+          "main_net": -8495394.0
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "风电设备",
+      "bk": "BK1032",
+      "phase": "启动",
+      "pct_5d": 1.67,
+      "pct_20d": -3.85,
+      "cons_count": 31,
+      "leaders": [
+        {
+          "code": "688349",
+          "name": "三一重能",
+          "price": 13.62,
+          "chg": 1.04,
+          "main_net": 384853.0
+        },
+        {
+          "code": "300772",
+          "name": "运达股份",
+          "price": 8.1,
+          "chg": 0.12,
+          "main_net": -1523700.0
+        },
+        {
+          "code": "301232",
+          "name": "飞沃科技",
+          "price": 49.69,
+          "chg": 0.08,
+          "main_net": -749051.0
+        },
+        {
+          "code": "603507",
+          "name": "振江股份",
+          "price": 18.5,
+          "chg": 0.0,
+          "main_net": -2171255.0
+        },
+        {
+          "code": "601615",
+          "name": "明阳智能",
+          "price": 7.25,
+          "chg": -0.28,
+          "main_net": -8561432.0
         }
       ],
       "match": "exact"
@@ -1169,197 +1629,49 @@
         {
           "code": "001201",
           "name": "东瑞股份",
-          "price": 20.68,
-          "chg": 3.14,
-          "main_net": 11333126.0
-        },
-        {
-          "code": "002100",
-          "name": "天康生物",
-          "price": 8.23,
-          "chg": 0.37,
-          "main_net": -7474261.0
-        },
-        {
-          "code": "605296",
-          "name": "神农集团",
-          "price": 34.07,
-          "chg": -0.18,
-          "main_net": -1134096.0
+          "price": 20.13,
+          "chg": 0.4,
+          "main_net": 5550701.0
         },
         {
           "code": "000048",
           "name": "京基智农",
-          "price": 12.22,
-          "chg": -0.41,
-          "main_net": -2098553.0
+          "price": 12.18,
+          "chg": -0.73,
+          "main_net": -4096874.0
         },
         {
-          "code": "002124",
-          "name": "天邦食品",
-          "price": 1.99,
-          "chg": -0.5,
-          "main_net": -999529.0
-        }
-      ],
-      "match": "exact"
-    },
-    {
-      "name": "钢铁",
-      "bk": "BK0479",
-      "phase": "启动",
-      "pct_5d": 1.58,
-      "pct_20d": -1.89,
-      "cons_count": 46,
-      "leaders": [
-        {
-          "code": "600126",
-          "name": "杭钢股份",
-          "price": 6.25,
-          "chg": 4.69,
-          "main_net": null
+          "code": "002100",
+          "name": "天康生物",
+          "price": 8.13,
+          "chg": -0.85,
+          "main_net": -18825532.0
         },
         {
-          "code": "001203",
-          "name": "大中矿业",
-          "price": 16.18,
-          "chg": 2.41,
-          "main_net": null
+          "code": "600965",
+          "name": "*ST福成",
+          "price": 1.98,
+          "chg": -1.0,
+          "main_net": 795168.0
         },
         {
-          "code": "600282",
-          "name": "南钢股份",
-          "price": 4.71,
-          "chg": 0.86,
-          "main_net": null
-        },
-        {
-          "code": "600019",
-          "name": "宝钢股份",
-          "price": 6.17,
-          "chg": 0.49,
-          "main_net": null
-        },
-        {
-          "code": "000923",
-          "name": "河钢资源",
-          "price": 13.42,
-          "chg": 0.45,
-          "main_net": null
-        }
-      ],
-      "match": "exact"
-    },
-    {
-      "name": "专用设备",
-      "bk": "BK0910",
-      "phase": "启动",
-      "pct_5d": 1.52,
-      "pct_20d": 0.42,
-      "cons_count": 90,
-      "leaders": [
-        {
-          "code": "603337",
-          "name": "杰克科技",
-          "price": 45.48,
-          "chg": 7.95,
-          "main_net": null
-        },
-        {
-          "code": "301661",
-          "name": "猎奇智能",
-          "price": 537.83,
-          "chg": 7.78,
-          "main_net": null
-        },
-        {
-          "code": "300836",
-          "name": "佰奥智能",
-          "price": 36.34,
-          "chg": 3.09,
-          "main_net": null
-        },
-        {
-          "code": "688400",
-          "name": "凌云光",
-          "price": 36.64,
-          "chg": 2.83,
-          "main_net": null
-        },
-        {
-          "code": "688835",
-          "name": "高凯技术",
-          "price": 315.71,
-          "chg": 2.57,
-          "main_net": null
-        }
-      ],
-      "match": "exact"
-    },
-    {
-      "name": "互联网电商",
-      "bk": "BK1268",
-      "phase": "启动",
-      "pct_5d": 1.51,
-      "pct_20d": -1.64,
-      "cons_count": 17,
-      "leaders": [
-        {
-          "code": "300518",
-          "name": "新迅达",
-          "price": 15.51,
-          "chg": 5.08,
-          "main_net": null
-        },
-        {
-          "code": "002024",
-          "name": "ST易购",
-          "price": 1.03,
-          "chg": 0.98,
-          "main_net": null
-        },
-        {
-          "code": "300792",
-          "name": "壹网壹创",
-          "price": 20.64,
-          "chg": 0.34,
-          "main_net": null
-        },
-        {
-          "code": "301110",
-          "name": "青木科技",
-          "price": 29.14,
-          "chg": 0.03,
-          "main_net": null
-        },
-        {
-          "code": "603613",
-          "name": "国联股份",
-          "price": 16.2,
-          "chg": 0.0,
-          "main_net": null
+          "code": "002714",
+          "name": "牧原股份",
+          "price": 43.33,
+          "chg": -1.3,
+          "main_net": -82492576.0
         }
       ],
       "match": "exact"
     }
   ],
-  "fr_count": 0,
-  "fr_sectors": [],
-  "lu_count": 6,
-  "lu_sectors": [
+  "fr_count": 12,
+  "fr_sectors": [
     {
-      "name": "机器人",
-      "today": 18,
-      "sum5": 112,
-      "cons_count": 341,
+      "name": "电机",
+      "bk": "BK1030",
+      "cons_count": 25,
       "leaders": [
-        {
-          "code": "688360",
-          "name": "德马科技",
-          "price": 20.35,
-          "chg": 17.09,
-          "main_net": null
-        },
         {
           "code": "603728",
           "name": "鸣志电器",
@@ -1375,27 +1687,554 @@
           "main_net": null
         },
         {
+          "code": "300660",
+          "name": "江苏雷利",
+          "price": 22.19,
+          "chg": 3.79,
+          "main_net": null
+        },
+        {
+          "code": "300907",
+          "name": "康平科技",
+          "price": 39.27,
+          "chg": 2.94,
+          "main_net": null
+        },
+        {
+          "code": "600580",
+          "name": "卧龙电驱",
+          "price": 23.84,
+          "chg": 2.76,
+          "main_net": null
+        }
+      ],
+      "match": "norm"
+    },
+    {
+      "name": "自动化设备",
+      "bk": "BK1237",
+      "cons_count": 82,
+      "leaders": [
+        {
+          "code": "002979",
+          "name": "雷赛智能",
+          "price": 57.99,
+          "chg": 10.0,
+          "main_net": null
+        },
+        {
+          "code": "688160",
+          "name": "步科股份",
+          "price": 108.76,
+          "chg": 9.31,
+          "main_net": null
+        },
+        {
+          "code": "688025",
+          "name": "杰普特",
+          "price": 327.23,
+          "chg": 8.13,
+          "main_net": null
+        },
+        {
           "code": "688320",
           "name": "禾川科技",
-          "price": 36.17,
-          "chg": 9.91,
+          "price": 35.4,
+          "chg": 7.57,
           "main_net": null
         },
         {
           "code": "300400",
           "name": "劲拓股份",
-          "price": 21.87,
-          "chg": 8.81,
+          "price": 21.51,
+          "chg": 7.01,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "电池",
+      "bk": "BK1033",
+      "cons_count": 87,
+      "leaders": [
+        {
+          "code": "603196",
+          "name": "璞源材料",
+          "price": 15.39,
+          "chg": 10.01,
+          "main_net": null
+        },
+        {
+          "code": "688772",
+          "name": "珠海冠宇",
+          "price": 15.15,
+          "chg": 6.32,
+          "main_net": null
+        },
+        {
+          "code": "001283",
+          "name": "豪鹏科技",
+          "price": 50.9,
+          "chg": 6.31,
+          "main_net": null
+        },
+        {
+          "code": "688778",
+          "name": "厦钨新能",
+          "price": 41.11,
+          "chg": 4.79,
+          "main_net": null
+        },
+        {
+          "code": "002850",
+          "name": "科达利",
+          "price": 163.52,
+          "chg": 4.15,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "汽车服务及其他",
+      "bk": "BK1016",
+      "cons_count": 8,
+      "leaders": [
+        {
+          "code": "300825",
+          "name": "阿尔特",
+          "price": 13.6,
+          "chg": 4.13,
+          "main_net": null
+        },
+        {
+          "code": "301215",
+          "name": "中汽股份",
+          "price": 5.49,
+          "chg": 0.73,
+          "main_net": null
+        },
+        {
+          "code": "900927",
+          "name": "物贸Ｂ股",
+          "price": 0.3,
+          "chg": 0.0,
+          "main_net": null
+        },
+        {
+          "code": "000757",
+          "name": "浩物股份",
+          "price": 3.37,
+          "chg": -1.17,
+          "main_net": null
+        },
+        {
+          "code": "600335",
+          "name": "国机汽车",
+          "price": 5.22,
+          "chg": -1.51,
+          "main_net": null
+        }
+      ],
+      "match": "alias:exact"
+    },
+    {
+      "name": "煤炭开采加工",
+      "bk": null,
+      "cons_count": 20,
+      "leaders": [
+        {
+          "code": "601001",
+          "name": "晋控煤业",
+          "price": 16.88,
+          "chg": 6.9,
+          "main_net": null
+        },
+        {
+          "code": "600256",
+          "name": "广汇能源",
+          "price": 7.84,
+          "chg": 5.23,
+          "main_net": null
+        },
+        {
+          "code": "600546",
+          "name": "山煤国际",
+          "price": 11.5,
+          "chg": 4.36,
+          "main_net": null
+        },
+        {
+          "code": "600188",
+          "name": "兖矿能源",
+          "price": 18.13,
+          "chg": 3.96,
+          "main_net": null
+        },
+        {
+          "code": "601101",
+          "name": "昊华能源",
+          "price": 11.65,
+          "chg": 3.93,
+          "main_net": null
+        }
+      ],
+      "match": "ths"
+    },
+    {
+      "name": "汽车整车",
+      "bk": null,
+      "cons_count": 20,
+      "leaders": [
+        {
+          "code": "601777",
+          "name": "千里科技",
+          "price": 6.78,
+          "chg": 10.06,
+          "main_net": null
+        },
+        {
+          "code": "600375",
+          "name": "汉马科技",
+          "price": 3.43,
+          "chg": 8.54,
+          "main_net": null
+        },
+        {
+          "code": "000951",
+          "name": "中国重汽",
+          "price": 19.73,
+          "chg": 0.31,
+          "main_net": null
+        },
+        {
+          "code": "600104",
+          "name": "上汽集团",
+          "price": 9.36,
+          "chg": -0.11,
+          "main_net": null
+        },
+        {
+          "code": "000957",
+          "name": "中通客车",
+          "price": 9.1,
+          "chg": -1.19,
+          "main_net": null
+        }
+      ],
+      "match": "ths"
+    },
+    {
+      "name": "汽车零部件",
+      "bk": "BK0481",
+      "cons_count": 100,
+      "leaders": [
+        {
+          "code": "603926",
+          "name": "铁流股份",
+          "price": 25.3,
+          "chg": 10.0,
+          "main_net": null
+        },
+        {
+          "code": "603119",
+          "name": "浙江荣泰",
+          "price": 66.72,
+          "chg": 7.86,
+          "main_net": null
+        },
+        {
+          "code": "301221",
+          "name": "光庭信息",
+          "price": 26.3,
+          "chg": 6.95,
+          "main_net": null
+        },
+        {
+          "code": "300643",
+          "name": "万通智控",
+          "price": 16.11,
+          "chg": 6.48,
+          "main_net": null
+        },
+        {
+          "code": "002048",
+          "name": "宁波华翔",
+          "price": 20.64,
+          "chg": 6.12,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "教育",
+      "bk": "BK0740",
+      "cons_count": 16,
+      "leaders": [
+        {
+          "code": "300010",
+          "name": "ST豆神",
+          "price": 3.41,
+          "chg": 5.25,
+          "main_net": null
+        },
+        {
+          "code": "300338",
+          "name": "*ST开元",
+          "price": 1.46,
+          "chg": 2.82,
+          "main_net": null
+        },
+        {
+          "code": "300688",
+          "name": "创业黑马",
+          "price": 35.25,
+          "chg": 0.86,
+          "main_net": null
+        },
+        {
+          "code": "000526",
+          "name": "学大教育",
+          "price": 34.0,
+          "chg": -0.53,
+          "main_net": null
+        },
+        {
+          "code": "300192",
+          "name": "科德教育",
+          "price": 16.99,
+          "chg": -0.82,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "小家电",
+      "bk": "BK1244",
+      "cons_count": 21,
+      "leaders": [
+        {
+          "code": "003023",
+          "name": "彩虹集团",
+          "price": 25.24,
+          "chg": 6.95,
+          "main_net": null
+        },
+        {
+          "code": "603355",
+          "name": "莱克电气",
+          "price": 38.79,
+          "chg": 2.08,
+          "main_net": null
+        },
+        {
+          "code": "002403",
+          "name": "爱仕达",
+          "price": 10.65,
+          "chg": 2.01,
+          "main_net": null
+        },
+        {
+          "code": "605555",
+          "name": "德昌股份",
+          "price": 12.1,
+          "chg": 1.17,
+          "main_net": null
+        },
+        {
+          "code": "300824",
+          "name": "北鼎股份",
+          "price": 9.43,
+          "chg": 0.96,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "电网设备",
+      "bk": "BK0457",
+      "cons_count": 86,
+      "leaders": [
+        {
+          "code": "002692",
+          "name": "远程股份",
+          "price": 4.17,
+          "chg": 10.03,
+          "main_net": null
+        },
+        {
+          "code": "300933",
+          "name": "中辰股份",
+          "price": 6.11,
+          "chg": 4.8,
+          "main_net": null
+        },
+        {
+          "code": "300853",
+          "name": "申昊科技",
+          "price": 26.79,
+          "chg": 2.84,
+          "main_net": null
+        },
+        {
+          "code": "688676",
+          "name": "金盘科技",
+          "price": 51.65,
+          "chg": 2.36,
+          "main_net": null
+        },
+        {
+          "code": "603829",
+          "name": "洛凯股份",
+          "price": 12.66,
+          "chg": 1.85,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "小金属",
+      "bk": "BK1027",
+      "cons_count": 25,
+      "leaders": [
+        {
+          "code": "002182",
+          "name": "宝武镁业",
+          "price": 10.11,
+          "chg": 5.75,
+          "main_net": null
+        },
+        {
+          "code": "000688",
+          "name": "国城矿业",
+          "price": 18.9,
+          "chg": 3.79,
+          "main_net": null
+        },
+        {
+          "code": "002378",
+          "name": "章源钨业",
+          "price": 15.88,
+          "chg": 1.86,
+          "main_net": null
+        },
+        {
+          "code": "000657",
+          "name": "中钨高新",
+          "price": 36.39,
+          "chg": 1.42,
+          "main_net": null
+        },
+        {
+          "code": "600549",
+          "name": "厦门钨业",
+          "price": 33.63,
+          "chg": 1.11,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "贵金属",
+      "bk": "BK0732",
+      "cons_count": 13,
+      "leaders": [
+        {
+          "code": "600489",
+          "name": "中金黄金",
+          "price": 19.37,
+          "chg": 2.43,
+          "main_net": null
+        },
+        {
+          "code": "000426",
+          "name": "兴业银锡",
+          "price": 21.55,
+          "chg": 0.42,
+          "main_net": null
+        },
+        {
+          "code": "600547",
+          "name": "山东黄金",
+          "price": 24.8,
+          "chg": 0.36,
+          "main_net": null
+        },
+        {
+          "code": "000975",
+          "name": "山金国际",
+          "price": 26.02,
+          "chg": -0.08,
+          "main_net": null
+        },
+        {
+          "code": "002237",
+          "name": "恒邦股份",
+          "price": 10.49,
+          "chg": -0.29,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    }
+  ],
+  "lu_count": 6,
+  "lu_sectors": [
+    {
+      "name": "机器人",
+      "today": 19,
+      "sum5": 114,
+      "cons_count": 345,
+      "leaders": [
+        {
+          "code": "301661",
+          "name": "猎奇智能",
+          "price": 556.0,
+          "chg": 11.42,
+          "main_net": null
+        },
+        {
+          "code": "603728",
+          "name": "鸣志电器",
+          "price": 60.45,
+          "chg": 10.01,
+          "main_net": null
+        },
+        {
+          "code": "002979",
+          "name": "雷赛智能",
+          "price": 57.99,
+          "chg": 10.0,
+          "main_net": null
+        },
+        {
+          "code": "003021",
+          "name": "兆威机电",
+          "price": 109.87,
+          "chg": 10.0,
+          "main_net": null
+        },
+        {
+          "code": "688160",
+          "name": "步科股份",
+          "price": 108.76,
+          "chg": 9.31,
           "main_net": null
         }
       ],
       "board_count": 6,
-      "bk": "BK0739"
+      "bk": "BK1237"
     },
     {
       "name": "新能源车",
-      "today": 8,
-      "sum5": 52,
+      "today": 10,
+      "sum5": 54,
       "cons_count": 116,
       "leaders": [
         {
@@ -1413,29 +2252,29 @@
           "main_net": null
         },
         {
-          "code": "300643",
-          "name": "万通智控",
-          "price": 16.3,
-          "chg": 7.73,
-          "main_net": null
-        },
-        {
-          "code": "301345",
-          "name": "涛涛车业",
-          "price": 121.7,
-          "chg": 6.34,
-          "main_net": null
-        },
-        {
           "code": "603119",
           "name": "浙江荣泰",
-          "price": 65.54,
-          "chg": 5.95,
+          "price": 66.72,
+          "chg": 7.86,
+          "main_net": null
+        },
+        {
+          "code": "301221",
+          "name": "光庭信息",
+          "price": 26.3,
+          "chg": 6.95,
+          "main_net": null
+        },
+        {
+          "code": "300643",
+          "name": "万通智控",
+          "price": 16.11,
+          "chg": 6.48,
           "main_net": null
         }
       ],
       "board_count": 3,
-      "bk": "BK1016"
+      "bk": "BK1521"
     },
     {
       "name": "AI算力",
@@ -1444,6 +2283,20 @@
       "cons_count": 287,
       "leaders": [
         {
+          "code": "300508",
+          "name": "维宏股份",
+          "price": 54.96,
+          "chg": 20.0,
+          "main_net": null
+        },
+        {
+          "code": "301391",
+          "name": "卡莱特",
+          "price": 72.86,
+          "chg": 19.99,
+          "main_net": null
+        },
+        {
           "code": "300608",
           "name": "思特奇",
           "price": 10.75,
@@ -1451,36 +2304,22 @@
           "main_net": null
         },
         {
-          "code": "300508",
-          "name": "维宏股份",
-          "price": 53.5,
-          "chg": 16.81,
-          "main_net": null
-        },
-        {
-          "code": "301391",
-          "name": "卡莱特",
-          "price": 68.56,
-          "chg": 12.91,
-          "main_net": null
-        },
-        {
           "code": "603232",
           "name": "格尔软件",
-          "price": 19.87,
-          "chg": 6.37,
+          "price": 20.38,
+          "chg": 9.1,
           "main_net": null
         },
         {
-          "code": "300674",
-          "name": "宇信科技",
-          "price": 16.42,
-          "chg": 5.39,
+          "code": "688489",
+          "name": "三未信安",
+          "price": 43.31,
+          "chg": 9.09,
           "main_net": null
         }
       ],
       "board_count": 4,
-      "bk": "BK1268"
+      "bk": "BK0735"
     },
     {
       "name": "电力",
@@ -1503,24 +2342,24 @@
           "main_net": null
         },
         {
-          "code": "300853",
-          "name": "申昊科技",
-          "price": 27.17,
-          "chg": 4.3,
+          "code": "600821",
+          "name": "金开新能",
+          "price": 5.55,
+          "chg": 6.73,
           "main_net": null
         },
         {
           "code": "300933",
           "name": "中辰股份",
-          "price": 6.01,
-          "chg": 3.09,
+          "price": 6.11,
+          "chg": 4.8,
           "main_net": null
         },
         {
-          "code": "688719",
-          "name": "爱科赛博",
-          "price": 40.24,
-          "chg": 2.92,
+          "code": "600719",
+          "name": "大连热电",
+          "price": 7.74,
+          "chg": 3.75,
           "main_net": null
         }
       ],
@@ -1531,41 +2370,41 @@
       "name": "医药",
       "today": 6,
       "sum5": 78,
-      "cons_count": 394,
+      "cons_count": 401,
       "leaders": [
         {
-          "code": "002728",
-          "name": "特一药业",
-          "price": 8.74,
-          "chg": 5.81,
-          "main_net": null
-        },
-        {
-          "code": "301234",
-          "name": "五洲医疗",
-          "price": 121.02,
+          "code": "301211",
+          "name": "亨迪药业",
+          "price": 11.33,
           "chg": 5.49,
-          "main_net": null
-        },
-        {
-          "code": "688192",
-          "name": "迪哲医药-U",
-          "price": 64.64,
-          "chg": 5.24,
-          "main_net": null
-        },
-        {
-          "code": "688690",
-          "name": "纳微科技",
-          "price": 39.65,
-          "chg": 4.84,
           "main_net": null
         },
         {
           "code": "300759",
           "name": "康龙化成",
-          "price": 45.84,
-          "chg": 4.21,
+          "price": 45.94,
+          "chg": 4.43,
+          "main_net": null
+        },
+        {
+          "code": "002728",
+          "name": "特一药业",
+          "price": 8.59,
+          "chg": 4.0,
+          "main_net": null
+        },
+        {
+          "code": "300363",
+          "name": "博腾股份",
+          "price": 22.45,
+          "chg": 3.94,
+          "main_net": null
+        },
+        {
+          "code": "301234",
+          "name": "五洲医疗",
+          "price": 118.99,
+          "chg": 3.72,
           "main_net": null
         }
       ],
@@ -1573,49 +2412,49 @@
       "bk": "BK1254"
     },
     {
-      "name": "半导体",
-      "today": 5,
-      "sum5": 24,
-      "cons_count": 226,
+      "name": "消费电子",
+      "today": 6,
+      "sum5": 66,
+      "cons_count": 282,
       "leaders": [
         {
-          "code": "688498",
-          "name": "源杰科技",
-          "price": 819.0,
-          "chg": 12.37,
+          "code": "002045",
+          "name": "国光电器",
+          "price": 11.13,
+          "chg": 9.98,
           "main_net": null
         },
         {
-          "code": "688797",
-          "name": "臻宝科技",
-          "price": 216.56,
-          "chg": 12.32,
+          "code": "605336",
+          "name": "*ST帅电",
+          "price": 9.06,
+          "chg": 9.95,
           "main_net": null
         },
         {
-          "code": "603690",
-          "name": "至纯科技",
-          "price": 20.96,
-          "chg": 10.03,
+          "code": "300686",
+          "name": "智动力",
+          "price": 16.0,
+          "chg": 8.7,
           "main_net": null
         },
         {
-          "code": "605058",
-          "name": "澳弘电子",
-          "price": 44.2,
-          "chg": 10.0,
+          "code": "688678",
+          "name": "福立旺",
+          "price": 20.03,
+          "chg": 8.09,
           "main_net": null
         },
         {
-          "code": "000823",
-          "name": "超声电子",
-          "price": 21.58,
-          "chg": 9.99,
+          "code": "003023",
+          "name": "彩虹集团",
+          "price": 25.24,
+          "chg": 6.95,
           "main_net": null
         }
       ],
-      "board_count": 4,
-      "bk": "BK1036"
+      "board_count": 8,
+      "bk": "BK1037"
     }
   ],
   "slope_rule_ver": 1,
@@ -1623,13 +2462,13 @@
   "slope_sectors": [
     {
       "name": "黑色家电",
-      "phase": "退潮",
-      "pct_5d": -1.6,
-      "pct_20d": 6.44,
-      "pct_60d": 3.46,
-      "pct_90d": 9.3,
-      "pct_180d": 4.24,
-      "slope_per_day": 0.058
+      "phase": "震荡",
+      "pct_5d": -0.54,
+      "pct_20d": 7.59,
+      "pct_60d": 4.57,
+      "pct_90d": 10.48,
+      "pct_180d": 5.37,
+      "slope_per_day": 0.076
     },
     {
       "name": "银行",
@@ -1647,5 +2486,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-16 19:07:01 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-16 19:33:09 跟随 FINAL 重算(一劳永逸)"
 }

@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-16 03:33:33",
+  "update_time": "2026-12-16 16:41:21",
   "pool_size": 0,
   "raw_pool_size": 0,
   "selected_size": 0,
@@ -10,55 +10,39 @@
   "sentiment_meta": {
     "phase": "回暖",
     "score": 56.5,
-    "delta_pct": -20.0,
+    "delta_pct": 0.0,
     "advice": "🌱 情绪回暖：可适度参与，盯紧最高板扩展",
     "source": "LIMIT_UP_HEATMAP"
   },
   "sector_meta": {
     "top_in": [
       {
-        "name": "半导体",
-        "type": "行业",
-        "net": 43.25
-      },
-      {
-        "name": "人形机器人",
+        "name": "通信技术",
         "type": "概念",
-        "net": 42.34
+        "net": 100.51
       },
       {
-        "name": "半导体概念",
+        "name": "5G概念",
         "type": "概念",
-        "net": 35.23
+        "net": 92.45
       },
       {
-        "name": "电子",
-        "type": "行业",
-        "net": 29.91
-      },
-      {
-        "name": "存储芯片",
+        "name": "光通信模块",
         "type": "概念",
-        "net": 27.7
+        "net": 92.09
+      },
+      {
+        "name": "CPO概念",
+        "type": "概念",
+        "net": 92.05
+      },
+      {
+        "name": "光纤概念",
+        "type": "概念",
+        "net": 61.4
       }
     ],
-    "top_out": [
-      {
-        "name": "纺织服饰",
-        "type": "行业",
-        "net": -2.08
-      },
-      {
-        "name": "营销代理",
-        "type": "行业",
-        "net": -2.12
-      },
-      {
-        "name": "多元金融",
-        "type": "行业",
-        "net": -2.12
-      }
-    ]
+    "top_out": []
   },
   "select_threshold": 8.0,
   "note": "基于 v8 算法跟踪池 0 只去重 → 0 只；K 批二维精选（板块流入 × 情绪周期 回暖）→ 进精选 0 只；阈值源自专家 track_daily.py analyze()（强势/回调6-12%/见顶/走弱）；2026-09-03 已下线「板块龙头 / 大牛股猎手」已过滤"

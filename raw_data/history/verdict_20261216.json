@@ -1,42 +1,38 @@
 {
  "date": "2026-12-16",
- "generated": "2026-12-16 09:30:22",
+ "generated": "2026-12-16 19:30:17",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
  },
  "inputs": {
-  "tactic_score": -3,
+  "tactic_score": -2,
   "tactic_exposure": 0.3,
   "senti_phase": "回暖",
-  "senti_score": 56.5,
-  "zt": 0,
+  "senti_score": 48.5,
+  "zt": 32,
   "max_ladder": 3,
-  "up": 1017,
-  "down": 1261,
-  "breadth": 0.44644424934152765,
-  "crisis": 34.8,
-  "sh_close": 3627.56,
-  "sh_chg": -0.14,
-  "zz1000_close": 6195.61,
-  "flow_in_cnt": 31,
-  "top_sectors": [
-   "次新股",
-   "基金增仓",
-   "机器人执行器"
-  ],
+  "up": 690,
+  "down": 1606,
+  "breadth": 0.30052264808362367,
+  "crisis": 39.5,
+  "sh_close": 3628.07,
+  "sh_chg": 0.01,
+  "zz1000_close": 6192.54,
+  "flow_in_cnt": 40,
+  "top_sectors": [],
   "top_stocks": [
-   "优刻得",
+   "华虹宏力",
    "宏发股份",
-   "广发证券"
+   "优刻得"
   ]
  },
- "checks_hit": 3,
+ "checks_hit": 4,
  "checks_total": 8,
  "list_gate_ok": true,
  "list_gate_why": "榜单有效",
  "forward_ref": {
-  "sh_close": 3627.56,
+  "sh_close": 3628.07,
   "date": "2026-12-16"
  }
 }
