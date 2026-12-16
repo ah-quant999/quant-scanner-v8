@@ -5106,3 +5106,52 @@ items:
          stop_loss_method 统一（同一套口径），优胜票 close/stop/target 与当日 STOCK_STOP_DATA 完全一致。
     updated: "2026-12-16 09:50"
     updated_by: 小九的工程师
+  - id: sector-rs-outage-fix-1216
+    owner: 小九的工程师
+    priority: P0
+    status: pending-verify
+    created: 2026-12-16
+    title: 板块相对强度 SECTOR_RS 断供 5 天根治（同花顺行业直连源）+ SECTOR_LEADERS 重算
+    note: >-
+      12-16 主人截图「板块资金趋势/龙头股为空」：SECTOR_RS 自 12-10 23:47 起每轮写入空结构
+      （data_available=false, sectors=[], data_date 恒 2026-12-16）→ 前端板块周期卡/持仓方向链全空；
+      根因三层：① 云端 soft_6 未接 NEODATA_TOKEN（主源 neodata 恒 401）② akshare 同花顺备源云端失败
+      ③ 失败分支仍把空壳覆盖 OUT 旧有效产物（12-10 20:57 同花顺 90 板块旧版被逐轮洗空）。
+      SECTOR_LEADERS 同源停更在 12-09（4 板块）。
+    fix: >-
+      algorithms/fetch_sector_rs.py：新增同花顺行业直连源（q.10jqka.com.cn/thshy 90 行业 +
+      d.10jqka.com.cn 行业指数日K，纯标准库 urllib；基准用新浪 sh000300/sh000001 日K；
+      data_date=K 线众数）；NEODATA_TOKEN env 优先；全源失败时不再写空结构覆盖有效产物。
+      云端 v8_cn_fetch_cloud.yml soft_6 接 NEODATA_TOKEN secret。
+      重算 raw_data/sector_rs.json（90 板块/12-16/全周期无缺）+ scripts/fetch_sector_leaders.py
+      → raw_data/sector_leaders.json（主升2/2+启动27/27，leaders_fail=0）。
+    verify_how: >-
+      Pages data/SECTOR_RS.js：data_available=true、sectors 90、source=同花顺(直连)、data_date=2026-12-16；
+      data/SECTOR_LEADERS.js：sector_count=29、主升(电机/自动化设备)+启动 27 板块、leaders 无空/无 null price；
+      板块资金趋势卡与主升/启动龙头卡恢复显示。
+    updated: "2026-12-16 12:45"
+    updated_by: 小九的工程师
+  - id: sector-leaders-rollback-and-avgprice-1216
+    owner: 小九的工程师
+    priority: P0
+    status: pending-verify
+    created: 2026-12-16
+    title: SECTOR_LEADERS 被 build 回滚根治（update_v8 补映射）+ 平均股价 800005 假新鲜冻结源闸门
+    note: >-
+      审计实时数据逐项发现：① 12:10 build（6a8fc948, fast-forward retry）把 12:03 新 SECTOR_LEADERS
+      （29 板块）静默洗回 12-09 旧档（4 板块）—— SECTOR_LEADERS 从未登记 update_v8 DATA_SOURCES，
+      build 不按 raw 重建它，只原样提交构建机陈旧工作树；② AVG_PRICE_DATA：东财 800005 官方日K末根
+      停在 2026-11-19（27 天前），_fetch_800005_eastmoney 仅 len>=2 即采信、update_time 每次刷成当下
+      → 1 个月前旧价冒充今日（假新鲜）；③ SECTOR_PHASE_HISTORY 停 12-10（断供期无有效快照）；
+      ④ soft_6 缺 NEODATA_TOKEN env。
+    fix: >-
+      update_v8.py：DATA_SOURCES 补 "sector_leaders.json": "SECTOR_LEADERS"，CATEGORY_MAP 补
+      "SECTOR_LEADERS": "post_close"（build 唯一从 raw 重建，杜绝回滚）；重发 data/SECTOR_LEADERS.js。
+      cloud_fetch_v8.py：_fetch_800005_eastmoney 与 880003 兜底循环增加「末根日K距今>15天判源冻结弃用」。
+      raw_data/sector_phase_history.json 由云端 12:40 抓取自然补齐 12-16 快照（3 期），前端同步。
+    verify_how: >-
+      ① 下一次 build（v8-cloud-bot）后 data/SECTOR_LEADERS.js 仍为 29 板块新内容（data_date=2026-12-16），
+        不再被回滚为 4 板块 12-09；② 下一轮 cn fetch 后 AVG_PRICE_DATA.date 变为当日或 880003/等权降级，
+        date 与 update_time 不再相差 27 天；③ Pages data/SECTOR_PHASE_HISTORY.js snap_count=3（12-07/12-09/12-15）。
+    updated: "2026-12-16 12:45"
+    updated_by: 小九的工程师
