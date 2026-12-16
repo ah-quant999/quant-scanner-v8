@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-16",
+ "generated": "2026-12-17 01:24:11",
+ "verdict": {
+  "cap_pct": 50,
+  "label": "观"
+ },
+ "inputs": {
+  "tactic_score": -1,
+  "tactic_exposure": 0.5,
+  "senti_phase": "回暖",
+  "senti_score": 48.5,
+  "zt": 32,
+  "max_ladder": 3,
+  "up": 690,
+  "down": 1606,
+  "breadth": 0.30052264808362367,
+  "crisis": 34.6,
+  "sh_close": 3628.07,
+  "sh_chg": 0.01,
+  "zz1000_close": 7945.96,
+  "flow_in_cnt": 40,
+  "top_sectors": [],
+  "top_stocks": [
+   "华虹宏力",
+   "宏发股份",
+   "优刻得"
+  ]
+ },
+ "checks_hit": 4,
+ "checks_total": 8,
+ "list_gate_ok": true,
+ "list_gate_why": "榜单有效",
+ "forward_ref": {
+  "sh_close": 3628.07,
+  "date": "2026-12-16"
+ }
+}
