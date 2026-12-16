@@ -26,7 +26,7 @@
 # ============================================================================
 
 meta:
-  updated: "2026-12-16 22:52"
+  updated: "2026-12-17 02:18"
   updated_by: 阿狸咪的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
@@ -34,7 +34,7 @@ meta:
   #   D 🔴 API 路径（本仓主用）：推单文件前重取该文件 blob sha；与读取时不一致
   #     ⇒ 不是 abort，而是**基于新内容重放**（追加语义天然可重放）
   #   E 推本文件时同一提交同步刷新 docs/ops/HANDOFF.ledger.json（[13/13] 门禁的外部锚）
-  next_id_seq: 203
+  next_id_seq: 204
   # 🔴 2026-11-06 瘦身：done/dropped 共 192 项归档至 docs/ops/HANDOFF.archive.yaml；活跃项仅留 68 项。同提交刷新 ledger.ids。
 items:
   - id: cred-ledger-js-build-race-deleted-1115
@@ -5212,4 +5212,31 @@ items:
       ⑦ SHAREHOLDER_CHANGE 下一轮内容未变时 update_time 不刷新且下游 NEED_PUSH=0；20:30 兜底窗 'T12:' 命中。
       ⑧ SEVERE_SWING.caliber 含「涨停池首板」。
     updated: "2026-12-16 22:52"
+    updated_by: 阿狸咪的工程师
+  - id: citic-pe-increment-empty-6of8-1217
+    owner: 小九的工程师（落码根因修复）+ 阿狸咪的工程师（已定性取证）
+    priority: P1
+    status: todo
+    created: 2026-12-17
+    title: fetch_citic_pe.py「增量无数据」真实链尾滑窗 6/8 ⇒ 升级独立挂账
+    note: >-
+      登记方：阿狸咪的工程师（12-17 02:12 CST 夜间巡检实证，主人外出期自主处置）。现象：
+      algo 链 run 3554（run_start 12-16 22:38:19，链尾 12-17 01:12:32，ok=48 fail=3）
+      failed_scripts 含 v8/fetch_citic_pe.py「退出码 1 | [citic-pe-fetch] ❌ 增量无数据，退出」。
+      滑窗实证（读 algo_run_report.json 历史 blob 逐个验，非记忆推算）：最近 8 个真实链尾 6 败 2 过——
+      败：12-16 05:28 / 06:43 / 07:25 / 08:41 / 09:28 / 12-17 01:12；过：12-16 19:14 / 04:55 ⇒ 6/8 达既定升级线
+      （12-16 各轮滚动追踪 5/8 顺延，本轮真实链尾再败即触线）。
+      失败模式：全为「增量无数据」退出码 1；败轮集中凌晨/清晨档（05:28-09:28）与深夜档，盘后档（19:14）曾通过
+      ⇒ 疑上游中信 PE 增量口径特定时段无新行、脚本遇无增量即硬退出；11-14 在册 item
+      market-regime-macro-json-bootstrap-fail-1114 已把本脚本列为复现级同族观察，本次为长期化证据，升级独立挂账。
+      影响：citic_pe 数据点断续缺失，尚无前端卡停更事故。
+      按铁律未派发未重试（algo 3555 02:00 CST 已在跑会自然复现）；交接件
+      docs/ops/handover/2026-12-17_0218_阿狸咪给小九_citic_pe增量无数据滑窗6of8升级挂账+lhb旧基底覆盖复发取证.md。
+      同轮另证：lhb_history 12-16 收盘数据 12-17 01:21 被 algo 链 d1efad9d0 旧基底覆盖清空（同族复发，
+      证据归在册 stocknames-lhb-raw-stale-base-clobber-1202，不另立 item，升级判据见交接件）。
+    verify_how: >-
+      修复判据：修复提交推 main 后，algo 链下一轮 run head_sha ≥ 修复提交 sha，且其后 ≥3 个真实链尾
+      failed_scripts 不再含 v8/fetch_citic_pe.py（看产物不看 run conclusion）；citic_pe 相关产物 update_time 前进。
+      若上游确无增量：改「无增量不退出、沿用旧值+标记」或换源，禁前端硬编。
+    updated: "2026-12-17 02:18"
     updated_by: 阿狸咪的工程师
