@@ -602,6 +602,10 @@ EM_FFLOW_HOSTS = ["http://push2his.eastmoney.com", "https://push2his.eastmoney.c
 # 🟢 2026-09-29：板块名→BK 代码映射改用 searchapi suggest（clist 的 push2/push2delay 在本机/代理环境
 #   被 RemoteDisconnected 彻底阻断；searchapi 经实测可达，返回 Classify=BK 的板块 Code）。
 EM_SEARCH_HOSTS = ["https://searchapi.eastmoney.com", "http://searchapi.eastmoney.com"]
+# 🟢 2026-12-16：板块实时主力净额（push2delay clist 通道）多 host 轮换池。
+#   云端/代理环境下单 host 常被重置 ⇒ 与 _em_get_json（trust_env=False 直连）配套轮询。
+EM_REALTIME_HOSTS = ["https://push2delay.eastmoney.com", "https://push2.eastmoney.com",
+                     "https://82.push2.eastmoney.com"]
 EM_SEARCH_TOKEN = "D43BF722C8E5ADC0ACEED19C09C0610F"
 # 🟢 2026-09-29：本仓内部板块名 ↔ 东财标准板块名 别名（东财无完全同名，需映射才能取真源日K）。
 #   中船系等为派生板块，东财无对应 → 显式 None，直接回退本地闸门（宁空勿假）。
@@ -918,31 +922,36 @@ def fetch_eastmoney_realtime_fund_flow():
         pn = 1
         while True:
             try:
-                url = "https://push2delay.eastmoney.com/api/qt/clist/get"
-                params = {
+                from urllib.parse import urlencode
+                qs = urlencode({
                     "pn": pn, "pz": PAGE, "po": "1", "np": "1",
                     "fltt": "2", "invt": "2", "fid": "f3", "fs": fs,
                     "fields": "f12,f14,f62,f164,f166,f170,f172",
-                }
-                # 🛡 2026-10-20 一劳永逸：页级 3 次重试（退避 2/4/6s）——
-                #   旧逻辑一遇瞬时失败即 break 整市场放弃 ⇒ 主区全空、卡面「暂无」。
+                    "ut": "b2884a393a59ad64002292a3e90d46a5",
+                    "_": int(time.time() * 1000),
+                })
+                # 🛡 2026-12-16 一劳永逸：原用裸 requests.get（走系统代理、单 host push2delay、同 host 3 连重试）
+                #   —— 与同文件 _em_get_json（trust_env=False 直连 + 多 host）口径不一致。
+                #   12-16 18:36 线上实证：东财实时主源整段失败 ⇒ 回退 akshare 同花顺兜底链路 ⇒
+                #   top_list 被截成「净额降序前 40 条」全正 ⇒ sectors_out=0、sw1_industry_coverage got=0/31。
+                #   修法：改走 _em_get_json，多 host × 3 轮轮换重试（push2delay → push2 → 82.push2）。
                 diff = None
                 _last_err = None
                 for _try in range(3):
-                    try:
-                        r = requests.get(url, params=params, timeout=20,
-                                         headers={"User-Agent": "Mozilla/5.0"})
-                        r.raise_for_status()
-                        diff = (r.json().get("data") or {}).get("diff") or []
+                    for _host in EM_REALTIME_HOSTS:
+                        try:
+                            _j = _em_get_json(f"{_host}/api/qt/clist/get?{qs}", timeout=20, tries=1)
+                            diff = (_j.get("data") or {}).get("diff") or []
+                            if diff:
+                                break
+                        except Exception as _e2:
+                            _last_err = _e2
+                    if diff:
                         break
-                    except Exception as _e2:
-                        _last_err = _e2
-                        print(f"  ⚠️ 东财实时({label})第{pn}页重试{_try+1}/3: {_e2}")
-                        time.sleep(2 * (_try + 1))
-                if diff is None:
-                    print(f"  ⚠️ 东财实时({label})第{pn}页3次重试均失败({_last_err})，放弃剩余页")
-                    break
+                    print(f"  ⚠️ 东财实时({label})第{pn}页第{_try+1}轮全host失败({_last_err})")
+                    time.sleep(1.5 * (_try + 1))
                 if not diff:
+                    print(f"  ⚠️ 东财实时({label})第{pn}页3轮×{len(EM_REALTIME_HOSTS)}host 均空/失败({_last_err})，放弃剩余页")
                     break
                 for it in diff:
                     name = (it.get("f14") or "").strip()
@@ -1281,7 +1290,16 @@ def fetch_sector_flow():
             seen[name] = item
     top_list = list(seen.values())
     top_list.sort(key=lambda x: x["net"], reverse=True)
-    result["top_list"] = top_list if em_primary else top_list[:40]
+    if em_primary:
+        result["top_list"] = top_list
+    else:
+        # 🛡 2026-12-16 修复（对应盘后审计 P1-3）：原 `top_list[:40]` 取的是「净额降序前 40 条」
+        #   ⇒ 非 em_primary 回退链（akshare 同花顺）下 40 条全为正 ⇒ sectors_out 恒空、
+        #   资金榜「只进不出」。改为「流入前 20 + 流出前 20」双向保留（宁缺勿错，仍如实）。
+        _in20 = [x for x in top_list if (x.get("net") or 0) > 0][:20]
+        _out20 = sorted([x for x in top_list if (x.get("net") or 0) < 0],
+                        key=lambda x: x.get("net") or 0)[:20]
+        result["top_list"] = _in20 + _out20
     # 🛡 2026-12-07：31 一级行业全量净额落盘（下游 gen_market_brief 的「行业资金」直接对它求和，
     #   不再从榜单捞）。覆盖不足 31 时如实记录缺项，绝不补齐/编造。
     _sw1_sorted = sorted(sw1_industry_list, key=lambda x: x.get("net") or 0, reverse=True)

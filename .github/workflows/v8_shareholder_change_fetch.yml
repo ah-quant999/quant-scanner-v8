@@ -63,9 +63,14 @@ jobs:
   shc-only:
     # 🔴 2026-12-08：workflow_run 兜底只放行盘后窗（UTC T13–T15 = 北京 21:00–23:59），
     #   其余时段（盘中/凌晨）一律不跑，省 cn runner。schedule 与手动 dispatch 不受此限。
+    # 🔴 2026-12-16 补 T12 窗（20:00–20:59 CST）：实测 12-16 当天 20:30 的 schedule cron 哑火
+    #   （当天唯一成功 run 是 06:03Z 漂到盘中 14:03 CST 的漂移档），而云端主链 12:34Z（20:34 CST）
+    #   完成时被 T13 窗挡掉 ⇒ 当晚没刷新。补 T12 让「云端主链 20:xx 完成」可兜底补跑；
+    #   配套 fetcher 已做内容幂等（仅 update_time 变不推送），不会因重复触发反复全站重建。
     if: |
       github.event_name != 'workflow_run' || (
         github.event.workflow_run.conclusion == 'success' && (
+          contains(github.event.workflow_run.created_at, 'T12:') ||
           contains(github.event.workflow_run.created_at, 'T13:') ||
           contains(github.event.workflow_run.created_at, 'T14:') ||
           contains(github.event.workflow_run.created_at, 'T15:')

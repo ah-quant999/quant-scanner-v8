@@ -268,7 +268,7 @@ def build(window_days: int = DEFAULT_WINDOW_DAYS, today: _dt.date | None = None,
               ind_agg[0]["inc_amt"] if ind_agg else 0,
               ind_agg[0]["inc_cnt"] if ind_agg else 0))
 
-    return {
+    _out = {
         # 🔴 2026-12-08 一劳永逸（铁律⑤ 北京时间）：原 _dt.datetime.now() 在 cn runner（Windows）
         #   取的是机器本地时区，实测写成 UTC —— 09:33 落盘却显示「01:33」，卡面「更新于 01:33」
         #   比真实早 8 小时，与「盘后档」语境直接冲突（用户会判成凌晨跑的旧数据）。
@@ -298,6 +298,22 @@ def build(window_days: int = DEFAULT_WINDOW_DAYS, today: _dt.date | None = None,
         "reduce_top": red_top,
         "industry_agg": ind_agg,
     }
+    # 🔴 2026-12-16 内容幂等（盘后审计小瑕疵「14:03 盘中落盘 / 调度漂移」配套）：
+    #   GitHub cron 偶发漂到盘中执行，只要除 update_time 外内容与既有 data 文件完全一致，
+    #   就沿用旧 update_time ⇒ 下游 shareholder_change_need_push 的逐字节比对判 NEED_PUSH=0，
+    #   不会因为「仅时间戳变了」反复触发全站重建；反之有真实新增披露时 update_time 才刷新。
+    try:
+        if os.path.exists(OUT_JS):
+            _txt = open(OUT_JS, encoding="utf-8").read()
+            _old = json.loads(_txt[_txt.index("{"): _txt.rindex("}") + 1])
+            if isinstance(_old, dict) and _old.get("update_time"):
+                _a = {k: v for k, v in _out.items() if k != "update_time"}
+                _b = {k: v for k, v in _old.items() if k != "update_time"}
+                if _a == _b:
+                    _out["update_time"] = _old["update_time"]
+    except Exception:
+        pass
+    return _out
 
 
 def write_js(payload: dict) -> int:

@@ -26,7 +26,7 @@
 # ============================================================================
 
 meta:
-  updated: "2026-12-15 08:50"
+  updated: "2026-12-16 22:52"
   updated_by: 阿狸咪的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
@@ -34,7 +34,7 @@ meta:
   #   D 🔴 API 路径（本仓主用）：推单文件前重取该文件 blob sha；与读取时不一致
   #     ⇒ 不是 abort，而是**基于新内容重放**（追加语义天然可重放）
   #   E 推本文件时同一提交同步刷新 docs/ops/HANDOFF.ledger.json（[13/13] 门禁的外部锚）
-  next_id_seq: 202
+  next_id_seq: 203
   # 🔴 2026-11-06 瘦身：done/dropped 共 192 项归档至 docs/ops/HANDOFF.archive.yaml；活跃项仅留 68 项。同提交刷新 ledger.ids。
 items:
   - id: cred-ledger-js-build-race-deleted-1115
@@ -5155,3 +5155,61 @@ items:
         date 与 update_time 不再相差 27 天；③ Pages data/SECTOR_PHASE_HISTORY.js snap_count=3（12-07/12-09/12-15）。
     updated: "2026-12-16 12:45"
     updated_by: 小九的工程师
+  - id: postmarket-audit-fixes-1216
+    owner: 小九的工程师
+    priority: P0
+    status: pending-verify
+    created: 2026-12-16
+    title: 盘后数据页审计全量修复（静默窗误剔双档变量/ETF净值折算/东财实时主源/国家队A·C路口径/LHB近7日/股东披露幂等）
+    note: >-
+      12-16 主人令「审计盘后数据页，每卡每条有没有错」→ 全量修复，共 8 处根因 + 2 处前端名实不符：
+      ① cloud_fetch_v8 16:30 盘后静默窗按「含 intraday 即剔除」把登记为 intraday,post_close /
+      premarket,intraday,post_close 的双/三档变量一并剔了 ⇒ ETF_DAILY_MONITOR / SECTOR_FUND_FLOW /
+      SECTOR_FUND_FLOW_INTRADAY / CFFEX_HOLDINGS / LIMIT_UP_HEATMAP / MARKET_ALERTS / OVERSEAS_MARKETS /
+      AVG_PRICE_880003 / JUDGMENT_DATA 的 post_close 档从未生效（12-16 实测 ETF_DAILY_MONITOR update_time=10:43，
+      前端仍标「盘后定基」）。
+      ② ETF_NET_SUBSCRIPTION 净值表在云端 akshare 1.20.42 均不可用 ⇒ 用 1.0 元/份冒充折算金额（份额×1）。
+      ③ f_sector_fund_flow 东财实时主源裸 requests 走系统代理且单 host ⇒ em_primary 失败回退 akshare →
+      sectors_out=0、top_list 全正（只进不出）。
+      ④ gen_national_team：A 路用 ETF_SUBSCRIPTION_TYPE.股票型.top_sub 头 2 只冒充「官方宽基」；
+      C 路按精确名匹配 0 命中且不看流出侧；lag_summary 文案写死。
+      ⑤ W52_HIGH history 写入周末点；⑥ SH_SZ_HISTORY 涨跌家数按 "m/d" 字符串排序（"9/9">"12/16"）；
+      ⑦ index.html LHB 近 7 日用 getMonth()===mo ⇒ 每月 1–6 日漏上月末；
+      ⑧ SHAREHOLDER_CHANGE 每次刷新 update_time（内容未变也触发下游全站重建）。
+      前端两处：盘后页「板块资金」卡 initPostMarket 里 SECTOR_FUND_FLOW 覆盖 TREND 为 no-op 但误导审计；
+      ETF 卡盘后一律标「定基」名实不符。另：SEVERE_SWING.caliber 漏「涨停池首板」逼近档；
+      12-16 20:30 SHAREHOLDER cron 哑火，20:34 主链被 T13 窗挡掉无 T12 兜底。
+    fix: >-
+      cloud_fetch_v8.py：① 静默窗只剔「纯 intraday（不含 post_close）」变量；② f_etf_net_subscription 依次试
+      akshare.fund_exchange_nav_em（1.20.42 新名）/ fund_etf_fund_daily_em（1.20.18 旧名）取(单位净值) 折算，
+      兜底 fund_etf_spot_em（IOPV实时估值 优先于 最新价）近似，全无则 d_amount_yi=None + nav_missing 计数，
+      产物写 nav_source；汇总净额改按 d_amount_yi 求和（含 categories_em / families / top）；
+      ③ f_sector_fund_flow 流出腿本轮全空时沿用当日早前档同类型流出条目并置 out_leg_fallback；
+      ④ f_w52_high history 清周末点（仅 A股交易日追加）；⑤ f_sh_sz_history 用 _md_key 按(月,日)整数排序并原位替换今日记录。
+      update_v8.py：derived 透传 nav_source / nav_missing。
+      algorithms/fetch_orphan_sector_fund_flow.py：东财实时接口改三 host 轮换 + urlencode + _em_get_json(tries=1)；
+      非 em_primary 回退时 top_list = 流入前20 + 流出前20（双向保留）。
+      v8/gen_national_team.py：A 路优先 ETF_NET_SUBSCRIPTION.categories['宽基'].net_amount_yi（官方宽基分类全量口径，
+      a_src=official_broad），缺失才回退头 2 只；C 路合并 sectors_out+in+top_list 建池，精确同名优先、否则行业名含关键词
+      （如 银行→国有大型银行Ⅲ）按(名长, -|净额|)取第一，概念名不冒充，命中/未命中分别列示；lag_summary 按 ready 路动态拼。
+      index.html：renderEtfDaily 盘后按 update_time ≥ 当日 15:05 才标「定基」，否则标「尚未定基：当前显示 HH:MM 数据」
+      / 昨日标「尚未见今日定基」；LHB 近 7 日改真实日期差（0..6 天，跨月正确）；initPostMarket 板块资金统一单一真源
+      SECTOR_FUND_FLOW_TREND（删 no-op 合并）。
+      algorithms/fetch_shareholder_change.py：输出除 update_time 外与既有产物一致时沿用旧 update_time（幂等，不触发全站重建）。
+      .github/workflows/v8_shareholder_change_fetch.yml：workflow_run 兜底窗加 'T12:'（20:00–20:59 CST）。
+      algorithms/fetch_orphan_severe_swing.py：caliber 文案补「涨停池首板」逼近档。
+    verify_how: >-
+      ① 下一交易日 17:20/18:20/19:20 盘后轮日志含「已过16:30盘后静默窗：剔除 … 纯实时(intraday-only)变量…含 post_close 的双/三档变量照常盘后刷新」，
+      Pages data/ETF_DAILY_MONITOR.js / SECTOR_FUND_FLOW.js 的 update_time ≥ 当日 15:05（不再停在 10:43）。
+      ② Pages data/ETF_NET_SUBSCRIPTION.js 含 nav_source（fund_exchange_nav_em 或 fund_etf_spot_em 近似）与 nav_missing，
+      total_net_amount_yi 与 total_net_share_yi 不再相等；全源失败时 d_amount_yi 为 null 而非 1 元假值。
+      ③ 盘后轮日志「东财实时主源生效」且 SECTOR_FUND_FLOW.sectors_out 非空、top_list 含负值；
+      raw_data/sector_fund_flow.json 无 out_leg_fallback=true（或为当日早前档真值）。
+      ④ 重跑 v8/gen_national_team.py：四路 ready 4/4、A 路 a_src=official_broad（金额=ETF_NET_SUBSCRIPTION 宽基净额）、
+      C 路命中含「银行→国有大型银行Ⅲ」、lag_summary 为「盘中 … · 盘后 … · T+1 …」动态文案。
+      ⑤ W52_HIGH.history 无周六/周日日期点；SH_SZ_HISTORY.daily_stats 有 12-16 且日期升序正确（12/16 在 9/9 之后）。
+      ⑥ Pages index.html：renderEtfDaily 盘后文案按「尚未定基」/「尚未见今日定基」判定；LHB 近 7 日含跨月日期；无 sffLive 旧串。
+      ⑦ SHAREHOLDER_CHANGE 下一轮内容未变时 update_time 不刷新且下游 NEED_PUSH=0；20:30 兜底窗 'T12:' 命中。
+      ⑧ SEVERE_SWING.caliber 含「涨停池首板」。
+    updated: "2026-12-16 22:52"
+    updated_by: 阿狸咪的工程师

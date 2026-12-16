@@ -2159,20 +2159,76 @@ def f_etf_net_subscription():
     (d1, df1), (d0, df0) = frames[0], frames[1]
 
     # 单位净值映射（份额 → 金额）
+    # 🔴 2026-12-16 一劳永逸（盘后数据页审计 P0-3）：
+    #   旧代码只调 ak.fund_etf_fund_daily_em() —— 云端 workflow pin 的 akshare==1.20.42
+    #   已无此函数（AttributeError 被 except 吞掉）⇒ nav 恒空 ⇒ d_yuan = d_share × 1.0
+    #   ⇒ 线上 ETF_NET_SUBSCRIPTION / ETF_SUBSCRIPTION_TYPE 的「净申赎金额」逐项等于
+    #   「净申赎份额」（total 11.626 亿份 = 11.626 亿元，5 分类逐项相等 = 假金额）。
+    #   修法：按可用性依次尝试多个**真实**净值/估值源，拿到哪个用哪个，并在产物写明 nav_source；
+    #   全部源都拿不到的条目不写金额（d_amount_yi=None + nav_missing 计数），绝不用 1.0 冒充。
     nav = {}
-    try:
-        daily = ak.fund_etf_fund_daily_em()
-        if daily is not None and len(daily) > 0:
-            ncol = next((c for c in daily.columns if str(c).endswith("单位净值")), None)
-            if ncol:
-                for _, r in daily.iterrows():
-                    code = str(r.get("基金代码", "")).strip().zfill(6)
-                    try:
-                        nav[code] = float(r.get(ncol) or 0)
-                    except Exception:
-                        pass
-    except Exception as e:
-        print(f"  ⚠️ 单位净值表获取失败（金额按 1 元/份近似）: {e}")
+    nav_src = ""
+    nav_missing = 0
+
+    def _nav_from_frame(df, val_cols, code_col="基金代码"):
+        """从 akshare 返表里抽 code→正值（按 val_cols 优先顺序取第一个 >0 的列）。"""
+        if df is None or len(df) == 0:
+            return 0
+        cols = list(df.columns)
+        if code_col not in cols:
+            return 0
+        # 按 val_cols 的优先级顺序取候选列（不是 df 的列顺序）：如 spot 表里「IOPV实时估值」须优先于「最新价」
+        vcols = []
+        for _k in val_cols:
+            for c in cols:
+                if _k in str(c) and c not in vcols:
+                    vcols.append(c)
+        if not vcols:
+            return 0
+        got = 0
+        for _, r in df.iterrows():
+            code = str(r.get(code_col, "")).strip().zfill(6)
+            if not code or code == "000000":
+                continue
+            v = 0.0
+            for c in vcols:
+                try:
+                    x = float(r.get(c))
+                except Exception:
+                    continue
+                if x > 0:
+                    v = x
+                    break
+            if v > 0:
+                nav[code] = v
+                got += 1
+        return got
+
+    # ① 场内基金净值表（1.20.42 新名 fund_exchange_nav_em；1.20.18 旧名 fund_etf_fund_daily_em）
+    for _fn_name in ("fund_exchange_nav_em", "fund_etf_fund_daily_em"):
+        _fn = getattr(ak, _fn_name, None)
+        if _fn is None:
+            continue
+        try:
+            _n = _nav_from_frame(_fn(), ("单位净值",))
+            if _n > 0:
+                nav_src = f"akshare.{_fn_name}(单位净值)"
+                print(f"  ✅ 单位净值表加载: {_n} 只（{nav_src}）")
+                break
+        except Exception as e:
+            print(f"  ⚠️ {_fn_name} 取净值失败: {e}")
+    # ② 兜底：ETF 快照的 IOPV 估值 / 最新价（收盘后≈当日收盘价/估值，仅作近似折算并如实标注）
+    if not nav:
+        try:
+            _spot = ak.fund_etf_spot_em()
+            _n = _nav_from_frame(_spot, ("IOPV实时估值", "最新价"), code_col="代码")
+            if _n > 0:
+                nav_src = "akshare.fund_etf_spot_em(IOPV/最新价·近似)"
+                print(f"  ⚠️ 单位净值表不可用，改用 ETF 快照估值近似折算: {len(nav)} 只（{nav_src}）")
+        except Exception as e:
+            print(f"  ⚠️ fund_etf_spot_em 近似折算也失败: {e}")
+    if not nav:
+        print("  ⚠️ 全部净值/估值源不可用：金额字段留空（d_amount_yi=None），绝不用 1 元/份 冒充")
 
     def _cat_of(name):
         n = str(name or "")
@@ -2253,11 +2309,13 @@ def f_etf_net_subscription():
             continue
         d_share = sh1 - sh0
         p = nav.get(code) or 0.0
-        d_yuan = d_share * (p if p > 0 else 1.0)
+        d_yuan = (d_share * p) if p > 0 else None
+        if d_yuan is None:
+            nav_missing += 1          # 无净值 ⇒ 金额留空（None），绝不用 1.0 冒充
         _item = {
             "code": code, "name": name,
             "d_shares_yi": round(d_share / 1e8, 4),
-            "d_amount_yi": round(d_yuan / 1e8, 4),
+            "d_amount_yi": (round(d_yuan / 1e8, 4) if d_yuan is not None else None),
             "pct": round(d_share / sh0 * 100, 2),
             "shares_yi": round(sh1 / 1e8, 2),
             "_d": d_share,
@@ -2271,7 +2329,7 @@ def f_etf_net_subscription():
         top_red = sorted(lst, key=lambda x: x["_d"])[:5]
         categories[cn] = {
             "net_share_yi": round(sum(x["_d"] for x in lst) / 1e8, 3),
-            "net_amount_yi": round(sum(x["d_amount_yi"] for x in lst), 3),
+            "net_amount_yi": round(sum((x["d_amount_yi"] or 0.0) for x in lst), 3),
             "count": len(lst),
             "top_sub": [{k: v for k, v in x.items() if k != "_d"} for x in top_sub if x["_d"] > 0],
             "top_redeem": [{k: v for k, v in x.items() if k != "_d"} for x in top_red if x["_d"] < 0],
@@ -2284,7 +2342,7 @@ def f_etf_net_subscription():
         top_red = sorted(lst, key=lambda x: x["_d"])[:5]
         categories_em[cn] = {
             "net_share_yi": round(sum(x["_d"] for x in lst) / 1e8, 3),
-            "net_amount_yi": round(sum(x["d_amount_yi"] for x in lst), 3),
+            "net_amount_yi": round(sum((x["d_amount_yi"] or 0.0) for x in lst), 3),
             "count": len(lst),
             "top_sub": [{k: v for k, v in x.items() if k != "_d"} for x in top_sub if x["_d"] > 0],
             "top_redeem": [{k: v for k, v in x.items() if k != "_d"} for x in top_red if x["_d"] < 0],
@@ -2327,10 +2385,10 @@ def f_etf_net_subscription():
             continue
         _a = _fam_acc.setdefault(_f, {"name": _f, "net_amount_yi": 0.0,
                                       "net_share_yi": 0.0, "count": 0, "top": None})
-        _a["net_amount_yi"] += float(_x["d_amount_yi"])
+        _a["net_amount_yi"] += float(_x["d_amount_yi"] or 0.0)
         _a["net_share_yi"] += float(_x["d_shares_yi"])
         _a["count"] += 1
-        if _a["top"] is None or abs(_x["d_amount_yi"]) > abs(_a["top"]["d_amount_yi"]):
+        if _a["top"] is None or abs(_x["d_amount_yi"] or 0.0) > abs((_a["top"] or {}).get("d_amount_yi") or 0.0):
             _a["top"] = {"code": _x["code"], "name": _x["name"],
                          "d_amount_yi": _x["d_amount_yi"]}
     families = []
@@ -2356,9 +2414,11 @@ def f_etf_net_subscription():
         "prev_date": f"{d0[:4]}-{d0[4:6]}-{d0[6:]}",
         "source": "上交所 ETF 基金份额（日环比）",
         "scope": "上交所上市 ETF",
-        "unit": "net_share_yi=净申赎亿份 / net_amount_yi=净申赎亿元(按单位净值折算)",
+        "unit": "net_share_yi=净申赎亿份 / net_amount_yi=净申赎亿元(按单位净值折算；无净值条目不折算)",
         "total_net_share_yi": round(sum(x["_d"] for x in all_items) / 1e8, 3),
-        "total_net_amount_yi": round(sum(x["d_amount_yi"] for x in all_items), 3),
+        "total_net_amount_yi": round(sum((x["d_amount_yi"] or 0.0) for x in all_items), 3),
+        "nav_source": nav_src,
+        "nav_missing": nav_missing,
         "total_etf": len(all_items),
         "categories": categories,
         "categories_em": categories_em,
@@ -2370,6 +2430,8 @@ def f_etf_net_subscription():
                           "只用于判断大小盘风格吸金方向，禁止与深市/全市场资金流口径相加。"),
         "note": ("真实份额申赎口径：净申赎 = 当日基金份额 − 上一交易日份额（上交所官方披露），"
                  "与「主力净流入」等按主动成交方向推断的估算值无关。"
+                 "net_amount_yi=净申赎份额×单位净值（nav_source 标明净值来源，nav_missing=未取到净值的只数，"
+                 "该部分 d_amount_yi 为 null 且不计入金额合计，绝不以 1 元/份 冒充）。"
                  "categories_em=东方财富官方基金类型五分类（股票型/债券型/货币型/商品型/跨境型），"
                  "与 categories（宽基/行业/主题/跨境/商品）为同一份数据的两种归类视图。"),
     }
@@ -2390,6 +2452,23 @@ def f_sector_fund_flow():
     #   且当日早前 raw 里已有概念数据（同一交易日、口径同源），则沿用之并打 concept_fallback 标记
     #   （宁用当日早前真值，不留全 0 假象）。
     _LEG_ATTEMPTS = 3
+    # 🔴 2026-12-16 修复（盘后数据页审计 P1-3：sectors_out=0 / 186 条净额全正）：
+    #   po=0 的「流出榜」腿在东财抖动时可能返回空（与 po=1 流入榜腿同源同 host），
+    #   原代码静默接受 ⇒ sectors_out 恒空、资金榜清一色正数（12-16 15:08 线上实证：
+    #   行业 100 条全正 + 概念沿用早前档 86 条全正 = 186 in / 0 out）。
+    #   修法：某类型本轮没取到任何净流出条目，而当日早前 raw 里同类型有负值条目（同一交易日、
+    #   同源同口径真值），则沿用之并打 out_leg_fallback=True（宁用当日真值，不留「只进不出」假象）。
+    _prev_raw = None
+    try:
+        _pv_p = RAW_DIR / "sector_fund_flow.json"
+        if _pv_p.exists():
+            _prev_raw = json.loads(_pv_p.read_text(encoding="utf-8"))
+    except Exception:
+        _prev_raw = None
+    _out_leg_fallback = False
+    _today_str_sff = now_cst().strftime("%Y-%m-%d")
+    _prev_same_day = bool(_prev_raw) and str((_prev_raw or {}).get("update_time") or "")[:10] == _today_str_sff
+    _prev_items = list(((_prev_raw or {}).get("top_list") or [])) + list(((_prev_raw or {}).get("sectors_out") or []))
     for stype, fs in [("行业", "m:90 t:2"), ("概念", "m:90 t:3")]:
         # 降序取流入、升序取流出，合并去重（同名同类型以绝对值大者为准）
         by_key = {}
@@ -2414,6 +2493,19 @@ def f_sector_fund_flow():
                         "net": net,
                         "chg": round(float(r.get("f3") or 0), 2),
                     }
+        if not any(v["net"] < 0 for v in by_key.values()) and _prev_same_day:
+            _pv_neg = [x for x in _prev_items
+                       if x.get("type") == stype and (x.get("net") or 0) < 0 and x.get("name")]
+            if _pv_neg:
+                for x in _pv_neg:
+                    by_key[(x["name"], stype)] = {
+                        "name": x["name"], "type": stype,
+                        "net": round(float(x["net"]), 2),
+                        "chg": round(float(x.get("chg") or 0), 2),
+                    }
+                _out_leg_fallback = True
+                print(f"  🛟 板块资金流({stype})流出腿本轮空 ⇒ 沿用当日 {_today_str_sff} 早前档 "
+                      f"{len(_pv_neg)} 条净流出真值")
         items.extend(by_key.values())
     # ── 概念腿兜底（2026-09-29）：概念腿全败时沿用当日早前 raw 档的概念数据 ──
     _concept_fallback = False
@@ -2484,6 +2576,7 @@ def f_sector_fund_flow():
         "top_list": items,
         "note": "行业+概念主力净流入(亿)，来源东方财富push2delay（升序+降序合并）",
         "concept_fallback": _concept_fallback,  # 2026-09-29：true=概念为当日早前档兜底（概念腿全败）
+        "out_leg_fallback": _out_leg_fallback,  # 2026-12-16：true=流出腿本轮空，净流出条目沿用当日早前档
         "update_time": now_cst().strftime("%Y-%m-%d %H:%M:%S"),
     }
 
@@ -3834,8 +3927,19 @@ def f_w52_high():
         print(f"  ⚠️ W52_HIGH history 读取失败（空启动，不阻断）: {_e}")
         history = []
     _today = now_cst().strftime("%Y-%m-%d")
-    history = [x for x in history if x.get("date") != _today]
-    history.append({"date": _today, "total": int(total)})
+    # 🔴 2026-12-16 修复（盘后数据页审计·小瑕疵）：周末/节假日跑批确认数据时，原代码也会把
+    #   非交易日 append 进 history ⇒ 线上 60 条里混进 8 个周六/周日点（12-05/06、12-12/13…，
+    #   与前一交易日重复）造成伪交易日点。改为：① 懒清洗历史里的周末点；② 仅交易日追加今日。
+    def _is_weekday_date(_ds):
+        try:
+            return datetime.strptime(str(_ds), "%Y-%m-%d").weekday() < 5
+        except Exception:
+            return False
+    history = [x for x in history if x.get("date") != _today and _is_weekday_date(x.get("date"))]
+    if _is_trading_day(now_cst().date()):
+        history.append({"date": _today, "total": int(total)})
+    else:
+        print(f"  ⏸️ W52_HIGH: 今日 {_today} 非A股交易日，history 不追加（只清洗周末点）")
     history = history[-60:]
     return {
         "total": total,
@@ -4705,7 +4809,7 @@ def f_market_alerts():
 
 def f_severe_swing():
     """严重异动雷达（2026-10-30 主人令新建，暂未上架›观测类）。
-    复用孤儿模块 algorithms/fetch_orphan_severe_swing.py：连板≥2=已触发档 + 池内涨幅≥15%=逼近档。
+    复用孤儿模块 algorithms/fetch_orphan_severe_swing.py：连板≥2=已触发档 + 涨停池首板/池内涨幅≥15%=逼近档。
     全轻量接口（涨停池 1 次 + 本地池扫描），接入 intraday 每轮刷新。"""
     import subprocess as _sp
     script = ROOT / "algorithms" / "fetch_orphan_severe_swing.py"
@@ -5940,16 +6044,29 @@ def main(category=None, only=None):
     #   15:30 收盘定稿档(15:30 < 16:30)仍正常抓 intraday 变量 = 当日最终快照（含 SECTOR_FUND_FLOW_INTRADAY
     #   收盘定格点追加），不受影响；盘中 intraday 轮次由 v8_cn_fetch_intraday_lemoncat 守卫卡在 09:32-15:10，不受影响。
     #   --only 单变量调试模式不套此闸（用户显式指定，放行）。
+    # 🔴 2026-12-16 一劳永逸（阿狸咪·盘后数据页审计 P0-1/P0-2 根因）：
+    #   原剔除条件是「含 intraday 即剔除」⇒ 把显式登记为 "intraday,post_close" /
+    #   "premarket,intraday,post_close" 的**双档/三档变量**也一并剔了 —— 与 CATEGORY_MAP
+    #   注释（2026-09-03「加 post_close 兜底」、2026-11-19「登记 post_close 后不被静默窗剔除」）
+    #   正面冲突，等于这些变量的 post_close 档从未生效。12-16 线上实证：
+    #     · ETF_DAILY_MONITOR 停 10:43（盘后档被剔，卡头却写「盘后定基」）；
+    #     · SECTOR_FUND_FLOW 停 15:08；CFFEX_HOLDINGS / LIMIT_UP_HEATMAP / MARKET_ALERTS /
+    #       OVERSEAS_MARKETS / AVG_PRICE_880003 / JUDGMENT_DATA / SECTOR_FUND_FLOW_INTRADAY
+    #       同样在 16:30 后的盘后轮里被整批剔除，收盘定稿只能赌 15:30 那一轮不丢；
+    #     · 纯 intraday 单档（INDEX_QUOTES / ETF_PULSE / CONCEPT_RANKING / CAPITAL_FLOW_DATA /
+    #       SH_SZ_HISTORY / SEVERE_SWING 等实时页变量）才是 10-28 主人令要冻结的对象，继续剔。
+    #   修法：静默窗只剔「纯 intraday（不含 post_close）」变量；带 post_close 的照常盘后刷新。
     if category in (None, "", "post_close", "all") and not only and target_vars is not None:
         _hm_cut = now_cst().hour * 60 + now_cst().minute
         if _hm_cut > 990:  # 16:30 = 16*60 + 30 = 990 分钟
             _intraday_vars = {v for v in target_vars
-                              if "intraday" in [x.strip() for x in CATEGORY_MAP[v].split(",")]}
+                              if ("intraday" in [x.strip() for x in CATEGORY_MAP[v].split(",")]
+                                  and "post_close" not in [x.strip() for x in CATEGORY_MAP[v].split(",")])}
             if _intraday_vars:
                 _before_n = len(target_vars)
                 target_vars -= _intraday_vars
-                print(f"  ⏸️ 已过16:30盘后静默窗：剔除 {_before_n - len(target_vars)} 个实时(intraday)变量"
-                      f"（{sorted(_intraday_vars)}），仅留 genuine post_close / premarket,post_close")
+                print(f"  ⏸️ 已过16:30盘后静默窗：剔除 {_before_n - len(target_vars)} 个纯实时(intraday-only)变量"
+                      f"（{sorted(_intraday_vars)}）；含 post_close 的双/三档变量照常盘后刷新")
 
     if only:
         print("  ⏭️ --only 模式，跳过 raw_data 清理（保留其他时段数据）")
@@ -6087,8 +6204,16 @@ def main(category=None, only=None):
         #   现对【远端基线 + 本地基线】按 date 取并集去重，确保任何已累积的历史天数都不丢失、不被截断。
         _remote_ds = (remote.get("daily_stats") if isinstance(remote, dict) else None) or []
         _local_ds = (baseline.get("daily_stats") if isinstance(baseline, dict) else None) or []
+        def _md_key(_x):
+            # 🛑 2026-12-16 修复：原按字符串排序 ⇒ "9/9" 字典序大于 "12/16"（'9'>'1'），
+            #   跨月后今日记录永远排不到末尾，`ds_hist[-1]==today` 判等失效 ⇒ 涨跌家数序列错乱/停更。
+            try:
+                _a, _b = str(_x.get("date") or "").split("/")
+                return (int(_a), int(_b))
+            except Exception:
+                return (0, 0)
         _seen = set(); ds_hist = []
-        for _r in sorted(_remote_ds + _local_ds, key=lambda x: (x.get("date") or "")):
+        for _r in sorted(_remote_ds + _local_ds, key=_md_key):
             _d = _r.get("date")
             if not _d or _d in _seen:
                 continue
@@ -6105,9 +6230,13 @@ def main(category=None, only=None):
                 flat = int(sh.get("flat") or 0) + int(sz.get("flat") or 0)
                 if up + down + flat > 0:
                     rec = {"date": today_md, "up": up, "down": down, "flat": flat}
-                    if ds_hist and ds_hist[-1].get("date") == today_md:
-                        ds_hist[-1] = rec
-                    else:
+                    _replaced = False
+                    for _i, _x in enumerate(ds_hist):
+                        if _x.get("date") == today_md:
+                            ds_hist[_i] = rec
+                            _replaced = True
+                            break
+                    if not _replaced:
                         ds_hist.append(rec)
                     ds_hist = ds_hist[-120:]
                     print(f"  ✅ 盘中补充今日涨跌家数 {today_md}: 涨{up}/跌{down}/平{flat}（沪市+深市）")

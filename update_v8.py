@@ -1710,6 +1710,8 @@ def _derive_etf_type(obj):
             "source": (obj.get("source", "") + " · 官方基金类型五分类").strip(" ·"),
             "scope": obj.get("scope", ""),
             "unit": "net_amount_yi=分类净申赎亿元(按单位净值折算) / net_share_yi=净申赎亿份",
+            "nav_source": obj.get("nav_source", ""),      # 2026-12-16：净值来源（主源字段透传，便于核验金额口径）
+            "nav_missing": obj.get("nav_missing", 0),     # 2026-12-16：未取到净值、金额留空的只数（不冒充 1 元/份）
             "total_net_share_yi": obj.get("total_net_share_yi", 0),
             "total_net_amount_yi": obj.get("total_net_amount_yi", 0),
             "total_etf": obj.get("total_etf", 0),

@@ -10,9 +10,11 @@ v8/gen_national_team.py —— 「国家队活跃度」复合信号（盘后规�
     留卡无增量信息；历史数据仍存于 data/HUIJIN_HOLDINGS.js，需要时单独调用。
 
 子信号（权重合计 100%，缺失项权重重分）：
-  A. 宽基ETF净申购突变（40%）  ← ETF_SUBSCRIPTION_TYPE.js（官方分类口径·股票型 top_sub 宽基净申购额；由 update_v8.py 派生）
+  A. 宽基ETF净申购突变（30%）  ← ETF_NET_SUBSCRIPTION.js 官方「宽基」分类合计（全量口径，count 只）；
+                                  缺失时兜底 ETF_SUBSCRIPTION_TYPE.js 股票型 top_sub 头部宽基（detail 注明非全量）
   B. 大金融相对强度（30%）     ← SECTOR_RS.js（银行/证券/保险/多元金融 relative_5d 均值）
-  C. 大金融资金净流入（15%）   ← SECTOR_FUND_FLOW.js（银行/证券 板块净流入合计）
+  C. 大金融资金净流入（15%）   ← SECTOR_FUND_FLOW.js（sectors_in+out+top_list 合并池，关键词模糊匹配行业板块，
+                                  净流入/净流出两侧都计入；概念名如「保险新进」不冒充行业资金）
   D. 宽基ETF放量异动（15%）    ← raw_data/broad_etf_volume.json（cloud_fetch_v8 f_broad_etf_volume·post_close 档：
                                   6 只头部宽基ETF 当日成交额/前20日均额 取最大倍数；仅大盘下跌日计护盘分，
                                   非下跌日按中性 50。push2his 为 cn-IP 硬约束源，17:20 selfhosted 落盘 →
@@ -41,48 +43,40 @@ def clamp(v, lo, hi):
 def bj_now():
     return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
 
-# ── A. 宽基ETF净申购突变（主源五分类为主，老源「宽基」分类兜底，防新文件上线竞态/缺失） ──
-# 🔴 2026-11-04 一劳永逸根治：原仅读 etf_subscription_eastmoney.js（小写孤儿名，云端从不产出/部署），
-#   国家队活跃度(20:50) 跑批 ⇒ load() 返 None ⇒ A 标「未就绪」、权重45%丢失 ⇒ 分从70+掉到46.5。
-#   根因：update_v8.py 实际派生的规范文件是大写 ETF_SUBSCRIPTION_TYPE.js（已部署、含主源五分类），
-#   生成器却读了一个从不存在的文件名。现修正为读规范大写文件；并加：(1) 稳定 code 集识别宽基
-#   （防名称格式突变再翻车）；(2) 主源缺失/空 ⇒ 回落老源 ETF_NET_SUBSCRIPTION.js 的「宽基」分类
-#   （始终存在），双源互备，永不再静默丢权重。
+# ── A. 宽基ETF净申购突变 ──
+# 口径（🟡 2026-12-16 审计修复 P1-2）：
+#   旧实现只从「股票型 top_sub 前 5」里按名称/代码筛宽基 → 命中 588080、560010 两只 = 28.0 亿，
+#   却标成「宽基净申购 28.0 亿（2 只宽基ETF）」；而同源官方「宽基」分类（181 只）合计仅 6.5 亿——
+#   相差 4 倍：拿「头部 2 只」冒充「全量宽基口径」，且易被单只 ETF 扭曲。
+#   现改为：① 优先读同源 ETF_NET_SUBSCRIPTION.js 的官方「宽基」分类合计（全量口径 · 注明只数）；
+#          ② top_sub 老口径仅作兜底，detail 如实写「仅头部 N 只·非全量口径」。
 KW_BROAD = ['沪深300','中证500','中证1000','50ETF','科创50','创业板','中证A500','中证2000',
             '300ETF','华夏300','500ETF','1000ETF','A500','科创综']
 BROAD_CODES = {'588000','510050','510300','510500','512100','159915','510310','510330',
                '512500','560010','588080','159919','510180','510880','515800','563000','561550','563300'}
 a_val = None; a_detail = None; a_ready = False; a_src = ''
+leg = load('data/ETF_NET_SUBSCRIPTION.js')
+if leg:
+    bcat = ((leg.get('categories') or {}).get('宽基') or {})
+    bnet = bcat.get('net_amount_yi')
+    if bnet is not None:
+        a_val = round(float(bnet), 1)
+        a_detail = '宽基净申购 %.1f 亿（官方宽基分类 %s 只·全量口径）' % (
+            a_val, bcat.get('count') or len(bcat.get('top_sub') or []))
+        a_ready = True
+        a_src = 'official_broad'
 e = load('data/ETF_SUBSCRIPTION_TYPE.js')
-if e:
+if not a_ready and e:
     stock = (e.get('categories') or {}).get('股票型') or {}
     subs = stock.get('top_sub') or []
     broad = [s for s in subs
              if any(k in (s.get('name') or '') for k in KW_BROAD) or (s.get('code') in BROAD_CODES)]
-    net = sum((s.get('d_amount_yi') or 0) for s in broad)
     if broad:
+        net = sum((s.get('d_amount_yi') or 0) for s in broad)
         a_val = round(net, 1)
-        a_detail = '宽基净申购 %.1f 亿（%d 只宽基ETF·主源五分类）' % (net, len(broad))
+        a_detail = '宽基净申购 %.1f 亿（仅头部 %d 只宽基ETF·非全量口径；官方宽基分类合计未取到）' % (net, len(broad))
         a_ready = True
-        a_src = 'eastmoney'
-# 兜底：主源五分类缺失/空 ⇒ 回落老源 ETF_NET_SUBSCRIPTION.js 的「宽基」分类（始终存在）
-if not a_ready:
-    leg = load('data/ETF_NET_SUBSCRIPTION.js')
-    if leg:
-        bcat = (leg.get('categories') or {}).get('宽基') or {}
-        bnet = bcat.get('net_amount_yi')
-        bsubs = bcat.get('top_sub') or []
-        if bnet is not None:
-            a_val = round(float(bnet), 1)
-            a_detail = '宽基净申购 %.1f 亿（兜底·老源宽基分类 %s 只）' % (a_val, bcat.get('count') or len(bsubs))
-            a_ready = True
-            a_src = 'legacy'
-        elif bsubs:
-            net = sum((s.get('d_amount_yi') or 0) for s in bsubs)
-            a_val = round(net, 1)
-            a_detail = '宽基净申购 %.1f 亿（兜底·老源宽基 top_sub）' % a_val
-            a_ready = True
-            a_src = 'legacy'
+        a_src = 'eastmoney_topsub'
 
 # ── B. 大金融相对强度 ────────────────────────────────────────────────
 KW_FIN = ['银行','证券','保险','多元金融']
@@ -97,20 +91,50 @@ if rs and rs.get('sectors'):
         b_ready = True
 
 # ── C. 大金融资金净流入 ──────────────────────────────────────────────
+# 🟡 2026-12-16 审计修复（P1-1）：
+#   旧实现用 KW_FIN（银行/证券/保险/多元金融）**精确匹配** SECTOR_FUND_FLOW 的 sectors_in/top_list
+#   名单名 ⇒ 东财板块名是「国有大型银行Ⅲ」「保险新进」这类细分/概念名，精确匹配 0 命中 ⇒
+#   c_ready=False（误判未就绪，15% 权重重分）；且只看 sectors_in/top_list，完全不看 sectors_out
+#   （净流出侧缺失）。
+#   现改为：合并 sectors_in + sectors_out + top_list 成 name→(net,type) 池；每个关键词「精确优先
+#   → 行业板块包含匹配」（如 国有大型银行Ⅲ→银行）；概念名（如「保险新进」≠保险行业资金）不冒充
+#   行业资金。命中 ≥1 个即 c_ready，detail 写明命中来源与未命中项（不补齐、不编造）。
 c_val = None; c_detail = None; c_ready = False
 sf = load('data/SECTOR_FUND_FLOW.js')
 if sf:
-    names_in = { (x.get('name') or ''): (x.get('net') or 0) for x in (sf.get('sectors_in') or []) }
-    top = { (x.get('name') or ''): (x.get('net') or 0) for x in (sf.get('top_list') or []) }
-    fin_net = 0.0; hit = []
+    _pool = {}
+    for _k in ('sectors_out', 'sectors_in', 'top_list'):
+        for x in (sf.get(_k) or []):
+            _nm = (x.get('name') or '').strip()
+            if not _nm:
+                continue
+            _prev = _pool.get(_nm)
+            if _prev is None or abs(x.get('net') or 0) > abs(_prev[0]):
+                _pool[_nm] = (x.get('net') or 0, x.get('type') or '')
+
+    def _fin_pick(kw):
+        if kw in _pool:
+            return kw
+        _cands = [nm for nm, (v, tp) in _pool.items() if kw in nm and tp == '行业']
+        if not _cands:
+            return None
+        _cands.sort(key=lambda nm: (len(nm), -abs(_pool[nm][0])))
+        return _cands[0]
+
+    fin_net = 0.0; hit = []; miss = []
     for kw in KW_FIN:
-        v = names_in.get(kw)
-        if v is None: v = top.get(kw)
-        if v is not None:
-            fin_net += v; hit.append('%s %.1f' % (kw, v))
+        _nm = _fin_pick(kw)
+        if _nm is None:
+            miss.append(kw)
+            continue
+        _v = _pool[_nm][0]
+        fin_net += _v
+        hit.append(('%s→%s %.1f' % (kw, _nm, _v)) if _nm != kw else ('%s %.1f' % (kw, _v)))
     if hit:
         c_val = round(fin_net, 1)
-        c_detail = '大金融净流入 %.1f 亿（%s）' % (fin_net, ';'.join(hit))
+        c_detail = '大金融净流入 %.1f 亿（%s%s）' % (
+            fin_net, ';'.join(hit),
+            ('；%s 行业榜未命中(未计入)' % '/'.join(miss)) if miss else '')
         c_ready = True
 
 # ── D. 宽基ETF放量异动（护盘指纹，2026-11-05 主人令新接入）──────────
@@ -301,6 +325,28 @@ _rs_dd = str((rs or {}).get('data_date') or '')
 _a_dd = str((e or {}).get('data_date') or '')
 if not _re.match(r'^\d{4}-\d{2}-\d{2}$', _rs_dd):
     _rs_dd = ''      # B 源缺失/无 data_date ⇒ 不冒充，回落基准日
+
+
+# 2026-12-16（审计 P1-1 连带）：lag_summary 改为按 ready 实况动态拼装 ——
+#   旧版写死「盘后 2 路（B30+C15=45%）」，C 路未就绪时与该卡 ready_count=3/4、权重重分自相矛盾。
+_lag = {'盘中': [], '盘后': [], 'T+1': []}
+for _k, _slot in (('D', '盘中'), ('B', '盘后'), ('C', '盘后'), ('A', 'T+1')):
+    if ready[_k]:
+        _lag[_slot].append('%s %d%%' % (_k, W[_k]))
+
+
+def _lag_txt(_slot):
+    _ws = _lag[_slot]
+    if not _ws:
+        return '%s 0 路' % _slot
+    _wsum = sum(int(x.split()[1].rstrip('%')) for x in _ws)
+    return '%s %d 路（%s=%d%%）' % (_slot, len(_ws), '+'.join(x.split()[0] for x in _ws), _wsum)
+
+
+_lag_summary = ' · '.join(_lag_txt(x) for x in ('盘中', '盘后', 'T+1'))
+if not all(ready.values()):
+    _lag_summary += '（未就绪：%s，权重已按比例重分）' % '/'.join(k for k in 'ABCD' if not ready[k])
+
 out = {
     # 🎯 2026-12-08：卡面数据日 = 盘后定稿源（B 源 SECTOR_RS.data_date，与 D 路同基准）。
     # 旧版直接取 A 源披露日 ⇒ T+1 滞后被误读成「整卡断更」。A 源披露日单列 a_data_date。
@@ -323,7 +369,7 @@ out = {
                   '盘中实时可得的只有 D 路（成交额口径），A 路须等次日份额披露——两者不同时点，勿混读。不构成交易建议。',
     'lag_note': {'A': 'T+1（上交所份额次日披露）', 'B': '盘后（当日收盘后）',
                  'C': '盘后（当日收盘后）', 'D': '盘中（成交额实时，当日盘后亦可复核）'},
-    'lag_summary': ('盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）'
+    'lag_summary': (_lag_summary
                     + ('' if (not _a_dd or _a_dd == (_rs_dd or _d_today)) else ('（A 路份额披露日 %s，落后卡面数据日）' % _a_dd))),
     'oneline': _oneline()
 }

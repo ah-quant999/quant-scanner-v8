@@ -10502,9 +10502,26 @@ window.__renderLimitUpHeatmap = renderLimitUpHeatmap;
       return;
     }
     var _dataDate=(daily.update_time||'').slice(0,10);
+    // 2026-12-16 修复（盘后数据页审计 P0-2）：原「盘后」时段一律写「盘后 · 当日('+_dataDate+')定基」，
+    //   但后端盘后档未落盘时（实测 12-16 update_time=10:43 上午盘中值）页面仍宣称「盘后定基」=名实不符。
+    //   现按 update_time 真实时点判定：仅当数据是「今日 15:05 及以后」写入的才标「定基」，
+    //   否则如实标「尚未定基 · 当前显示 HH:MM 数据」，绝不把上午快照说成盘后定稿。
+    var _updFull=String(daily.update_time||'');
+    var _updHm=_updFull.slice(11,16);
+    var _todayYmd=(function(){
+      var p=window._cstParts?window._cstParts(new Date()):null;
+      if(p&&p.y){ return p.y+'-'+('0'+p.m).slice(-2)+'-'+('0'+p.d).slice(-2); }
+      var d=new Date();
+      return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    })();
+    var _isFinal=(_dataDate===_todayYmd && _updHm>='15:05');
     var _dataHint=_hr<9.5
       ? '盘前 · 数据为上一交易日('+_dataDate+')收盘值；09:40 起每 30 分盘中累积'
-      : (_hr<15.5?'盘中 · 每 30 分累积中（基线 15:10/15:30）':'盘后 · 当日('+_dataDate+')定基');
+      : (_hr<15.5?'盘中 · 每 30 分累积中（基线 15:10/15:30）'
+        : (_isFinal?'盘后 · 当日('+_dataDate+')定基'
+                   : (_dataDate===_todayYmd
+                       ? '盘后 · 尚未定基：当前显示今日 '+_updHm+' 数据（非 15:05 后定稿），定基后自动更新'
+                       : '盘后 · 尚未见今日定基：当前显示 '+_dataDate+' '+_updHm+' 数据，定基后自动更新')));
     var h='<div style="padding:8px 4px">';
     // 🏷 2026-09-28：ETF_DAILY_MONITOR 降级口径标注（后端 f_etf_daily_monitor 降级即置 partial，此处据实提示）
     if(daily.partial===true){
@@ -13569,9 +13586,14 @@ window.showRestrictedItems = showRestrictedItems;
       return {n:n,jy:jy,nbn:nbn};
     }
     var now=new Date(), yr=now.getFullYear(), mo=now.getMonth();
+    // 2026-12-16 修复（盘后审计小瑕疵）：原「近7日」用 getMonth()===mo && getDate() 差 <7 ⇒ 每月 1–6 日会把
+    //   上月末的交易日整段漏掉。改为按真实日期差（毫秒/86400000，取 0..6 天）判定。
+    var _todayMid=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
     var wk=agg(days.filter(function(d){
       var iso=String(d.iso||''), dt=new Date(iso+'T00:00:00');
-      return dt.getFullYear()===yr && dt.getMonth()===mo && ((now.getDate()-dt.getDate())>=0 && (now.getDate()-dt.getDate())<7);
+      if(isNaN(dt.getTime())) return false;
+      var diff=Math.floor((_todayMid-dt.getTime())/86400000);
+      return diff>=0 && diff<7;
     }));
     var mt=agg(days.filter(function(d){
       var iso=String(d.iso||'');
@@ -13609,17 +13631,15 @@ window.showRestrictedItems = showRestrictedItems;
     // ⏱ 2026-11-24 主人令：量能配速解析条移至「ETF 盘中异动·主力净额分时」卡下方（原 AI速览内一条）
     safe(window._fillEtfPaceLine);
 
-    // 2) 板块资金三合一
-    // 2026-08-11 修复：板块资金三合一的"收盘复盘/中期趋势"用 SECTOR_FUND_FLOW_TREND（盘后源，有昨日数据 00:15/08:30 出数）
-    // SECTOR_FUND_FLOW 是盘中源（每 30 分刷新），盘前被清空；只有当它有真实数据时才优先用，否则回退 TREND。
+    // 2) 板块资金三合一（盘后数据页「板块资金趋势」卡）
+    // 数据源固定为盘后定稿源 window.SECTOR_FUND_FLOW_TREND（renderSector 内部只从 window 读 sft，
+    // 入参 sf 仅取 semi_gate）。原「SECTOR_FUND_FLOW 有数据就 Object.assign 覆盖 TREND」的写法
+    // 对渲染并无实际作用，却让审计误读为「盘中源覆盖盘后源」——2026-12-16 已删，单一数据源。
     // _rs_sectors 是 SECTOR_RS 的 17:47 盘后定稿板块周期数据。
     (function(){
       const sft = window.SECTOR_FUND_FLOW_TREND || {};
-      const sff = window.SECTOR_FUND_FLOW || {};
       const srs = window.SECTOR_RS || {};
-      const sffLive = (sff.no_data === true || sff.premarket_cleared === true) ? false
-        : (((sff.sectors_in&&sff.sectors_in.length)||0) + ((sff.sectors_out&&sff.sectors_out.length)||0) + ((sff.top_list&&sff.top_list.length)||0) > 0);
-      const base = sffLive ? Object.assign({}, sft, sff) : sft;
+      const base = sft;
       base._rs_sectors = (srs && srs.sectors) || [];
       safe(renderSector, base);
     })();
