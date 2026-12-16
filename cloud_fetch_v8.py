@@ -2466,6 +2466,7 @@ def f_sector_fund_flow():
     except Exception:
         _prev_raw = None
     _out_leg_fallback = False
+    _in_leg_fallback = False
     _today_str_sff = now_cst().strftime("%Y-%m-%d")
     _prev_same_day = bool(_prev_raw) and str((_prev_raw or {}).get("update_time") or "")[:10] == _today_str_sff
     _prev_items = list(((_prev_raw or {}).get("top_list") or [])) + list(((_prev_raw or {}).get("sectors_out") or []))
@@ -2493,6 +2494,21 @@ def f_sector_fund_flow():
                         "net": net,
                         "chg": round(float(r.get("f3") or 0), 2),
                     }
+        if not any(v["net"] > 0 for v in by_key.values()) and _prev_same_day:
+            # 🛡 2026-12-17 小九：流入腿同款对称兜底。原只兜流出腿 ⇒ push2 全挂时 by_key 只剩兜底负值，
+            #   产出 sectors_in=0 / top_list 全负（只进不出 → 只出不进），且覆盖掉当日早前完整档。
+            _pv_pos = [x for x in _prev_items
+                       if x.get("type") == stype and (x.get("net") or 0) > 0 and x.get("name")]
+            if _pv_pos:
+                for x in _pv_pos:
+                    by_key[(x["name"], stype)] = {
+                        "name": x["name"], "type": stype,
+                        "net": round(float(x["net"]), 2),
+                        "chg": round(float(x.get("chg") or 0), 2),
+                    }
+                _in_leg_fallback = True
+                print(f"  🛟 板块资金流({stype})流入腿本轮空 ⇒ 沿用当日 {_today_str_sff} 早前档 "
+                      f"{len(_pv_pos)} 条净流入真值")
         if not any(v["net"] < 0 for v in by_key.values()) and _prev_same_day:
             _pv_neg = [x for x in _prev_items
                        if x.get("type") == stype and (x.get("net") or 0) < 0 and x.get("name")]
@@ -2526,6 +2542,13 @@ def f_sector_fund_flow():
         except Exception as _se:
             print(f"  ⚠️ 概念兜底读取失败（不影响主数据）: {_se}")
     if not items:
+        return None
+    # 🛡 2026-12-17 小九：残缺腿拒绝写盘。若兜底后仍有一侧全空（例如当日首轮 push2 全挂、早前档也没有），
+    #   绝不写入「只出不进 / 只进不出」的半边数据覆盖上一版有效产物；返回 None 让调用方保留旧值。
+    _n_pos_sff = sum(1 for x in items if (x.get("net") or 0) > 0)
+    _n_neg_sff = sum(1 for x in items if (x.get("net") or 0) < 0)
+    if _n_pos_sff == 0 or _n_neg_sff == 0:
+        print(f"  ⚠️ SECTOR_FUND_FLOW: 单腿全空（流入 {_n_pos_sff} / 流出 {_n_neg_sff}），拒绝写入残缺数据（保留上一版有效产物）")
         return None
 
     # 2026-08-20 一劳永逸过滤噪声概念：标准普尔/富时罗素等是境外指数或成分标签，
@@ -2577,6 +2600,7 @@ def f_sector_fund_flow():
         "note": "行业+概念主力净流入(亿)，来源东方财富push2delay（升序+降序合并）",
         "concept_fallback": _concept_fallback,  # 2026-09-29：true=概念为当日早前档兜底（概念腿全败）
         "out_leg_fallback": _out_leg_fallback,  # 2026-12-16：true=流出腿本轮空，净流出条目沿用当日早前档
+        "in_leg_fallback": _in_leg_fallback,    # 2026-12-17：true=流入腿本轮空，净流入条目沿用当日早前档
         "update_time": now_cst().strftime("%Y-%m-%d %H:%M:%S"),
     }
 
