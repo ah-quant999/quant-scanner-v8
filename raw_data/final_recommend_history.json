@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-16 09:29:12",
-  "update_time": "2026-12-16 09:29:12",
+  "generated": "2026-12-16 19:07:02",
+  "update_time": "2026-12-16 19:07:02",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
   "n_top": 3,
-  "days": 52,
+  "days": 53,
   "date_from": "2026-09-03",
-  "date_to": "2026-12-15",
+  "date_to": "2026-12-16",
   "by_date": {
     "2026-09-03": {
       "date": "2026-09-03",
@@ -2211,6 +2211,38 @@
           "close": 34.59,
           "close_date": "2026-12-15",
           "final_score": 6.5,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        }
+      ]
+    },
+    "2026-12-16": {
+      "date": "2026-12-16",
+      "update_time": "2026-12-16 19:04:08",
+      "file": "final_recommend_20261216.json",
+      "degraded": true,
+      "top3": [
+        {
+          "rank": 1,
+          "code": "688347",
+          "name": "华虹宏力",
+          "close": 184.95,
+          "close_date": "2026-12-16",
+          "final_score": 7.3,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        },
+        {
+          "rank": 2,
+          "code": "600885",
+          "name": "宏发股份",
+          "close": 34.8,
+          "close_date": "2026-12-16",
+          "final_score": 6.8,
           "resonance": 1,
           "sources": [
             "因子榜"
