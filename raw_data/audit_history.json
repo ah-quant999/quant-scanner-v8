@@ -1,72 +1,5 @@
 [
  {
-  "date": "2026-09-15",
-  "time": "03:32:35",
-  "tz": "Asia/Shanghai",
-  "overall": "warn",
-  "summary": {
-   "ok": 112,
-   "warn": 8,
-   "fail": 2,
-   "limited": 1,
-   "total": 123
-  },
-  "warn_items": [
-   {
-    "id": "dom_taskScheduleBody",
-    "name": "DOM #taskScheduleBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttBackBody",
-    "name": "DOM #ttBackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttThrBody",
-    "name": "DOM #ttThrBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttSvlBody",
-    "name": "DOM #ttSvlBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttTrackBody",
-    "name": "DOM #ttTrackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsAdvBody",
-    "name": "DOM #stcrdsAdvBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsEliteBody",
-    "name": "DOM #stcrdsEliteBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_healthCheckBody",
-    "name": "DOM #healthCheckBody",
-    "message": "静态占位符(JS渲染)"
-   }
-  ],
-  "fail_items": [
-   {
-    "id": "all_FACTOR_LAB_BACKTEST",
-    "name": "FACTOR_LAB_BACKTEST",
-    "message": "FACTOR_LAB_BACKTEST.js 更新于 3天前 22:14；超过通用红线 1440 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
-   },
-   {
-    "id": "all_LHB_7D",
-    "name": "LHB_7D",
-    "message": "LHB_7D.js 更新于 4天前 19:59；超过通用红线 1440 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
-   }
-  ]
- },
- {
   "date": "2026-09-16",
   "time": "02:21:57",
   "tz": "Asia/Shanghai",
@@ -3148,6 +3081,44 @@
     "id": "all_LONGLINE_POOL",
     "name": "LONGLINE_POOL",
     "message": "LONGLINE_POOL.js 更新于 12-14 16:30；超过通用红线 1620 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "time": "06:17:10",
+  "tz": "Asia/Shanghai",
+  "overall": "fail",
+  "summary": {
+   "ok": 142,
+   "warn": 0,
+   "fail": 4,
+   "limited": 0,
+   "info": 0,
+   "other": 0,
+   "total": 146
+  },
+  "warn_items": [],
+  "fail_items": [
+   {
+    "id": "BOND_FUTURES",
+    "name": "国债期货利率罗盘",
+    "message": "时间戳在未来（⚠️ 未来 2026-12-17 15:15，超前 538 分钟） → 生成器疑似用「今天日期 + 历史时刻」硬拼；会伪装成超新鲜并掩盖真停更，须改为取数据自带的真实交易日（如 tradedate）"
+   },
+   {
+    "id": "FACTOR_LAB",
+    "name": "因子实验室",
+    "message": "因子实验室数据日 2026-12-15 落后最近交易日 2026-12-16 达 1 个交易日（刷新时间 昨日 04:56）→ 上游因子链疑似停更，非仅看时间戳"
+   },
+   {
+    "id": "DO_NOT_DELETE",
+    "name": "防误删清单",
+    "message": "更新于 12-07 06:11；超过阈值 10080 分钟"
+   },
+   {
+    "id": "all_ALPHA_TRACK",
+    "name": "ALPHA_TRACK",
+    "message": "ALPHA_TRACK.js 更新于 2026-12-03 19:46:46；超过低频红线 12960 分钟（9 天，按生产者节拍） —— 请检查周末批是否执行（run_algorithms.py weekend stage / v8_we"
    }
   ]
  }
