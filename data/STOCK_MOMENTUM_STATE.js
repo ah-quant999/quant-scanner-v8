@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-16 20:04",
- "generated": "2026-12-16 20:04",
+ "update_time": "2026-12-16 20:08",
+ "generated": "2026-12-16 20:08",
  "meta": {
-  "generated": "2026-12-16 20:04",
+  "generated": "2026-12-16 20:08",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 3,
   "days_with_consensus": 0,
@@ -673,196 +673,196 @@ window.STOCK_MOMENTUM_STATE = (function() {
    "categories": {
     "突破": [
      {
-      "code": "002467",
-      "name": "二六三",
-      "change_pct": 10.08,
-      "price": 6.77,
+      "code": "300464",
+      "name": "星徽股份",
+      "change_pct": 7.722,
+      "price": 8.37,
       "category": "突破"
      },
      {
-      "code": "300508",
-      "name": "维宏股份",
-      "change_pct": 20.0,
-      "price": 54.96,
+      "code": "603080",
+      "name": "新疆火炬",
+      "change_pct": 8.583,
+      "price": 27.58,
       "category": "突破"
      },
      {
-      "code": "003021",
-      "name": "兆威机电",
-      "change_pct": 10.0,
-      "price": 109.87,
+      "code": "002988",
+      "name": "豪美新材",
+      "change_pct": 3.051,
+      "price": 30.4,
       "category": "突破"
      },
      {
-      "code": "002472",
-      "name": "双环传动",
-      "change_pct": 10.01,
-      "price": 49.78,
+      "code": "003006",
+      "name": "百亚股份",
+      "change_pct": 5.511,
+      "price": 19.91,
       "category": "突破"
      },
      {
-      "code": "601100",
-      "name": "恒立液压",
-      "change_pct": 5.29,
-      "price": 112.89,
+      "code": "300567",
+      "name": "精测电子",
+      "change_pct": 15.177,
+      "price": 133.49,
       "category": "突破"
      },
      {
-      "code": "002979",
-      "name": "雷赛智能",
-      "change_pct": 10.0,
-      "price": 57.99,
+      "code": "600857",
+      "name": "宁波中百",
+      "change_pct": 6.328,
+      "price": 13.61,
+      "category": "突破"
+     },
+     {
+      "code": "920690",
+      "name": "捷众科技",
+      "change_pct": 10.046,
+      "price": 21.58,
       "category": "突破"
      },
      {
       "code": "605258",
       "name": "协和电子",
-      "change_pct": 4.76,
-      "price": 41.57,
+      "change_pct": 3.119,
+      "price": 39.68,
       "category": "突破"
      },
      {
-      "code": "301287",
-      "name": "康力源",
-      "change_pct": 8.08,
-      "price": 54.58,
-      "category": "突破"
-     },
-     {
-      "code": "301133",
-      "name": "金钟股份",
-      "change_pct": 14.54,
-      "price": 24.97,
+      "code": "600658",
+      "name": "电子城",
+      "change_pct": 10.026,
+      "price": 4.17,
       "category": "突破"
      }
     ],
     "加速": [
      {
-      "code": "002467",
-      "name": "二六三",
-      "change_pct": 10.08,
-      "price": 6.77,
+      "code": "300464",
+      "name": "星徽股份",
+      "change_pct": 7.722,
+      "price": 8.37,
       "category": "加速"
      },
      {
-      "code": "300508",
-      "name": "维宏股份",
-      "change_pct": 20.0,
-      "price": 54.96,
+      "code": "603080",
+      "name": "新疆火炬",
+      "change_pct": 8.583,
+      "price": 27.58,
       "category": "加速"
      },
      {
-      "code": "003021",
-      "name": "兆威机电",
-      "change_pct": 10.0,
-      "price": 109.87,
+      "code": "002988",
+      "name": "豪美新材",
+      "change_pct": 3.051,
+      "price": 30.4,
       "category": "加速"
      },
      {
-      "code": "002472",
-      "name": "双环传动",
-      "change_pct": 10.01,
-      "price": 49.78,
+      "code": "003006",
+      "name": "百亚股份",
+      "change_pct": 5.511,
+      "price": 19.91,
       "category": "加速"
      },
      {
-      "code": "601100",
-      "name": "恒立液压",
-      "change_pct": 5.29,
-      "price": 112.89,
+      "code": "300567",
+      "name": "精测电子",
+      "change_pct": 15.177,
+      "price": 133.49,
       "category": "加速"
      },
      {
-      "code": "002979",
-      "name": "雷赛智能",
-      "change_pct": 10.0,
-      "price": 57.99,
+      "code": "600857",
+      "name": "宁波中百",
+      "change_pct": 6.328,
+      "price": 13.61,
+      "category": "加速"
+     },
+     {
+      "code": "920690",
+      "name": "捷众科技",
+      "change_pct": 10.046,
+      "price": 21.58,
       "category": "加速"
      },
      {
       "code": "605258",
       "name": "协和电子",
-      "change_pct": 4.76,
-      "price": 41.57,
+      "change_pct": 3.119,
+      "price": 39.68,
       "category": "加速"
      },
      {
-      "code": "301287",
-      "name": "康力源",
-      "change_pct": 8.08,
-      "price": 54.58,
-      "category": "加速"
-     },
-     {
-      "code": "301133",
-      "name": "金钟股份",
-      "change_pct": 14.54,
-      "price": 24.97,
+      "code": "600658",
+      "name": "电子城",
+      "change_pct": 10.026,
+      "price": 4.17,
       "category": "加速"
      }
     ],
     "短线选股": [
      {
-      "code": "002467",
-      "name": "二六三",
-      "change_pct": 10.08,
-      "price": 6.77,
+      "code": "300464",
+      "name": "星徽股份",
+      "change_pct": 7.722,
+      "price": 8.37,
       "category": "短线选股"
      },
      {
-      "code": "300508",
-      "name": "维宏股份",
-      "change_pct": 20.0,
-      "price": 54.96,
+      "code": "603080",
+      "name": "新疆火炬",
+      "change_pct": 8.583,
+      "price": 27.58,
       "category": "短线选股"
      },
      {
-      "code": "003021",
-      "name": "兆威机电",
-      "change_pct": 10.0,
-      "price": 109.87,
+      "code": "002988",
+      "name": "豪美新材",
+      "change_pct": 3.051,
+      "price": 30.4,
       "category": "短线选股"
      },
      {
-      "code": "002472",
-      "name": "双环传动",
-      "change_pct": 10.01,
-      "price": 49.78,
+      "code": "003006",
+      "name": "百亚股份",
+      "change_pct": 5.511,
+      "price": 19.91,
       "category": "短线选股"
      },
      {
-      "code": "601100",
-      "name": "恒立液压",
-      "change_pct": 5.29,
-      "price": 112.89,
+      "code": "300567",
+      "name": "精测电子",
+      "change_pct": 15.177,
+      "price": 133.49,
       "category": "短线选股"
      },
      {
-      "code": "002979",
-      "name": "雷赛智能",
-      "change_pct": 10.0,
-      "price": 57.99,
+      "code": "600857",
+      "name": "宁波中百",
+      "change_pct": 6.328,
+      "price": 13.61,
+      "category": "短线选股"
+     },
+     {
+      "code": "920690",
+      "name": "捷众科技",
+      "change_pct": 10.046,
+      "price": 21.58,
       "category": "短线选股"
      },
      {
       "code": "605258",
       "name": "协和电子",
-      "change_pct": 4.76,
-      "price": 41.57,
+      "change_pct": 3.119,
+      "price": 39.68,
       "category": "短线选股"
      },
      {
-      "code": "301287",
-      "name": "康力源",
-      "change_pct": 8.08,
-      "price": 54.58,
-      "category": "短线选股"
-     },
-     {
-      "code": "301133",
-      "name": "金钟股份",
-      "change_pct": 14.54,
-      "price": 24.97,
+      "code": "600658",
+      "name": "电子城",
+      "change_pct": 10.026,
+      "price": 4.17,
       "category": "短线选股"
      }
     ]
