@@ -1,61 +1,5 @@
 [
  {
-  "date": "2026-09-14",
-  "time": "01:32:01",
-  "tz": "Asia/Shanghai",
-  "overall": "ok",
-  "summary": {
-   "ok": 113,
-   "warn": 8,
-   "fail": 0,
-   "limited": 1,
-   "total": 122
-  },
-  "warn_items": [
-   {
-    "id": "dom_taskScheduleBody",
-    "name": "DOM #taskScheduleBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttBackBody",
-    "name": "DOM #ttBackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttThrBody",
-    "name": "DOM #ttThrBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttSvlBody",
-    "name": "DOM #ttSvlBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttTrackBody",
-    "name": "DOM #ttTrackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsAdvBody",
-    "name": "DOM #stcrdsAdvBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsEliteBody",
-    "name": "DOM #stcrdsEliteBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_healthCheckBody",
-    "name": "DOM #healthCheckBody",
-    "message": "静态占位符(JS渲染)"
-   }
-  ],
-  "fail_items": []
- },
- {
   "date": "2026-09-15",
   "time": "03:32:35",
   "tz": "Asia/Shanghai",
@@ -3155,6 +3099,55 @@
     "id": "all_SECTOR_RESONANCE",
     "name": "SECTOR_RESONANCE",
     "message": "SECTOR_RESONANCE.js 更新于 12-10 09:06；超过通用红线 1620 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "time": "15:06:53",
+  "tz": "Asia/Shanghai",
+  "overall": "fail",
+  "summary": {
+   "ok": 140,
+   "warn": 2,
+   "fail": 4,
+   "limited": 0,
+   "info": 0,
+   "other": 0,
+   "total": 146
+  },
+  "warn_items": [
+   {
+    "id": "runner_local",
+    "name": "runner 本地检测",
+    "message": "LEMONCAT 最近抓取 2026-12-16 14:46:06，21 模块中空 6 / 成功 15"
+   },
+   {
+    "id": "runner",
+    "name": "self-hosted runner",
+    "message": "runner 本地检测:warn-LEMONCAT 最近抓取 2026-12-16 14:46:06，21 模块中空 6 / 成功 15 | runner GitHub API 检测:ok-最近运行正常（本地状态: LEMONCAT 最近抓"
+   }
+  ],
+  "fail_items": [
+   {
+    "id": "DO_NOT_DELETE",
+    "name": "防误删清单",
+    "message": "更新于 12-07 06:11；超过阈值 10080 分钟"
+   },
+   {
+    "id": "all_ALPHA_TRACK",
+    "name": "ALPHA_TRACK",
+    "message": "ALPHA_TRACK.js 更新于 2026-12-03 19:46:46；超过低频红线 12960 分钟（9 天，按生产者节拍） —— 请检查周末批是否执行（run_algorithms.py weekend stage / v8_we"
+   },
+   {
+    "id": "all_JINZUAN_TRACK",
+    "name": "JINZUAN_TRACK",
+    "message": "JINZUAN_TRACK.js 更新于 12-11 20:02；超过通用红线 1620 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
+   },
+   {
+    "id": "all_LONGLINE_POOL",
+    "name": "LONGLINE_POOL",
+    "message": "LONGLINE_POOL.js 更新于 12-14 16:30；超过通用红线 1620 分钟（主人铁律：交易日 24h / 非交易日 T+1 18:30）"
    }
   ]
  }
