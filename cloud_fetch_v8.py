@@ -3547,6 +3547,13 @@ def f_limit_up_heatmap():
             result["ladder"] = ladder
             result["top"] = top
             result["total"] = int(len(df))
+            # 🛡 2026-12-16 小九（主人令「审计实时数据每一个细项，不能出错」）：
+            #   today_total 原样继承 generate() 的【板块口径求和】（一只票属多个概念被重复计，
+            #   实测 12-16：板块列求和 89 家 vs 涨停池唯一 28 家；12-15 为 201 vs 40），
+            #   而 prev_total 回填的是【涨停池唯一家数】⇒ 前端结论行用 today_total/prev_total
+            #   环比写成「89 家、较前日 +49 / +122% 情绪爆棚」，与 SENTIMENT_CYCLE 的
+            #   28 家 / -30% 退潮结论自相矛盾。改为同口径唯一家数（=total），与 prev_total 一致。
+            result["today_total"] = int(len(df))
             result["prev_total"] = _zt_prev_total()
         except Exception as e:
             print(f"  ⚠️ 涨停池连板梯队补充失败（改为继承上一轮真值，不写空）: "
@@ -3557,9 +3564,15 @@ def f_limit_up_heatmap():
                 result["top"] = _prev["top"]
             if isinstance(_prev.get("total"), int):
                 result["total"] = _prev["total"]
+            if isinstance(_prev.get("today_total"), int):
+                result["today_total"] = _prev["today_total"]
         if result.get("prev_total") is None and isinstance(_prev.get("prev_total"), int):
             result["prev_total"] = _prev["prev_total"]
-        result["note"] = "东方财富涨停池（真实），近10日板块涨停家数"
+        # 同口径兜底：today_total 缺失/非 int 时跟随 total（唯一家数），绝不留板块口径求和值
+        if not isinstance(result.get("today_total"), int) or result.get("today_total") == 0:
+            if isinstance(result.get("total"), int):
+                result["today_total"] = result["total"]
+        result["note"] = "东方财富涨停池（真实），近10日板块涨停家数；total/today_total=涨停池唯一家数，板块列求和含跨概念重复计数"
         return result
     except Exception as e:
         print(f"  ⚠️ 涨停热力图失败: {e}")
