@@ -1,11 +1,11 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-16 23:57",
- "generated": "2026-12-16 23:57",
+ "update_time": "2026-12-17 00:46",
+ "generated": "2026-12-17 00:46",
  "meta": {
-  "generated": "2026-12-16 23:57",
+  "generated": "2026-12-17 00:46",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
-  "total_days": 3,
+  "total_days": 4,
   "days_with_consensus": 0,
   "total_consensus_stocks": 0
  },
@@ -670,6 +670,207 @@ window.STOCK_MOMENTUM_STATE = (function() {
   },
   {
    "date": "2026-12-16",
+   "categories": {
+    "突破": [
+     {
+      "code": "002467",
+      "name": "二六三",
+      "change_pct": 10.08,
+      "price": 6.77,
+      "category": "突破"
+     },
+     {
+      "code": "300508",
+      "name": "维宏股份",
+      "change_pct": 20.0,
+      "price": 54.96,
+      "category": "突破"
+     },
+     {
+      "code": "003021",
+      "name": "兆威机电",
+      "change_pct": 10.0,
+      "price": 109.87,
+      "category": "突破"
+     },
+     {
+      "code": "002472",
+      "name": "双环传动",
+      "change_pct": 10.01,
+      "price": 49.78,
+      "category": "突破"
+     },
+     {
+      "code": "601100",
+      "name": "恒立液压",
+      "change_pct": 5.29,
+      "price": 112.89,
+      "category": "突破"
+     },
+     {
+      "code": "002979",
+      "name": "雷赛智能",
+      "change_pct": 10.0,
+      "price": 57.99,
+      "category": "突破"
+     },
+     {
+      "code": "605258",
+      "name": "协和电子",
+      "change_pct": 4.76,
+      "price": 41.57,
+      "category": "突破"
+     },
+     {
+      "code": "301287",
+      "name": "康力源",
+      "change_pct": 8.08,
+      "price": 54.58,
+      "category": "突破"
+     },
+     {
+      "code": "301133",
+      "name": "金钟股份",
+      "change_pct": 14.54,
+      "price": 24.97,
+      "category": "突破"
+     }
+    ],
+    "加速": [
+     {
+      "code": "002467",
+      "name": "二六三",
+      "change_pct": 10.08,
+      "price": 6.77,
+      "category": "加速"
+     },
+     {
+      "code": "300508",
+      "name": "维宏股份",
+      "change_pct": 20.0,
+      "price": 54.96,
+      "category": "加速"
+     },
+     {
+      "code": "003021",
+      "name": "兆威机电",
+      "change_pct": 10.0,
+      "price": 109.87,
+      "category": "加速"
+     },
+     {
+      "code": "002472",
+      "name": "双环传动",
+      "change_pct": 10.01,
+      "price": 49.78,
+      "category": "加速"
+     },
+     {
+      "code": "601100",
+      "name": "恒立液压",
+      "change_pct": 5.29,
+      "price": 112.89,
+      "category": "加速"
+     },
+     {
+      "code": "002979",
+      "name": "雷赛智能",
+      "change_pct": 10.0,
+      "price": 57.99,
+      "category": "加速"
+     },
+     {
+      "code": "605258",
+      "name": "协和电子",
+      "change_pct": 4.76,
+      "price": 41.57,
+      "category": "加速"
+     },
+     {
+      "code": "301287",
+      "name": "康力源",
+      "change_pct": 8.08,
+      "price": 54.58,
+      "category": "加速"
+     },
+     {
+      "code": "301133",
+      "name": "金钟股份",
+      "change_pct": 14.54,
+      "price": 24.97,
+      "category": "加速"
+     }
+    ],
+    "短线选股": [
+     {
+      "code": "002467",
+      "name": "二六三",
+      "change_pct": 10.08,
+      "price": 6.77,
+      "category": "短线选股"
+     },
+     {
+      "code": "300508",
+      "name": "维宏股份",
+      "change_pct": 20.0,
+      "price": 54.96,
+      "category": "短线选股"
+     },
+     {
+      "code": "003021",
+      "name": "兆威机电",
+      "change_pct": 10.0,
+      "price": 109.87,
+      "category": "短线选股"
+     },
+     {
+      "code": "002472",
+      "name": "双环传动",
+      "change_pct": 10.01,
+      "price": 49.78,
+      "category": "短线选股"
+     },
+     {
+      "code": "601100",
+      "name": "恒立液压",
+      "change_pct": 5.29,
+      "price": 112.89,
+      "category": "短线选股"
+     },
+     {
+      "code": "002979",
+      "name": "雷赛智能",
+      "change_pct": 10.0,
+      "price": 57.99,
+      "category": "短线选股"
+     },
+     {
+      "code": "605258",
+      "name": "协和电子",
+      "change_pct": 4.76,
+      "price": 41.57,
+      "category": "短线选股"
+     },
+     {
+      "code": "301287",
+      "name": "康力源",
+      "change_pct": 8.08,
+      "price": 54.58,
+      "category": "短线选股"
+     },
+     {
+      "code": "301133",
+      "name": "金钟股份",
+      "change_pct": 14.54,
+      "price": 24.97,
+      "category": "短线选股"
+     }
+    ]
+   },
+   "consensus": []
+  },
+  {
+   "date": "2026-12-17",
    "categories": {
     "突破": [
      {
