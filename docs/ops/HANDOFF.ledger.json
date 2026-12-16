@@ -1,5 +1,5 @@
 {
- "max_next_id_seq": 204,
+ "max_next_id_seq": 205,
  "ids": [
   "cred-ledger-js-build-race-deleted-1115",
   "akshare-unpinned-runner-api-removal-1114",
@@ -122,9 +122,10 @@
   "sector-rs-outage-fix-1216",
   "sector-leaders-rollback-and-avgprice-1216",
   "postmarket-audit-fixes-1216",
-  "citic-pe-increment-empty-6of8-1217"
+  "citic-pe-increment-empty-6of8-1217",
+  "sector-fund-flow-in-leg-clobber-1217"
  ],
- "updated": "2026-12-17 02:21",
+ "updated": "2026-12-17 07:17",
  "generated_by": "阿狸咪的工程师",
  "note": "[13/13] 交接状态源守卫的外部锚（只增不减）。推 docs/ops/HANDOFF.yaml 时须同一提交刷新本文件：追加新 id、抬高 max_next_id_seq；每月清理已完成项时同批更新 ids。门禁断言：当前 HANDOFF.yaml 的 ids ⊇ 本文件 ids 且 next_id_seq >= max_next_id_seq。设计理由：单文件下 next_id_seq 与条目序号会一起回滚，「文件内部自洽性」永远检查不出被旧版本覆盖 ⇒ 必须外部锚。",
  "id_content_hashes": {
@@ -147,7 +148,7 @@
   "cachebot-build-race": "d4723efdad03b5f7",
   "ce-card-script-reload-gate-1116": "baadcb1b6219c5f9",
   "chain-verify-correction-1107": "f85b712d15956e71",
-  "citic-pe-increment-empty-6of8-1217": "bb7adeb0f0b33b4f",
+  "citic-pe-increment-empty-6of8-1217": "99a70e3adb2433a2",
   "cn-fallback-runner-online-guard-1108": "badd2199e76c80e1",
   "cn-fetch-queue-growth": "7c34f14ac72b3ac3",
   "cn-run-start-env-dead-guards-0926": "0d0e1aa76faad973",
@@ -212,11 +213,12 @@
   "national-team-4th-sub-1105": "2fb727f81b68cce3",
   "nolost-protocol-v2-1026": "bae5e33a6cab6dd1",
   "postclose-reliability-trio": "cd8345766bb04483",
-  "postmarket-audit-fixes-1216": "fcfa88039fdd86e9",
+  "postmarket-audit-fixes-1216": "b6372037436c6193",
   "premarket-placeholder-verdict-1216": "70c4106fbd682d30",
   "probe-intraday-missing-market-alerts": "ecd3425bf194c169",
   "quote-third-source": "f7547ea8d994fcbb",
   "redcard-hostfail-rootfix-0924": "846e937c55540ab9",
+  "sector-fund-flow-in-leg-clobber-1217": "919ca378ad194930",
   "sector-leaders-rollback-and-avgprice-1216": "67fe7f021f97b651",
   "sector-news-doc-block-1209": "d0e2148d0bd03a3e",
   "sector-rs-outage-fix-1216": "f58b6a645984c560",

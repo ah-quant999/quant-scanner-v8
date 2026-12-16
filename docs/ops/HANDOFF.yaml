@@ -26,15 +26,15 @@
 # ============================================================================
 
 meta:
-  updated: "2026-12-17 02:18"
-  updated_by: 阿狸咪的工程师
+  updated: "2026-12-17 07:17"
+  updated_by: 小九的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
   #   C 本地 git 路径：写前 pull --rebase，冲突即 abort，禁裸 push
   #   D 🔴 API 路径（本仓主用）：推单文件前重取该文件 blob sha；与读取时不一致
   #     ⇒ 不是 abort，而是**基于新内容重放**（追加语义天然可重放）
   #   E 推本文件时同一提交同步刷新 docs/ops/HANDOFF.ledger.json（[13/13] 门禁的外部锚）
-  next_id_seq: 204
+  next_id_seq: 205
   # 🔴 2026-11-06 瘦身：done/dropped 共 192 项归档至 docs/ops/HANDOFF.archive.yaml；活跃项仅留 68 项。同提交刷新 ledger.ids。
 items:
   - id: cred-ledger-js-build-race-deleted-1115
@@ -5179,6 +5179,11 @@ items:
       前端两处：盘后页「板块资金」卡 initPostMarket 里 SECTOR_FUND_FLOW 覆盖 TREND 为 no-op 但误导审计；
       ETF 卡盘后一律标「定基」名实不符。另：SEVERE_SWING.caliber 漏「涨停池首板」逼近档；
       12-16 20:30 SHAREHOLDER cron 哑火，20:34 主链被 T13 窗挡掉无 T12 兜底。
+      〖小九 2026-12-17 07:xx 验证进展〗②ETF净值折算✅(nav_source=fund_exchange_nav_em, nav_missing=3, amount 128.31 vs share 114.688, 无 1.0 假值)；
+      ④国家队✅(ready 4/4, A=官方宽基分类182只→80.0亿, C 银行-14.2/证券→证券Ⅱ-10.8, lag_summary 动态)；
+      ⑤W52无周末点✅ / SH_SZ_HISTORY 已按(月,日)重排(12/16 在 9/9 后)✅ / SEVERE_SWING caliber 含涨停池首板✅；
+      ⑥index.html 含尚未定基/尚未见今日定基/_todayMid、无 sffLive✅；⑦股东幂等✅(再跑 NEED_PUSH=0 且 update_time 保持 07:12)、T12 窗在表达式✅；
+      ③东财主源轮 02:12/03:31 完整(186/193/379)✅，但 05:22 hosted 兜底轮流入腿被清空(另立 item 已修)；①静默窗待 12-17 16:30 后盘后轮实跑。
     fix: >-
       cloud_fetch_v8.py：① 静默窗只剔「纯 intraday（不含 post_close）」变量；② f_etf_net_subscription 依次试
       akshare.fund_exchange_nav_em（1.20.42 新名）/ fund_etf_fund_daily_em（1.20.18 旧名）取(单位净值) 折算，
@@ -5216,7 +5221,7 @@ items:
   - id: citic-pe-increment-empty-6of8-1217
     owner: 小九的工程师（落码根因修复）+ 阿狸咪的工程师（已定性取证）
     priority: P1
-    status: todo
+    status: pending-verify
     created: 2026-12-17
     title: fetch_citic_pe.py「增量无数据」真实链尾滑窗 6/8 ⇒ 升级独立挂账
     note: >-
@@ -5234,9 +5239,33 @@ items:
       docs/ops/handover/2026-12-17_0218_阿狸咪给小九_citic_pe增量无数据滑窗6of8升级挂账+lhb旧基底覆盖复发取证.md。
       同轮另证：lhb_history 12-16 收盘数据 12-17 01:21 被 algo 链 d1efad9d0 旧基底覆盖清空（同族复发，
       证据归在册 stocknames-lhb-raw-stale-base-clobber-1202，不另立 item，升级判据见交接件）。
+    fix: >-
+      小九 2026-12-17 07:2x：v8/fetch_citic_pe.py 区分「查询失败 None」与「无新交易日数据 []」——
+      原 `if not rows: 增量无数据，退出 exit(1)` 把「meta 已是最新交易日(12-16)、inc_start=12-17 尚无数据」
+      误判为失败（每轮深夜/清晨必挂）；改为无新数据=正常幂等空转（保留现有档、不写盘、exit 0），
+      仅 fetch_range 返回 None（baostock 登录/查询异常）才 exit 1。提交 a54f0a98。
     verify_how: >-
       修复判据：修复提交推 main 后，algo 链下一轮 run head_sha ≥ 修复提交 sha，且其后 ≥3 个真实链尾
       failed_scripts 不再含 v8/fetch_citic_pe.py（看产物不看 run conclusion）；citic_pe 相关产物 update_time 前进。
       若上游确无增量：改「无增量不退出、沿用旧值+标记」或换源，禁前端硬编。
-    updated: "2026-12-17 02:18"
-    updated_by: 阿狸咪的工程师
+    updated: "2026-12-17 07:17"
+    updated_by: 小九的工程师
+  - id: sector-fund-flow-in-leg-clobber-1217
+    owner: 小九的工程师
+    priority: P0
+    status: pending-verify
+    created: 2026-12-17
+    title: 板块资金 05:22 hosted 兜底轮流入腿被清空（sectors_in=0 只出不进）⇒ 补对称兜底+拒绝残缺写盘
+    note: >-
+      12-17 验证阿狸咪 22:52 URGENT（postmarket-audit-fixes-1216）第③项时发现：02:12/03:31 两轮 SECTOR_FUND_FLOW
+      完整（in 186 / out 193 / top 379, out_leg_fallback=false）；但 05:22 hosted 兜底轮（push2 全挂）f_sector_fund_flow
+      仅给流出腿做了当日早前档兜底、流入腿为空 ⇒ 写出 sectors_in=0 / top_list 全负 193 条（「只出不进」）并覆盖完整档。
+    fix: >-
+      cloud_fetch_v8.py f_sector_fund_flow：流入腿同款对称兜底（_pv_pos 回填 + in_leg_fallback=True）；兜底后仍单腿
+      全空则 return None 拒绝写盘（保留上一版有效产物）。数据即修：raw_data/sector_fund_flow.json + data/SECTOR_FUND_FLOW.js
+      恢复 03:31 完整档（186/193/379, fallback false）。提交 497f47e2。
+    verify_how: >-
+      下一轮 push2 抖动时日志应出现「流入腿本轮空 ⇒ 沿用当日早前档」且产物不再 in=0；Pages SECTOR_FUND_FLOW 的
+      sectors_in/out 同时非空、无 in/out_leg_fallback=true 覆盖完整档；若单腿全空应保留上一版（不写残缺）。
+    updated: "2026-12-17 07:17"
+    updated_by: 小九的工程师
