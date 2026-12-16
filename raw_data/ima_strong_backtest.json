@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17 02:41:18",
+ "generated": "2026-12-17 03:26:53",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
  "cost_bps_per_side": 15,
@@ -32,15 +32,15 @@
  },
  "total_signals": 188,
  "skipped_no_signal_date": 0,
- "signal_days": 56,
+ "signal_days": 57,
  "signal_date_range": "2026-06-09 ~ 2026-12-16",
- "ima_update_time": "2026-12-16 17:02:40",
+ "ima_update_time": "2026-12-17 02:31:19",
  "source_coverage": {
   "rows_parsed": 8,
   "expected": null,
   "source_channel": "full-snapshot",
   "snapshot_fetched_at": "2026-12-16 17:02:40",
-  "snapshot_age_h": 0.0,
+  "snapshot_age_h": 9.48,
   "truncated": false,
   "note": "v2 换代水源「短线情绪选股」主报告全文快照（成员连接器）；introduction 兜底通道受 ~300 字硬墙（如实降级 detail_complete=false）。"
  },
@@ -53,34 +53,34 @@
  "backtest_representative": true,
  "periods": {
   "1d": {
-   "samples": 156,
+   "samples": 157,
    "immature": false,
    "win": 80,
-   "loss": 76,
-   "win_rate": 51.3,
-   "avg_return": 0.43,
-   "median_return": 0.06,
+   "loss": 77,
+   "win_rate": 51.0,
+   "avg_return": 0.41,
+   "median_return": 0.04,
    "best_return": 28.59,
    "worst_return": -15.06,
-   "max_drawdown": -1.37,
-   "bench_avg_return": -0.1831,
-   "bench_win_rate": 44.95,
-   "bench_days": 55
+   "max_drawdown": -1.38,
+   "bench_avg_return": -0.1767,
+   "bench_win_rate": 45.04,
+   "bench_days": 56
   },
   "2d": {
-   "samples": 153,
+   "samples": 154,
    "immature": false,
-   "win": 75,
+   "win": 76,
    "loss": 78,
-   "win_rate": 49.0,
-   "avg_return": 1.39,
-   "median_return": -0.3,
+   "win_rate": 49.4,
+   "avg_return": 1.42,
+   "median_return": -0.19,
    "best_return": 31.46,
    "worst_return": -22.68,
    "max_drawdown": -2.95,
-   "bench_avg_return": -0.4653,
-   "bench_win_rate": 43.9,
-   "bench_days": 55
+   "bench_avg_return": -0.4534,
+   "bench_win_rate": 43.92,
+   "bench_days": 56
   },
   "3d": {
    "samples": 152,
@@ -243,7 +243,7 @@
   }
  },
  "oos_segment": {
-  "generated": "2026-12-17 02:41 CST",
+  "generated": "2026-12-17 03:26 CST",
   "method": "信号日次一交易日开盘买入，T+5/T+10/T+20 收盘卖出，扣双边 0.30%",
   "split_rule": "按信号日时间顺序取 60% 分位为切点；first_selected < split = 样本内，>= split = 样本外；不在 OOS 重拟合",
   "min_oos_required": 30,
@@ -289,7 +289,7 @@
   },
   "sample_decay": {
    "raw_signals": 188,
-   "signal_days": 56,
+   "signal_days": 57,
    "split_day_index": 34,
    "in_sample_signals": 91,
    "out_of_sample_signals": 97,

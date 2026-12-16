@@ -1,13 +1,13 @@
 {
  "date": "2026-12-16",
- "generated": "2026-12-17 02:41:32",
+ "generated": "2026-12-17 03:27:05",
  "verdict": {
-  "cap_pct": 50,
-  "label": "观"
+  "cap_pct": 30,
+  "label": "守"
  },
  "inputs": {
-  "tactic_score": -1,
-  "tactic_exposure": 0.5,
+  "tactic_score": -2,
+  "tactic_exposure": 0.3,
   "senti_phase": "回暖",
   "senti_score": 48.5,
   "zt": 32,
