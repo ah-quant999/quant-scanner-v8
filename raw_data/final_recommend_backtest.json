@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-16 07:25:36",
- "update_time": "2026-12-16 07:25:36",
+ "generated": "2026-12-16 08:41:29",
+ "update_time": "2026-12-16 08:41:29",
  "card": "最终推荐 · Top5",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
@@ -105,7 +105,7 @@
    "best_return": 30.54,
    "worst_return": -32.41,
    "max_drawdown": -12.13,
-   "bench_avg_return": 3.2119,
+   "bench_avg_return": 3.212,
    "bench_win_rate": 55.7,
    "bench_days": 12
   },
