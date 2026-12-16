@@ -1,9 +1,9 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-12-16",
   "a_data_date": "2026-12-15",
-  "update_time": "2026-12-16 16:59:28",
-  "source_time": "2026-12-16 16:43",
-  "score": 53.9,
+  "update_time": "2026-12-16 18:54:24",
+  "source_time": "2026-12-16 18:42",
+  "score": 54.2,
   "verdict": "中性",
   "verdict_color": "#38bdf8",
   "ready_count": 3,
@@ -25,9 +25,9 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "盘后",
-      "value": -0.77,
+      "value": -0.49,
       "unit": "%",
-      "detail": "大金融 relative_5d 均值 -0.77%（保险/多元金融/银行/证券）",
+      "detail": "大金融 relative_5d 均值 -0.49%（保险/多元金融/银行/证券）",
       "status": "🟡中性"
     },
     {
@@ -47,9 +47,9 @@ window.NATIONAL_TEAM = {
       "weight": 25,
       "ready": true,
       "freq": "盘中",
-      "value": 0.54,
+      "value": 0.75,
       "unit": "×",
-      "detail": "沪深300ETF华泰柏瑞(510300) 当日成交 39.3 亿 = 20日均 0.54×（非下跌日·放量不判护盘），覆盖 4/6 只",
+      "detail": "科创50ETF华夏(588000) 当日成交 83.9 亿 = 20日均 0.75×（非下跌日·放量不判护盘），覆盖 6/6 只",
       "status": "🟡中性"
     }
   ],
@@ -62,5 +62,5 @@ window.NATIONAL_TEAM = {
     "D": "盘中（成交额实时，当日盘后亦可复核）"
   },
   "lag_summary": "盘中可用 1 路（D 25%）· 盘后 2 路（B30+C15=45%）· T+1 1 路（A 30%）（A 路份额披露日 2026-12-15，落后卡面数据日）",
-  "oneline": "综合 53.9（中性）：宽基ETF净申购 28.0 亿＝托盘力度中性，大金融中性，非下跌日·放量信号中性 0.54×。"
+  "oneline": "综合 54.2（中性）：宽基ETF净申购 28.0 亿＝托盘力度中性，大金融中性，非下跌日·放量信号中性 0.75×。"
 };
