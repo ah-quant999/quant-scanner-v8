@@ -11,10 +11,18 @@ v2 (2026-06-26): 新增相对强度计算（板块vs大盘指数）
    - relative_20d = 板块20日涨跌 - 指数20日涨跌
    - 新增 strong_relative_5d / strong_relative_20d / anti_drop 排名
 """
-import json, os, sys, re, datetime, requests as req
+import json, os, sys, re, datetime, time, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor, as_completed
+try:
+    import requests as req
+except Exception:  # 本地/精简环境可不装 requests；新直连源只用标准库
+    req = None
 from collections import Counter
 from fetch_logger import record_success, record_failure
-import pandas as pd
+try:
+    import pandas as pd
+except Exception:
+    pd = None
 
 BASE = os.path.dirname(os.path.abspath(__file__))   # 迁移守卫漏注入（合并 import 行未匹配），此处补上
 # 🔴 2026-09-19（阿狸咪的工程师）：`OUT` 由 `out/sector_rs.json`（**中间态**）改为
@@ -196,12 +204,12 @@ def _save_phase_snapshot(sectors, update_time_str, data_date_str):
     except Exception as e:
         log(f"  [phase_history] 写历史失败: {e}")
 
-# 读取neodata token（优先用仓库内的 .neodata_token）
+# 读取neodata token：环境变量 NEODATA_TOKEN 最优先（云端 secret 接线口，2026-12-16 补齐；
+#   与 scripts/fetch_sector_leaders.py::_neo_token 同口径），其次仓库内 .neodata_token，再本地 12h 缓存
 TOKEN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".neodata_token")
-token = None
+token = os.environ.get("NEODATA_TOKEN") or None
 import time as _time
-# 回退：从 builtin skill 复制 token
-if not os.path.exists(TOKEN_FILE):
+if not token and not os.path.exists(TOKEN_FILE):
     alt_paths = [
         "E:/workbuddy/resources/app.asar.unpacked/resources/builtin-skills/.neodata_token",
         os.path.expanduser("~/.workbuddy/.neodata_token"),
@@ -220,7 +228,7 @@ if not os.path.exists(TOKEN_FILE):
                         token = None
             except:
                 continue
-else:
+elif not token:
     try:
         with open(TOKEN_FILE) as f:
             cache = json.load(f)
@@ -234,12 +242,20 @@ def log(msg):
 
 def query_neodata(query_text):
     try:
-        resp = req.post(NEODATA_URL, json={
-            "query": query_text, "channel": "neodata", "sub_channel": "workbuddy"
-        }, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, timeout=30)
-        if resp.status_code != 200:
-            return []
-        data = resp.json()
+        body = {"query": query_text, "channel": "neodata", "sub_channel": "workbuddy"}
+        hdrs = {"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                "User-Agent": "Mozilla/5.0"}
+        if req is not None:
+            resp = req.post(NEODATA_URL, json=body, headers=hdrs, timeout=30)
+            if resp.status_code != 200:
+                return []
+            data = resp.json()
+        else:
+            rq = urllib.request.Request(NEODATA_URL, data=json.dumps(body).encode("utf-8"),
+                                        headers=hdrs, method="POST")
+            op = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            with op.open(rq, timeout=30) as r:
+                data = json.loads(r.read().decode("utf-8", "replace"))
         if not data.get("suc"): return []
         return data.get("data", {}).get("apiData", {}).get("apiRecall", [])
     except: return []
@@ -411,8 +427,25 @@ def main():
             else:
                 log("⚠️ neodata 未返回全周期字段（30/60/90/180/52w），切换到备用方案...")
 
-    # ===== 备用方案: 同花顺(akshare) =====
-    log("⚠️ 使用备用方案: 同花顺行业板块...")
+    # ===== 备用方案1: 同花顺行业板块直连（2026-12-16 新增；不依赖 akshare/东财/token） =====
+    log("⚠️ 使用备用方案: 同花顺行业板块(直连)...")
+    try:
+        result = _fetch_via_ths_direct(now_str)
+        if result:
+            with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
+                json.dump(result, f, ensure_ascii=False, indent=2)
+            log(f"✅ 已保存 (来源: {result.get('source')}, {len(result.get('sectors',[]))}板块, "
+                f"数据日 {result.get('data_date')} [{result.get('data_date_source')}])")
+            _save_phase_snapshot(result.get("sectors", []), now_str,
+                                 result.get("data_date") or now_str[:10])
+            record_success(__file__)
+            return
+        log("❌ 同花顺直连返回空，继续尝试 akshare 备用")
+    except Exception as e:
+        log(f"❌ 同花顺直连失败: {type(e).__name__}: {e}")
+
+    # ===== 备用方案2: 同花顺(akshare) =====
+    log("⚠️ 使用备用方案: 同花顺行业板块(akshare)...")
     try:
         import akshare as ak
         result = _fetch_via_ths(now_str)
@@ -434,15 +467,21 @@ def main():
     except Exception as e:
         log(f"❌ 备用方案也失败: {e}")
 
-    # ===== 全部失败: 写入空结构 =====
-    empty_lists = {f"strong_{k}": [] for k, _ in WINDOWS}
-    empty_lists.update({f"strong_relative_{k}": [] for k, _ in WINDOWS})
-    result = {"update_time": now_str, "data_date": now_str[:10], "data_available": False, "sectors": [], "weak_5d": [], "anti_drop": [],
-              "index": {}, **empty_lists}
-    with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
-    log(f"⚠️ 所有数据源均失败，写入空结构")
-    record_failure(__file__, "所有数据源均失败，写入空结构")
+    # ===== 全部失败：保留上一版（不写空结构！）=====
+    # 🔴 2026-12-16 修复：旧版此处把 data_available=false / sectors=[] 的**空结构直接覆盖** OUT，
+    #   12-10 23:47 起连续 5 天把原本完好的板块相对强度洗成空 → SECTOR_LEADERS 停在 12-09、
+    #   前端板块资金趋势/龙头股/裁决卡全部退化。失败时应保留上一版（数据日变旧由新鲜度闸门识别），
+    #   仅在 OUT 根本不存在时才写空结构占位。
+    log("⚠️ 所有数据源均失败，保留上一版（不覆盖有效产物）")
+    record_failure(__file__, "所有数据源均失败，保留上一版")
+    if not os.path.exists(OUT):
+        empty_lists = {f"strong_{k}": [] for k, _ in WINDOWS}
+        empty_lists.update({f"strong_relative_{k}": [] for k, _ in WINDOWS})
+        result = {"update_time": now_str, "data_date": now_str[:10], "data_available": False, "sectors": [], "weak_5d": [], "anti_drop": [],
+                  "index": {}, **empty_lists}
+        with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(result, f, ensure_ascii=False, indent=2)
+        log("  （OUT 不存在，写入占位空结构）")
 
 
 WINDOWS = [
@@ -530,6 +569,201 @@ def _build_result(sectors, benchmark, now_str, source="unknown", data_date=None)
     result["slope_sectors"].sort(key=lambda x: -(x.get("pct_60d") or 0))
 
     return result
+
+
+# ═══ 🆕 2026-12-16 同花顺行业板块「直连」源（不依赖 akshare / 东财 push2 / token）═══
+# 断供根因：fetch_sector_rs 自 2026-12-10 23:47 起连续写空结构（data_available=false, sectors=[]）——
+#   ① 主源 neodata 无 token（仓库内无 .neodata_token，workflow soft_6 也未注入 NEODATA_TOKEN env）；
+#   ② 备源 akshare(同花顺) 云端跑失败（q.10jqka 对无 UA 请求 403 等）；③ 失败分支把空结构覆盖旧产物，
+#   导致 data/SECTOR_RS.js 全空 → SECTOR_LEADERS 停在 12-09，下游「板块资金趋势」「龙头股」「裁决卡」全空/陈旧。
+# 修法：直接用标准库抓同花顺行业列表 + 行业指数日 K（d.10jqka.com.cn/v6/line/bk_<code>/01/<year>.js，
+#   2026-12-16 本机实测 200，q.10jqka 带 UA/Referer 亦 200）；自算 5/20/30/60/90/180/52w 涨跌，
+#   基准用新浪指数日 K（sh000001 / sh000300，本机+云端均可达）。无 token、无 pandas/requests 依赖。
+THS_LIST_URL = "https://q.10jqka.com.cn/thshy/"
+THS_LINE_URL = "https://d.10jqka.com.cn/v6/line/bk_%s/01/%d.js"
+THS_LIST_CACHE = os.path.join(RAW_DIR, "ths_industry_list.json")
+SINA_KLINE_URL = ("https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/"
+                  "CN_MarketData.getKLineData?symbol=%s&scale=240&ma=no&datalen=320")
+_HTTP_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+_HTTP_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+
+# 列表页抓不到时的兜底（2026-12-16 从 q.10jqka.com.cn/thshy/ 实测 90 个行业，名称=同花顺行业名，
+#   与旧 akshare 源 name 空间完全一致，保证下游 SECTOR_LEADERS/前端匹配不漂移）
+THS_INDUSTRY_FALLBACK = {
+    "881101": "种植业与林业", "881102": "养殖业", "881103": "农产品加工", "881105": "煤炭开采加工",
+    "881107": "油气开采及服务", "881108": "化学原料", "881109": "化学制品", "881112": "钢铁",
+    "881114": "金属新材料", "881115": "建筑材料", "881116": "建筑装饰", "881117": "通用设备",
+    "881118": "专用设备", "881121": "半导体", "881122": "光学光电子", "881123": "其他电子",
+    "881124": "消费电子", "881125": "汽车整车", "881126": "汽车零部件", "881128": "汽车服务及其他",
+    "881129": "通信设备", "881130": "计算机设备", "881131": "白色家电", "881132": "黑色家电",
+    "881133": "饮料制造", "881134": "食品加工制造", "881135": "纺织制造", "881136": "服装家纺",
+    "881137": "造纸", "881138": "包装印刷", "881139": "家居用品", "881140": "化学制药",
+    "881141": "中药", "881142": "生物制品", "881143": "医药商业", "881144": "医疗器械",
+    "881145": "电力", "881146": "燃气", "881148": "港口航运", "881149": "公路铁路运输",
+    "881151": "机场航运", "881152": "物流", "881153": "房地产", "881155": "银行",
+    "881156": "保险", "881157": "证券", "881158": "零售", "881159": "贸易",
+    "881160": "旅游及酒店", "881162": "通信服务", "881164": "文化传媒", "881165": "综合",
+    "881166": "军工装备", "881167": "非金属材料", "881168": "工业金属", "881169": "贵金属",
+    "881170": "小金属", "881171": "自动化设备", "881172": "电子化学品", "881173": "小家电",
+    "881174": "厨卫电器", "881175": "医疗服务", "881177": "互联网电商", "881178": "教育",
+    "881179": "其他社会服务", "881180": "石油加工贸易", "881181": "环境治理", "881182": "美容护理",
+    "881263": "农化制品", "881264": "化学纤维", "881265": "塑料制品", "881266": "橡胶制品",
+    "881267": "能源金属", "881268": "工程机械", "881269": "轨交设备", "881270": "元件",
+    "881271": "IT服务", "881272": "软件开发", "881273": "白酒", "881274": "影视院线",
+    "881275": "游戏", "881276": "军工电子", "881277": "电机", "881278": "电网设备",
+    "881279": "光伏设备", "881280": "风电设备", "881281": "电池", "881282": "其他电源设备",
+    "881283": "多元金融", "881284": "环保设备",
+}
+
+
+def _http_get_bytes(url, referer="https://q.10jqka.com.cn/", timeout=15, retry=3):
+    last = None
+    for i in range(retry):
+        try:
+            rq = urllib.request.Request(url, headers={"User-Agent": _HTTP_UA, "Referer": referer})
+            with _HTTP_OPENER.open(rq, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:
+            last = e
+            time.sleep(0.3 * (i + 1))
+    raise last
+
+
+def _jsonp_obj(txt):
+    i = txt.find("(")
+    j = txt.rfind(")")
+    if i < 0 or j <= i:
+        raise ValueError("bad jsonp")
+    return json.loads(txt[i + 1:j])
+
+
+def _ths_industry_list():
+    """返回 {代码: 行业名}；优先实时抓列表页，失败读缓存，再失败用内置 90 行业兜底。"""
+    try:
+        s = _http_get_bytes(THS_LIST_URL).decode("gbk", "replace")
+        out = {}
+        for code, name in re.findall(r'detail/code/(\d{6})/"[^>]*>([^<]{1,20})<', s):
+            name = name.strip()
+            if name and any("\u4e00" <= ch <= "\u9fff" for ch in name):
+                out.setdefault(code.strip(), name)
+        if len(out) >= 50:
+            try:
+                with open(THS_LIST_CACHE, "w", encoding="utf-8", newline="\n") as f:
+                    json.dump(out, f, ensure_ascii=False, indent=1)
+            except Exception:
+                pass
+            log(f"  同花顺行业列表(在线) {len(out)} 个")
+            return out
+        log(f"  ⚠️ 同花顺行业列表解析仅 {len(out)} 个，转兜底")
+    except Exception as e:
+        log(f"  ⚠️ 同花顺行业列表在线抓取失败: {type(e).__name__}: {str(e)[:60]}")
+    try:
+        with open(THS_LIST_CACHE, encoding="utf-8") as f:
+            d = json.load(f)
+        if isinstance(d, dict) and len(d) >= 50:
+            log(f"  同花顺行业列表(缓存) {len(d)} 个")
+            return d
+    except Exception:
+        pass
+    log(f"  同花顺行业列表(内置兜底) {len(THS_INDUSTRY_FALLBACK)} 个")
+    return dict(THS_INDUSTRY_FALLBACK)
+
+
+def _ths_year_rows(code, year):
+    txt = _http_get_bytes(THS_LINE_URL % (code, year)).decode("utf-8", "replace")
+    j = _jsonp_obj(txt)
+    out = []
+    for line in (j.get("data") or "").split(";"):
+        p = line.split(",")
+        if len(p) >= 5 and len(p[0]) == 8 and p[0].isdigit():
+            try:
+                out.append((p[0], float(p[4])))   # 日期, 收盘
+            except Exception:
+                pass
+    return out
+
+
+def _ths_board_stat(code, name, now_dt):
+    """同花顺行业指数各周期涨跌幅（收盘价口径，与旧 akshare THS 源一致）。"""
+    rows = {}
+    y = now_dt.year
+    while y >= now_dt.year - 3 and len(rows) < 280:
+        try:
+            for d, c in _ths_year_rows(code, y):
+                rows[d] = c
+        except Exception:
+            pass
+        y -= 1
+    if len(rows) < 2:
+        return None
+    ds = sorted(rows)
+    closes = [rows[d] for d in ds]
+    n = len(closes)
+
+    def pct(off):
+        return round((closes[-1] - closes[-off - 1]) / closes[-off - 1] * 100, 2) if n >= off + 1 else None
+
+    return {
+        "name": name, "_date": ds[-1],
+        "pct_day": pct(1), "pct_5d": pct(5), "pct_20d": pct(20), "pct_30d": pct(30),
+        "pct_60d": pct(60), "pct_90d": pct(90), "pct_180d": pct(180), "pct_52w": pct(252),
+    }
+
+
+def _sina_index_benchmark():
+    """新浪指数日 K（sh000300 沪深300 优先，sh000001 兜底）→ benchmark 各周期涨跌幅。"""
+    for sym, nm in (("sh000300", "沪深300"), ("sh000001", "上证指数")):
+        try:
+            raw = _http_get_bytes(SINA_KLINE_URL % sym, referer="https://finance.sina.com.cn/").decode("utf-8", "replace")
+            rows = json.loads(raw)
+            if not isinstance(rows, list) or len(rows) < 2:
+                continue
+            closes = [float(r["close"]) for r in rows if r.get("close") is not None]
+            n = len(closes)
+            def pct(off):
+                return round((closes[-1] - closes[-off - 1]) / closes[-off - 1] * 100, 2) if n >= off + 1 else None
+            b = {"name": nm}
+            for off in (5, 20, 30, 60, 90, 180, 252):
+                v = pct(off)
+                b[f"{off}d" if off != 252 else "52w"] = v if v is not None else 0
+            return b
+        except Exception as e:
+            log(f"  ⚠️ 新浪指数 {sym} 基准失败: {type(e).__name__}: {str(e)[:60]}")
+    return {"name": "指数基准缺失", "5d": 0, "20d": 0, "30d": 0, "60d": 0, "90d": 0, "180d": 0, "52w": 0}
+
+
+def _fetch_via_ths_direct(now_str):
+    """同花顺行业板块直连（90 行业 × 近两年日 K，ThreadPool 并发 8）。"""
+    now_dt = datetime.datetime.strptime(now_str, "%Y-%m-%d %H:%M") if now_str else datetime.datetime.now()
+    boards = _ths_industry_list()
+    sectors = []
+    kdates = []
+    fails = []
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        futs = {ex.submit(_ths_board_stat, code, name, now_dt): (code, name) for code, name in boards.items()}
+        for fu in as_completed(futs):
+            code, name = futs[fu]
+            try:
+                row = fu.result()
+            except Exception as e:
+                row = None
+                fails.append((code, name, str(e)[:40]))
+            if not row:
+                continue
+            kdates.append(row.pop("_date"))
+            sectors.append(row)
+    log(f"  同花顺直连: 成功 {len(sectors)}/{len(boards)} 板块" + (f"，失败 {len(fails)} 例: {fails[:2]}" if fails else ""))
+    if not sectors:
+        return None
+    kdate = None
+    if kdates:
+        kdate = Counter(kdates).most_common(1)[0][0]
+        kdate = f"{kdate[:4]}-{kdate[4:6]}-{kdate[6:8]}"
+        log(f"  真 K 线日(众数) = {kdate}（样本 {len(kdates)} 板块，日期集合 {len(set(kdates))} 个）")
+    benchmark = _sina_index_benchmark()
+    log(f"  基准指数: {benchmark.get('name')} 5日{benchmark.get('5d')}% 20日{benchmark.get('20d')}% 52周{benchmark.get('52w')}%")
+    return _build_result(sectors, benchmark, now_str, source="同花顺(直连)", data_date=kdate)
 
 
 def _fetch_via_ths(now_str):
