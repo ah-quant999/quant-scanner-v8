@@ -1,12 +1,12 @@
 {
  "date": "2026-12-16",
- "generated": "2026-12-16 08:56:35",
+ "generated": "2026-12-16 09:30:22",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
  },
  "inputs": {
-  "tactic_score": -2,
+  "tactic_score": -3,
   "tactic_exposure": 0.3,
   "senti_phase": "回暖",
   "senti_score": 56.5,
@@ -15,7 +15,7 @@
   "up": 1017,
   "down": 1261,
   "breadth": 0.44644424934152765,
-  "crisis": 35.1,
+  "crisis": 34.8,
   "sh_close": 3627.56,
   "sh_chg": -0.14,
   "zz1000_close": 6195.61,
