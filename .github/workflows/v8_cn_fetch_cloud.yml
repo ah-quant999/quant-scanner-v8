@@ -597,6 +597,11 @@ jobs:
         id: soft_6
         if: steps.cat.outputs.category == 'post_close'
         continue-on-error: true
+        env:
+          # 🛡 2026-12-16 小九：本步原未接 NEODATA_TOKEN ⇒ fetch_sector_rs 主源 neodata
+          #   在云端恒 401（12-10 起连续写空结构断供 5 天的根因之一）。接线后主源可用，
+          #   同花顺直连/akshare 仍为降级层（且失败不再覆盖有效产物）。
+          NEODATA_TOKEN: ${{ secrets.NEODATA_TOKEN }}
         shell: bash
         run: |
           python algorithms/fetch_sector_rs.py

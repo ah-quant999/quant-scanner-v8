@@ -108,6 +108,13 @@ DATA_SOURCES = {
     "sh_fib.json":                 "SH_FIB",
     "sz_fib.json":                 "SZ_FIB",
     "sector_rs.json":              "SECTOR_RS",
+    # 🛡 2026-12-16 小九根因修复：SECTOR_LEADERS 长期漏挂映射 ⇒ 云端 build 只按 raw 重建
+    #   update_v8 清单内文件，SECTOR_LEADERS.js 永不参与重建；一旦某个 stale 的 build
+    #   工作树（在我推新 data 前一瞬 checkout）fast-forward 重试，就会把新 SECTOR_LEADERS.js
+    #   用旧内容静默回滚（实测 2026-12-16 12:10 6a8fc948 把 12:03 的 29 板块新龙头洗回
+    #   12-10 的 4 板块旧档，而 raw_data/sector_leaders.json 已是新值）。补映射后 build
+    #   始终从 raw 重建，单写者=raw。
+    "sector_leaders.json":         "SECTOR_LEADERS",
     "inst_trade.json":             "INST_TRADE",
     "north_fund.json":             "NORTH_FUND",
     "market_alerts.json":          "MARKET_ALERTS",
@@ -408,6 +415,7 @@ CATEGORY_MAP = {
     "LHB_DATA": "post_close",
     "LHB_HISTORY": "post_close",
     "SECTOR_RS": "post_close",
+    "SECTOR_LEADERS": "post_close",
     "SH_FIB": "post_close",
     "SZ_FIB": "post_close",
     "INST_TRADE": "post_close",

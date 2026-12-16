@@ -6180,6 +6180,22 @@ def main(category=None, only=None):
                             except ValueError:
                                 continue
                     if len(recs) >= 2:
+                        # 🛡 2026-12-16 小九（主人令「审计实时数据每一个细项，不能出错」）：
+                        #   800005「A股平均股价」官方日K 源已停更（实测末根停在 2026-11-19，
+                        #   阅读日 12-16 已 27 天），原判据仅 len>=2 即采信 ⇒ AVG_PRICE_DATA
+                        #   拿 1 个月前的旧价冒充今日（update_time 每次刷成当下 = 假新鲜；
+                        #   12-10 改动还让 date/avg_price 跟随该源 ⇒ 整卡全是 11-19）。
+                        #   修法：末根日K 距今 > 15 个自然日 ⇒ 判该源冻结、弃用并继续降级
+                        #   （15 天覆盖国庆/春节最长休市 9~10 天，不会误杀长假）。
+                        try:
+                            _ld = datetime.strptime(str(recs[-1][0])[:10], "%Y-%m-%d").date()
+                            _gap = (now_cst().date() - _ld).days
+                        except Exception:
+                            _gap = 0
+                        if _gap > 15:
+                            print(f"  [800005] {_host.split('//')[1].split('.')[0]} 源冻结："
+                                  f"末根日K {recs[-1][0]} 距今 {_gap} 天（>15）⇒ 弃用该源")
+                            break
                         _AVG_PRICE_SRC_TAG = "A股平均股价(东财800005官方)"
                         print(f"  [800005] {_host.split('//')[1].split('.')[0]} "
                               f"取到 {len(recs)} 根日K（官方A股平均股价）")
@@ -6326,6 +6342,14 @@ def main(category=None, only=None):
                             except ValueError:
                                 continue
                     if len(recs) >= 2:
+                        try:
+                            _ld = datetime.strptime(str(recs[-1][0])[:10], "%Y-%m-%d").date()
+                            _gap = (now_cst().date() - _ld).days
+                        except Exception:
+                            _gap = 0
+                        if _gap > 15:
+                            print(f"  [880003] secid={secid} 源冻结：末根日K {recs[-1][0]} 距今 {_gap} 天（>15）⇒ 弃用")
+                            break
                         print(f"  [880003] secid={secid} 取到 {len(recs)} 根日K "
                               f"({recs[0][0]} ~ {recs[-1][0]})")
                         return recs
