@@ -1,10 +1,10 @@
 {
   "version": "2.0",
-  "updated": "2026-12-16 19:45:03",
+  "updated": "2026-12-16 19:59:13",
   "sources": [
     "guanlan"
   ],
-  "total": 38,
+  "total": 37,
   "stocks": [
     {
       "name": "石头科技",
@@ -175,17 +175,6 @@
       "name": "山西汾酒",
       "code": "600809",
       "full_code": "sh600809",
-      "exchange": "SH",
-      "market": "沪市",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
-    },
-    {
-      "name": "伊利股份",
-      "code": "600887",
-      "full_code": "sh600887",
       "exchange": "SH",
       "market": "沪市",
       "institution": "高盛",
