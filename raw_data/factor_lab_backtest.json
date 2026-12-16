@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-16 08:40:04",
+  "update_time": "2026-12-16 09:27:17",
   "universe": "重点池 A股（kline_cache）",
   "cost_roundtrip": 0.002,
   "rebalance": "每10个交易日，入场=次日开盘",
