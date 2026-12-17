@@ -12955,6 +12955,53 @@ function drawUpDownChart(){
   }
   window.renderIndexQuotes = renderIndexQuotes;
 
+  /* ---- 12.5 外盘与利率环境确认（2026-12-17 主人令：亚太+国债期货+期指 三路信号合成一枚环境灯，
+        结论迁入今日操作指南「环境综合」折叠 #envConfirmHost。原则与期指三个判断一致：
+        只进结论不搬行情（反膨胀/同族不分叉），纯函数零 DOM 依赖 + window 缓存 + 幂等回填，缺哪路降级不报错 ---- */
+  function _envConfirmHtml(){
+    var os=window.__envOs, bd=window.__envBond, ft=window.__envFut;
+    if(!os && !bd && !ft) return '';
+    var lines=[], bull=0, bear=0, avail=0, ts=[];
+    if(os && os.n!=null && os.n>0){
+      avail++;
+      if(os.nUp>=2) bull++; else if(os.nUp===0) bear++;
+      lines.push('<div>① <b>外盘联动</b>：日经/恒生/KOSPI '+os.nUp+'涨'+(os.n-os.nUp)+'跌（均 '+(os.avg>=0?'+':'')+os.avg.toFixed(2)+'%）→ '+(os.nUp>=2?'✅ 亚太情绪偏多':(os.nUp===0?'⚠️ 亚太情绪偏空':'➖ 亚太拉锯'))+'</div>');
+      if(os.t) ts.push('外盘 '+os.t);
+    }
+    if(bd && bd.tl!=null && bd.t!=null){
+      avail++;
+      var bBear=(bd.tl>0.05&&bd.t>0.05), bBull=(bd.tl<-0.05&&bd.t<-0.05);
+      if(bBull) bull++; else if(bBear) bear++;
+      lines.push('<div>② <b>利率环境</b>：TL(30年) '+(bd.tl>=0?'+':'')+bd.tl.toFixed(2)+'% / T(10年) '+(bd.t>=0?'+':'')+bd.t.toFixed(2)+'% → '+(bBear?'⚠️ 收益率下行=避险预期升温，权益风险偏好受抑（股债跷跷板）':(bBull?'✅ 收益率回升，资金风险偏好回暖':'➖ 长短端分化，利率信号中性'))+(bd.level?('（罗盘判定：'+bd.level+'）'):'')+'</div>');
+      if(bd.t) ts.push('债 '+bd.t);
+    }
+    if(ft && ft.nUp!=null && ft.n>0){
+      avail++;
+      if(ft.nUp>=3) bull++; else if(ft.nUp<=1) bear++;
+      lines.push('<div>③ <b>期指情绪</b>：四大品种 '+ft.nUp+'涨'+(ft.n-ft.nUp)+'跌（均 '+(ft.avg>=0?'+':'')+ft.avg.toFixed(2)+'%）→ '+(ft.nUp>=3?'✅ 期指情绪偏多':(ft.nUp<=1?'⚠️ 期指偏防御':'➖ 多空拉锯'))+'</div>');
+      if(ft.t) ts.push('期指 '+ft.t);
+    }
+    var light;
+    if(avail<2) light='<span style="color:var(--sub)">➖ 信号不足（仅 '+avail+' 路齐），暂不出环境结论</span>';
+    else if(bear===0&&bull>=2) light='<span style="color:var(--up);font-weight:700">✅ 共振进攻</span>';
+    else if(bull===0&&bear>=2) light='<span style="color:var(--down);font-weight:700">🛡 共振防御</span>';
+    else light='<span style="color:#ffb74d;font-weight:700">⚠️ 分歧观望</span>';
+    var h='<div style="padding:9px 12px;background:rgba(255,255,255,.02);border:1px solid var(--border2);border-radius:10px;font-size:12px;line-height:1.8;color:var(--txt)">';
+    h+='<div style="font-weight:700;color:var(--sub);margin-bottom:2px">🌍 外盘与利率环境确认 · '+light+'</div>';
+    lines.forEach(function(l){ h+=l; });
+    if(ts.length) h+='<div style="font-size:11px;color:var(--dim);margin-top:3px">数据截至 '+ts.join(' · ')+'（口径随各卡徽章）</div>';
+    h+='</div>';
+    return h;
+  }
+  window.__envConfirmRefresh=function(){
+    try{
+      var html=_envConfirmHtml();
+      if(!html) return;
+      window.__envLightHTML=html;
+      var host=document.getElementById('envConfirmHost');
+      if(host) host.innerHTML=html;
+    }catch(e){}
+  };
   /* ---- 13. 亚太市场概览（实时数据补位） ---- */
   function renderOverseasMarkets(d){
     const $b=$('overseasBody'), $t=$('overseasTime');
@@ -12980,6 +13027,12 @@ function drawUpDownChart(){
     if(d.bias) h+='<div style="margin-top:8px;font-size:12px;color:var(--sub)">'+d.bias+'</div>';
     $b.innerHTML=h;
     if($t) $t.innerHTML=_uBadge('实时','短线',d.update_time);
+    try{  // 🌍 环境确认采集：N涨M跌+均值 → window.__envOs（缺字段降级不报错）
+      var _osUp=0,_osSum=0;
+      d.indices.forEach(function(it){ if(it.chg_pct!=null&&!isNaN(Number(it.chg_pct))){ if(it.chg_pct>0)_osUp++; _osSum+=Number(it.chg_pct); } });
+      window.__envOs={n:d.indices.length,nUp:_osUp,avg:_osSum/d.indices.length,t:d.update_time||''};
+      if(window.__envConfirmRefresh) window.__envConfirmRefresh();
+    }catch(e){}
   }
   window.renderOverseasMarkets = renderOverseasMarkets;
 
@@ -13041,6 +13094,12 @@ function drawUpDownChart(){
       }
       h+='</div>';
     });
+    try{  // 🌍 环境确认采集：四大品种涨跌+均值 → window.__envFut
+      var _ftHave=watch.filter(function(v){return chgMap[v]!=null;}), _ftUp=0, _ftSum=0;
+      _ftHave.forEach(function(v){ if(chgMap[v]>0)_ftUp++; _ftSum+=chgMap[v]; });
+      window.__envFut=_ftHave.length?{n:_ftHave.length,nUp:_ftUp,avg:_ftSum/_ftHave.length,t:(d&&d.update_time)||''}:{n:0,nUp:null,avg:0,t:''};
+      if(window.__envConfirmRefresh) window.__envConfirmRefresh();
+    }catch(e){}
     h+='</div>';
     $b.innerHTML=h;
     /* 🔴 2026-12-06 主人令（截图）：「📌 三个判断（自动解读）」**迁入**今日操作指南卡，
@@ -13133,6 +13192,12 @@ function drawUpDownChart(){
     }
     $b.innerHTML=h;
     if($t) $t.innerHTML=_uBadge('盘中','短线',d.update_time);
+    try{  // 🌍 环境确认采集：TL/T 涨跌+罗盘判定 → window.__envBond
+      var _tl=null,_t10=null;
+      d.items.forEach(function(it){ if(it.variety==='TL')_tl=Number(it.chg); if(it.variety==='T')_t10=Number(it.chg); });
+      window.__envBond={tl:_tl,t:_t10,level:(d.judgment&&d.judgment.level)||'',t:d.update_time||''};
+      if(window.__envConfirmRefresh) window.__envConfirmRefresh();
+    }catch(e){}
   }
   window.renderBondFutures = renderBondFutures;
 
@@ -16102,9 +16167,10 @@ h += _foldCmp('档位怎么算 · 三档取小',
       '<div id="stanceBody"><div class="note">档位读取中&#x2026;</div></div>');
 h += _foldCmp('多源交叉验证 · 15 源加权 / 六源快判',
       '<div id="comprehensiveSynthesisBody"><div class="note">综合各卡数据解析中&#x2026;</div></div>');
-h += _foldCmp('环境综合 · 宏观 / 美股 / 技术 / 情绪 / 期指三个判断',
+h += _foldCmp('环境综合 · 宏观 / 美股 / 技术 / 情绪 / 期指 / 外盘与利率',
       '<div id="judgmentCardHeader"></div><div id="judgmentBodyOp" style="font-size:13px;line-height:1.8;color:var(--txt)"></div>'
-      + '<div id="futThreeJudgeHost" style="margin-top:10px"><div style="font-size:11.5px;color:var(--dim)">期指四品种数据未齐，三个判断暂不生成</div></div>');
+      + '<div id="futThreeJudgeHost" style="margin-top:10px"><div style="font-size:11.5px;color:var(--dim)">期指四品种数据未齐，三个判断暂不生成</div></div>'
+      + '<div id="envConfirmHost" style="margin-top:10px"><div style="font-size:11.5px;color:var(--dim)">外盘与利率环境确认：三路数据未齐，暂不生成</div></div>');
 h += _foldCmp('L1 市场状态机 · L2 仓位引擎',
       '<div id="marketStateBody"><div class="note">加载中&#x2026;</div></div>');
 h += '</div>'; // /comprehensiveCard;
@@ -16120,6 +16186,8 @@ setTimeout(function(){
       _fjh.innerHTML = window.__futJudgeHTML;
       _fjh.setAttribute('data-filled','1');
     }
+    var _ech = document.getElementById('envConfirmHost');
+    if(_ech && window.__envLightHTML){ _ech.innerHTML = window.__envLightHTML; }
   }catch(e){}
 }, 0);
 
