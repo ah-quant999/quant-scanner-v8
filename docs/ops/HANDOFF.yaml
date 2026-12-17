@@ -26,7 +26,7 @@
 # ============================================================================
 
 meta:
-  updated: "2026-12-17 19:55"
+  updated: "2026-12-17 20:47"
   updated_by: 阿狸咪的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
@@ -5284,6 +5284,32 @@ items:
       ③ 控制台 validity 仍按固定阈值 10 复判，与主站自校准 validity.status=ok 打架（P1，原 item console-validity-threshold10-stale-1215）。
       已另留紧急交接件 docs/ops/handover/2026-12-17_1953_URGENT_阿狸咪的工程师给小九的工程师_选股三todo请马上修_修好即回测起点.md。
       回测起点：修复上线后的首个交易日 = D0（12-18 开盘前上线则 D0=2026-12-18；阿狸咪随后从 D0 起独立跟踪，不混旧样本）。
+      20:45 阿狸咪复核（线上 20:41 实抓 TOP10_DAILY update_time 仍 2026-12-17 18:03:26，三条 todo 未动；并查源码）——
+      除上述三条外，同一根因又查出「分数账实不符 / 回测口径」硬伤，不修则页面算式永远算不通、主人会反复觉得算法有问题：
+      ④ 账实不符①：breakdown["winrate"]=wr_term 原值展示，实际入账是 wr_term×WR_CONF_WEIGHT(0.2)
+         （generate_top10.py L2688 vs L2798）⇒ 页面 score_winrate 是真实贡献的 5 倍；
+      ⑤ 账实不符②：score_backtest（展示 -1）从不入 total_score（L2696-2697 仅作展示），
+         score_breakout（展示 +5）也从不入分（DELIST_DIMS.brk5=True ⇒ L2341-2342 跳过 enhance）⇒ 幽灵分量；
+      ⑥ 账实不符③：真正入账的 exp_ret_term / rps_term / alpha_term（L2699-2713 加进 _raw_noform）在 top10 输出
+         没有任何 score_* 字段（输出只映射到 p5 为止 L2963-2976）⇒ 隐藏分量。实测 20 只「total 折算 raw − 可见实际入账」
+         恒为 11.17~11.45 raw（全池常数≈11.3，占乘子前 raw 的 66%），可变项只剩 winrate(0.86~1.0)+fusion(4.6~4.7)
+         ⇒ 排序=胜率单因子序（第9/10名 0.3 vs 0.5 的逆序仅来自 fusion 微调）；
+         前端算式复现：江丰 8.7×0.5249÷130×100=3.51 vs 页面总分 6.9；宏发 3.19 vs 6.8；优刻得 3.07 vs 6.7
+         ⇒ 页面「算式」只有真实总分的一半，不可复现；
+      ⑦ 账实不符④：top10[].win_rate=41.5 对 20/20 全同值——它取 BT_BY_SIGNAL["0,0,0,0"].win5（组合历史胜率，
+         L2716-2717），不是个股胜率；个股真值在 win5/wr_win5（47.1/100/83.3…）⇒ 卡面「历史胜率」是共用基准；
+      ⑧ 前端 winrate_demote 算式写 −30 raw（index.html `if(s.winrate_demote){ _rawSum -= 30`），
+         后端实际 WINRATE_DEMOTE_RAW=10.0（generate_top10.py L195）⇒ 3 倍口径错（今日 demote 全 false 未爆）；
+      ⑨ 回测：gen_final_recommend_backtest.py L172 用 entry_date 当信号日取 bench[d]，而 bench 的 by_date[d]
+         语义是「d 为信号日、次一交易日开盘买」⇒ 基准窗口整体错位 1 交易日；且 NEW_ALGO_START=2026-11-01 后混了
+         11-02~11-17 旧口径与 11-18 后新口径（多版本混样本）⇒ 现有超额/胜率不能当「新算法成绩」；
+      ⑩ 「3 只 vs 2 只」真因：FINAL_RECOMMEND_DATA.top_n=2 是 regime_open=false 的减半口径 max(2,TOP_N-1)，
+         而 index.html renderFinalRecInner 的 mainStocks=_sorted.slice(0,3) 硬取 3 只、忽略 top_n；
+         且 _normTop10 仍硬写 sources/reasons「金钻+缠论共振」而 signals 全空（名实不符仍在）。
+      修法追加 D)：④⑤⑥ 统一「breakdown=实际入账 raw（或按权重折算后的分）」并补 exp_ret/rps/alpha 的 score_* 字段，
+      确保页面逐项相加可复现 total_score（误差≤0.1）；⑦ win_rate 改个股 win5 或改名「组合历史胜率」；
+      ⑧ 前端 demote 惩罚读产物常量；⑨ 回测 bench 用信号日（entry 前一日），且回测只从单一口径上线日起算；
+      ⑩ 前端 mainStocks 取 top_n 只 + 删掉硬写的共振标签。
     fix: >-
       按三条原 item 落码（P0 先）：
       A) 原 P0：activity_factor 作用于 total_score（或设独立负分项），不再乘已置 0 的 quality_effective；
@@ -5294,6 +5320,8 @@ items:
       renderFinalRecInner / 控制台 / V8_VERDICT / 闸门引用同步。
       C) 原 P1 控制台：删固定阈值 10 复判分支，直接读 TOP10_DAILY.validity.status/reason，与主站同源同文案。
       修完立刻更新三条原 item 状态，并在本 item 的 note 追加「上线 commit + 时刻 + D0 交易日」。
+      20:45 追加 D) 见 note ④~⑩：分数账实对账（breakdown=实际入账）、补 exp_ret/rps/alpha 可复算字段、
+      win_rate 字段口径、前端 demote 常量、回测 bench 时点与单一口径起点、主站取 top_n 只。
     verify_how: >-
       ① 重跑盘后链后 data/TOP10_DAILY.js：若 B1 则 top10 的 sig_count 不再 20/20 全 0（至少入选者 sig_count≥1 且含金钻/缠论之一）；
       且 top10[] 各条 score_* 分量不再只有 winrate 两项非 0；连续两日 Top3 重合 >2 只能用分量变化解释。
@@ -5301,5 +5329,10 @@ items:
       「不作推荐名单」且不再被当推荐名单展示（grep renderFinalRecInner / 控制台源码引用）。
       ③ 控制台页面硬抓 count「健康阈值 10」==0；告警状态与 validity.status/reason 一致。
       ④ 三条原 item 状态按实更新（pending-verify/done）；本 item note 写清修复上线 commit + D0 交易日。
-    updated: "2026-12-17 19:55"
+      ⑤ 任取 top10 一只，按页面可见 score_* 与权重可复算回 total_score（误差≤0.1）；「total−可见入账」不再是大常数；
+         score_winrate 不再虚高 5 倍；score_backtest/score_breakout 要么入账、要么不再展示。
+      ⑥ win_rate 不再全池同值（或改名「组合历史胜率」）；前端 demote 惩罚读产物常量（不再 −30 写死）。
+      ⑦ FINAL_RECOMMEND_BACKTEST 的 bench 与个股同窗口（用 entry 前一交易日取 bench），signal_date_range 起点=单一口径上线日。
+      ⑧ 主站最终推荐卡只数 = FINAL_RECOMMEND_DATA.top_n（非固定 3），卡面无信号时不再出现「金钻+缠论共振」标签。
+    updated: "2026-12-17 20:47"
     updated_by: 阿狸咪的工程师
