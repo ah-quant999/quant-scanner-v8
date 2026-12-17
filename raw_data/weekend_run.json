@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-18 05:24:38",
-  "generated": "2026-12-18 05:24:38",
+  "update_time": "2026-12-18 07:36:11",
+  "generated": "2026-12-18 07:36:11",
   "period_start": "2026-12-07",
   "period_end": "2026-12-13",
   "stats": {
@@ -16,21 +16,21 @@
       "file": "lhb_data.json",
       "label": "龙虎榜",
       "status": "ok",
-      "update_time": "2026-12-18 00:06:40",
+      "update_time": "2026-12-18 04:11:13",
       "size_kb": 24.1
     },
     {
       "file": "top10_daily.json",
       "label": "TOP10推荐池",
       "status": "ok",
-      "update_time": "2026-12-17 05:07:18",
+      "update_time": "2026-12-17 07:19:00",
       "size_kb": 40.0
     },
     {
       "file": "sector_rs.json",
       "label": "板块相对强度",
       "status": "ok",
-      "update_time": "2026-12-18 00:09",
+      "update_time": "2026-12-18 02:13",
       "size_kb": 112.0
     },
     {
@@ -44,14 +44,14 @@
       "file": "gold_pool.json",
       "label": "黄金池",
       "status": "ok",
-      "update_time": "2026-12-18 05:01:05",
-      "size_kb": 6217.1
+      "update_time": "2026-12-18 07:13:54",
+      "size_kb": 6217.2
     },
     {
       "file": "candidate.json",
       "label": "候选池",
       "status": "ok",
-      "update_time": "2026-12-18 00:13:01",
+      "update_time": "2026-12-18 03:32:52",
       "size_kb": 581.7
     }
   ],
