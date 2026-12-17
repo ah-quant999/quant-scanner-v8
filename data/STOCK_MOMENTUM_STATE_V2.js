@@ -1,6 +1,6 @@
 window.STOCK_MOMENTUM_ENHANCED = {
  "meta": {
-  "generated": "2026-12-18 05:26:46",
+  "generated": "2026-12-18 05:36:36",
   "description": "个股动量状态增强分析 V2：基于「H反推升级算法」(涨幅≥3%+量比≥1.2+突破前高+RS前25%) 每日自选强势突破 + 真实日K线(前复权)计算 T+1~T+10 回测",
   "data_source": "腾讯ifzq K线(日,前复权) + akshare东财日线兜底 + STOCK_QUOTE(涨幅/量比)",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
@@ -35,10 +35,10 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "max_gain_pct": 5.83,
      "max_drawdown_pct": 0.0,
      "t1_gain_pct": 0.88,
-     "t3_gain_pct": 5.83,
-     "t5_gain_pct": 5.83,
-     "t10_gain_pct": 5.83,
-     "last_gain_pct": 5.83,
+     "t3_gain_pct": 5.36,
+     "t5_gain_pct": 5.36,
+     "t10_gain_pct": 5.36,
+     "last_gain_pct": 5.36,
      "pattern": "普通",
      "note": "连涨前4天 回撤0.0%",
      "daily_returns": [
@@ -54,8 +54,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+3",
-       "date": "",
-       "gain": null
+       "date": "2026-12-17",
+       "gain": 5.36
       },
       {
        "T": "T+4",
@@ -1317,10 +1317,10 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "max_gain_pct": 5.83,
      "max_drawdown_pct": 0.0,
      "t1_gain_pct": 0.88,
-     "t3_gain_pct": 5.83,
-     "t5_gain_pct": 5.83,
-     "t10_gain_pct": 5.83,
-     "last_gain_pct": 5.83,
+     "t3_gain_pct": 5.36,
+     "t5_gain_pct": 5.36,
+     "t10_gain_pct": 5.36,
+     "last_gain_pct": 5.36,
      "pattern": "普通",
      "note": "连涨前4天 回撤0.0%",
      "daily_returns": [
@@ -1336,8 +1336,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+3",
-       "date": "",
-       "gain": null
+       "date": "2026-12-17",
+       "gain": 5.36
       },
       {
        "T": "T+4",
@@ -3474,20 +3474,20 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "consec_before": 1,
      "stage": "启动",
      "consecutive_up_days": 0,
-     "max_gain_pct": 0.0,
-     "max_drawdown_pct": 0.0,
-     "t1_gain_pct": 0.0,
-     "t3_gain_pct": 0.0,
-     "t5_gain_pct": 0.0,
-     "t10_gain_pct": 0.0,
-     "last_gain_pct": 0.0,
+     "max_gain_pct": -0.11,
+     "max_drawdown_pct": 0.11,
+     "t1_gain_pct": -0.11,
+     "t3_gain_pct": -0.11,
+     "t5_gain_pct": -0.11,
+     "t10_gain_pct": -0.11,
+     "last_gain_pct": -0.11,
      "pattern": "普通",
-     "note": "连涨前1天 回撤0.0%",
+     "note": "连涨前1天 回撤0.11%",
      "daily_returns": [
       {
        "T": "T+1",
-       "date": "",
-       "gain": null
+       "date": "2026-12-17",
+       "gain": -0.11
       },
       {
        "T": "T+2",
