@@ -1,18 +1,18 @@
 {
   "runner": "v8_peer_monitor",
   "host": "LEMONCAT",
-  "run_time": "2026-12-17 17:09:27",
+  "run_time": "2026-12-17 17:10:14",
   "threshold_min": 180,
   "interval_min": 63,
   "xiaoju": {
     "alive": true,
-    "silent_min": 1077.4,
+    "silent_min": 1078.3,
     "last_time": "2026-12-16 23:11:54",
-    "detail": "远端权威 origin/main:data/HB_XIAOJIU.js · last_time=2026-12-16 23:11:54 · machine=lemoncat-cn · 沉默 1077min"
+    "detail": "远端权威 origin/main:data/HB_XIAOJIU.js · last_time=2026-12-16 23:11:54 · machine=lemoncat-cn · 沉默 1078min"
   },
   "alimi": {
     "alive": true,
-    "silent_min": 27.7,
+    "silent_min": 28.5,
     "last_time": "2026-12-17 16:41:44",
     "detail": "data/HB_ALIMI.js · last_time=2026-12-17 16:41:44 · machine=alimi-cn · 沉默 28min"
   },
