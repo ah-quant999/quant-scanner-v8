@@ -11660,7 +11660,7 @@ function drawUpDownChart(){
           {name:'今日解禁', source:'RESTRICTED_RELEASE', freq:'每日盘前', slots:['0','8',':','2','5'], note:'限售股解禁家数与市值 TOP'},
 
           {name:'今日业绩预告', source:'PERFORMANCE_FORECAST', freq:'每日盘前', slots:['0','8',':','2','5'], note:'当日预告统计'},
-          {name:'隔夜美股强势', source:'US_HK_MAP', freq:'盘前1次(专链cn)', slots:['08:25'], note:'隔夜美股映射A股'},
+          {name:'隔夜美股强势', source:'US_HK_MAP', freq:'盘前(专链cron 05:35/08:15+调度器晨档兜底)', slots:['05:35','08:15','08:26'], note:'隔夜美股映射A股'},
 
           {name:'打新速览', source:'IPO_DATA', freq:'每日盘后', slots:['1','7',':','3','0'], note:'新股评分'},
 
