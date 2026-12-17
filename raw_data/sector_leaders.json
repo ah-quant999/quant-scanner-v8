@@ -1,6 +1,6 @@
 {
   "update_time": "2026-12-18 00:09",
-  "republish_time": "2026-12-18 04:03:42",
+  "republish_time": "2026-12-18 05:29:42",
   "data_date": "2026-12-17",
   "rule_ver": 2,
   "top_n": 5,
@@ -747,42 +747,42 @@
     {
       "name": "自动化设备",
       "bk": "BK1237",
-      "cons_count": 100,
+      "cons_count": 86,
       "leaders": [
         {
           "code": "300461",
           "name": "田中精机",
           "price": 51.18,
           "chg": 12.09,
-          "main_net": 48573943.0
-        },
-        {
-          "code": "920396",
-          "name": "常辅股份",
-          "price": 17.2,
-          "chg": 7.5,
-          "main_net": 5503661.0
+          "main_net": null
         },
         {
           "code": "300853",
           "name": "申昊科技",
           "price": 28.7,
           "chg": 7.13,
-          "main_net": -7157960.0
+          "main_net": null
         },
         {
           "code": "300227",
           "name": "光韵达",
           "price": 7.53,
           "chg": 5.61,
-          "main_net": 20389636.0
+          "main_net": null
         },
         {
           "code": "300400",
           "name": "劲拓股份",
           "price": 22.63,
           "chg": 5.21,
-          "main_net": 43732026.0
+          "main_net": null
+        },
+        {
+          "code": "605288",
+          "name": "凯迪股份",
+          "price": 66.17,
+          "chg": 4.63,
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -1520,5 +1520,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-18 04:03:42 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-18 05:29:42 跟随 FINAL 重算(一劳永逸)"
 }

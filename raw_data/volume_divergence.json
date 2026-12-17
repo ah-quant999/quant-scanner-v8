@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-18 04:01:21",
+ "update_time": "2026-12-18 05:27:00",
  "data_date": "2026-09-02",
  "universe": {
   "total": 1019,
@@ -50,21 +50,6 @@
     "date": "2026-12-16",
     "days_ago": 0,
     "vol_ratio": 0.651
-   }
-  },
-  {
-   "code": "601899",
-   "name": "紫金矿业",
-   "case": false,
-   "price": 25.25,
-   "above_ma20": true,
-   "vol_ratio": 0.652,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-12-17",
-    "days_ago": 0,
-    "vol_ratio": 0.652
    }
   },
   {
