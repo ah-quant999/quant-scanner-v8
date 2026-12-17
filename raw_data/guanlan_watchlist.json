@@ -1,10 +1,10 @@
 {
   "version": "2.0",
-  "updated": "2026-12-17 15:52:58",
+  "updated": "2026-12-17 16:50:49",
   "sources": [
     "guanlan"
   ],
-  "total": 27,
+  "total": 28,
   "stocks": [
     {
       "name": "重庆啤酒",
@@ -161,6 +161,17 @@
       "added_date": "2026-12-17"
     },
     {
+      "name": "伊利股份",
+      "code": "600887",
+      "full_code": "sh600887",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "高盛",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-17"
+    },
+    {
       "name": "安井食品",
       "code": "603345",
       "full_code": "sh603345",
@@ -293,7 +304,7 @@
       "added_date": "2026-12-17"
     },
     {
-      "name": "长江和记实业",
+      "name": "长和",
       "code": "0001",
       "full_code": "0001.HK",
       "exchange": "HK",

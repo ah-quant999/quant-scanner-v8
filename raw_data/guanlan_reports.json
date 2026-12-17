@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-17 15:52:58",
+  "update_time": "2026-12-17 16:50:49",
   "count": 20,
   "date_range": "2026-12-16 ~ 2026-12-17",
   "reports": [
@@ -167,6 +167,13 @@
           "market": "沪市"
         },
         {
+          "name": "伊利股份",
+          "code": "600887",
+          "full_code": "sh600887",
+          "exchange": "SH",
+          "market": "沪市"
+        },
+        {
           "name": "安井食品",
           "code": "603345",
           "full_code": "sh603345",
@@ -304,7 +311,7 @@
       "date": "2026-12-17",
       "stocks": [
         {
-          "name": "长江和记实业",
+          "name": "长和",
           "code": "0001",
           "full_code": "0001.HK",
           "exchange": "HK",
