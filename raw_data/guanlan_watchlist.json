@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updated": "2026-12-17 20:30:11",
+  "updated": "2026-12-17 21:47:37",
   "sources": [
     "guanlan"
   ],
@@ -12,10 +12,10 @@
       "full_code": "sz300024",
       "exchange": "SZ",
       "market": "深市",
-      "institution": "高盛",
-      "rating": "买入",
+      "institution": "摩根士丹利",
+      "rating": "中性",
       "source": "外资研投",
-      "added_date": "2026-12-16"
+      "added_date": "2026-12-17"
     },
     {
       "name": "重庆啤酒",

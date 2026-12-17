@@ -1,13 +1,13 @@
 {
-  "DATA": "/home/runner/work/quant-scanner-v8/quant-scanner-v8/algorithms/../out",
-  "V8_OUT_DIR": "",
+  "DATA": "out",
+  "V8_OUT_DIR": "out",
   "guanlan_watchlist": {
     "exists": true,
     "stocks": 28
   },
   "guanlan_reports": {
     "exists": true,
-    "reports": 20,
+    "reports": 19,
     "stocks_in_reports": 32
   },
   "source_dist": {
