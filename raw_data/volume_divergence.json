@@ -1,42 +1,12 @@
 {
- "update_time": "2026-12-17 01:24:08",
- "data_date": "2026-09-02",
+ "update_time": "2026-12-17 15:58:40",
+ "data_date": "2026-12-16",
  "universe": {
-  "total": 1023,
-  "scanned": 1018
+  "total": 535,
+  "scanned": 530
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
-  {
-   "code": "603919",
-   "name": "金徽酒",
-   "case": false,
-   "price": 17.88,
-   "above_ma20": true,
-   "vol_ratio": 0.561,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-09-02",
-    "days_ago": 0,
-    "vol_ratio": 0.561
-   }
-  },
-  {
-   "code": "688612",
-   "name": "威迈斯",
-   "case": false,
-   "price": 36.15,
-   "above_ma20": true,
-   "vol_ratio": 0.615,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-09-03",
-    "days_ago": 0,
-    "vol_ratio": 0.615
-   }
-  },
   {
    "code": "605080",
    "name": "浙江自然",
@@ -50,36 +20,6 @@
     "date": "2026-12-16",
     "days_ago": 0,
     "vol_ratio": 0.651
-   }
-  },
-  {
-   "code": "603799",
-   "name": "华友钴业",
-   "case": false,
-   "price": 34.32,
-   "above_ma20": true,
-   "vol_ratio": 0.721,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-12-16",
-    "days_ago": 0,
-    "vol_ratio": 0.721
-   }
-  },
-  {
-   "code": "002334",
-   "name": "英威腾",
-   "case": false,
-   "price": 5.93,
-   "above_ma20": true,
-   "vol_ratio": 0.732,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-12-16",
-    "days_ago": 0,
-    "vol_ratio": 0.732
    }
   },
   {
@@ -98,51 +38,6 @@
    }
   },
   {
-   "code": "301287",
-   "name": "康力源",
-   "case": false,
-   "price": 45.0,
-   "above_ma20": true,
-   "vol_ratio": 0.806,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-09-08",
-    "days_ago": 0,
-    "vol_ratio": 0.806
-   }
-  },
-  {
-   "code": "688289",
-   "name": "圣湘生物",
-   "case": false,
-   "price": 16.53,
-   "above_ma20": true,
-   "vol_ratio": 0.812,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-09-21",
-    "days_ago": 0,
-    "vol_ratio": 0.812
-   }
-  },
-  {
-   "code": "688309",
-   "name": "恒誉科技",
-   "case": false,
-   "price": 81.65,
-   "above_ma20": true,
-   "vol_ratio": 0.833,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-09-08",
-    "days_ago": 0,
-    "vol_ratio": 0.833
-   }
-  },
-  {
    "code": "688696",
    "name": "极米科技",
    "case": false,
@@ -155,21 +50,6 @@
     "date": "2026-12-15",
     "days_ago": 0,
     "vol_ratio": 0.836
-   }
-  },
-  {
-   "code": "605050",
-   "name": "福然德",
-   "case": false,
-   "price": 8.92,
-   "above_ma20": true,
-   "vol_ratio": 0.616,
-   "off_high20": -1.22,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-15",
-    "days_ago": 1,
-    "vol_ratio": 0.591
    }
   },
   {
@@ -233,66 +113,6 @@
    }
   },
   {
-   "code": "300193",
-   "name": "佳士科技",
-   "case": false,
-   "price": 7.1,
-   "above_ma20": true,
-   "vol_ratio": 0.86,
-   "off_high20": -0.42,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-15",
-    "days_ago": 1,
-    "vol_ratio": 0.796
-   }
-  },
-  {
-   "code": "300445",
-   "name": "康斯特",
-   "case": false,
-   "price": 16.01,
-   "above_ma20": true,
-   "vol_ratio": 0.894,
-   "off_high20": -0.19,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-15",
-    "days_ago": 1,
-    "vol_ratio": 0.808
-   }
-  },
-  {
-   "code": "000333",
-   "name": "美的集团",
-   "case": false,
-   "price": 92.62,
-   "above_ma20": false,
-   "vol_ratio": 0.895,
-   "off_high20": -2.18,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-15",
-    "days_ago": 1,
-    "vol_ratio": 0.796
-   }
-  },
-  {
-   "code": "002996",
-   "name": "顺博合金",
-   "case": false,
-   "price": 5.47,
-   "above_ma20": true,
-   "vol_ratio": 0.75,
-   "off_high20": -0.73,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-14",
-    "days_ago": 2,
-    "vol_ratio": 0.757
-   }
-  },
-  {
    "code": "688611",
    "name": "杭州柯林",
    "case": false,
@@ -305,51 +125,6 @@
     "date": "2026-12-11",
     "days_ago": 2,
     "vol_ratio": 0.796
-   }
-  },
-  {
-   "code": "002432",
-   "name": "九安医疗",
-   "case": false,
-   "price": 56.91,
-   "above_ma20": true,
-   "vol_ratio": 1.409,
-   "off_high20": -5.95,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-14",
-    "days_ago": 2,
-    "vol_ratio": 0.825
-   }
-  },
-  {
-   "code": "002364",
-   "name": "中恒电气",
-   "case": false,
-   "price": 25.73,
-   "above_ma20": true,
-   "vol_ratio": 1.86,
-   "off_high20": -1.04,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-14",
-    "days_ago": 2,
-    "vol_ratio": 0.675
-   }
-  },
-  {
-   "code": "600396",
-   "name": "华电辽能",
-   "case": false,
-   "price": 9.05,
-   "above_ma20": true,
-   "vol_ratio": 2.044,
-   "off_high20": -10.66,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-11",
-    "days_ago": 3,
-    "vol_ratio": 0.819
    }
   },
   {
@@ -368,21 +143,6 @@
    }
   },
   {
-   "code": "601601",
-   "name": "中国太保",
-   "case": false,
-   "price": 32.98,
-   "above_ma20": true,
-   "vol_ratio": 0.955,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-16",
-    "days_ago": 4,
-    "vol_ratio": 0.806
-   }
-  },
-  {
    "code": "600312",
    "name": "平高电气",
    "case": false,
@@ -395,36 +155,6 @@
     "date": "2026-12-10",
     "days_ago": 4,
     "vol_ratio": 0.845
-   }
-  },
-  {
-   "code": "688697",
-   "name": "纽威数控",
-   "case": false,
-   "price": 15.09,
-   "above_ma20": true,
-   "vol_ratio": 1.275,
-   "off_high20": -3.21,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-08-27",
-    "days_ago": 4,
-    "vol_ratio": 0.763
-   }
-  },
-  {
-   "code": "688069",
-   "name": "德林海",
-   "case": false,
-   "price": 36.76,
-   "above_ma20": true,
-   "vol_ratio": 0.58,
-   "off_high20": -4.59,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-09-09",
-    "days_ago": 5,
-    "vol_ratio": 0.819
    }
   },
   {
