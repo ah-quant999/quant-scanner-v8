@@ -1,11 +1,11 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-17 23:33",
- "generated": "2026-12-17 23:33",
+ "update_time": "2026-12-18 00:16",
+ "generated": "2026-12-18 00:16",
  "meta": {
-  "generated": "2026-12-17 23:33",
+  "generated": "2026-12-18 00:16",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
-  "total_days": 4,
+  "total_days": 5,
   "days_with_consensus": 0,
   "total_consensus_stocks": 0
  },
@@ -871,6 +871,272 @@ window.STOCK_MOMENTUM_STATE = (function() {
   },
   {
    "date": "2026-12-17",
+   "categories": {
+    "突破": [
+     {
+      "code": "002724",
+      "name": "海洋王",
+      "change_pct": 10.021,
+      "price": 10.54,
+      "category": "突破"
+     },
+     {
+      "code": "000978",
+      "name": "桂林旅游",
+      "change_pct": 3.885,
+      "price": 6.15,
+      "category": "突破"
+     },
+     {
+      "code": "002467",
+      "name": "二六三",
+      "change_pct": 10.044,
+      "price": 7.45,
+      "category": "突破"
+     },
+     {
+      "code": "300464",
+      "name": "星徽股份",
+      "change_pct": 8.783,
+      "price": 8.67,
+      "category": "突破"
+     },
+     {
+      "code": "603080",
+      "name": "新疆火炬",
+      "change_pct": 8.505,
+      "price": 29.47,
+      "category": "突破"
+     },
+     {
+      "code": "002514",
+      "name": "*ST宝馨",
+      "change_pct": 9.934,
+      "price": 1.66,
+      "category": "突破"
+     },
+     {
+      "code": "300508",
+      "name": "维宏股份",
+      "change_pct": 3.894,
+      "price": 57.1,
+      "category": "突破"
+     },
+     {
+      "code": "002403",
+      "name": "爱仕达",
+      "change_pct": 3.662,
+      "price": 11.04,
+      "category": "突破"
+     },
+     {
+      "code": "000056",
+      "name": "*ST皇庭",
+      "change_pct": 5.025,
+      "price": 2.09,
+      "category": "突破"
+     },
+     {
+      "code": "301086",
+      "name": "鸿富瀚",
+      "change_pct": 4.695,
+      "price": 106.81,
+      "category": "突破"
+     },
+     {
+      "code": "603728",
+      "name": "鸣志电器",
+      "change_pct": 10.008,
+      "price": 66.5,
+      "category": "突破"
+     },
+     {
+      "code": "605003",
+      "name": "众望布艺",
+      "change_pct": 3.946,
+      "price": 24.76,
+      "category": "突破"
+     }
+    ],
+    "加速": [
+     {
+      "code": "002724",
+      "name": "海洋王",
+      "change_pct": 10.021,
+      "price": 10.54,
+      "category": "加速"
+     },
+     {
+      "code": "000978",
+      "name": "桂林旅游",
+      "change_pct": 3.885,
+      "price": 6.15,
+      "category": "加速"
+     },
+     {
+      "code": "002467",
+      "name": "二六三",
+      "change_pct": 10.044,
+      "price": 7.45,
+      "category": "加速"
+     },
+     {
+      "code": "300464",
+      "name": "星徽股份",
+      "change_pct": 8.783,
+      "price": 8.67,
+      "category": "加速"
+     },
+     {
+      "code": "603080",
+      "name": "新疆火炬",
+      "change_pct": 8.505,
+      "price": 29.47,
+      "category": "加速"
+     },
+     {
+      "code": "002514",
+      "name": "*ST宝馨",
+      "change_pct": 9.934,
+      "price": 1.66,
+      "category": "加速"
+     },
+     {
+      "code": "300508",
+      "name": "维宏股份",
+      "change_pct": 3.894,
+      "price": 57.1,
+      "category": "加速"
+     },
+     {
+      "code": "002403",
+      "name": "爱仕达",
+      "change_pct": 3.662,
+      "price": 11.04,
+      "category": "加速"
+     },
+     {
+      "code": "000056",
+      "name": "*ST皇庭",
+      "change_pct": 5.025,
+      "price": 2.09,
+      "category": "加速"
+     },
+     {
+      "code": "301086",
+      "name": "鸿富瀚",
+      "change_pct": 4.695,
+      "price": 106.81,
+      "category": "加速"
+     }
+    ],
+    "短线选股": [
+     {
+      "code": "002724",
+      "name": "海洋王",
+      "change_pct": 10.021,
+      "price": 10.54,
+      "category": "短线选股"
+     },
+     {
+      "code": "000978",
+      "name": "桂林旅游",
+      "change_pct": 3.885,
+      "price": 6.15,
+      "category": "短线选股"
+     },
+     {
+      "code": "002467",
+      "name": "二六三",
+      "change_pct": 10.044,
+      "price": 7.45,
+      "category": "短线选股"
+     },
+     {
+      "code": "300464",
+      "name": "星徽股份",
+      "change_pct": 8.783,
+      "price": 8.67,
+      "category": "短线选股"
+     },
+     {
+      "code": "603080",
+      "name": "新疆火炬",
+      "change_pct": 8.505,
+      "price": 29.47,
+      "category": "短线选股"
+     },
+     {
+      "code": "002514",
+      "name": "*ST宝馨",
+      "change_pct": 9.934,
+      "price": 1.66,
+      "category": "短线选股"
+     },
+     {
+      "code": "300508",
+      "name": "维宏股份",
+      "change_pct": 3.894,
+      "price": 57.1,
+      "category": "短线选股"
+     },
+     {
+      "code": "002403",
+      "name": "爱仕达",
+      "change_pct": 3.662,
+      "price": 11.04,
+      "category": "短线选股"
+     },
+     {
+      "code": "000056",
+      "name": "*ST皇庭",
+      "change_pct": 5.025,
+      "price": 2.09,
+      "category": "短线选股"
+     },
+     {
+      "code": "301086",
+      "name": "鸿富瀚",
+      "change_pct": 4.695,
+      "price": 106.81,
+      "category": "短线选股"
+     },
+     {
+      "code": "603728",
+      "name": "鸣志电器",
+      "change_pct": 10.008,
+      "price": 66.5,
+      "category": "短线选股"
+     },
+     {
+      "code": "605003",
+      "name": "众望布艺",
+      "change_pct": 3.946,
+      "price": 24.76,
+      "category": "短线选股"
+     }
+    ],
+    "强势股": [
+     {
+      "code": "603728",
+      "name": "鸣志电器",
+      "change_pct": 10.008,
+      "price": 66.5,
+      "category": "强势股"
+     },
+     {
+      "code": "605003",
+      "name": "众望布艺",
+      "change_pct": 3.946,
+      "price": 24.76,
+      "category": "强势股"
+     }
+    ]
+   },
+   "consensus": []
+  },
+  {
+   "date": "2026-12-18",
    "categories": {
     "突破": [
      {

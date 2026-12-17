@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-17 21:47:20",
+ "update_time": "2026-12-18 00:16:38",
  "data_date": "2026-12-16",
  "universe": {
   "total": 535,
@@ -131,30 +131,15 @@
    "code": "688331",
    "name": "荣昌生物",
    "case": false,
-   "price": 96.55,
+   "price": 95.13,
    "above_ma20": true,
-   "vol_ratio": 0.862,
-   "off_high20": -3.82,
+   "vol_ratio": 0.794,
+   "off_high20": -5.23,
    "hit_now": false,
    "recent": {
     "date": "2026-12-10",
-    "days_ago": 4,
+    "days_ago": 5,
     "vol_ratio": 0.827
-   }
-  },
-  {
-   "code": "600312",
-   "name": "平高电气",
-   "case": false,
-   "price": 24.42,
-   "above_ma20": true,
-   "vol_ratio": 1.099,
-   "off_high20": -3.67,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-10",
-    "days_ago": 4,
-    "vol_ratio": 0.845
    }
   },
   {
@@ -170,6 +155,21 @@
     "date": "2026-12-09",
     "days_ago": 5,
     "vol_ratio": 0.755
+   }
+  },
+  {
+   "code": "600312",
+   "name": "平高电气",
+   "case": false,
+   "price": 23.83,
+   "above_ma20": true,
+   "vol_ratio": 1.135,
+   "off_high20": -6.0,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-10",
+    "days_ago": 5,
+    "vol_ratio": 0.845
    }
   }
  ],
