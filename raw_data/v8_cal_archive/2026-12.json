@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-17 18:50",
+ "update_time": "2026-12-17 19:36",
  "legend": [
   {
    "title": "重要政策",
@@ -232,6 +232,12 @@
        "text": "🇺🇸 密歇根消费者信心预公布",
        "cls": "us",
        "released": true
+      },
+      {
+       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
+       "cls": "imp",
+       "released": false,
+       "confirmed": true
       }
      ]
     },
@@ -289,6 +295,12 @@
        "text": "🇨🇳 MLF操作",
        "cls": "cb",
        "released": true
+      },
+      {
+       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）（第2天）",
+       "cls": "imp",
+       "released": false,
+       "confirmed": true
       }
      ]
     },
@@ -308,14 +320,7 @@
      "num": 17,
      "dim": false,
      "today": true,
-     "events": [
-      {
-       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
-      }
-     ]
+     "events": []
     },
     {
      "num": 18,
