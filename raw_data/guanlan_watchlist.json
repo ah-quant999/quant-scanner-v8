@@ -1,11 +1,22 @@
 {
   "version": "2.0",
-  "updated": "2026-12-17 19:43:07",
+  "updated": "2026-12-17 20:30:11",
   "sources": [
     "guanlan"
   ],
   "total": 28,
   "stocks": [
+    {
+      "name": "机器人",
+      "code": "300024",
+      "full_code": "sz300024",
+      "exchange": "SZ",
+      "market": "深市",
+      "institution": "高盛",
+      "rating": "买入",
+      "source": "外资研投",
+      "added_date": "2026-12-16"
+    },
     {
       "name": "重庆啤酒",
       "code": "600132",
@@ -82,17 +93,6 @@
       "rating": "中性",
       "source": "外资研投",
       "added_date": "2026-12-17"
-    },
-    {
-      "name": "机器人",
-      "code": "300024",
-      "full_code": "sz300024",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "高盛",
-      "rating": "买入",
-      "source": "外资研投",
-      "added_date": "2026-12-16"
     },
     {
       "name": "贝壳",
