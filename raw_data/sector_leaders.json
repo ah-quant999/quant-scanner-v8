@@ -1,6 +1,6 @@
 {
   "update_time": "2026-12-17 18:10",
-  "republish_time": "2026-12-17 21:50:25",
+  "republish_time": "2026-12-18 00:03:57",
   "data_date": "2026-12-17",
   "rule_ver": 2,
   "top_n": 5,
@@ -106,42 +106,42 @@
       "phase": "启动",
       "pct_5d": 4.68,
       "pct_20d": 2.51,
-      "cons_count": 24,
+      "cons_count": 21,
       "leaders": [
         {
           "code": "001259",
           "name": "利仁科技",
           "price": 39.31,
           "chg": 4.24,
-          "main_net": 13097452.0
+          "main_net": null
         },
         {
           "code": "002403",
           "name": "爱仕达",
           "price": 11.04,
           "chg": 3.66,
-          "main_net": -350028.0
+          "main_net": null
         },
         {
           "code": "603355",
           "name": "莱克电气",
           "price": 39.8,
           "chg": 2.6,
-          "main_net": 1768455.0
+          "main_net": null
         },
         {
           "code": "603486",
           "name": "科沃斯",
           "price": 59.13,
           "chg": 2.37,
-          "main_net": -164864.0
+          "main_net": null
         },
         {
           "code": "002242",
           "name": "九阳股份",
           "price": 32.75,
           "chg": 2.34,
-          "main_net": 266263840.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -155,39 +155,39 @@
       "cons_count": 100,
       "leaders": [
         {
-          "code": "603266",
-          "name": "天龙股份",
-          "price": 15.47,
-          "chg": 10.03,
-          "main_net": 25945215.0
-        },
-        {
-          "code": "603335",
-          "name": "迪生力",
-          "price": 5.27,
-          "chg": 10.02,
-          "main_net": 35098228.0
-        },
-        {
-          "code": "000678",
-          "name": "襄阳轴承",
-          "price": 18.46,
-          "chg": 10.01,
-          "main_net": 638954530.0
-        },
-        {
-          "code": "603758",
-          "name": "秦安股份",
-          "price": 9.67,
-          "chg": 10.01,
-          "main_net": 21526139.0
-        },
-        {
           "code": "603009",
           "name": "北特科技",
           "price": 79.86,
           "chg": 10.0,
-          "main_net": 191440107.0
+          "main_net": null
+        },
+        {
+          "code": "605133",
+          "name": "嵘泰股份",
+          "price": 25.47,
+          "chg": 7.29,
+          "main_net": null
+        },
+        {
+          "code": "000700",
+          "name": "模塑科技",
+          "price": 19.09,
+          "chg": 7.01,
+          "main_net": null
+        },
+        {
+          "code": "301560",
+          "name": "众捷股份",
+          "price": 27.33,
+          "chg": 6.14,
+          "main_net": null
+        },
+        {
+          "code": "603655",
+          "name": "朗博科技",
+          "price": 23.69,
+          "chg": 5.85,
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -198,42 +198,42 @@
       "phase": "启动",
       "pct_5d": 3.33,
       "pct_20d": -0.22,
-      "cons_count": 26,
+      "cons_count": 24,
       "leaders": [
         {
           "code": "002235",
           "name": "安妮股份",
           "price": 6.62,
           "chg": 9.97,
-          "main_net": 179756481.0
+          "main_net": null
         },
         {
           "code": "600567",
           "name": "山鹰国际",
           "price": 0.95,
           "chg": 5.56,
-          "main_net": -19892573.0
+          "main_net": null
         },
         {
           "code": "600103",
           "name": "青山纸业",
           "price": 3.63,
           "chg": 3.71,
-          "main_net": -142291123.0
+          "main_net": null
         },
         {
           "code": "301469",
           "name": "恒达新材",
           "price": 22.58,
           "chg": 1.67,
-          "main_net": 1608740.0
+          "main_net": null
         },
         {
           "code": "600793",
           "name": "宜宾纸业",
           "price": 15.26,
           "chg": 1.06,
-          "main_net": 2742484.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -244,42 +244,42 @@
       "phase": "启动",
       "pct_5d": 3.09,
       "pct_20d": -0.23,
-      "cons_count": 28,
+      "cons_count": 29,
       "leaders": [
         {
           "code": "603080",
           "name": "新疆火炬",
           "price": 29.47,
           "chg": 8.51,
-          "main_net": 31890776.0
+          "main_net": null
         },
         {
           "code": "001299",
           "name": "美能能源",
           "price": 8.24,
           "chg": 1.73,
-          "main_net": -917942.0
+          "main_net": null
         },
         {
           "code": "600803",
           "name": "新奥股份",
           "price": 21.64,
           "chg": 1.55,
-          "main_net": -1065704.0
+          "main_net": null
         },
         {
           "code": "002911",
           "name": "佛燃能源",
           "price": 12.5,
           "chg": 0.64,
-          "main_net": -2506943.0
+          "main_net": null
         },
         {
           "code": "002700",
           "name": "万憬能源",
           "price": 4.95,
           "chg": 0.41,
-          "main_net": -678371.0
+          "main_net": null
         }
       ],
       "match": "norm"
@@ -290,42 +290,42 @@
       "phase": "启动",
       "pct_5d": 3.06,
       "pct_20d": 2.25,
-      "cons_count": 100,
+      "cons_count": 87,
       "leaders": [
         {
           "code": "301210",
           "name": "金杨精密",
           "price": 34.76,
           "chg": 19.99,
-          "main_net": 74815820.0
+          "main_net": null
         },
         {
           "code": "301222",
           "name": "浙江恒威",
           "price": 24.81,
           "chg": 8.72,
-          "main_net": 10412467.0
+          "main_net": null
         },
         {
           "code": "301511",
           "name": "德福科技",
           "price": 58.2,
           "chg": 4.08,
-          "main_net": 183345801.0
+          "main_net": null
         },
         {
           "code": "688772",
           "name": "珠海冠宇",
           "price": 15.66,
           "chg": 3.37,
-          "main_net": -4469236.0
+          "main_net": null
         },
         {
           "code": "688155",
           "name": "先惠技术",
           "price": 47.96,
           "chg": 3.36,
-          "main_net": -8935634.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -1112,41 +1112,84 @@
     {
       "name": "汽车零部件",
       "bk": "BK0481",
-      "cons_count": 92,
+      "cons_count": 100,
       "leaders": [
-        {
-          "code": "603266",
-          "name": "天龙股份",
-          "price": 15.47,
-          "chg": 10.03,
-          "main_net": null
-        },
-        {
-          "code": "603335",
-          "name": "迪生力",
-          "price": 5.27,
-          "chg": 10.02,
-          "main_net": null
-        },
-        {
-          "code": "000678",
-          "name": "襄阳轴承",
-          "price": 18.46,
-          "chg": 10.01,
-          "main_net": null
-        },
-        {
-          "code": "603758",
-          "name": "秦安股份",
-          "price": 9.67,
-          "chg": 10.01,
-          "main_net": null
-        },
         {
           "code": "603009",
           "name": "北特科技",
           "price": 79.86,
           "chg": 10.0,
+          "main_net": null
+        },
+        {
+          "code": "605133",
+          "name": "嵘泰股份",
+          "price": 25.47,
+          "chg": 7.29,
+          "main_net": null
+        },
+        {
+          "code": "000700",
+          "name": "模塑科技",
+          "price": 19.09,
+          "chg": 7.01,
+          "main_net": null
+        },
+        {
+          "code": "301560",
+          "name": "众捷股份",
+          "price": 27.33,
+          "chg": 6.14,
+          "main_net": null
+        },
+        {
+          "code": "603655",
+          "name": "朗博科技",
+          "price": 23.69,
+          "chg": 5.85,
+          "main_net": null
+        }
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "消费电子",
+      "bk": "BK1037",
+      "cons_count": 90,
+      "leaders": [
+        {
+          "code": "688210",
+          "name": "统联精密",
+          "price": 26.09,
+          "chg": 15.54,
+          "main_net": null
+        },
+        {
+          "code": "301383",
+          "name": "天键股份",
+          "price": 25.29,
+          "chg": 10.92,
+          "main_net": null
+        },
+        {
+          "code": "002888",
+          "name": "惠威科技",
+          "price": 17.22,
+          "chg": 10.03,
+          "main_net": null
+        },
+        {
+          "code": "002045",
+          "name": "国光电器",
+          "price": 12.24,
+          "chg": 9.97,
+          "main_net": null
+        },
+        {
+          "code": "002660",
+          "name": "茂硕电源",
+          "price": 7.29,
+          "chg": 9.95,
           "main_net": null
         }
       ],
@@ -1196,95 +1239,9 @@
       "match": "exact"
     },
     {
-      "name": "造纸",
-      "bk": "BK1267",
-      "cons_count": 24,
-      "leaders": [
-        {
-          "code": "002235",
-          "name": "安妮股份",
-          "price": 6.62,
-          "chg": 9.97,
-          "main_net": null
-        },
-        {
-          "code": "600567",
-          "name": "山鹰国际",
-          "price": 0.95,
-          "chg": 5.56,
-          "main_net": null
-        },
-        {
-          "code": "600103",
-          "name": "青山纸业",
-          "price": 3.63,
-          "chg": 3.71,
-          "main_net": null
-        },
-        {
-          "code": "301469",
-          "name": "恒达新材",
-          "price": 22.58,
-          "chg": 1.67,
-          "main_net": null
-        },
-        {
-          "code": "600793",
-          "name": "宜宾纸业",
-          "price": 15.26,
-          "chg": 1.06,
-          "main_net": null
-        }
-      ],
-      "match": "exact"
-    },
-    {
-      "name": "燃气",
-      "bk": "BK1028",
-      "cons_count": 27,
-      "leaders": [
-        {
-          "code": "603080",
-          "name": "新疆火炬",
-          "price": 29.47,
-          "chg": 8.51,
-          "main_net": null
-        },
-        {
-          "code": "001299",
-          "name": "美能能源",
-          "price": 8.24,
-          "chg": 1.73,
-          "main_net": null
-        },
-        {
-          "code": "600803",
-          "name": "新奥股份",
-          "price": 21.64,
-          "chg": 1.55,
-          "main_net": null
-        },
-        {
-          "code": "002911",
-          "name": "佛燃能源",
-          "price": 12.5,
-          "chg": 0.64,
-          "main_net": null
-        },
-        {
-          "code": "002700",
-          "name": "万憬能源",
-          "price": 4.95,
-          "chg": 0.41,
-          "main_net": null
-        }
-      ],
-      "match": "norm"
-    },
-    {
       "name": "电池",
       "bk": "BK1033",
-      "cons_count": 90,
+      "cons_count": 87,
       "leaders": [
         {
           "code": "301210",
@@ -1454,6 +1411,49 @@
       "match": "ths"
     },
     {
+      "name": "燃气",
+      "bk": "BK1028",
+      "cons_count": 29,
+      "leaders": [
+        {
+          "code": "603080",
+          "name": "新疆火炬",
+          "price": 29.47,
+          "chg": 8.51,
+          "main_net": null
+        },
+        {
+          "code": "001299",
+          "name": "美能能源",
+          "price": 8.24,
+          "chg": 1.73,
+          "main_net": null
+        },
+        {
+          "code": "600803",
+          "name": "新奥股份",
+          "price": 21.64,
+          "chg": 1.55,
+          "main_net": null
+        },
+        {
+          "code": "002911",
+          "name": "佛燃能源",
+          "price": 12.5,
+          "chg": 0.64,
+          "main_net": null
+        },
+        {
+          "code": "002700",
+          "name": "万憬能源",
+          "price": 4.95,
+          "chg": 0.41,
+          "main_net": null
+        }
+      ],
+      "match": "norm"
+    },
+    {
       "name": "小金属",
       "bk": "BK1027",
       "cons_count": 25,
@@ -1591,15 +1591,8 @@
       "name": "新能源车",
       "today": 16,
       "sum5": 65,
-      "cons_count": 108,
+      "cons_count": 116,
       "leaders": [
-        {
-          "code": "603266",
-          "name": "天龙股份",
-          "price": 15.47,
-          "chg": 10.03,
-          "main_net": null
-        },
         {
           "code": "601777",
           "name": "千里科技",
@@ -1608,24 +1601,31 @@
           "main_net": null
         },
         {
-          "code": "603335",
-          "name": "迪生力",
-          "price": 5.27,
-          "chg": 10.02,
+          "code": "603009",
+          "name": "北特科技",
+          "price": 79.86,
+          "chg": 10.0,
           "main_net": null
         },
         {
-          "code": "000678",
-          "name": "襄阳轴承",
-          "price": 18.46,
-          "chg": 10.01,
+          "code": "605133",
+          "name": "嵘泰股份",
+          "price": 25.47,
+          "chg": 7.29,
           "main_net": null
         },
         {
-          "code": "603758",
-          "name": "秦安股份",
-          "price": 9.67,
-          "chg": 10.01,
+          "code": "000700",
+          "name": "模塑科技",
+          "price": 19.09,
+          "chg": 7.01,
+          "main_net": null
+        },
+        {
+          "code": "600335",
+          "name": "国机汽车",
+          "price": 5.56,
+          "chg": 6.51,
           "main_net": null
         }
       ],
@@ -1636,7 +1636,7 @@
       "name": "消费电子",
       "today": 10,
       "sum5": 60,
-      "cons_count": 282,
+      "cons_count": 281,
       "leaders": [
         {
           "code": "688210",
@@ -1681,7 +1681,7 @@
       "name": "AI算力",
       "today": 10,
       "sum5": 45,
-      "cons_count": 287,
+      "cons_count": 290,
       "leaders": [
         {
           "code": "300608",
@@ -1842,5 +1842,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "live",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-17 21:39:03 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-17 21:50:25 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-18 00:03:57 跟随 FINAL 重算(一劳永逸)"
 }

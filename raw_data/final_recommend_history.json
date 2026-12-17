@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17 21:46:01",
-  "update_time": "2026-12-17 21:46:01",
+  "generated": "2026-12-18 00:03:57",
+  "update_time": "2026-12-18 00:03:57",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
@@ -2252,8 +2252,8 @@
     },
     "2026-12-17": {
       "date": "2026-12-17",
-      "update_time": "2026-12-17 21:36:13",
-      "file": "final_recommend_20261217.json",
+      "update_time": "2026-12-18 00:00:59",
+      "file": "final_recommend_20261218.json",
       "degraded": false,
       "top3": [
         {
@@ -2270,9 +2270,9 @@
         },
         {
           "rank": 2,
-          "code": "600885",
-          "name": "宏发股份",
-          "close": 33.16,
+          "code": "688158",
+          "name": "优刻得",
+          "close": 26.65,
           "close_date": "2026-12-17",
           "final_score": 6.8,
           "resonance": 1,

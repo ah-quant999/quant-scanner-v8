@@ -1,15 +1,9 @@
 {
-"update_time": "2026-12-17 21:36:05",
-"total": 9682,
-"new_listings_count": 3,
-"delisted_count": 16,
+"update_time": "2026-12-18 00:00:45",
+"total": 9696,
+"new_listings_count": 15,
+"delisted_count": 1,
 "new_listings": [
-"688496 *ST清越",
-"002717 *ST岭南",
-"02975 大洋集团股权"
-],
-"delisted": [
-"301661 猎奇智能",
 "00977 酷芯",
 "02437 坦博尔",
 "02931 中国智能健康",
@@ -26,9 +20,12 @@
 "08589 嘉鼎国际集团股权",
 "08590 舍图控股"
 ],
+"delisted": [
+"02975 大洋集团股权"
+],
 "meta_enriched": 0,
 "guard_tripped": false,
 "guard_reasons": [],
-"old_universe": 9695,
-"fresh_universe": 9682
+"old_universe": 9682,
+"fresh_universe": 9696
 }
