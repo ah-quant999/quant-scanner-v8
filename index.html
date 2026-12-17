@@ -181,7 +181,7 @@ window.__domReadyFns=[];
 <script src="data/FUTURES_REALTIME.js?v=3299a5f9c1" defer></script>
 <script src="data/BOND_FUTURES.js?v=e92b2ff6fa" defer></script>
 <script src="data/SECTOR_TECH_JUDG.js?v=a90a26601e" defer></script>
-<script src="data/IPO_DATA.js?v=b5dab8a715" defer></script>
+<script src="data/IPO_DATA.js?v=044d42de96" defer></script>
     <script src="data/CRISIS_DATA.js?v=e15e2324c7" defer></script>
     <script src="data/JUDGMENT_DATA.js?v=3a8eb45e83" defer></script>
     <script src="data/OVERSEAS_MARKETS.js?v=3849839c0c" defer></script>
@@ -1483,7 +1483,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <!-- 2026-08-31 精简：data/CANDIDATE_QUOTES.js（31.5 KB）前端零引用，停止注入（省 31.5 KB） -->
 <script src="data/RUNNER_STATUS.js?v=4a7fee6492" defer></script>
 <script src="data/HB_XIAOJIU.js?v=d6feac3ca4" defer></script>
-    <script src="data/AUDIT_TRAIL.js?v=90149eca84" defer></script>
+    <script src="data/AUDIT_TRAIL.js?v=f2b16dcb3d" defer></script>
 <script src="data/HEALTH_CHECK.js?v=fbb099cfe8" defer></script>
     <script src="data/COMMODITY_ELASTICITY.js?v=ae42377682" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
@@ -9352,11 +9352,11 @@ window.__renderLimitUpHeatmap = renderLimitUpHeatmap;
          现以 script 标签为唯一真源，fetch 永远跟随它，与注入数据同版本。 */
       var _ipoUrl=(function(){
         try{
-          var el=document.querySelector('script[src*="data/IPO_DATA.js?v=b5dab8a715"]');
+          var el=document.querySelector('script[src*="data/IPO_DATA.js?v=044d42de96"]');
           var s=el?el.getAttribute('src'):'';
           if(s) return s;
         }catch(e){}
-        return 'data/IPO_DATA.js?v=b5dab8a715';
+        return 'data/IPO_DATA.js?v=044d42de96';
       })();
       // 优先 fetch data/IPO_DATA.js（缓存戳复用注入标签），其次 data/ipo_score.json（兼容旧路径）
       fetch(_ipoUrl)
