@@ -26,15 +26,15 @@
 # ============================================================================
 
 meta:
-  updated: "2026-12-17 07:17"
-  updated_by: 小九的工程师
+  updated: "2026-12-17 19:55"
+  updated_by: 阿狸咪的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
   #   C 本地 git 路径：写前 pull --rebase，冲突即 abort，禁裸 push
   #   D 🔴 API 路径（本仓主用）：推单文件前重取该文件 blob sha；与读取时不一致
   #     ⇒ 不是 abort，而是**基于新内容重放**（追加语义天然可重放）
   #   E 推本文件时同一提交同步刷新 docs/ops/HANDOFF.ledger.json（[13/13] 门禁的外部锚）
-  next_id_seq: 205
+  next_id_seq: 206
   # 🔴 2026-11-06 瘦身：done/dropped 共 192 项归档至 docs/ops/HANDOFF.archive.yaml；活跃项仅留 68 项。同提交刷新 ledger.ids。
 items:
   - id: cred-ledger-js-build-race-deleted-1115
@@ -5269,3 +5269,37 @@ items:
       sectors_in/out 同时非空、无 in/out_leg_fallback=true 覆盖完整档；若单腿全空应保留上一版（不写残缺）。
     updated: "2026-12-17 07:17"
     updated_by: 小九的工程师
+  - id: selection-3todos-urgent-1217
+    owner: 小九的工程师
+    priority: P0
+    status: todo
+    created: 2026-12-17
+    title: 主人令·马上修 3 条选股待办（Top3 粘滞/双源 3v2/控制台阈值），修好首交易日起算修复后跟踪回测
+    note: >-
+      12-17 19:50 主人令（引用阿狸咪 12-17 晚提问截图）：「你做不了的话就马上和小九紧急交接，让她马上做」。
+      三条原待办自 12-15 08:50 起无进展，12-17 晚线上实测仍全部复现：
+      ① TOP10_DAILY（18:03:26）top10 20/20 只 sig_count=0，前 3 = 江丰电子 6.9 / 宏发股份 6.8 / 优刻得 6.7，
+      分数仍主要由 score_winrate + score_winrate_fusion 决定（P0，原 item final-top3-sticky-winrate-rc3-dead-1215）；
+      ② 主站最终推荐 Top3 3 只 vs FINAL_RECOMMEND_DATA.stocks 2 只（江丰电子/宏发股份）（P1，原 item final-rec-two-source-3v2-1215）；
+      ③ 控制台 validity 仍按固定阈值 10 复判，与主站自校准 validity.status=ok 打架（P1，原 item console-validity-threshold10-stale-1215）。
+      已另留紧急交接件 docs/ops/handover/2026-12-17_1953_URGENT_阿狸咪的工程师给小九的工程师_选股三todo请马上修_修好即回测起点.md。
+      回测起点：修复上线后的首个交易日 = D0（12-18 开盘前上线则 D0=2026-12-18；阿狸咪随后从 D0 起独立跟踪，不混旧样本）。
+    fix: >-
+      按三条原 item 落码（P0 先）：
+      A) 原 P0：activity_factor 作用于 total_score（或设独立负分项），不再乘已置 0 的 quality_effective；
+      给 winrate/winrate_fusion 两项设占总分上限（建议合计 ≤50%）；B 二选一按真实口径落（推荐 B1：TOP10 入选需
+      sig_count≥1 且至少金钻/缠论之一，无票就空/降级如实；若走 B2 则前端 _normTop10 的 sources 标签与控制台/逻辑页
+      文案改成真实「因子总分」口径），主站/控制台/逻辑页/云端四方同步。
+      B) 原 P1 双源：以 TOP10_DAILY.top10 为唯一推荐名单，FINAL_RECOMMEND_DATA 降级标注为闸门/诊断非推荐名单或同源强制一致；
+      renderFinalRecInner / 控制台 / V8_VERDICT / 闸门引用同步。
+      C) 原 P1 控制台：删固定阈值 10 复判分支，直接读 TOP10_DAILY.validity.status/reason，与主站同源同文案。
+      修完立刻更新三条原 item 状态，并在本 item 的 note 追加「上线 commit + 时刻 + D0 交易日」。
+    verify_how: >-
+      ① 重跑盘后链后 data/TOP10_DAILY.js：若 B1 则 top10 的 sig_count 不再 20/20 全 0（至少入选者 sig_count≥1 且含金钻/缠论之一）；
+      且 top10[] 各条 score_* 分量不再只有 winrate 两项非 0；连续两日 Top3 重合 >2 只能用分量变化解释。
+      ② FINAL_RECOMMEND_DATA.stocks 与 TOP10_DAILY.top10[:3] 同一时点名单一致，或 FINAL_RECOMMEND_DATA 已在主站/控制台明确标注
+      「不作推荐名单」且不再被当推荐名单展示（grep renderFinalRecInner / 控制台源码引用）。
+      ③ 控制台页面硬抓 count「健康阈值 10」==0；告警状态与 validity.status/reason 一致。
+      ④ 三条原 item 状态按实更新（pending-verify/done）；本 item note 写清修复上线 commit + D0 交易日。
+    updated: "2026-12-17 19:55"
+    updated_by: 阿狸咪的工程师
