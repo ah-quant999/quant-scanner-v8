@@ -139,15 +139,15 @@ window.__domReadyFns=[];
 
     <script src="data/ETF_INTRADAY_HEAT.js?v=83fcad63e6" defer></script>
     <!-- 🆕 2026-11-23 主人拍板：ETF 量能配速+局部异动灯（gen_etf_pace.py，盘中链重算；口径见逻辑详解页） -->
-    <script src="data/ETF_PACE.js?v=ac63f5e7ba" defer></script>
+    <script src="data/ETF_PACE.js?v=da9ee65975" defer></script>
     <!-- 🆕 2026-11-24 主人拍板：市场攻防档位·五信号合成（gen_market_regime.py，实验卡链重算；口径见逻辑详解页）。
          ⚠️ 命名=MARKET_TACTIC：MARKET_REGIME 已被利率板块推荐框架占用（gen_invest_avoid.py），勿撞。 -->
-    <script src="data/MARKET_TACTIC.js?v=88e0ed82ca" defer></script>
+    <script src="data/MARKET_TACTIC.js?v=cec29860a8" defer></script>
     <!-- 🔍 2026-11-24 主人拍板：全站综合解析·15源加权合成（gen_market_verdict.py，实验卡链重算；口径见逻辑详解页） -->
-    <script src="data/MARKET_VERDICT.js?v=a4933cc2ec" defer></script>
+    <script src="data/MARKET_VERDICT.js?v=337f7d28ad" defer></script>
     <!-- 🎯 2026-11-26 主人拍板：今日作战指令·唯一裁决卡（gen_verdict.py，纯合成器零新预测；
          仓位 = min(攻防档位, 情绪闸门, 风控系数)；数据落 raw_data/verdict.json，口径见逻辑详解页） -->
-    <script src="data/V8_VERDICT.js?v=c97d03a391" defer></script>
+    <script src="data/V8_VERDICT.js?v=95c62d81e4" defer></script>
     <script src="data/SECTOR_FUND_FLOW.js?v=cbe82b36d2" defer></script>
     <script src="data/SECTOR_NEWS.js?v=c9b2a00b7d" defer></script>
     <script src="data/ETF_NET_SUBSCRIPTION.js?v=265bae77af" defer></script>
@@ -194,7 +194,7 @@ window.__domReadyFns=[];
      国家集成电路产业投资基金一期/二期/三期）。此处漏注入 = 死块（恒 undefined）+ 卡面永久加载中。 -->
 <script src="data/DAJIJIN_REDUCTION.js?v=6d2ecc2141" defer></script>
 <script src="data/SHAREHOLDER_CHANGE.js?v=2053f5c412" defer></script>
-<script src="data/INVEST_AVOID.js?v=2dda6fb835" defer></script><!-- 投资避雷针 consolidate 单一源（盘前链 v8_morning_plan.yml 07:50 刷新） -->
+<script src="data/INVEST_AVOID.js?v=19bc402be8" defer></script><!-- 投资避雷针 consolidate 单一源（盘前链 v8_morning_plan.yml 07:50 刷新） -->
 <!-- 🆕 2026-10-30 主人令：严重异动雷达 + 重要公告速览（孤儿模块，全站零重复）；🆕 2026-11-05 主人令：重要公告速览卡迁「今日事件」页；🆕 2026-11-08 主人令：严重异动雷达卡迁「盘后数据」页（股东增减持·结构化监控卡下方）。 -->
     <script src="data/SEVERE_SWING.js?v=337382e59f" defer></script>
     <script src="data/KEY_NOTICES.js?v=d5bcf9c62c" defer></script>
@@ -1437,7 +1437,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/LIMIT_UP_BROKEN.js?v=5fdfc6193d" defer></script>
 <script src="data/VOLATILITY.js?v=31e2d3257e" defer></script>
 <script src="data/CAPITAL_FLOW_DATA.js?v=35241f8733" defer></script>
-<script src="data/SH_SZ_HISTORY.js?v=700ff432ff" defer></script>
+<script src="data/SH_SZ_HISTORY.js?v=14fc3bb468" defer></script>
 <script src="data/CANDIDATE.js?v=eec63f3bef" defer></script>
 
     <script src="data/STOCK_STOP_DATA.js?v=9c20a49453" defer></script>
@@ -1481,11 +1481,11 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/EQBOND_ATTRACTION.js?v=fa2931d8dd" defer></script>
 <script src="data/FUNDAMENTAL_QUALITY.js?v=3619865ba6" defer></script>
 <!-- 2026-08-31 精简：data/CANDIDATE_QUOTES.js（31.5 KB）前端零引用，停止注入（省 31.5 KB） -->
-<script src="data/RUNNER_STATUS.js?v=a8ac0a9b5e" defer></script>
+<script src="data/RUNNER_STATUS.js?v=eefc14df9f" defer></script>
 <script src="data/HB_XIAOJIU.js?v=d6feac3ca4" defer></script>
-    <script src="data/AUDIT_TRAIL.js?v=960ae48b57" defer></script>
+    <script src="data/AUDIT_TRAIL.js?v=3ffe8cdfd6" defer></script>
 <script src="data/HEALTH_CHECK.js?v=c17b37cb2c" defer></script>
-    <script src="data/COMMODITY_ELASTICITY.js?v=955aa5e2d8" defer></script>
+    <script src="data/COMMODITY_ELASTICITY.js?v=7ae5102e29" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
     <script src="data/KONDRATIEV.js?v=0d58608fdf" defer></script>
     <!-- 📊 2026-11-23 10:00 主人打包令·任务A：增持榜回测数据源，gen_shareholder_increase_backtest.py 上游全量增持公告真实回测 -->
@@ -2198,7 +2198,7 @@ window.STRATEGY_WALKFORWARD = {
          供「🧮 每日指标计算」卡读 P5 段闸门真值（指标库页唯一消费者）。
          映射见 update_v8.py DATA_SOURCES: factor_walkforward.json → FACTOR_WALKFORWARD。 -->
     <script src="data/FACTOR_WALKFORWARD.js?v=a56803b3e8" defer></script>
-    <script src="data/SENTIMENT_CYCLE.js?v=e294bcfbf0" defer></script>
+    <script src="data/SENTIMENT_CYCLE.js?v=00ff6ab302" defer></script>
     <!-- 🗑 2026-11-30 主人令：政策事件路径卡已删 ⇒ data/INDEX_HISTORY.js 注入一并摘除（原仅本卡消费）。 -->
     <script src="data/STOCK_MOMENTUM_STATE.js?v=1ce7fa7291" defer></script>
     <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=0c90d20193" defer></script>
