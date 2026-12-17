@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-17 17:59:32",
+ "update_time": "2026-12-17 20:46:02",
  "engine": "algorithms/stock_forward_alpha.py",
  "purpose": "个股级未来收益预测分（同信号组合内分高下），generate_top10 alpha_term 消费",
  "methodology": "Alpha = Σ w_k·rank_z(feature_k)；w_k = IS 段(前60%调仓点)逐点截面 Spearman IC 均值(含符号)，OOS 段绝不重拟合；latest_scores 取最新交易日截面(2026-11-19 主人令修正，原误用最后回测调仓点滞后约hold+2日)。特征=rev5/rev20/vol60/h52/amt60/vol_conf/dviol60（纯OHLCV，避开W2禁入动量家族）。验证完全复用 factor_walkforward 引擎：次日开盘进场、往返成本0.20%、五分层、全池等权基准、IS/OOS 60/40；判据 IR_OOS>0.3 且连续5年内≥4年Top层跑赢基准>55%（硬门槛不放宽）；verdict 回退按 HOLDS 固定次序取首个 PASS（不挑最优）。",
@@ -10,31 +10,31 @@
  "hold_primary": 10,
  "gate_hold": 10,
  "verdict": "FAIL",
- "ir_oos": 0.088,
+ "ir_oos": 0.09,
  "years_beat_gt55": 2,
  "years_total": 2,
- "spread_oos_pct": 0.1405,
+ "spread_oos_pct": 0.1472,
  "weights_is": {
-  "mom12_1": 0.062593,
-  "overnight20": 0.014928
+  "mom12_1": 0.062677,
+  "overnight20": 0.01465
  },
  "criteria": "IR_OOS > 0.3 且 连续 5 年窗口内 ≥4 年 Top 层跑赢同期全池等权基准的调仓点占比 > 55%",
  "per_hold": {
   "5": {
    "verdict": "FAIL",
-   "ir_oos": -0.706,
-   "ir_is": 2.659,
-   "spread_oos_pct": -0.6824,
+   "ir_oos": -0.649,
+   "ir_is": 2.962,
+   "spread_oos_pct": -0.6453,
    "years_beat_gt55": 1,
    "years_total": 2,
-   "n_points": 28,
-   "beat_base_rate": 60.7
+   "n_points": 29,
+   "beat_base_rate": 58.6
   },
   "10": {
    "verdict": "FAIL",
-   "ir_oos": 0.088,
-   "ir_is": 2.568,
-   "spread_oos_pct": 0.1405,
+   "ir_oos": 0.09,
+   "ir_is": 2.518,
+   "spread_oos_pct": 0.1472,
    "years_beat_gt55": 2,
    "years_total": 2,
    "n_points": 28,
@@ -42,15 +42,33 @@
   },
   "20": {
    "verdict": "FAIL",
-   "ir_oos": -1.448,
-   "ir_is": 3.325,
-   "spread_oos_pct": -2.1917,
+   "ir_oos": -1.415,
+   "ir_is": 3.283,
+   "spread_oos_pct": -2.2004,
    "years_beat_gt55": 2,
    "years_total": 2,
    "n_points": 27,
    "beat_base_rate": 59.3
   }
  },
- "latest_scores": {},
+ "latest_scores": {
+  "002212": 0.0,
+  "300990": 0.0625,
+  "603501": 0.125,
+  "600171": 0.1875,
+  "688620": 0.25,
+  "002847": 0.3125,
+  "300377": 0.375,
+  "600132": 0.4375,
+  "688209": 0.5,
+  "300638": 0.5625,
+  "600298": 0.625,
+  "688332": 0.6875,
+  "300579": 0.75,
+  "603119": 0.8125,
+  "561360": 0.875,
+  "603369": 0.9375,
+  "000729": 1.0
+ },
  "survivor_bias_disclosure": "universe=raw_data/kline_cache 当前在册 A 股（幸存池），回测含幸存者偏差；仅用于池内相对排序。"
 }
