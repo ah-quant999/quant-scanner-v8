@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-18 02:28",
- "generated": "2026-12-18 02:28",
+ "update_time": "2026-12-18 02:32",
+ "generated": "2026-12-18 02:32",
  "meta": {
-  "generated": "2026-12-18 02:28",
+  "generated": "2026-12-18 02:32",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 5,
   "days_with_consensus": 0,
@@ -930,13 +930,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
-      "code": "603728",
-      "name": "鸣志电器",
-      "change_pct": 10.008,
-      "price": 66.5,
-      "category": "突破"
-     },
-     {
       "code": "000056",
       "name": "*ST皇庭",
       "change_pct": 5.025,
@@ -951,10 +944,17 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
-      "code": "688209",
-      "name": "英集芯",
-      "change_pct": 9.917,
-      "price": 26.6,
+      "code": "603728",
+      "name": "鸣志电器",
+      "change_pct": 10.008,
+      "price": 66.5,
+      "category": "突破"
+     },
+     {
+      "code": "605003",
+      "name": "众望布艺",
+      "change_pct": 3.946,
+      "price": 24.76,
       "category": "突破"
      }
     ],
@@ -1013,13 +1013,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "爱仕达",
       "change_pct": 3.662,
       "price": 11.04,
-      "category": "加速"
-     },
-     {
-      "code": "603728",
-      "name": "鸣志电器",
-      "change_pct": 10.008,
-      "price": 66.5,
       "category": "加速"
      },
      {
@@ -1095,13 +1088,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
-      "code": "603728",
-      "name": "鸣志电器",
-      "change_pct": 10.008,
-      "price": 66.5,
-      "category": "短线选股"
-     },
-     {
       "code": "000056",
       "name": "*ST皇庭",
       "change_pct": 5.025,
@@ -1116,19 +1102,33 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
-      "code": "688209",
-      "name": "英集芯",
-      "change_pct": 9.917,
-      "price": 26.6,
+      "code": "603728",
+      "name": "鸣志电器",
+      "change_pct": 10.008,
+      "price": 66.5,
+      "category": "短线选股"
+     },
+     {
+      "code": "605003",
+      "name": "众望布艺",
+      "change_pct": 3.946,
+      "price": 24.76,
       "category": "短线选股"
      }
     ],
     "强势股": [
      {
-      "code": "688209",
-      "name": "英集芯",
-      "change_pct": 9.917,
-      "price": 26.6,
+      "code": "603728",
+      "name": "鸣志电器",
+      "change_pct": 10.008,
+      "price": 66.5,
+      "category": "强势股"
+     },
+     {
+      "code": "605003",
+      "name": "众望布艺",
+      "change_pct": 3.946,
+      "price": 24.76,
       "category": "强势股"
      }
     ]

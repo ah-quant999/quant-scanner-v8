@@ -1,13 +1,13 @@
 window.STOCK_MOMENTUM_ENHANCED = {
  "meta": {
-  "generated": "2026-12-18 02:28:16",
+  "generated": "2026-12-18 02:32:56",
   "description": "个股动量状态增强分析 V2：基于「H反推升级算法」(涨幅≥3%+量比≥1.2+突破前高+RS前25%) 每日自选强势突破 + 真实日K线(前复权)计算 T+1~T+10 回测",
   "data_source": "腾讯ifzq K线(日,前复权) + akshare东财日线兜底 + STOCK_QUOTE(涨幅/量比)",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "method": "涨幅≥3.0% + 量比≥1.2(4日均量) + 突破98%20日高 + RS前25%",
-  "total_unique_stocks": 45,
+  "total_unique_stocks": 46,
   "total_appearances": 63,
-  "kline_available": 45,
+  "kline_available": 46,
   "kline_unavailable": 0,
   "kline_ratio": 1.0
  },
@@ -35,10 +35,10 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "max_gain_pct": 5.83,
      "max_drawdown_pct": 0.0,
      "t1_gain_pct": 0.88,
-     "t3_gain_pct": 5.83,
-     "t5_gain_pct": 5.83,
-     "t10_gain_pct": 5.83,
-     "last_gain_pct": 5.83,
+     "t3_gain_pct": 5.36,
+     "t5_gain_pct": 5.36,
+     "t10_gain_pct": 5.36,
+     "last_gain_pct": 5.36,
      "pattern": "普通",
      "note": "连涨前4天 回撤0.0%",
      "daily_returns": [
@@ -54,8 +54,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+3",
-       "date": "",
-       "gain": null
+       "date": "2026-12-17",
+       "gain": 5.36
       },
       {
        "T": "T+4",
@@ -1317,10 +1317,10 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "max_gain_pct": 5.83,
      "max_drawdown_pct": 0.0,
      "t1_gain_pct": 0.88,
-     "t3_gain_pct": 5.83,
-     "t5_gain_pct": 5.83,
-     "t10_gain_pct": 5.83,
-     "last_gain_pct": 5.83,
+     "t3_gain_pct": 5.36,
+     "t5_gain_pct": 5.36,
+     "t10_gain_pct": 5.36,
+     "last_gain_pct": 5.36,
      "pattern": "普通",
      "note": "连涨前4天 回撤0.0%",
      "daily_returns": [
@@ -1336,8 +1336,8 @@ window.STOCK_MOMENTUM_ENHANCED = {
       },
       {
        "T": "T+3",
-       "date": "",
-       "gain": null
+       "date": "2026-12-17",
+       "gain": 5.36
       },
       {
        "T": "T+4",
@@ -3474,20 +3474,20 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "consec_before": 1,
      "stage": "启动",
      "consecutive_up_days": 0,
-     "max_gain_pct": 0.0,
-     "max_drawdown_pct": 0.0,
-     "t1_gain_pct": 0.0,
-     "t3_gain_pct": 0.0,
-     "t5_gain_pct": 0.0,
-     "t10_gain_pct": 0.0,
-     "last_gain_pct": 0.0,
+     "max_gain_pct": -0.11,
+     "max_drawdown_pct": 0.11,
+     "t1_gain_pct": -0.11,
+     "t3_gain_pct": -0.11,
+     "t5_gain_pct": -0.11,
+     "t10_gain_pct": -0.11,
+     "last_gain_pct": -0.11,
      "pattern": "普通",
-     "note": "连涨前1天 回撤0.0%",
+     "note": "连涨前1天 回撤0.11%",
      "daily_returns": [
       {
        "T": "T+1",
-       "date": "",
-       "gain": null
+       "date": "2026-12-17",
+       "gain": -0.11
       },
       {
        "T": "T+2",
@@ -4098,86 +4098,6 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "entry_price": 13.65
     },
     {
-     "code": "603728",
-     "symbol": "sh603728",
-     "name": "鸣志电器",
-     "date": "2026-12-17",
-     "count": 2,
-     "categories": [
-      "加速",
-      "短线选股",
-      "突破"
-     ],
-     "change_pct": 10.01,
-     "sel_change_pct": 10.01,
-     "data_available": true,
-     "consec_before": 4,
-     "stage": "主升",
-     "consecutive_up_days": 0,
-     "max_gain_pct": 0.0,
-     "max_drawdown_pct": 0.0,
-     "t1_gain_pct": 0.0,
-     "t3_gain_pct": 0.0,
-     "t5_gain_pct": 0.0,
-     "t10_gain_pct": 0.0,
-     "last_gain_pct": 0.0,
-     "pattern": "普通",
-     "note": "连涨前4天 回撤0.0%",
-     "daily_returns": [
-      {
-       "T": "T+1",
-       "date": "",
-       "gain": null
-      },
-      {
-       "T": "T+2",
-       "date": "",
-       "gain": null
-      },
-      {
-       "T": "T+3",
-       "date": "",
-       "gain": null
-      },
-      {
-       "T": "T+4",
-       "date": "",
-       "gain": null
-      },
-      {
-       "T": "T+5",
-       "date": "",
-       "gain": null
-      },
-      {
-       "T": "T+6",
-       "date": "",
-       "gain": null
-      },
-      {
-       "T": "T+7",
-       "date": "",
-       "gain": null
-      },
-      {
-       "T": "T+8",
-       "date": "",
-       "gain": null
-      },
-      {
-       "T": "T+9",
-       "date": "",
-       "gain": null
-      },
-      {
-       "T": "T+10",
-       "date": "",
-       "gain": null
-      }
-     ],
-     "entry_price": 66.5
-    },
-    {
      "code": "000056",
      "symbol": "sz000056",
      "name": "*ST皇庭",
@@ -4338,11 +4258,172 @@ window.STOCK_MOMENTUM_ENHANCED = {
      "entry_price": 165.79
     },
     {
+     "code": "603728",
+     "symbol": "sh603728",
+     "name": "鸣志电器",
+     "date": "2026-12-17",
+     "count": 2,
+     "categories": [
+      "加速",
+      "强势股",
+      "短线选股",
+      "突破"
+     ],
+     "change_pct": 10.01,
+     "sel_change_pct": 10.01,
+     "data_available": true,
+     "consec_before": 4,
+     "stage": "主升",
+     "consecutive_up_days": 0,
+     "max_gain_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "t1_gain_pct": 0.0,
+     "t3_gain_pct": 0.0,
+     "t5_gain_pct": 0.0,
+     "t10_gain_pct": 0.0,
+     "last_gain_pct": 0.0,
+     "pattern": "普通",
+     "note": "连涨前4天 回撤0.0%",
+     "daily_returns": [
+      {
+       "T": "T+1",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+2",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+3",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+4",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+5",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+6",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+7",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+8",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+9",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+10",
+       "date": "",
+       "gain": null
+      }
+     ],
+     "entry_price": 66.5
+    },
+    {
+     "code": "605003",
+     "symbol": "sh605003",
+     "name": "众望布艺",
+     "date": "2026-12-17",
+     "count": 1,
+     "categories": [
+      "强势股",
+      "短线选股",
+      "突破"
+     ],
+     "change_pct": 6.21,
+     "sel_change_pct": 6.21,
+     "data_available": true,
+     "consec_before": 2,
+     "stage": "启动",
+     "consecutive_up_days": 0,
+     "max_gain_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "t1_gain_pct": 0.0,
+     "t3_gain_pct": 0.0,
+     "t5_gain_pct": 0.0,
+     "t10_gain_pct": 0.0,
+     "last_gain_pct": 0.0,
+     "pattern": "普通",
+     "note": "连涨前2天 回撤0.0%",
+     "daily_returns": [
+      {
+       "T": "T+1",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+2",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+3",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+4",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+5",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+6",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+7",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+8",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+9",
+       "date": "",
+       "gain": null
+      },
+      {
+       "T": "T+10",
+       "date": "",
+       "gain": null
+      }
+     ],
+     "entry_price": 25.47
+    },
+    {
      "code": "688209",
      "symbol": "sh688209",
      "name": "英集芯",
-     "date": "2026-12-17",
-     "count": 2,
+     "date": "2026-12-18",
+     "count": 1,
      "categories": [
       "强势股",
       "短线选股",
