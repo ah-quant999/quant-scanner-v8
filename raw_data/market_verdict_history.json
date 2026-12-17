@@ -72,14 +72,14 @@
   {
    "date": "2026-12-18",
    "stance": "defense",
-   "score_norm": -0.477,
+   "score_norm": -0.648,
    "crisis": 41.7,
    "zt": 48,
    "zt_ratio": 0.67,
    "zt_mode": "unique",
    "zt_date": "12/18",
    "sh_net5": -558.1,
-   "tactic_score": -1,
+   "tactic_score": -2,
    "pace_hot": null,
    "pace_cool": null,
    "res_win": 41.3
