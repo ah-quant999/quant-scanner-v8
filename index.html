@@ -1483,7 +1483,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <!-- 2026-08-31 精简：data/CANDIDATE_QUOTES.js（31.5 KB）前端零引用，停止注入（省 31.5 KB） -->
 <script src="data/RUNNER_STATUS.js?v=7bf6194d14" defer></script>
 <script src="data/HB_XIAOJIU.js?v=d6feac3ca4" defer></script>
-    <script src="data/AUDIT_TRAIL.js?v=e8b1db586d" defer></script>
+    <script src="data/AUDIT_TRAIL.js?v=f7820ac10f" defer></script>
 <script src="data/HEALTH_CHECK.js?v=d70d482bf9" defer></script>
     <script src="data/COMMODITY_ELASTICITY.js?v=c1b8f366e2" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
@@ -2198,7 +2198,7 @@ window.STRATEGY_WALKFORWARD = {
          供「🧮 每日指标计算」卡读 P5 段闸门真值（指标库页唯一消费者）。
          映射见 update_v8.py DATA_SOURCES: factor_walkforward.json → FACTOR_WALKFORWARD。 -->
     <script src="data/FACTOR_WALKFORWARD.js?v=5c8b95bfd5" defer></script>
-    <script src="data/SENTIMENT_CYCLE.js?v=cfe2a936b0" defer></script>
+    <script src="data/SENTIMENT_CYCLE.js?v=87655f4508" defer></script>
     <!-- 🗑 2026-11-30 主人令：政策事件路径卡已删 ⇒ data/INDEX_HISTORY.js 注入一并摘除（原仅本卡消费）。 -->
     <script src="data/STOCK_MOMENTUM_STATE.js?v=ba407f2f95" defer></script>
     <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=0f6c22d03f" defer></script>
@@ -8388,7 +8388,7 @@ window.renderDoTSpace = function(code){
       if(!window.__doTLoading){
         window.__doTLoading = 1;
         var _ds = document.createElement('script');
-        _ds.src = 'data/DO_T_SPACE.js?v=93c2bfe48e' + Math.floor(Date.now()/600000);
+        _ds.src = 'data/DO_T_SPACE.js?v=f434e6fabf' + Math.floor(Date.now()/600000);
         _ds.onload = function(){ window.__doTLoading = 0; try{ window.renderDoTSpace(code); }catch(e){} };
         _ds.onerror = function(){ window.__doTLoading = 0; console.warn('[renderDoTSpace] DO_T_SPACE 加载失败'); };
         document.head.appendChild(_ds);
