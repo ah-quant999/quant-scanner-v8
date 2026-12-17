@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-18 01:51:24",
+  "update_time": "2026-12-18 03:22:44",
   "data_date": "2026-12-17",
   "meta": {
     "data_date": "2026-12-17",
@@ -1132,7 +1132,7 @@
     ]
   },
   "yield_rank": {
-    "update_time": "2026-12-18 01:51:24",
+    "update_time": "2026-12-18 03:22:44",
     "meta": {
       "cost_pct_roundtrip": 0.3,
       "entry": "信号日次一交易日开盘",
@@ -1483,7 +1483,7 @@
       {
         "code": "sh.688146",
         "name": "中船特气",
-        "n_klines": 251,
+        "n_klines": 800,
         "available": true,
         "yield_t5": 6.894,
         "win_t5": 59.3,
@@ -1735,7 +1735,7 @@
       {
         "code": "sz.300209",
         "name": "行云科技",
-        "n_klines": 251,
+        "n_klines": 800,
         "available": true,
         "yield_t5": 6.407,
         "win_t5": 60.3,
