@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "generated": "2026-12-18 00:16:42",
+ "generated": "2026-12-18 01:01:51",
  "verdict": {
   "cap_pct": 50,
   "label": "观"
@@ -19,12 +19,12 @@
   "sh_close": 3616.82,
   "sh_chg": -0.15,
   "zz1000_close": 6203.24,
-  "flow_in_cnt": 33,
+  "flow_in_cnt": 20,
   "top_sectors": [],
   "top_stocks": [
    "江丰电子",
-   "优刻得",
-   "宏发股份"
+   "宏发股份",
+   "优刻得"
   ]
  },
  "checks_hit": 3,
