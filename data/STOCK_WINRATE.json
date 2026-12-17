@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-17 08:42:24",
+ "update_time": "2026-12-17 17:59:24",
  "meta": {
   "method": "信号日次一交易日开盘买入，持有N日收盘卖出；扣双边0.30%；真实日K",
   "cost_pct_roundtrip": 0.3,
@@ -5299,6 +5299,61 @@
    "rank": 83
   },
   {
+   "code": "688836",
+   "name": "宇树科技",
+   "n_signals": 5,
+   "kinds": [
+    "top10"
+   ],
+   "first_seen": "2026-11-24",
+   "last_seen": "2026-12-14",
+   "is_final": false,
+   "horizons": {
+    "1": {
+     "n": 5,
+     "win": 60.0,
+     "avg": -0.45,
+     "med": 1.16,
+     "best": 6.76,
+     "worst": -6.5,
+     "win_shrunk": 53.3,
+     "avg_shrunk": -0.15
+    },
+    "3": {
+     "n": 4,
+     "win": 75.0,
+     "avg": 4.54,
+     "med": 4.19,
+     "best": 13.91,
+     "worst": -4.15,
+     "win_shrunk": 57.1,
+     "avg_shrunk": 1.3
+    },
+    "5": {
+     "n": 3,
+     "win": 66.7,
+     "avg": 2.75,
+     "med": 2.82,
+     "best": 6.94,
+     "worst": -1.51,
+     "win_shrunk": 53.8,
+     "avg_shrunk": 0.63
+    },
+    "10": {
+     "n": 1,
+     "win": 100.0,
+     "avg": 0.59,
+     "med": 0.59,
+     "best": 0.59,
+     "worst": 0.59,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 0.05
+    }
+   },
+   "winrate_score": 1.17,
+   "rank": 84
+  },
+  {
    "code": "605488",
    "name": "福莱新材",
    "n_signals": 1,
@@ -5341,7 +5396,7 @@
     }
    },
    "winrate_score": 1.15,
-   "rank": 84
+   "rank": 85
   },
   {
    "code": "600028",
@@ -5406,7 +5461,7 @@
     }
    },
    "winrate_score": 1.05,
-   "rank": 85
+   "rank": 86
   },
   {
    "code": "603381",
@@ -5471,7 +5526,7 @@
     }
    },
    "winrate_score": 0.97,
-   "rank": 86
+   "rank": 87
   },
   {
    "code": "600406",
@@ -5537,7 +5592,7 @@
     }
    },
    "winrate_score": 0.94,
-   "rank": 87
+   "rank": 88
   },
   {
    "code": "000819",
@@ -5602,7 +5657,7 @@
     }
    },
    "winrate_score": 0.9,
-   "rank": 88
+   "rank": 89
   },
   {
    "code": "688508",
@@ -5667,7 +5722,7 @@
     }
    },
    "winrate_score": 0.89,
-   "rank": 89
+   "rank": 90
   },
   {
    "code": "688690",
@@ -5732,7 +5787,7 @@
     }
    },
    "winrate_score": 0.85,
-   "rank": 90
+   "rank": 91
   },
   {
    "code": "300866",
@@ -5797,7 +5852,7 @@
     }
    },
    "winrate_score": 0.71,
-   "rank": 91
+   "rank": 92
   },
   {
    "code": "301002",
@@ -5852,7 +5907,7 @@
     }
    },
    "winrate_score": 0.68,
-   "rank": 92
+   "rank": 93
   },
   {
    "code": "301080",
@@ -5917,61 +5972,6 @@
     }
    },
    "winrate_score": 0.68,
-   "rank": 93
-  },
-  {
-   "code": "688826",
-   "name": "频准激光",
-   "n_signals": 6,
-   "kinds": [
-    "top10"
-   ],
-   "first_seen": "2026-12-01",
-   "last_seen": "2026-12-16",
-   "is_final": false,
-   "horizons": {
-    "1": {
-     "n": 4,
-     "win": 25.0,
-     "avg": 1.79,
-     "med": -1.96,
-     "best": 16.77,
-     "worst": -5.68,
-     "win_shrunk": 42.9,
-     "avg_shrunk": 0.51
-    },
-    "3": {
-     "n": 2,
-     "win": 0.0,
-     "avg": -2.51,
-     "med": -2.51,
-     "best": -1.06,
-     "worst": -3.96,
-     "win_shrunk": 41.7,
-     "avg_shrunk": -0.42
-    },
-    "5": {
-     "n": 1,
-     "win": 100.0,
-     "avg": 5.48,
-     "med": 5.48,
-     "best": 5.48,
-     "worst": 5.48,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 0.5
-    },
-    "10": {
-     "n": 1,
-     "win": 100.0,
-     "avg": 1.16,
-     "med": 1.16,
-     "best": 1.16,
-     "worst": 1.16,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 0.11
-    }
-   },
-   "winrate_score": 0.65,
    "rank": 94
   },
   {
@@ -6170,61 +6170,6 @@
    "rank": 97
   },
   {
-   "code": "688836",
-   "name": "宇树科技",
-   "n_signals": 5,
-   "kinds": [
-    "top10"
-   ],
-   "first_seen": "2026-11-24",
-   "last_seen": "2026-12-14",
-   "is_final": false,
-   "horizons": {
-    "1": {
-     "n": 5,
-     "win": 60.0,
-     "avg": -0.45,
-     "med": 1.16,
-     "best": 6.76,
-     "worst": -6.5,
-     "win_shrunk": 53.3,
-     "avg_shrunk": -0.15
-    },
-    "3": {
-     "n": 4,
-     "win": 75.0,
-     "avg": 4.54,
-     "med": 4.19,
-     "best": 13.91,
-     "worst": -4.15,
-     "win_shrunk": 57.1,
-     "avg_shrunk": 1.3
-    },
-    "5": {
-     "n": 2,
-     "win": 50.0,
-     "avg": 2.71,
-     "med": 2.71,
-     "best": 6.94,
-     "worst": -1.51,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 0.45
-    },
-    "10": {
-     "n": 1,
-     "win": 100.0,
-     "avg": 0.59,
-     "med": 0.59,
-     "best": 0.59,
-     "worst": 0.59,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 0.05
-    }
-   },
-   "winrate_score": 0.53,
-   "rank": 98
-  },
-  {
    "code": "300497",
    "name": "富祥股份",
    "n_signals": 5,
@@ -6268,7 +6213,7 @@
     }
    },
    "winrate_score": 0.51,
-   "rank": 99
+   "rank": 98
   },
   {
    "code": "002223",
@@ -6313,7 +6258,7 @@
     }
    },
    "winrate_score": 0.43,
-   "rank": 100
+   "rank": 99
   },
   {
    "code": "300940",
@@ -6378,7 +6323,7 @@
     }
    },
    "winrate_score": 0.43,
-   "rank": 101
+   "rank": 100
   },
   {
    "code": "600397",
@@ -6443,7 +6388,7 @@
     }
    },
    "winrate_score": 0.43,
-   "rank": 102
+   "rank": 101
   },
   {
    "code": "000631",
@@ -6508,7 +6453,7 @@
     }
    },
    "winrate_score": 0.36,
-   "rank": 103
+   "rank": 102
   },
   {
    "code": "601985",
@@ -6563,7 +6508,7 @@
     }
    },
    "winrate_score": 0.35,
-   "rank": 104
+   "rank": 103
   },
   {
    "code": "601169",
@@ -6618,7 +6563,7 @@
     }
    },
    "winrate_score": 0.34,
-   "rank": 105
+   "rank": 104
   },
   {
    "code": "301583",
@@ -6670,10 +6615,20 @@
      "worst": 13.03,
      "win_shrunk": 54.5,
      "avg_shrunk": 1.18
+    },
+    "20": {
+     "n": 1,
+     "win": 100.0,
+     "avg": 15.04,
+     "med": 15.04,
+     "best": 15.04,
+     "worst": 15.04,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 1.37
     }
    },
    "winrate_score": 0.31,
-   "rank": 106
+   "rank": 105
   },
   {
    "code": "601100",
@@ -6738,7 +6693,7 @@
     }
    },
    "winrate_score": 0.3,
-   "rank": 107
+   "rank": 106
   },
   {
    "code": "300014",
@@ -6803,7 +6758,7 @@
     }
    },
    "winrate_score": 0.29,
-   "rank": 108
+   "rank": 107
   },
   {
    "code": "002141",
@@ -6868,7 +6823,7 @@
     }
    },
    "winrate_score": 0.27,
-   "rank": 109
+   "rank": 108
   },
   {
    "code": "002729",
@@ -6933,7 +6888,7 @@
     }
    },
    "winrate_score": 0.26,
-   "rank": 110
+   "rank": 109
   },
   {
    "code": "300012",
@@ -6978,7 +6933,7 @@
     }
    },
    "winrate_score": 0.24,
-   "rank": 111
+   "rank": 110
   },
   {
    "code": "300657",
@@ -7043,7 +6998,7 @@
     }
    },
    "winrate_score": 0.2,
-   "rank": 112
+   "rank": 111
   },
   {
    "code": "600150",
@@ -7108,7 +7063,7 @@
     }
    },
    "winrate_score": 0.2,
-   "rank": 113
+   "rank": 112
   },
   {
    "code": "002129",
@@ -7173,7 +7128,7 @@
     }
    },
    "winrate_score": 0.19,
-   "rank": 114
+   "rank": 113
   },
   {
    "code": "300224",
@@ -7219,7 +7174,7 @@
     }
    },
    "winrate_score": 0.18,
-   "rank": 115
+   "rank": 114
   },
   {
    "code": "002409",
@@ -7284,7 +7239,7 @@
     }
    },
    "winrate_score": 0.17,
-   "rank": 116
+   "rank": 115
   },
   {
    "code": "300201",
@@ -7349,7 +7304,7 @@
     }
    },
    "winrate_score": 0.16,
-   "rank": 117
+   "rank": 116
   },
   {
    "code": "601816",
@@ -7394,7 +7349,7 @@
     }
    },
    "winrate_score": 0.16,
-   "rank": 118
+   "rank": 117
   },
   {
    "code": "600999",
@@ -7447,6 +7402,61 @@
      "worst": -2.88,
      "win_shrunk": 35.0,
      "avg_shrunk": -0.7
+    }
+   },
+   "winrate_score": 0.15,
+   "rank": 118
+  },
+  {
+   "code": "688826",
+   "name": "频准激光",
+   "n_signals": 6,
+   "kinds": [
+    "top10"
+   ],
+   "first_seen": "2026-12-01",
+   "last_seen": "2026-12-16",
+   "is_final": false,
+   "horizons": {
+    "1": {
+     "n": 5,
+     "win": 40.0,
+     "avg": 1.46,
+     "med": -1.35,
+     "best": 16.77,
+     "worst": -5.68,
+     "win_shrunk": 46.7,
+     "avg_shrunk": 0.49
+    },
+    "3": {
+     "n": 3,
+     "win": 0.0,
+     "avg": -2.85,
+     "med": -3.53,
+     "best": -1.06,
+     "worst": -3.96,
+     "win_shrunk": 38.5,
+     "avg_shrunk": -0.66
+    },
+    "5": {
+     "n": 2,
+     "win": 50.0,
+     "avg": 0.29,
+     "med": 0.29,
+     "best": 5.48,
+     "worst": -4.9,
+     "win_shrunk": 50.0,
+     "avg_shrunk": 0.05
+    },
+    "10": {
+     "n": 1,
+     "win": 100.0,
+     "avg": 1.16,
+     "med": 1.16,
+     "best": 1.16,
+     "worst": 1.16,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 0.11
     }
    },
    "winrate_score": 0.15,

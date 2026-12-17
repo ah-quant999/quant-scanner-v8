@@ -1,12 +1,12 @@
 {
-  "update_time": "2026-12-17 08:31:28",
-  "data_date": "2026-12-16",
+  "update_time": "2026-12-17 17:55:40",
+  "data_date": "2026-12-17",
   "meta": {
-    "data_date": "2026-12-16",
+    "data_date": "2026-12-17",
     "close_semantics": "⚠️ 记录里的 close 是「上次算到这只票那天」的快照（roe 按季 asof_q / abn 按月 asof_ym 缓存），**不是当日报价**；需要当日价请查 STOCK_QUOTE.js 或 CANDIDATE_QUOTES.js。同时看 close_date 字段。",
     "liquid_def": "liquid=false 表示最新K线日 != 数据日 或 当月换手率为 0（停牌/零成交），已从榜单剔除",
     "universe": "重点池(持仓+候选+黄金)·异常换手率 / 全市场主板·ROE",
-    "n_universe": 1454,
+    "n_universe": 1459,
     "n_at_valid": 2026,
     "n_roe_large": 657,
     "abnormal_def": "当月换手率÷过去12月均值; 缩量=因子高=强势",
@@ -1132,7 +1132,7 @@
     ]
   },
   "yield_rank": {
-    "update_time": "2026-12-17 08:31:28",
+    "update_time": "2026-12-17 17:55:40",
     "meta": {
       "cost_pct_roundtrip": 0.3,
       "entry": "信号日次一交易日开盘",

@@ -1,8 +1,13 @@
 {
-  "update_time": "2026-12-17 15:57:02",
-  "run_start": "2026-12-17 15:21:52",
-  "ok": 16,
-  "fail": 0,
-  "failed_scripts": [],
+  "update_time": "2026-12-17 19:04:39",
+  "run_start": "2026-12-17 16:42:02",
+  "ok": 50,
+  "fail": 1,
+  "failed_scripts": [
+    {
+      "script": "refresh_kline_freshness.py",
+      "reason": "超时 >40min"
+    }
+  ],
   "skipped_by_time_gate": []
 }

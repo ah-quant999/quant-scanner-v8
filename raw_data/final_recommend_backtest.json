@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-17 06:00:20",
- "update_time": "2026-12-17 06:00:20",
+ "generated": "2026-12-17 19:04:19",
+ "update_time": "2026-12-17 19:04:19",
  "card": "最终推荐 · Top5",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
@@ -27,12 +27,12 @@
  "attribution_rule": "update_time 小时 < 9 归前一自然日（与闸门 _NIGHT_CUT 同源）；同一入场日的多个归档版本只认最新版（旧版视为被刷新替代），杜绝周末/国庆重跑双计",
  "versions_total": 42,
  "versions_superseded": 12,
- "versions_no_entry": 2,
+ "versions_no_entry": 1,
  "signals_missing_kline": 0,
- "total_signals": 58,
- "signal_days": 22,
- "signal_date_range": "2026-11-02 ~ 2026-12-16",
- "kline_calendar_range": "2023-07-07 ~ 2026-12-16",
+ "total_signals": 60,
+ "signal_days": 23,
+ "signal_date_range": "2026-11-02 ~ 2026-12-17",
+ "kline_calendar_range": "2023-07-07 ~ 2026-12-17",
  "periods": {
   "1d": {
    "samples": 53,
@@ -45,8 +45,8 @@
    "best_return": 21.84,
    "worst_return": -9.25,
    "max_drawdown": -1.22,
-   "bench_avg_return": 0.3443,
-   "bench_win_rate": 48.26,
+   "bench_avg_return": 0.3468,
+   "bench_win_rate": 48.29,
    "bench_days": 21
   },
   "2d": {
@@ -60,22 +60,22 @@
    "best_return": 34.03,
    "worst_return": -18.35,
    "max_drawdown": -2.79,
-   "bench_avg_return": 0.9022,
-   "bench_win_rate": 54.28,
+   "bench_avg_return": 0.9076,
+   "bench_win_rate": 54.3,
    "bench_days": 20
   },
   "3d": {
-   "samples": 46,
+   "samples": 47,
    "immature": false,
-   "win": 26,
+   "win": 27,
    "loss": 20,
-   "win_rate": 56.5,
-   "avg_return": 1.33,
-   "median_return": 0.28,
+   "win_rate": 57.4,
+   "avg_return": 1.47,
+   "median_return": 0.34,
    "best_return": 32.04,
    "worst_return": -13.14,
-   "max_drawdown": -3.63,
-   "bench_avg_return": 1.4013,
+   "max_drawdown": -3.58,
+   "bench_avg_return": 1.4079,
    "bench_win_rate": 54.87,
    "bench_days": 19
   },
@@ -90,23 +90,23 @@
    "best_return": 55.17,
    "worst_return": -15.3,
    "max_drawdown": -5.35,
-   "bench_avg_return": 2.2514,
-   "bench_win_rate": 56.72,
+   "bench_avg_return": 2.2602,
+   "bench_win_rate": 56.7,
    "bench_days": 17
   },
   "10d": {
-   "samples": 28,
+   "samples": 29,
    "immature": false,
    "win": 17,
-   "loss": 11,
-   "win_rate": 60.7,
-   "avg_return": 3.28,
-   "median_return": 2.09,
+   "loss": 12,
+   "win_rate": 58.6,
+   "avg_return": 2.9,
+   "median_return": 1.92,
    "best_return": 30.54,
    "worst_return": -32.41,
-   "max_drawdown": -12.13,
-   "bench_avg_return": 2.9485,
-   "bench_win_rate": 54.8,
+   "max_drawdown": -12.07,
+   "bench_avg_return": 2.9699,
+   "bench_win_rate": 54.81,
    "bench_days": 13
   },
   "20d": {
@@ -612,6 +612,20 @@
    "name": "宏发股份",
    "rank": 2,
    "src_file": "final_recommend_20261215.json"
+  },
+  {
+   "entry_date": "2026-12-17",
+   "code": "688347",
+   "name": "华虹宏力",
+   "rank": 1,
+   "src_file": "final_recommend_20261216.json"
+  },
+  {
+   "entry_date": "2026-12-17",
+   "code": "600885",
+   "name": "宏发股份",
+   "rank": 2,
+   "src_file": "final_recommend_20261216.json"
   }
  ]
 }
