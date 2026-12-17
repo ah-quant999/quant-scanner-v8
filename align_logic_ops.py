@@ -126,7 +126,10 @@ MUST_HAVE_CRON = {
     #   f_us_hk_map 原挂 v8_cn_fetch_cloud（境外 IP，东财/新浪美股双不可达 ⇒ mom 全 null
     #   ⇒ strong_count=0），摘出为 cn runner 专链：工作日 05:35 CST 收盘后首抓 +
     #   08:15 CST 盘前兜底；已同步在运维页调度表挂文档行。
-    "v8_us_hk_map": "隔夜美股强势映射fetcher(工作日05:35/08:15·cn runner专链)",
+    # 2026-12-17 补记（调度器晨档收编·盘前档核查回执）：专链 cron 05:35/08:15 受 GitHub
+    #   schedule 延迟（当日 05:35 零投递、08:15 延迟 1h37m）⇒ 盘中精准调度器加晨档
+    #   08:26/08:41/08:56 兜底派发（v8_intraday_precise_sched.py TARGETS 同批登记）。
+    "v8_us_hk_map": "隔夜美股强势映射fetcher(工作日05:35/08:15 cron+调度器晨档兜底·cn runner专链)",
     # 2026-10-22 小九补登记（门禁前移 [4/8] 拦截补漏）：暂未上架三张新卡的定时生成链。
     #   07:44 同批入库时只做了文档登记（index.html sec-op / logic.html sec-lg），漏了本名单
     #   ⇒ 门禁连红；且 morning_plan 07:50 首触发还撞上 schedule 注册延迟（首日踩空）。
