@@ -1,1 +1,1 @@
-window.RUNNER_STATUS_HEALTH = {"runner":"lemoncat-cn","state":"online","checked_at_utc":"2026-12-17T05:15:42Z","checked_at_bj":"2026-12-17 13:15:42","update_time":"2026-12-17 13:15:42","source":"runner_health_alert.yml"};
+window.RUNNER_STATUS_HEALTH = {"runner":"lemoncat-cn","state":"online","checked_at_utc":"2026-12-17T12:41:20Z","checked_at_bj":"2026-12-17 20:41:20","update_time":"2026-12-17 20:41:20","source":"runner_health_alert.yml"};
