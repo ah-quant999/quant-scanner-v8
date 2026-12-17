@@ -1,9 +1,9 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-12-17",
   "a_data_date": "2026-12-16",
-  "update_time": "2026-12-17 18:57:58",
-  "source_time": "2026-12-17 18:45:36",
-  "score": 61.1,
+  "update_time": "2026-12-17 20:30:54",
+  "source_time": "2026-12-17 19:42",
+  "score": 60.4,
   "verdict": "偏活跃",
   "verdict_color": "#f59e0b",
   "ready_count": 4,
@@ -14,9 +14,9 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "T+1",
-      "value": 80.0,
+      "value": 79.9,
       "unit": "亿",
-      "detail": "宽基净申购 80.0 亿（官方宽基分类 182 只·全量口径）",
+      "detail": "宽基净申购 79.9 亿（官方宽基分类 182 只·全量口径）",
       "status": "✅活跃"
     },
     {
@@ -25,9 +25,9 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "盘后",
-      "value": -0.28,
+      "value": -0.87,
       "unit": "%",
-      "detail": "大金融 relative_5d 均值 -0.28%（保险/多元金融/银行/证券）",
+      "detail": "大金融 relative_5d 均值 -0.87%（保险/多元金融/银行/证券）",
       "status": "🟡中性"
     },
     {
@@ -62,5 +62,5 @@ window.NATIONAL_TEAM = {
     "D": "盘中（成交额实时，当日盘后亦可复核）"
   },
   "lag_summary": "盘中 1 路（D=25%） · 盘后 2 路（B+C=45%） · T+1 1 路（A=30%）（A 路份额披露日 2026-12-16，落后卡面数据日）",
-  "oneline": "综合 61.1（偏活跃）：宽基ETF净申购 80.0 亿＝国资托盘指纹明确，大金融中性，大金融资金净流出 10.3 亿，非下跌日·放量信号中性 0.94×。"
+  "oneline": "综合 60.4（偏活跃）：宽基ETF净申购 79.9 亿＝国资托盘指纹明确，大金融中性，大金融资金净流出 10.3 亿，非下跌日·放量信号中性 0.94×。"
 };
