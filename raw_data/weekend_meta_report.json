@@ -1,31 +1,13 @@
 {
-"update_time": "2026-12-18 00:00:45",
+"update_time": "2026-12-18 02:26:16",
 "total": 9696,
-"new_listings_count": 15,
-"delisted_count": 1,
-"new_listings": [
-"00977 酷芯",
-"02437 坦博尔",
-"02931 中国智能健康",
-"02976 国浩集团（一千）",
-"02980 亚证地产股权",
-"02983 中国前沿（六千）",
-"02985 阿里健康（二千）",
-"02987 越疆（二百）",
-"02988 米兰站",
-"03364 袁记食品",
-"03707 贝斯特材",
-"07682 保济元和ＴＣＭ",
-"08588 新达控股股权",
-"08589 嘉鼎国际集团股权",
-"08590 舍图控股"
-],
-"delisted": [
-"02975 大洋集团股权"
-],
+"new_listings_count": 0,
+"delisted_count": 0,
+"new_listings": [],
+"delisted": [],
 "meta_enriched": 0,
 "guard_tripped": false,
 "guard_reasons": [],
-"old_universe": 9682,
+"old_universe": 9696,
 "fresh_universe": 9696
 }
