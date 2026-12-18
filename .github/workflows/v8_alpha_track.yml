@@ -47,6 +47,22 @@ jobs:
     runs-on: [self-hosted, cn]
     timeout-minutes: 30
     steps:
+      # 2026-12-18 主人令「修」（网络工程诊断）：近 6 笔 runs 全死于下方「检出 main」的
+      # git fetch——CN runner 跨境 TLS 抖动（Connection was reset / Empty reply from server，
+      # 12-10 起连红）。修法：正式 checkout 前先用同一条 schannel git 路径做 ls-remote 预热，
+      # 退避重试 4 次（10s/20s/30s/40s）；预热放行后再检出，抖动大概率在预热段被消化；
+      # 4 次全败 loud 失败（防假红，宁可不跑也不带病检出）。
+      - name: 预热 GitHub 连通（跨境抖动退避重试）
+        run: |
+          $ok = $false
+          for ($i = 1; $i -le 4; $i++) {
+            Write-Host "GitHub 连通预热 $i/4 ..."
+            git ls-remote https://github.com/ah-quant999/quant-scanner-v8.git HEAD 2>$null
+            if ($LASTEXITCODE -eq 0) { $ok = $true; Write-Host "连通 OK"; break }
+            Start-Sleep -Seconds (10 * $i)
+          }
+          if (-not $ok) { Write-Host "##[error]GitHub 连通预热 4 次全败，放弃本次（防假红）"; exit 1 }
+
       # 2026-12-06 与 v8_longline_pool.yml 同批修复（同一台 cn runner、同一套病）：
       #   ① fetch-depth 由全量历史改为 1：本链只读当前 data/ 与 raw_data/alpha_track/state.json，
       #      不需要历史；全量克隆配合 gc.auto=0 会把 .git 撑到几十 GB 并导致 fetch 损坏。
@@ -83,14 +99,18 @@ jobs:
             exit 0
           }
           git commit -m ("超额跟踪周更 " + (Get-Date -Format 'yyyy-MM-dd'))
-          git pull --rebase --autostash origin main
-          if ($LASTEXITCODE -ne 0) {
-            git pull --rebase --autostash --strategy-option=theirs origin main
-          }
-          git push origin HEAD:main
-          if ($LASTEXITCODE -ne 0) {
-            Write-Host "首次推送失败，5 秒后重试一次"
-            Start-Sleep -Seconds 5
+          # 2026-12-18 主人令「修」：回写段网络重试加强——原只重试 1 次、5 秒间隔，
+          # CN runner 跨境抖动常需连续 2~3 次才放行（12-10 起连红的另一出处）。
+          # 改为 3 次退避重试（10s/20s/40s），rebase 冲突保留 theirs 兜底；全败 loud exit 1。
+          $pushed = $false
+          for ($i = 1; $i -le 3; $i++) {
             git pull --rebase --autostash origin main
+            if ($LASTEXITCODE -ne 0) {
+              git pull --rebase --autostash --strategy-option=theirs origin main
+            }
             git push origin HEAD:main
+            if ($LASTEXITCODE -eq 0) { $pushed = $true; break }
+            Write-Host "推送失败（第 $i/3 次），退避后重试"
+            Start-Sleep -Seconds (10 * $i)
           }
+          if (-not $pushed) { Write-Host "##[error]回写产物 3 次推送全败"; exit 1 }
