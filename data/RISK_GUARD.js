@@ -1,5 +1,5 @@
 window.RISK_GUARD = {
-  "update_time": "2026-12-19 05:06:01",
+  "update_time": "2026-12-19 07:33:45",
   "source": "PORTFOLIO(westock 练习赛组合) total_assets 真实累积 · 2026-11-20~2026-12-18 共 8 点",
   "has_equity": true,
   "equity_points": 8,

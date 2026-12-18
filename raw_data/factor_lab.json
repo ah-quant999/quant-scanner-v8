@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-19 04:00:32",
+  "update_time": "2026-12-19 06:18:51",
   "data_date": "2026-12-18",
   "meta": {
     "data_date": "2026-12-18",
@@ -1132,7 +1132,7 @@
     ]
   },
   "yield_rank": {
-    "update_time": "2026-12-19 04:00:32",
+    "update_time": "2026-12-19 06:18:51",
     "meta": {
       "cost_pct_roundtrip": 0.3,
       "entry": "信号日次一交易日开盘",
@@ -1651,22 +1651,22 @@
       {
         "code": "sh.603629",
         "name": "利通电子",
-        "n_klines": 800,
+        "n_klines": 251,
         "available": true,
-        "yield_t5": 6.59,
+        "yield_t5": 6.579,
         "win_t5": 64.6,
         "n_t5": 189,
-        "yield_t10": 12.952,
-        "win_t10": 64.0,
+        "yield_t10": 12.733,
+        "win_t10": 63.0,
         "n_t10": 189,
-        "yield_t20": 26.896,
-        "win_t20": 66.1,
+        "yield_t20": 26.455,
+        "win_t20": 64.6,
         "n_t20": 189,
-        "yield_t30": 41.751,
-        "win_t30": 68.8,
+        "yield_t30": 40.755,
+        "win_t30": 67.2,
         "n_t30": 189,
-        "yield_t60": 83.481,
-        "win_t60": 55.6,
+        "yield_t60": 80.383,
+        "win_t60": 54.0,
         "n_t60": 189
       },
       {
@@ -1693,7 +1693,7 @@
       {
         "code": "sh.688485",
         "name": "九州一轨",
-        "n_klines": 251,
+        "n_klines": 801,
         "available": true,
         "yield_t5": 7.23,
         "win_t5": 67.7,

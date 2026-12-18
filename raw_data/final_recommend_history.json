@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-19 05:06:34",
-  "update_time": "2026-12-19 05:06:34",
+  "generated": "2026-12-19 07:30:50",
+  "update_time": "2026-12-19 07:30:50",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
@@ -2284,7 +2284,7 @@
     },
     "2026-12-18": {
       "date": "2026-12-18",
-      "update_time": "2026-12-19 05:01:32",
+      "update_time": "2026-12-19 07:28:35",
       "file": "final_recommend_20261219.json",
       "degraded": false,
       "top3": [
@@ -2292,8 +2292,8 @@
           "rank": 1,
           "code": "600887",
           "name": "伊利股份",
-          "close": 33.9,
-          "close_date": "2026-12-18",
+          "close": null,
+          "close_date": null,
           "final_score": 6.7,
           "resonance": 1,
           "sources": [
@@ -2304,8 +2304,8 @@
           "rank": 2,
           "code": "601088",
           "name": "中国神华",
-          "close": 50.99,
-          "close_date": "2026-12-18",
+          "close": null,
+          "close_date": null,
           "final_score": 6.1,
           "resonance": 1,
           "sources": [

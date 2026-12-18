@@ -1,11 +1,11 @@
 {
-  "update_time": "2026-12-19 04:36",
+  "update_time": "2026-12-19 07:03",
   "alerts": [
     {
       "type": "summary",
       "severity": "low",
       "message": "ETF监测中，0涨0跌",
-      "time": "04:36"
+      "time": "07:03"
     }
   ],
   "etfFlow": {
