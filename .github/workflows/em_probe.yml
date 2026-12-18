@@ -6,43 +6,38 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
-      - name: Probe endpoints
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: pip install -q requests pandas
+      - name: Run REAL patched functions on cloud
         shell: python {0}
         run: |
-          import json, time, urllib.request, urllib.error, ssl
-          out = []
-          def hit(name, url, headers=None, timeout=12):
-              h = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'}
-              if headers: h.update(headers)
-              t0 = time.time()
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
-                      body = r.read()
-                  ms = int((time.time()-t0)*1000)
-                  sample = body[:120].decode('utf-8', 'replace').replace('\n', ' ')
-                  ok = 'OK'
-                  if len(body) < 30: ok = 'SUSPECT_SHORT'
-                  out.append({'name': name, 'result': ok, 'ms': ms, 'bytes': len(body), 'sample': sample})
-              except Exception as e:
-                  out.append({'name': name, 'result': 'FAIL:' + type(e).__name__, 'ms': int((time.time()-t0)*1000), 'bytes': 0, 'sample': str(e)[:100]})
-          hit('TENCENT batch qt.gtimg.cn', 'https://qt.gtimg.cn/q=sh000001,sz399001,sz399006,sh000300,sh000905,sh000016,sh000688,sh510300,sh600519')
-          hit('SINA batch s_', 'https://hq.sinajs.cn/list=s_sh000001,sz399001,s_sh600519', headers={'Referer': 'https://finance.sina.com.cn'})
-          hit('EM stock/get single', 'https://push2.eastmoney.com/api/qt/stock/get?secid=1.600519&fields=f43,f57,f58,f60,f62,f169,f170,f184&invt=2&fltt=2')
-          hit('EM stock/get ETF', 'https://push2.eastmoney.com/api/qt/stock/get?secid=1.510300&fields=f43,f47,f48,f57,f58,f60,f62,f169,f170,f184&invt=2&fltt=2')
-          hit('EM ulist.np batch (dead?)', 'https://push2.eastmoney.com/api/qt/ulist.np/get?secids=1.000001,0.399001&fields=f1,f2,f3,f4,f12,f13,f14&fltt=2&invt=2')
-          hit('EM clist board list (dead?)', 'https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=5&po=1&np=1&fltt=2&invt=2&fid=f3&fs=m:90+t:2&fields=f12,f14,f2,f3,f62')
-          hit('EM daykline board fflow', 'https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get?secid=90.BK0475&klt=1&lmt=2&fields1=f1,f2,f3,f7&fields2=f51,f52,f56,f57,f61,f62,f63,f64,f65')
-          hit('EM daykline stock fflow', 'https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get?secid=1.600519&klt=1&lmt=2&fields1=f1,f2,f3,f7&fields2=f51,f52,f56,f57,f61,f62,f63,f64,f65')
-          hit('EM datacenter LHB', 'https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_DAILYBILLBOARD_DETAILS&columns=SECURITY_CODE&pageSize=1&pageNumber=1&filter=(TRADE_DATE%3D%272026-12-17%27)')
+          import json, sys
+          sys.path.insert(0, '.')
+          import cloud_fetch_v8 as cf
+          idx = cf.f_index_quotes()
+          try:
+              cand = cf.f_candidate_quotes()
+              cand_n = len(cand['items']) if cand else 0
+              cand_head = cand['items'][:3] if cand else None
+              cand_note = cand.get('note') if cand else None
+          except Exception as e:
+              cand_n, cand_head, cand_note = 'ERR', str(e)[:300], None
+          out = {'index_note': (idx or {}).get('note'), 'index_items': (idx or {}).get('items'),
+                 'cand_note': cand_note, 'cand_n': cand_n, 'cand_head': cand_head}
           txt = json.dumps(out, ensure_ascii=False, indent=1)
-          with open('probe_out.txt', 'w', encoding='utf-8') as f:
-              f.write(txt)
-          print(txt)
+          open('probe2_out.txt', 'w', encoding='utf-8').write(txt)
+          print(txt[:3000])
       - uses: actions/upload-artifact@v4
         with:
-          name: probe
-          path: probe_out.txt
+          name: probe2
+          path: probe2_out.txt
           retention-days: 3
           if-no-files-found: error
