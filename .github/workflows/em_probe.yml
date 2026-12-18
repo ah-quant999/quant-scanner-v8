@@ -19,23 +19,32 @@ jobs:
       - name: Run REAL patched functions on cloud
         shell: python {0}
         run: |
-          import json, sys
+          import json, sys, traceback
           sys.path.insert(0, '.')
-          import cloud_fetch_v8 as cf
-          idx = cf.f_index_quotes()
+          out = {}
           try:
-              cand = cf.f_candidate_quotes()
-              cand_n = len(cand['items']) if cand else 0
-              cand_head = cand['items'][:3] if cand else None
-              cand_note = cand.get('note') if cand else None
-          except Exception as e:
-              cand_n, cand_head, cand_note = 'ERR', str(e)[:300], None
-          out = {'index_note': (idx or {}).get('note'), 'index_items': (idx or {}).get('items'),
-                 'cand_note': cand_note, 'cand_n': cand_n, 'cand_head': cand_head}
+              import cloud_fetch_v8 as cf
+              out['import'] = 'ok'
+              try:
+                  idx = cf.f_index_quotes()
+                  out['index_note'] = (idx or {}).get('note')
+                  out['index_items'] = (idx or {}).get('items')
+              except Exception:
+                  out['index_err'] = traceback.format_exc()[-1500:]
+              try:
+                  cand = cf.f_candidate_quotes()
+                  out['cand_note'] = (cand or {}).get('note')
+                  out['cand_n'] = len(cand['items']) if cand else 0
+                  out['cand_head'] = cand['items'][:3] if cand else None
+              except Exception:
+                  out['cand_err'] = traceback.format_exc()[-1500:]
+          except Exception:
+              out['import_err'] = traceback.format_exc()[-3000:]
           txt = json.dumps(out, ensure_ascii=False, indent=1)
           open('probe2_out.txt', 'w', encoding='utf-8').write(txt)
           print(txt[:3000])
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: probe2
           path: probe2_out.txt
