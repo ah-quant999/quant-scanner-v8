@@ -5339,6 +5339,7 @@ items:
   - id: algo-chronic-fails-kline-citic-factorlab-1218
     status: todo
     owner: 小九的工程师
+    priority: P1
     title: algo 链三脚本慢性失败（refresh_kline_freshness 超时 / citic_pe baostock 异常 / factor_lab_gen logout failed），citic_pe 产物卡 12-17
     note: >-
       阿狸咪 2026-12-18 22:13 巡检发现（commits API 回溯 12-16 起），HANDOFF 此前无挂账 ⇒ 首次登记：
