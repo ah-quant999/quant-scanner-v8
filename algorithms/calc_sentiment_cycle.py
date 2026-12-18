@@ -80,29 +80,34 @@ def calc_phase(total_up, max_ladder, ladder, prev_total):
     #   与同屏「大盘定性·守/仓位 0.30」自相矛盾，主人据此误判可加仓。
     #   现按定义改为**绝对条件**；「狂热」保留为综合分极高的补充档（score≥80），语义在「高潮」之上。
     #   「回暖」按定义补足绝对条件（涨停 ≥30 或 最高连板 ≥3），不再只靠分数。
+    # 🔴 2026-12-18 主人令（截图「回暖 62 分」灰蓝不算数）：全表对齐红涨绿跌铁律。
+    #   病灶：回暖=#10b981 绿（转好却标跌色）、冰点=蓝、退潮=橙、高潮=黄、低迷=灰 ——
+    #   情绪方向语义混乱，且与 today.html SMAP（高潮/狂热=红、退潮/冰点=绿）两层打架。
+    #   现统一：过热/转好=红 #ef5350，转冷/低迷=绿 #26a69a；本 color 被主站
+    #   情绪周期卡 sc.color 直接消费，改这里即全端生效。
     if total_up < 30 and max_ladder <= 2:
         phase = "冰点"
-        color = "#3b82f6"  # 蓝
+        color = "#26a69a"  # 绿（冰点=极冷）
         advice = "💡 报复性连板窗口临近：冰点后情绪修复，关注低位/首板"
     elif delta_pct <= -30:
         phase = "退潮"
-        color = "#f97316"  # 橙
+        color = "#26a69a"  # 绿（退潮=下行）
         advice = "⚠️ 情绪退潮中：高位股注意回撤，关注高低切换"
     elif total_up >= 80 and max_ladder >= 5:
         phase = "高潮"
-        color = "#f59e0b"  # 黄
+        color = "#ef5350"  # 红（过热）
         advice = "✨ 高潮持续：聚焦核心龙头，注意仓位管理"
     elif score >= 80:
         phase = "狂热"
-        color = "#ef4444"  # 红
+        color = "#ef5350"  # 红（过热）
         advice = "🔥 情绪狂热：警惕追高，等待分歧后的二波机会"
     elif total_up >= 30 or max_ladder >= 3:
         phase = "回暖"
-        color = "#10b981"  # 绿
+        color = "#ef5350"  # 红（转暖=上行方向，红涨绿跌）
         advice = "🌱 情绪回暖：可适度参与，盯紧最高板扩展"
     else:
         phase = "低迷"
-        color = "#64748b"  # 灰
+        color = "#26a69a"  # 绿（低迷=转差）
         advice = "⏸️ 情绪低迷：观望为主，等待明确方向"
 
     return phase, score, color, advice, round(delta_pct, 2)
