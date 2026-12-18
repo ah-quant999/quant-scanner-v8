@@ -1,6 +1,6 @@
 {
   "update_time": "2026-12-18 22:26",
-  "republish_time": "2026-12-19 02:56:42",
+  "republish_time": "2026-12-19 05:03:49",
   "data_date": "2026-12-18",
   "rule_ver": 2,
   "top_n": 5,
@@ -14,42 +14,42 @@
       "phase": "主升",
       "pct_5d": 4.98,
       "pct_20d": 17.38,
-      "cons_count": 24,
+      "cons_count": 26,
       "leaders": [
         {
           "code": "301502",
           "name": "华阳智能",
           "price": 66.11,
           "chg": 2.81,
-          "main_net": null
+          "main_net": 15661660.0
         },
         {
           "code": "000922",
           "name": "佳电股份",
           "price": 9.66,
           "chg": 0.0,
-          "main_net": null
+          "main_net": 2794350.0
         },
         {
           "code": "002576",
           "name": "通达动力",
           "price": 13.95,
           "chg": -0.36,
-          "main_net": null
+          "main_net": -35010.0
         },
         {
           "code": "002801",
           "name": "微光股份",
           "price": 25.74,
           "chg": -0.43,
-          "main_net": null
+          "main_net": 5489816.0
         },
         {
           "code": "603344",
           "name": "星德胜",
           "price": 18.72,
           "chg": -0.74,
-          "main_net": null
+          "main_net": 237261.0
         }
       ],
       "match": "norm"
@@ -1156,5 +1156,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-19 02:48:17 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-19 02:56:42 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-19 05:03:49 跟随 FINAL 重算(一劳永逸)"
 }
