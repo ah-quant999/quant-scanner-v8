@@ -1,10 +1,10 @@
 {
   "version": "2.0",
-  "updated": "2026-12-18 15:48:05",
+  "updated": "2026-12-18 16:47:37",
   "sources": [
     "guanlan"
   ],
-  "total": 21,
+  "total": 20,
   "stocks": [
     {
       "name": "网宿科技",
@@ -181,17 +181,6 @@
       "rating": "未评级",
       "source": "外资研投",
       "added_date": "2026-12-18"
-    },
-    {
-      "name": "重庆啤酒",
-      "code": "600132",
-      "full_code": "sh600132",
-      "exchange": "SH",
-      "market": "沪市",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-17"
     },
     {
       "name": "青岛啤酒",

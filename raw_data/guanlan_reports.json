@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-18 15:48:05",
+  "update_time": "2026-12-18 16:47:37",
   "count": 19,
   "date_range": "2026-12-17 ~ 2026-12-18",
   "reports": [
@@ -353,13 +353,6 @@
       "title": "中国必需消费品：啤酒专家电话会——加速去库存及渠道费用理性化进一步印证触底逻辑（China Consumer Staples: Beer expert call: Bottoming thesis reassured with accelerated destocking and channel spend rationalization）",
       "date": "2026-12-17",
       "stocks": [
-        {
-          "name": "重庆啤酒",
-          "code": "600132",
-          "full_code": "sh600132",
-          "exchange": "SH",
-          "market": "沪市"
-        },
         {
           "name": "青岛啤酒",
           "code": "600600",
