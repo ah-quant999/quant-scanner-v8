@@ -898,20 +898,32 @@ function renderAdj(M){
   var S = (C.segments || {}).daily || {};
   var con = String(C.conclusion || '').replace(/\s+/g, ' ').trim();
   if(!con){ box.innerHTML = missBox('机构裁决'); if(rt) rt.innerHTML = ''; return; }
-  /* 🔴 2026-12-06 主人令（截图「当日机构裁决」）：conclusion 是「做什么：… 不做什么：…」
-     一整段连排，读起来分不清该做/不该做。与主站「🎯 本期裁决」是**同一份数据**
-     （MAHORO_INSIGHTS.compare.conclusion），故就地分行、版式与主站同款：
-     两行纵排、各有标签、第二行虚线分隔；零新增胶囊、零新增数据字段。
-     ⚠️ 只认「不做什么：」这一个明确标记（兼容半角冒号）：曾想兼容「不做：」，
-        实测会把「只看不做：仓位零动」误切成两行 —— 宁可退回整段，也不能切错。 */
+  /* 📌 2026-12-18 主人令（三行重排）：与主站「🎯 本期裁决」同版式升级 ——
+     📌做什么=金 / 🚫不做什么=灰蓝 / 💡原因=蓝，各占一行；尾部免责拆小字行。
+     缺「为什么」退回 12-06 两行版；无标记整段（不炸、不丢字）。 */
   var DN = (function(t){
-    var K = ['不做什么：', '不做什么:'];
-    for(var i = 0; i < K.length; i++){
-      var p = t.indexOf(K[i]);
-      if(p > 0) return { a: t.slice(0, p).replace(/^做什么[：:]/, '').replace(/[；;、，,\s]+$/, '').trim(),
-                         b: t.slice(p + K[i].length).replace(/[；;、，,\s]+$/, '').trim() };
+    var _cut = function(from, marks){
+      for(var i = 0; i < marks.length; i++){
+        var p = t.indexOf(marks[i], from);
+        if(p >= 0) return { kw: marks[i], p: p };
+      }
+      return null;
+    };
+    var _seg = function(a, b){ return t.slice(a, b).replace(/[。；;、，,\s]+$/, '').trim(); };
+    var mDo = _cut(0, ['做什么：', '做什么:']);
+    var mNo = mDo ? _cut(mDo.p + mDo.kw.length, ['不做什么：', '不做什么:']) : null;
+    if(!(mDo && mNo && mNo.p > mDo.p)) return null;
+    var r = { a: _seg(mDo.p === 0 ? mDo.kw.length : 0, mNo.p),
+              b: _seg(mNo.p + mNo.kw.length, t.length) };
+    var mWy = _cut(mNo.p + mNo.kw.length, ['为什么：', '为什么:']);
+    if(mWy){
+      var all = _seg(mWy.p + mWy.kw.length, t.length);
+      var dp = all.indexOf('仅供参考');
+      r.b = _seg(mNo.p + mNo.kw.length, mWy.p);
+      r.why = (dp > 0 ? all.slice(0, dp) : all).replace(/[。；\s]+$/, '').trim();
+      r.disc = dp > 0 ? all.slice(dp).trim() : '';
     }
-    return null;
+    return r;
   })(con);
   var DNrow = function(lbl, txt, col, sep){
     return '<div style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.8'
@@ -921,8 +933,10 @@ function renderAdj(M){
   };
   var h = '<div style="font-size:12.5px;line-height:1.8;background:rgba(255,208,36,.06);'
         + 'border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:7px 9px">'
-        + (DN ? DNrow('做什么', DN.a, 'var(--gold)', false)
-              + DNrow('不做什么', DN.b, '#94a3b8', true)
+        + (DN ? DNrow('📌 做什么', DN.a, 'var(--gold)', false)
+              + DNrow('🚫 不做什么', DN.b, '#94a3b8', true)
+              + (DN.why !== undefined ? DNrow('💡 原因', DN.why, '#41c9ff', true) : '')
+              + (DN.disc ? '<div style="margin-top:7px;padding-top:6px;border-top:1px dashed rgba(148,163,184,.2);font-size:10.5px;color:var(--dim)">' + esc(DN.disc) + '</div>' : '')
               : md(con))
         + '</div>';
   [['张力', 'tension'], ['较上稿', 'delta'], ['对齐', 'align']].forEach(function(p){
