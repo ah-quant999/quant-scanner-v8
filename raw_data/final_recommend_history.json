@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-18 17:09:57",
-  "update_time": "2026-12-18 17:09:57",
+  "generated": "2026-12-18 21:14:36",
+  "update_time": "2026-12-18 21:14:36",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
   "n_top": 3,
-  "days": 54,
+  "days": 55,
   "date_from": "2026-09-03",
-  "date_to": "2026-12-17",
+  "date_to": "2026-12-18",
   "by_date": {
     "2026-09-03": {
       "date": "2026-09-03",
@@ -2252,8 +2252,8 @@
     },
     "2026-12-17": {
       "date": "2026-12-17",
-      "update_time": "2026-12-18 00:00:59",
-      "file": "final_recommend_20261218.json",
+      "update_time": "2026-12-17 21:36:13",
+      "file": "final_recommend_20261217.json",
       "degraded": false,
       "top3": [
         {
@@ -2270,11 +2270,43 @@
         },
         {
           "rank": 2,
-          "code": "688158",
-          "name": "优刻得",
-          "close": 26.65,
+          "code": "600885",
+          "name": "宏发股份",
+          "close": 33.16,
           "close_date": "2026-12-17",
           "final_score": 6.8,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        }
+      ]
+    },
+    "2026-12-18": {
+      "date": "2026-12-18",
+      "update_time": "2026-12-18 21:11:22",
+      "file": "final_recommend_20261218.json",
+      "degraded": true,
+      "top3": [
+        {
+          "rank": 1,
+          "code": "300832",
+          "name": "新产业",
+          "close": 60.81,
+          "close_date": "2026-12-18",
+          "final_score": 7.5,
+          "resonance": 1,
+          "sources": [
+            "因子榜"
+          ]
+        },
+        {
+          "rank": 2,
+          "code": "600887",
+          "name": "伊利股份",
+          "close": 33.9,
+          "close_date": "2026-12-18",
+          "final_score": 6.7,
           "resonance": 1,
           "sources": [
             "因子榜"
