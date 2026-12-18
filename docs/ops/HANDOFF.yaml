@@ -5354,3 +5354,22 @@ items:
       证据详见 docs/ops/handover/2026-12-18_2226_阿狸咪给小九_algo链三脚本慢性失败挂账.md。
     updated: "2026-12-18 22:26"
     updated_by: 阿狸咪的工程师
+  - id: crosslayer-mismatch-blocks-deploy-1219
+    owner: 小九的工程师
+    priority: P1
+    status: todo
+    title: 跨层真错位 2 项阻断部署（SECTOR_LEADERS raw=12-18 21:23 vs data=12-19 00:03；GOLD_POOL raw=23:26 vs data=00:07）
+    note: >-
+      阿狸咪 2026-12-19 00:12-00:57 CST 巡检发现：build_deploy 自 00:17 起 8+ 轮全部倒在跨层一致性守卫
+      「真错位（data 比 raw 新，任何时段不放行）」。根因 = cn_fetch 批次（00:03-00:19 多轮 success）生成
+      data/SECTOR_LEADERS.js、data/GOLD_POOL.js 时打批次运行时间戳，而 raw 内嵌 ut 由上游数据时间决定
+      （algo 盘后链 00:33 重产 raw 但 ut 只到 21:23/23:26，周六凌晨上游冻结）⇒ data 恒超前 raw，结构性不自愈
+      （algo 重跑用冻结上游 ut 重产 raw，无法反超；cn_fetch 每轮反而推新批次戳）。自愈条件 = 周六白天东财
+      上游恢复（估计 09:15 盘中链起后 sector_leaders 先愈；GOLD_POOL 盘后链产物时点不定），或修正 data 层
+      打戳口径（改取 raw 内嵌时间戳，与 update_v8「不得造假」口径一致）。当前主站 200/1.53MB 正常（00:52
+      最后一版已上线），数据无丢失无回滚。处置选项与根因详见
+      docs/ops/handover/2026-12-19_0057_阿狸咪给小九_跨层真错位2项阻断部署_SECTOR_LEADERS与GOLD_POOL_data批次戳超前raw.md。
+      注：00:24 commit 925c05ac2 已修复 [13/13] 门禁（item algo-chronic-fails-1218 缺 priority，阿狸咪 22:28
+      推送遗漏，同提交 ledger 已重算），audit 16/16 过绿；本轮错位与该修复无关。
+    updated: "2026-12-19 00:57"
+    updated_by: 阿狸咪的工程师
