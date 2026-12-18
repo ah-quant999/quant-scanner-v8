@@ -76,13 +76,11 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
-          # 同 v8_longline_pool：仓库 3.4GB，中国网络全量 clone 会卡死。
-          filter: blob:none
-          sparse-checkout: |
-            algorithms
-            data
-            raw_data/alpha_track
-          sparse-checkout-cone-mode: false
+          # 2026-12-18 小九第二根因修复：filter: blob:none + 非锥形 sparse-checkout（12-06
+          #   引入）是独立于 TLS 抖动的另一元凶——部分克隆协商轮次多，最易被跨境抖动打断；
+          #   同机同期 cleanup/龙虎榜/利率罗盘 全用纯 fetch-depth:1 检出跑绿。alpha 所需
+          #   data/、raw_data/alpha_track/ 本就在主检出里，无需稀疏检出；fetch-depth:1
+          #   已足够控制 .git 体积。上方预热步骤保留，两修互补。
 
       - name: 安装依赖（失败不阻断）
         continue-on-error: true
