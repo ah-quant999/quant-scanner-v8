@@ -1,13 +1,13 @@
 window.FRACTAL_CONFLUENCE = {
- "update_time": "2026-12-18 17:30:18",
+ "update_time": "2026-12-18 17:32:21",
  "sample": {
   "start": "2005-01-04",
-  "end": "2026-12-17",
-  "days": 5333
+  "end": "2026-12-18",
+  "days": 5334
  },
  "random_baseline": {
   "n": 3000,
-  "wr5": 53.7,
+  "wr5": 53.5,
   "m5": 0.15
  },
  "source": "新浪/东财双路日K + 东财push2delay实时bar合成",
@@ -168,7 +168,7 @@ window.FRACTAL_CONFLUENCE = {
   "dev250": -15.01,
   "vol_shrink": true,
   "live": true,
-  "as_of": "17:30",
+  "as_of": "17:32",
   "last_bottom": "2026-12-16",
   "last_top": "2026-12-14"
  },
