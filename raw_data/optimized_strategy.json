@@ -7,11 +7,11 @@
     "gold_pool_size": 1327,
     "survivor_bias_warning": true,
     "entry_caliber_ver": 3,
-    "signal_window": "2022-02-09~2026-12-15"
+    "signal_window": "2023-08-21~2026-12-15"
   },
   "optimized": {
     "label": "🎯 优化策略(≥3共振+regime+5~10d)",
-    "total_signals": 39694,
+    "total_signals": 39662,
     "periods": {
       "T+5": {
         "win_rate_pct": 49.6,
@@ -33,7 +33,7 @@
       "win_rate_pct": 48.9,
       "avg_return_pct": -0.16
     },
-    "total_signals": 119311
+    "total_signals": 119157
   },
   "config": {
     "enabled": true,
