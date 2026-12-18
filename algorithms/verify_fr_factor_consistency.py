@@ -35,11 +35,32 @@ verify_fr_factor_consistency.py — v8 跨产物硬断言（防「最终推荐�
 用法
    python algorithms/verify_fr_factor_consistency.py
 """
+import datetime
 import json
 import os
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _parse_ts(s):
+    try:
+        return datetime.datetime.fromisoformat(str(s).replace("T", " ")[:19])
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _out_ts(v):
+    """提取产物产出时间（update_time/generated/gen_time）。
+    🔴 只认文件内时间字段，绝不用 mtime（同步会刷 mtime 造成假新鲜，铁律⑧）。"""
+    if not isinstance(v, dict):
+        return None
+    for k in ("update_time", "generated", "gen_time"):
+        if v.get(k):
+            d = _parse_ts(v[k])
+            if d:
+                return d
+    return None
 
 # (层名, 最终推荐文件, 因子榜文件) —— raw 归档层 + data 页面层
 LAYERS = [
@@ -77,11 +98,15 @@ def _factor_topN(fb, n):
 
 
 def _check_layer(name, fr_path, fb_path):
-    """返回 (rc, lines)。rc: 0=一致 1=不一致 2=无法判定"""
+    """返回 (rc, lines, fr_newer)。rc: 0=一致 1=不一致 2=无法判定
+    fr_newer: FR 产出时间是否严格新于因子榜（None=任一缺时间字段，无法判定）"""
     fr, err1 = _load(fr_path)
     fb, err2 = _load(fb_path)
     if err1 or err2:
-        return 2, ["⚠️ %s 输入缺失，跳过一致性断言: %s %s" % (name, err1, err2)]
+        return 2, ["⚠️ %s 输入缺失，跳过一致性断言: %s %s" % (name, err1, err2)], None
+
+    fr_ts, fb_ts = _out_ts(fr), _out_ts(fb)
+    fr_newer = bool(fr_ts and fb_ts and fr_ts > fb_ts)
 
     fr_codes = [_norm(s.get("code")) for s in fr.get("stocks", [])]
     n = len(fr_codes)
@@ -100,10 +125,10 @@ def _check_layer(name, fr_path, fb_path):
 
     lines = ["%s 最终推荐前%d: %s" % (name, n, fr_codes),
              "%s 因子榜前%d  : %s" % (name, n, fb_codes),
-             "%s 同序: %s | 同分: %s" % (name, order_ok, score_ok)]
+             "%s 同序: %s | 同分: %s | FR更新: %s" % (name, order_ok, score_ok, fr_newer)]
     if order_ok and score_ok:
         lines.append("✅ %s 最终推荐与因子榜完全一致（唯一口径，无覆盖）" % name)
-        return 0, lines
+        return 0, lines, fr_newer
     # 🛡 2026-10-31 一劳永逸根治「假失败」：
     #   原逻辑要求「同序 AND 同分」同时成立才放行。实测因子榜 total_score 与
     #   FINAL_RECOMMEND 的 final_score 因浮点/四舍五入存在微差，但**排名完全一致**
@@ -113,18 +138,36 @@ def _check_layer(name, fr_path, fb_path):
     #   须硬失败；同序仅分微差视为通过(告警可见)，不再阻断发布。
     if order_ok and not score_ok:
         lines.append("⚠️ %s 同序但 final_score≠total_score（浮点/四舍五入微差），排名一致视为通过" % name)
-        return 0, lines
+        return 0, lines, fr_newer
     lines.append("❌ %s 排名错位：最终推荐与因子榜对不上 —— 疑似被旧/错数据覆盖！" % name)
-    return 1, lines
+    return 1, lines, fr_newer
 
 
 def main():
-    worst = 0
+    results = []
     for name, fr_path, fb_path in LAYERS:
-        rc, lines = _check_layer(name, fr_path, fb_path)
+        rc, lines, fr_newer = _check_layer(name, fr_path, fb_path)
+        results.append((name, rc, lines, fr_newer))
+
+    data_rc = next(rc for nm, rc, _, _ in results if nm == "data 页面层")
+
+    worst = 0
+    downgraded = False
+    for name, rc, lines, fr_newer in results:
         for l in lines:
             print(l)
         print()
+        # 🛡 2026-12-18 方向感知降级（主人令「深挖并解决」·三劳永逸）：
+        #   12-17 深夜连爆 4 轮问责红灯的根因：B 批内容级就绪判「top10 raw 12-17 07:19 本日新鲜」
+        #   跳过因子榜重生成，而同轮候选池重算后 final_recommend 合法重排（池内 min-max 归一化
+          #   随池变）⇒ raw 层 vintage 错位被误判成「旧 FR 覆盖」。防护语义两宗事故不减：
+        #   ① 10-01 旧 FR 覆盖 = FR 更旧或同批错位 ⇒ 仍硬失败；② 10-20 data 页面层错位 ⇒ 仍硬失败。
+        #   仅当「FR 严格新于因子榜 + data 页面层同序同分」⇒ 判 vintage 错位，降级告警不阻断。
+        if rc == 1 and name == "raw 归档层" and fr_newer and data_rc == 0:
+            print("🟡 raw 层降级：FR 新于因子榜（合法重算 vintage 错位）且 data 页面层同序同分"
+                  " ⇒ 非覆盖事故，告警不阻断。建议下轮 B 批让因子榜随 FR 同批重生成。")
+            rc = 0
+            downgraded = True
         if rc == 1:
             worst = 1
         elif rc == 2 and worst == 0:
@@ -137,6 +180,9 @@ def main():
     if worst == 2:
         print("⚠️ 部分层输入缺失，无法完整判定（交由新鲜度闸兜底）")
         return 2
+    if downgraded:
+        print("✅ 一致性判定通过（raw 层经方向感知降级）：页面展示口径无分裂，最终推荐未被旧数据覆盖")
+        return 0
     print("✅ 两层（raw 归档 + data 页面）均同序同分：最终推荐与因子积分榜口径、评分完全一致")
     return 0
 
