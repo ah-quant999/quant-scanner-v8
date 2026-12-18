@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-18 22:17:35",
+  "update_time": "2026-12-19 00:46:47",
   "total": 1682,
   "grade_summary": {
     "A": 29,
@@ -3126,10 +3126,9 @@
       "cfo_to_asset": 1.96,
       "cf_queried": true,
       "news": {
-        "score": -5,
+        "score": -15,
         "tags": [
-          "中报预减",
-          "收购"
+          "中报预减"
         ]
       }
     },
@@ -5821,7 +5820,7 @@
         "score": -20,
         "tags": [
           "中报首亏",
-          "立案"
+          "处罚"
         ]
       }
     },
@@ -6592,7 +6591,13 @@
       "revenue_growth": 10.839400000000001,
       "reason": "ROE差(0.7%) | 营收增长(10.8%)",
       "cfo_to_asset": -3.64,
-      "cf_queried": true
+      "cf_queried": true,
+      "news": {
+        "score": 8,
+        "tags": [
+          "回购"
+        ]
+      }
     },
     "sh_688116": {
       "score": 25,
@@ -6985,7 +6990,13 @@
       "revenue_growth": 20.674799999999998,
       "reason": "ROE差(1.7%) | 营收高增(20.7%)",
       "cfo_to_asset": 0.75,
-      "cf_queried": true
+      "cf_queried": true,
+      "news": {
+        "score": 10,
+        "tags": [
+          "收购"
+        ]
+      }
     },
     "sh_688200": {
       "score": 40,
@@ -8458,9 +8469,10 @@
       "cfo_to_asset": 3.94,
       "cf_queried": true,
       "news": {
-        "score": 5,
+        "score": -5,
         "tags": [
-          "中报略增"
+          "中报略增",
+          "处罚"
         ]
       }
     },
@@ -9085,7 +9097,13 @@
       "revenue_growth": 25.716099999999997,
       "reason": "ROE差(3.4%) | 营收高增(25.7%)",
       "cfo_to_asset": 2.04,
-      "cf_queried": true
+      "cf_queried": true,
+      "news": {
+        "score": 10,
+        "tags": [
+          "收购"
+        ]
+      }
     },
     "sh_688690": {
       "score": 45,
@@ -9235,13 +9253,7 @@
       "revenue_growth": 16.8972,
       "reason": "ROE差(-1.0%) | 营收增长(16.9%)",
       "cfo_to_asset": -2.81,
-      "cf_queried": true,
-      "news": {
-        "score": 8,
-        "tags": [
-          "增持"
-        ]
-      }
+      "cf_queried": true
     },
     "sh_688720": {
       "score": 30,
@@ -9401,7 +9413,13 @@
       "roe": 5.2526,
       "revenue_growth": null,
       "reason": "ROE偏低(5.3%) | 营收增速无数据",
-      "cf_queried": true
+      "cf_queried": true,
+      "news": {
+        "score": 8,
+        "tags": [
+          "回购"
+        ]
+      }
     },
     "sh_688779": {
       "score": 45,
@@ -11300,9 +11318,10 @@
       "cfo_to_asset": 0.38,
       "cf_queried": true,
       "news": {
-        "score": 5,
+        "score": 13,
         "tags": [
-          "中报续盈"
+          "中报续盈",
+          "中标"
         ]
       }
     },
@@ -12085,7 +12104,14 @@
       "revenue_growth": 90.3292,
       "reason": "ROE偏低(7.0%) | 营收高增(90.3%)",
       "cfo_to_asset": -12.72,
-      "cf_queried": true
+      "cf_queried": true,
+      "news": {
+        "score": 0,
+        "tags": [
+          "处罚",
+          "收购"
+        ]
+      }
     },
     "sz_002540": {
       "score": 30,
@@ -12261,10 +12287,9 @@
       "cfo_to_asset": 1.6,
       "cf_queried": true,
       "news": {
-        "score": -20,
+        "score": -15,
         "tags": [
-          "中报续亏",
-          "诉讼"
+          "中报续亏"
         ]
       }
     },
@@ -12540,7 +12565,7 @@
       "cfo_to_asset": 0.9,
       "cf_queried": true,
       "news": {
-        "score": 10,
+        "score": 5,
         "tags": [
           "中报扭亏",
           "诉讼"
@@ -12860,10 +12885,9 @@
       "cfo_to_asset": 1.33,
       "cf_queried": true,
       "news": {
-        "score": 20,
+        "score": 15,
         "tags": [
-          "三季报预增",
-          "回购"
+          "三季报预增"
         ]
       }
     },
@@ -16041,10 +16065,9 @@
       "cfo_to_asset": 2.13,
       "cf_queried": true,
       "news": {
-        "score": 20,
+        "score": 15,
         "tags": [
-          "中报预增",
-          "重组"
+          "中报预增"
         ]
       }
     },
