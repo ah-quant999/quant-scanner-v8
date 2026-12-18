@@ -10,11 +10,11 @@
 //    已登记于 PROTECTED_FILES.json，由 guard_protected_files.py 守卫。
 //
 // 生成器：build_sector_cycle_archive.py
-// 最后更新：2026-12-18 11:01:59
+// 最后更新：2026-12-18 11:17:34
 // ═══════════════════════════════════════════════════════════════════════
 
 window.SECTOR_CYCLE_ARCHIVE = {
-  "update_time": "2026-12-18 11:01:59",
+  "update_time": "2026-12-18 11:17:34",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -52,7 +52,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 15,
       "peak": 120,
       "peak_date": "12/14",
-      "total": 780,
+      "total": 781,
       "ongoing": true
     },
     {
@@ -136,14 +136,14 @@ window.SECTOR_CYCLE_ARCHIVE = {
     {
       "sector": "电力",
       "start": "11/30",
-      "end": "12/17",
+      "end": "12/18",
       "start_idx": 0,
-      "end_idx": 13,
-      "days": 14,
-      "hot_days": 14,
+      "end_idx": 14,
+      "days": 15,
+      "hot_days": 15,
       "peak": 12,
       "peak_date": "12/14",
-      "total": 79,
+      "total": 82,
       "ongoing": true
     },
     {
