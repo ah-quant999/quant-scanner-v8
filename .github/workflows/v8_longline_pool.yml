@@ -63,6 +63,26 @@ jobs:
     runs-on: [self-hosted, xiaojiu]
     timeout-minutes: 40
     steps:
+      # 2026-12-18 主人令「修」：与 v8_alpha_track.yml 同款三件套（跨境抖动/GBK吞引号/EAP=stop）。
+      # 预热步价值：快速区分「网络抖动」与「blob 按需取超时」两种死法（后者本网络下无解，
+      # 生产已由小九机本地任务 E:/v8_local_tasks/longline_daily.py 接管，本链仅人工兜底）。
+      # 4 拍退避（10s/20s/30s/40s）后仍不通则 loud 失败防假红；不恢复 cron（决策权在阿狸咪）。
+      - name: 预热 GitHub 连通（跨境抖动退避重试）
+        # 2026-12-18 血证（同 alpha_track run 50216273480/50216974161）：Windows runner 默认
+        # powershell.EXE 按 ANSI/GBK 读脚本（中文串可吞闭合引号致解析即炸）+ Actions 置
+        # EAP=stop（git stderr 即终止错误）。⇒ run 块一律 ASCII + 显式 EAP + 探测走 cmd /c。
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $ok = $false
+          for ($i = 1; $i -le 4; $i++) {
+            Write-Host "GitHub connectivity preheat attempt $i/4 ..."
+            cmd /c "git ls-remote https://github.com/ah-quant999/quant-scanner-v8.git HEAD >nul 2>&1"
+            if ($LASTEXITCODE -eq 0) { $ok = $true; Write-Host "preheat OK"; break }
+            Write-Host "attempt $i failed (exit $LASTEXITCODE), backoff and retry"
+            Start-Sleep -Seconds (10 * $i)
+          }
+          if (-not $ok) { Write-Host "##[error]GitHub preheat failed 4/4, abort to avoid false red"; exit 1 }
+
       # 2026-12-06 一劳永逸修复（三次全失败的根因）：
       #   ① fetch-depth 原为全量历史（0），每次 unshallow 拉全量，配合 .git/config 的 gc.auto=0，
       #      pack 只增不减堆到 66GB（远端仓库仅 3.38GB），最终 fetch 算不过来报
@@ -96,25 +116,31 @@ jobs:
           V8_ROOT: ${{ github.workspace }}
         run: python algorithms/gen_longline_pool.py
 
+      # 回写产物（2026-12-18 主人令「修」全面 ASCII 化：原「无变化，跳过提交」/user.name 中文值/
+      # commit message 是 GBK 吞引号致死雷——本链检出从未成功过所以从未暴露，同款修法见 alpha_track。
+      # 推送重试 1 拍 5s → 3 拍退避（10s/20s/40s）；中文说明一律放本注释层。）
       - name: 回写产物
         run: |
-          git config user.name "九宝量化·长线池"
+          $ErrorActionPreference = 'Continue'
+          git config user.name "jiubao-longline-bot"
           git config user.email "2814546@qq.com"
           git add data/LONGLINE_POOL.js raw_data/longline/state.json
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 0) {
-            Write-Host "无变化，跳过提交"
+            Write-Host "no changes, skip commit"
             exit 0
           }
-          git commit -m ("长线池每日更新 " + (Get-Date -Format 'yyyy-MM-dd'))
-          git pull --rebase --autostash origin main
-          if ($LASTEXITCODE -ne 0) {
-            git pull --rebase --autostash --strategy-option=theirs origin main
-          }
-          git push origin HEAD:main
-          if ($LASTEXITCODE -ne 0) {
-            Write-Host "首次推送失败，5 秒后重试一次"
-            Start-Sleep -Seconds 5
+          git commit -m ("longline pool daily " + (Get-Date -Format 'yyyy-MM-dd'))
+          # push retry x3 with backoff; rebase conflict keeps theirs; loud fail
+          $pushed = $false
+          for ($i = 1; $i -le 3; $i++) {
             git pull --rebase --autostash origin main
+            if ($LASTEXITCODE -ne 0) {
+              git pull --rebase --autostash --strategy-option=theirs origin main
+            }
             git push origin HEAD:main
+            if ($LASTEXITCODE -eq 0) { $pushed = $true; break }
+            Write-Host "push failed (attempt $i/3), retry after backoff"
+            Start-Sleep -Seconds (10 * $i)
           }
+          if (-not $pushed) { Write-Host "##[error]artifact push failed 3/3"; exit 1 }
