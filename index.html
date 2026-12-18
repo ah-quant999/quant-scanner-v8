@@ -3456,17 +3456,22 @@ function fmtSigned(v){
 
     <!-- 🆕 IF会员持仓择时（2026-10-15 主人令·图4建议①：中金所前20会员净空比z分数，逆向择时） -->
         <div class="card v8grp" id="grpObs" style="border-left:4px solid #94a3b8;margin-bottom:16px">
-      <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="ic">🌙</span>盘后观测 · 风险与位置 <span class="v8grp-badge amb">🗂 折叠 4 张 · 大盘层（持仓/宽度/股债/波动率）· 点标签切换</span></h3>
+      <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="ic">🌙</span>盘后观测 · 风险与位置 <span class="v8grp-badge amb">🗂 折叠 4 张 · 大盘层（持仓/波动率/宽度/股债）· 点标签切换</span></h3>
       <div class="grp-tabs">
         <button class="grp-tab active" onclick="v8GrpTab('grpObs',0)">🧭 IF会员持仓</button>
-        <button class="grp-tab" onclick="v8GrpTab('grpObs',1)">📊 市场宽度</button>
-        <button class="grp-tab" onclick="v8GrpTab('grpObs',2)">⚖️ 股债性价比</button>
-        <button class="grp-tab" onclick="v8GrpTab('grpObs',3)">🌡 波动率温度计</button>
+        <button class="grp-tab" onclick="v8GrpTab('grpObs',1)">🌡 波动率温度计</button>
+        <button class="grp-tab" onclick="v8GrpTab('grpObs',2)">📊 市场宽度</button>
+        <button class="grp-tab" onclick="v8GrpTab('grpObs',3)">⚖️ 股债性价比</button>
       </div>
       <div class="grp-pane active">
         <h3><span class="ic">🧭</span>IF 会员持仓择时 · <span class="fresh" id="cffexPosTime">—</span></h3>
       <div id="cffexPosBody"><div class="ipo-empty">加载中…</div></div>
       <div class="note">口径：净空占比 =（空单−多单）/（多单+空单），z 分数对 20 日均值；<b>逆向择时</b>——z≥+1 空头拥挤→偏多，z≤−1 多头拥挤→偏空/减仓。</div>
+      </div>
+      <div class="grp-pane">
+        <h3><span class="ic">🌡</span>波动率温度计 · 期权隐含波动率 · <span class="fresh" id="optionVolTime">—</span></h3>
+      <div id="optionVolBody"><div class="ipo-empty">加载中…</div></div>
+      <div class="note">口径：ATM IV = 上交所官方风险指标平值带（|Δ|∈[0.3,0.7]）中位数，z 分位基于 252 交易日；结构分化 = 科创50 IV − 50ETF IV（spread z，捕捉「权重降完、双创未收敛」）；PCR = 认沽/认购成交比（创业板为持仓比）。<b>只做情绪状态观测，不指方向，不是买卖信号。</b></div>
       </div>
       <div class="grp-pane">
         <h3><span class="ic">📊</span>市场宽度 · 新高家数 · <span class="fresh" id="breadthTime">—</span></h3>
@@ -3476,11 +3481,6 @@ function fmtSigned(v){
         <h3><span class="ic">⚖️</span>股债性价比 · 温度计 · <span class="fresh" id="eqbondTime">—</span></h3>
       <div id="eqbondBody"><div class="ipo-empty">加载中…</div></div>
       <div class="note">口径：ERP = 1 / 沪深300 PE_TTM − 10Y国债；股息利差 = A股股息率(估值源·代理口径) − 10Y国债。分位基于 1000 个交易日同日对齐样本；股债比价为沪深300 / 国债指数。<b>股息率为代理口径，与沪深300严格股息率不完全一致；温度计只做状态观测，不是机械买卖信号。</b></div>
-      </div>
-      <div class="grp-pane">
-        <h3><span class="ic">🌡</span>波动率温度计 · 期权隐含波动率 · <span class="fresh" id="optionVolTime">—</span></h3>
-      <div id="optionVolBody"><div class="ipo-empty">加载中…</div></div>
-      <div class="note">口径：ATM IV = 上交所官方风险指标平值带（|Δ|∈[0.3,0.7]）中位数，z 分位基于 252 交易日；结构分化 = 科创50 IV − 50ETF IV（spread z，捕捉「权重降完、双创未收敛」）；PCR = 认沽/认购成交比（创业板为持仓比）。<b>只做情绪状态观测，不指方向，不是买卖信号。</b></div>
       </div>
     </div>
     <!-- 🗂 2026-11-28 A4：原 5 张同组混装（大盘层 3 + 个股层 2），按对象轴拆为两行。
