@@ -1,8 +1,8 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-12-17",
   "a_data_date": "2026-12-17",
-  "update_time": "2026-12-18 18:08:41",
-  "source_time": "2026-12-18 18:08:37",
+  "update_time": "2026-12-18 20:31:35",
+  "source_time": "2026-12-18 19:47",
   "score": 62.7,
   "verdict": "偏活跃",
   "verdict_color": "#f59e0b",
@@ -25,9 +25,9 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "盘后",
-      "value": -1.81,
+      "value": -1.75,
       "unit": "%",
-      "detail": "大金融 relative_5d 均值 -1.81%（保险/多元金融/银行/证券）",
+      "detail": "大金融 relative_5d 均值 -1.75%（保险/多元金融/银行/证券）",
       "status": "❌弱势"
     },
     {
@@ -49,7 +49,7 @@ window.NATIONAL_TEAM = {
       "freq": "盘中",
       "value": 2.14,
       "unit": "×",
-      "detail": "华泰沪深300ETF 当日成交 147.2 亿 = 20日均 2.14×（非下跌日·放量不判护盘），覆盖 6/6 只",
+      "detail": "沪深300ETF华泰柏瑞(510300) 当日成交 147.2 亿 = 20日均 2.14×（非下跌日·放量不判护盘），覆盖 6/6 只",
       "status": "🟡中性"
     }
   ],
