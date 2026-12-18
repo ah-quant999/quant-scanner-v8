@@ -23,7 +23,7 @@
 
 数据源（全部新浪，避免东财 push2 限流导致周更失败）
   ETF    : fund_etf_hist_sina('sh512890')
-  个股   : stock_zh_a_daily(symbol='sh600015', adjust='')   ← 不复权，故意
+  个股   : stock_zh_a_hist_sina(symbol='sh600015', adjust='') ← 不复权，故意（1.20.46 起新名，旧名 stock_zh_a_daily 已移除）
   基准   : stock_zh_index_daily('sh000015')  上证红利指数（新浪 000922 是死数据，停在 2019）
   T0 价  : 取自 data/LONGLINE_POOL.js 的建仓价（与生成器同一口径，避免二次抓取不一致）
 """
@@ -74,7 +74,13 @@ def sina_series(code: str, is_etf: bool) -> pd.Series:
             if is_etf:
                 d = ak.fund_etf_hist_sina(symbol=sym)
             else:
-                d = ak.stock_zh_a_daily(symbol=sym, adjust="")
+                # 🔧 2026-12-18 一劳永逸（主人令）：akshare 1.20.46 移除 stock_zh_a_daily
+                #   （12-04/12-10/12-12 三轮 [FATAL] 血证），更名 stock_zh_a_hist_sina
+                #   同参同回；新名优先、旧名回退，云端/本地双版本兼容。
+                _fn = getattr(ak, "stock_zh_a_hist_sina", None) or getattr(ak, "stock_zh_a_daily", None)
+                if _fn is None:
+                    raise AttributeError("akshare 无 stock_zh_a_hist_sina 也无 stock_zh_a_daily")
+                d = _fn(symbol=sym, adjust="")
             d = d[["date", "close"]].copy()
             d["date"] = pd.to_datetime(d["date"]).dt.strftime("%Y-%m-%d")
             return pd.Series(pd.to_numeric(d["close"], errors="coerce").values, index=d["date"]).dropna()
