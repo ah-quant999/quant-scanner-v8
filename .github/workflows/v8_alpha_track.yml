@@ -44,10 +44,7 @@ jobs:
     #   的 lemoncat-cn（xiaojiu）本机 git 直连 GitHub schannel TLS 握手失败
     #   （家用机无稳定代理，两次手动派发均卡「检出 main」），故恢复 cn 标签。
     #   待 lemoncat-cn 本机 git 出口稳定后可再纳入（恢复 xiaojiu 标签参与）。
-    #   2026-12-18 追加：cn 标签不够——lemoncat-cn 也挂 cn 标签且其本机 git 直连
-    #   GitHub 彻底不通（预热 4/4 loud 失败实证），会抢走任务白白失败。
-    #   ⇒ 钉 alimi-cn 独占标签 cn-cn；本机 git 出口恢复后再改回 [self-hosted, cn]。
-    runs-on: [self-hosted, cn-cn]
+    runs-on: [self-hosted, cn]
     timeout-minutes: 30
     steps:
       # 2026-12-18 主人令「修」（网络工程诊断）：近 6 笔 runs 全死于下方「检出 main」的
@@ -118,8 +115,14 @@ jobs:
           }
           git commit -m ("alpha track weekly " + (Get-Date -Format 'yyyy-MM-dd'))
           # push retry x3 with backoff (10s/20s/40s); rebase conflict keeps theirs; loud fail
+          # 2026-12-18 run 50220025226 blood: an aborted run leaves .git/rebase-merge behind;
+          # every later "git pull --rebase" then fatals "already in another rebase",
+          # rebase never runs, branch stays behind remote, push rejects 3/3.
+          # => clean stale rebase state before each pull attempt.
           $pushed = $false
           for ($i = 1; $i -le 3; $i++) {
+            if (Test-Path .git\rebase-merge) { Remove-Item -Recurse -Force .git\rebase-merge; Write-Host "stale rebase-merge removed" }
+            if (Test-Path .git\rebase-apply) { Remove-Item -Recurse -Force .git\rebase-apply; Write-Host "stale rebase-apply removed" }
             git pull --rebase --autostash origin main
             if ($LASTEXITCODE -ne 0) {
               git pull --rebase --autostash --strategy-option=theirs origin main
