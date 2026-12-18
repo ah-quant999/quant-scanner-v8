@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-18 21:28",
- "generated": "2026-12-18 21:28",
+ "update_time": "2026-12-18 21:32",
+ "generated": "2026-12-18 21:32",
  "meta": {
-  "generated": "2026-12-18 21:28",
+  "generated": "2026-12-18 21:32",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 5,
   "days_with_consensus": 0,
@@ -1203,6 +1203,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "002432",
+      "name": "九安医疗",
+      "change_pct": 4.959,
+      "price": 63.5,
+      "category": "突破"
+     },
+     {
       "code": "600658",
       "name": "电子城",
       "change_pct": 9.949,
@@ -1275,6 +1282,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "加速"
      },
      {
+      "code": "002432",
+      "name": "九安医疗",
+      "change_pct": 4.959,
+      "price": 63.5,
+      "category": "加速"
+     },
+     {
       "code": "600658",
       "name": "电子城",
       "change_pct": 9.949,
@@ -1344,6 +1358,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "*ST皇庭",
       "change_pct": 5.263,
       "price": 2.2,
+      "category": "短线选股"
+     },
+     {
+      "code": "002432",
+      "name": "九安医疗",
+      "change_pct": 4.959,
+      "price": 63.5,
       "category": "短线选股"
      },
      {

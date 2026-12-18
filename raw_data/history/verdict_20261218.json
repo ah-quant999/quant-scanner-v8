@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "generated": "2026-12-18 18:58:04",
+ "generated": "2026-12-18 21:32:33",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
@@ -18,13 +18,13 @@
   "crisis": 30.9,
   "sh_close": 3619.74,
   "sh_chg": 0.1,
-  "zz1000_close": 6203.24,
+  "zz1000_close": 7945.96,
   "flow_in_cnt": 20,
   "top_sectors": [],
   "top_stocks": [
-   "江丰电子",
-   "优刻得",
-   "宏发股份"
+   "新产业",
+   "伊利股份",
+   "中国神华"
   ]
  },
  "checks_hit": 4,

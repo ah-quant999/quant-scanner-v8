@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-18 06:17:55",
+  "update_time": "2026-12-18 18:49:58",
   "pool_size": 0,
   "raw_pool_size": 0,
   "selected_size": 0,
@@ -9,54 +9,54 @@
   "items": [],
   "sentiment_meta": {
     "phase": "回暖",
-    "score": 71.0,
-    "delta_pct": 0.0,
+    "score": 68.0,
+    "delta_pct": 4.17,
     "advice": "🌱 情绪回暖：可适度参与，盯紧最高板扩展",
     "source": "LIMIT_UP_HEATMAP"
   },
   "sector_meta": {
     "top_in": [
       {
-        "name": "5G概念",
-        "type": "概念",
-        "net": 63.47
-      },
-      {
-        "name": "通信技术",
-        "type": "概念",
-        "net": 62.04
-      },
-      {
-        "name": "2026中报预增",
-        "type": "概念",
-        "net": 42.33
-      },
-      {
-        "name": "通信",
+        "name": "公用事业",
         "type": "行业",
-        "net": 37.58
+        "net": 12.65
       },
       {
-        "name": "通信设备",
+        "name": "电力",
         "type": "行业",
-        "net": 35.57
+        "net": 11.58
+      },
+      {
+        "name": "火力发电",
+        "type": "行业",
+        "net": 10.42
+      },
+      {
+        "name": "海南自贸",
+        "type": "概念",
+        "net": 8.79
+      },
+      {
+        "name": "核能核电",
+        "type": "概念",
+        "net": 8.36
       }
     ],
     "top_out": [
       {
-        "name": "小金属",
-        "type": "行业",
-        "net": -1.37
+        "name": "B股",
+        "type": "概念",
+        "net": -0.03
       },
       {
-        "name": "能源金属",
-        "type": "行业",
-        "net": -1.38
+        "name": "草甘膦",
+        "type": "概念",
+        "net": -0.03
       },
       {
-        "name": "汽车电子电气系统",
-        "type": "行业",
-        "net": -1.39
+        "name": "第四代半导体",
+        "type": "概念",
+        "net": -0.04
       }
     ]
   },
