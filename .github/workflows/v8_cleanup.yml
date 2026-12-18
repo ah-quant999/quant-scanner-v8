@@ -74,6 +74,10 @@ jobs:
             echo "ℹ️ DO_NOT_DELETE.js 内容无变化，跳过推送"
           else
             git commit -m "v8 cleanup: sync DO_NOT_DELETE.js $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+            # 🔧 2026-12-18 二次修（dispatch 血证：三次 push 全 non-FF）：runner checkout/数据
+            #   管线残留脏树会让 v8_git_push.sh 内的 pull --rebase 拒跑 —— 脏改动收进 stash
+            #   保存（不销毁），推完 pop 还原，后续 git add -A 步骤自会处理。
+            git stash push -m "v8-cleanup-runner-junk" || true
             _OK=0
             for _i in 1 2 3; do
               if bash v8_git_push.sh "https://x-access-token:${GIT_TOKEN}@github.com/ah-quant999/quant-scanner-v8.git" HEAD:main; then
@@ -81,8 +85,10 @@ jobs:
               fi
               echo "⚠️ 推送第 ${_i}/3 次失败，重取基底重试"
               git fetch origin main && git -c rebase.autoStash=true rebase origin/main || { git rebase --abort 2>/dev/null || true; }
+              git stash push -m "v8-cleanup-runner-junk" || true
               sleep 10
             done
+            git stash pop || true   # 还原 checkout 残留脏（后续清理步骤自会处理）
             if [ "${_OK}" != "1" ]; then
               echo "❌ DO_NOT_DELETE.js 三次推送全失败——假成功不容忍"
               exit 1
