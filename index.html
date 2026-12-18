@@ -12890,6 +12890,24 @@ function drawUpDownChart(){
       read += '<div style="font-size:11.5px;color:var(--txt);line-height:1.7;margin-top:4px"><b>结构分化：</b>科创50 IV − 50ETF IV = <b>'+(st.spread!=null?(st.spread*100).toFixed(1)+'pct':'--')+'</b>'
         + (st.diverge?'（spread z=<b style="color:#f59e0b">+'+st.diverge.z.toFixed(1)+'</b>）→ <b style="color:#f59e0b">权重已降完、双创仍在释放波动</b>':'（spread z='+(st.spreadZ!=null?st.spreadZ.toFixed(2):'--')+'，未极端）')
         + '，成长端弹性'+(st.diverge?'未收敛':'已收敛')+'</div>';
+      /* 🆕 2026-12-19 主人令（截图对照 12-18 设计稿）：补「六态阶段标注（全生命周期）」网格 —— 12-18 落地时漏实现，现按原设计补齐。
+         当前所处阶段高亮（边框+底色+亮字），其余灰显；⑥结构分化为旁注条件，可与主阶段并行点亮。 */
+      var _cells = [
+        ['① 高波恐慌', 'z≥+1.5 未回落', st.z!=null && st.z>=1.5, 'var(--up)', 'rgba(239,83,80,.12)'],
+        ['② 降波释放', 'z高位骤降 Δ<-0.3/5日', st.stage==='② 降波释放', '#f59e0b', 'rgba(245,158,11,.12)'],
+        ['③ 低波磨底', 'z<-1', st.stage==='③ 低波磨底', '#41c9ff', 'rgba(65,201,255,.12)'],
+        ['④ 低波钝化', 'z<-1 持续20日+', st.stage==='④ 低波钝化', '#94a3b8', 'rgba(148,163,184,.12)'],
+        ['⑤ 升波启动', '低位5日Δ>+0.5', st.stage==='⑤ 升波启动', '#f59e0b', 'rgba(245,158,11,.12)'],
+        ['⑥ 结构分化', 'spread z≥+1 旁注', !!st.diverge, '#c084fc', 'rgba(192,132,252,.12)']
+      ];
+      read += '<div style="font-size:11.5px;color:var(--dim);margin-top:10px;margin-bottom:5px">六态阶段标注（全生命周期）</div>'
+        + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">'
+        + _cells.map(function(c){
+            var on=c[2];
+            return '<div style="border:1px solid '+(on?c[3]:'rgba(255,255,255,.10)')+';background:'+(on?c[4]:'transparent')+';border-radius:8px;padding:6px 9px">'
+              + '<div style="font-size:12px;font-weight:700;color:'+(on?c[3]:'var(--sub)')+'">'+c[0]+'</div>'
+              + '<div style="font-size:10.5px;color:'+(on?'var(--txt)':'var(--dim)')+';margin-top:2px">'+c[1]+'</div></div>';
+          }).join('') + '</div>';
     }
     var pcr = (last && last.pcr) || {};
     var pcrCells = [
@@ -12908,6 +12926,44 @@ function drawUpDownChart(){
     else { var $t=document.getElementById('optionVolTime'); if($t) $t.textContent=(d.update_time||'').slice(5,16)||'—'; }
   }
   window.renderOptionVolThermo = renderOptionVolThermo;
+
+  /* ═══ 🌡 波动率温度计 · 简要卡（2026-12-19 主人令截图：控制台暂未上架要一张简版，样式对齐 today.html「市场温度计」卡）═══
+     单一真源 __optionVolStage()（禁止两套实现）；容器 optionVolBriefBody 由 renderUnlisted 研判类骨架按需创建，
+     元素缺失时静默早退（boot 阶段 safe 调用不炸）。无数据整卡隐藏不产空壳。 */
+  window.__renderOptionVolBrief = function(){
+    var $b = document.getElementById('optionVolBriefBody');
+    if(!$b) return;
+    var d = window.OPTION_VOL || {};
+    var st = window.__optionVolStage();
+    var $c = document.getElementById('optionVolBriefCard');
+    if(!st){ if($c) $c.style.display='none'; return; }
+    if($c) $c.style.display='';
+    var pct = (st.z!=null) ? Math.max(2, Math.min(98, (st.z+2)/4*100)) : 50;
+    var h = '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">'
+      + '<span style="font-size:12.5px;color:var(--txt)">'+(st.latest_d||'--')+' · 平值IV <b>'+(st.iv!=null?(st.iv*100).toFixed(1)+'%':'--')+'</b>'
+      + ' · z <b style="font-size:15px;color:'+st.col+'">'+(st.z!=null?st.z.toFixed(2):'--')+'</b>'
+      + (st.d5!=null?' · 5日Δ <b>'+(st.d5>=0?'+':'')+st.d5.toFixed(2)+'</b>':'')
+      + '</span>'
+      + '<span style="font-size:11.5px;font-weight:700;color:'+st.col+';border:1px solid '+st.col+';border-radius:14px;padding:2px 10px;white-space:nowrap">'+st.stage+'</span></div>';
+    h += '<div style="position:relative;margin:9px 0 2px">'
+      + '<div style="height:14px;border-radius:6px;overflow:hidden;display:flex">'
+      + '<div style="flex:25;background:#41c9ff;opacity:.55"></div>'
+      + '<div style="flex:25;background:#2dd4bf;opacity:.5"></div>'
+      + '<div style="flex:22;background:var(--sub);opacity:.4"></div>'
+      + '<div style="flex:16;background:#f59e0b;opacity:.55"></div>'
+      + '<div style="flex:12;background:var(--up);opacity:.55"></div></div>'
+      + '<div style="position:absolute;left:'+pct.toFixed(1)+'%;top:-3px;width:2px;height:20px;background:var(--txt)"></div></div>'
+      + '<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-bottom:2px"><span>−2 低波</span><span>0 中性</span><span>+2 高波</span></div>';
+    var dv = st.diverge
+      ? '；<b style="color:#f59e0b">结构分化</b>：科创50 IV − 50ETF IV = '+(st.spread!=null?(st.spread*100).toFixed(1)+'pct':'--')+'（spread z=+'+st.diverge.z.toFixed(1)+'）→ 权重已降完、双创仍在释放波动'
+      : '';
+    h += '<div style="font-size:11.5px;color:var(--txt);border:1px dashed rgba(65,201,255,.3);border-radius:8px;padding:8px 10px;margin-top:8px;line-height:1.7">'
+      + '<b style="color:'+st.col+'">解读：</b>'+st.stage+'（z='+(st.z!=null?st.z.toFixed(2):'--')+'）→ '+st.txt+dv
+      + ' <span style="color:var(--dim)">（样本 '+st.n+' 交易日，z 分位可信；只做状态观测，不指方向）</span></div>';
+    $b.innerHTML = h;
+    var $f = document.getElementById('optionVolBriefFresh');
+    if($f) $f.textContent = '更新于 '+(d.update_time||'—')+' 盘后';
+  };
 
   /* ---- 6c. 股债性价比温度计（2026-11-18 主人令：同 IF持仓/市场宽度卡风格） ---- */
   function renderEqbondAttraction(d){
@@ -13840,6 +13896,7 @@ window.showRestrictedItems = showRestrictedItems;
     safe(window.renderCffexPosition, window.CFFEX_POSITION || {});  // 🆕 2026-10-15 IF会员持仓择时
     safe(window.renderEqbondAttraction, window.EQBOND_ATTRACTION || {});  // 🆕 2026-11-18 股债性价比温度计
     safe(window.renderOptionVolThermo, window.OPTION_VOL || {});  // 🌡 波动率温度计（2026-12-18 主人令）
+    safe(window.__renderOptionVolBrief, window.OPTION_VOL || {});  // 🌡 简要卡（暂未上架研判类；骨架未建时早退，进页由派发器触发）
     safe(window.renderFuturesMain, window.FUTURES_REALTIME || window.CFFEX_HOLDINGS || {});
     safe(window.renderBondFutures, window.BOND_FUTURES || {});
     safe(window.renderSectorTech, window.SECTOR_TECH_JUDG || {});
@@ -16100,7 +16157,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
       // 🚚 2026-11-24 主人令：增持榜回测→盘后数据页（switchSec('ph')）、现金流回测→个股类（stock 名单），
       //   两函数原独立卡撤壳并入主卡，研判类名单移除二者。
       var lists = {
-        research: ['__renderComprehensiveSynthesis', '__renderMarketState', 'renderSectorTech', '_fillEtfFlowObs'],
+        research: ['__renderComprehensiveSynthesis', '__renderMarketState', 'renderSectorTech', '__renderOptionVolBrief', '_fillEtfFlowObs'],
         stock: ['_fillLuLeaders', '_fillSectorLeaders', '_fillEtfMap', '_fillFrLeaders', '__renderThemeValue', '_fillUsHkMap']
       };
       var names = lists[tab] || lists.research;
@@ -16336,6 +16393,15 @@ h += '<div class="card" id="etfFlowObsCard" style="display:none;margin-bottom:16
    + '<span class="fresh" id="etfFlowObsFresh">&#x2014;</span>'
    + '<span style="font-size:12px;color:var(--dim)">观测类 &#183; Wind 口径 &#183; 主备双源</span></div>'
    + '<div id="etfFlowObsBody"><div class="note">加载中&#x2026;</div></div></div>';
+
+// 🌡 2026-12-19 主人令（截图）：暂未上架研判类加「波动率温度计 · 简要」卡 —— 样式对齐 today.html「市场温度计」，
+//   数据源同 grpObs 主卡（window.OPTION_VOL，单一真源 __optionVolStage）；无数据整卡隐藏不产空壳。
+h += '<div class="card" id="optionVolBriefCard" style="display:none;margin-bottom:16px;border-left:4px solid #41c9ff">'
+   + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">'
+   + '<span style="font-size:15px;font-weight:700;color:#41c9ff">&#x1F321; 波动率温度计 &#183; 简要</span>'
+   + '<span class="fresh" id="optionVolBriefFresh">&#x2014;</span>'
+   + '<span style="font-size:12px;color:var(--dim)">观测类 &#183; 上交所官方平值IV &#183; 简版</span></div>'
+   + '<div id="optionVolBriefBody"><div class="note">加载中&#x2026;</div></div></div>';
 
 h += '</div>'; // /ulPaneResearch（研判类子页）
 
