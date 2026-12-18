@@ -1,8 +1,8 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-12-17",
   "a_data_date": "2026-12-17",
-  "update_time": "2026-12-18 18:01:03",
-  "source_time": "2026-12-18 17:45:34",
+  "update_time": "2026-12-18 18:08:41",
+  "source_time": "2026-12-18 18:08:37",
   "score": 62.7,
   "verdict": "偏活跃",
   "verdict_color": "#f59e0b",
@@ -49,7 +49,7 @@ window.NATIONAL_TEAM = {
       "freq": "盘中",
       "value": 2.14,
       "unit": "×",
-      "detail": "沪深300ETF华泰柏瑞(510300) 当日成交 147.2 亿 = 20日均 2.14×（非下跌日·放量不判护盘），覆盖 5/6 只",
+      "detail": "华泰沪深300ETF 当日成交 147.2 亿 = 20日均 2.14×（非下跌日·放量不判护盘），覆盖 6/6 只",
       "status": "🟡中性"
     }
   ],
