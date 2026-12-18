@@ -92,7 +92,13 @@ def sina_series(code: str, is_etf: bool) -> pd.Series:
 
 def bench_series() -> pd.Series:
     ak = _ak()
-    d = ak.stock_zh_index_daily(symbol=BENCH_SYM)
+    # 🔧 2026-12-18 一劳永逸：akshare 1.20.44 起移除 stock_zh_index_daily（dispatch 血证：
+    #   12-18 09:29 轮个股修复后倒在基准指数上），更名 index_zh_daily_sina 同参同回；
+    #   新名优先、旧名回退，云端/本地双版本兼容。
+    _fn = getattr(ak, "stock_zh_index_daily", None) or getattr(ak, "index_zh_daily_sina", None)
+    if _fn is None:
+        raise AttributeError("akshare 无 stock_zh_index_daily 也无 index_zh_daily_sina")
+    d = _fn(symbol=BENCH_SYM)
     d = d[["date", "close"]].copy()
     d["date"] = pd.to_datetime(d["date"]).dt.strftime("%Y-%m-%d")
     return pd.Series(pd.to_numeric(d["close"], errors="coerce").values, index=d["date"]).dropna()
