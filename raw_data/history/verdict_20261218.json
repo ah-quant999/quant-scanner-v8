@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "generated": "2026-12-18 16:01:53",
+ "generated": "2026-12-18 17:11:24",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
@@ -12,12 +12,12 @@
   "senti_score": 68.0,
   "zt": 50,
   "max_ladder": 3,
-  "up": 567,
-  "down": 1705,
-  "breadth": 0.24955985915492956,
-  "crisis": 39.5,
-  "sh_close": 3609.89,
-  "sh_chg": -0.17,
+  "up": 726,
+  "down": 1527,
+  "breadth": 0.322237017310253,
+  "crisis": 30.9,
+  "sh_close": 3619.74,
+  "sh_chg": 0.1,
   "zz1000_close": 6203.24,
   "flow_in_cnt": 20,
   "top_sectors": [],
@@ -27,12 +27,12 @@
    "宏发股份"
   ]
  },
- "checks_hit": 3,
+ "checks_hit": 4,
  "checks_total": 8,
  "list_gate_ok": true,
  "list_gate_why": "榜单有效",
  "forward_ref": {
-  "sh_close": 3609.89,
+  "sh_close": 3619.74,
   "date": "2026-12-18"
  }
 }
