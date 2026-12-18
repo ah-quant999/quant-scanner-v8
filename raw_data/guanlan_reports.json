@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-18 21:24:17",
+  "update_time": "2026-12-18 22:27:13",
   "count": 20,
   "date_range": "2026-12-17 ~ 2026-12-18",
   "reports": [
@@ -188,7 +188,7 @@
       "date": "2026-12-18",
       "stocks": [
         {
-          "name": "3759",
+          "name": "康龙化成",
           "code": "3759",
           "full_code": "3759.HK",
           "exchange": "HK",
