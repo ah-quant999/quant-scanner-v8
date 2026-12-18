@@ -14,7 +14,7 @@ fetch_option_vol.py — 波动率温度计数据链（2026-12-18 主人令「这
   标的   : 510050(50ETF) / 510300(300ETF) / 588000(科创50) / 159915(创业板ETF,仅PCR)
 
 模式:
-  默认            增量抓今日(非交易日/未收盘→数据空, 静默 exit 0, 幂等防倒退)
+  默认            增量抓最近 3 个交易日缺失日期(当日未出→次日自愈补漏, 幂等防倒退)
   --backfill N    回填最近 N 个交易日中缺失的日期(限速 1.2s/请求, 断点续跑)
 
 纪律:
@@ -182,7 +182,10 @@ def main():
     if args.backfill > 0:
         targets = trade_dates_backfill(args.backfill)
     else:
-        targets = [ddate.today().strftime("%Y%m%d")]
+        # 增量模式: 抓最近 3 个交易日中缺失的日期(自愈漏抓)。
+        # 背景: 上交所盘后风险指标偶晚于 16:45 发布, 只抓当天会永久漏掉当日点;
+        # existing 过滤 + merge_state 只增不改保证幂等, 已有 IV 的日期不会重抓。
+        targets = trade_dates_backfill(3)
 
     existing = {d for d, r in state.get("dates", {}).items() if r.get("iv")}
     targets = [d for d in targets if d not in existing]
