@@ -147,7 +147,7 @@ window.__domReadyFns=[];
     <script src="data/MARKET_VERDICT.js?v=5cea36124a" defer></script>
     <!-- 🎯 2026-11-26 主人拍板：今日作战指令·唯一裁决卡（gen_verdict.py，纯合成器零新预测；
          仓位 = min(攻防档位, 情绪闸门, 风控系数)；数据落 raw_data/verdict.json，口径见逻辑详解页） -->
-    <script src="data/V8_VERDICT.js?v=6419517a3d" defer></script>
+    <script src="data/V8_VERDICT.js?v=7c8a1626a5" defer></script>
     <script src="data/SECTOR_FUND_FLOW.js?v=67aba8e3e9" defer></script>
     <script src="data/SECTOR_NEWS.js?v=4784b97792" defer></script>
     <script src="data/ETF_NET_SUBSCRIPTION.js?v=804798acca" defer></script>
@@ -176,7 +176,7 @@ window.__domReadyFns=[];
 <script src="data/CONCEPT_RANKING.js?v=547dceeebd" defer></script>
 <!-- 2026-09-02 08:57 主人令：恢复 3 卡到「暂未上架」平铺（renderUnlisted 已重建 body+fill）；此处恢复对应数据注入（数据文件 main 上确实存在） -->
 <script src="data/INDEX_QUOTES.js?v=e7ccc66e84" defer></script>
-<script src="data/AI_MARKET_BRIEF.js?v=499253d30f" defer></script>
+<script src="data/AI_MARKET_BRIEF.js?v=24051192ba" defer></script>
 <script src="data/MARGIN_DATA.js?v=bcfc55d9cd" defer></script>
 <script src="data/CFFEX_HOLDINGS.js?v=bde258dd65" defer></script>
 <script src="data/FUTURES_REALTIME.js?v=7be66f8691" defer></script>
@@ -238,7 +238,7 @@ window.__domReadyFns=[];
     <!-- 🆕 2026-11-22 主人令：回调池前瞻跟踪台账（gen_pullback_pool.py 同链产出 → data/PULLBACK_TRACK.js，回调池卡展示 T+5/T+20 真实回填战报） -->
     <script src="data/PULLBACK_TRACK.js?v=61162b6df1" defer></script>
     <!-- 🚀 2026-09-18 主人令：补 SECTOR_LEADERS 注入（09-17 建卡漏注入=恒不渲染死块；主升/启动板块·龙头股 独立卡用） -->
-    <script src="data/SECTOR_LEADERS.js?v=42583b248e" defer></script>
+    <script src="data/SECTOR_LEADERS.js?v=989cf3fd41" defer></script>
         <!-- 🚀 板块龙头领涨（SECTOR_LEADERS）观测卡数据源见上方 209 行注入 -->
     <!-- 2026-08-30 删除 data/PORTFOLIO_COST.js：与 PORTFOLIO_DATA 重复且更陈旧，持仓成本统一从 PORTFOLIO_DATA 读取 -->
     <script src="data/PORTFOLIO.js?v=845cdf1d88" defer></script>
@@ -1421,7 +1421,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/SH_FIB.js?v=39f1f80ff4" defer></script>
 <!-- 🗑 2026-09-15 主人令：统计链路整链下线——本卡已改读 window.MAHORO_INSIGHTS 直供实情解析，
      故不再注入 AI_INSIGHTS_COMPARE 数据文件（文件本身连同 fetcher 一并从仓库删除）。 -->
-<script src="data/WAVE_ELLIOTT.js?v=4cc5db997d" defer></script>
+<script src="data/WAVE_ELLIOTT.js?v=d9dcf5c8cd" defer></script>
 <script src="data/SZ_FIB.js?v=5b651519c5" defer></script>
 <script src="data/SECTOR_RS.js?v=f891be6ccf" defer></script>
 <!-- 🆕 2026-11-27 主人令 P1：板块共振度 absorb ratio（PC1 解释占比），数据端 v8/gen_sector_resonance.py 产出 -->
@@ -15032,7 +15032,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
    注入行 ⇒ window.SECTOR_LEADERS 恒 undefined、整块恒不渲染（死块）。本版三项全治：
      ① 生成器 scripts/fetch_sector_leaders.py 扩 主升+启动（板块带 phase 字段）；
      ② 独立卡置于「概念/行业 → ETF·龙头 参考」卡上方（#sectorLeadersCard）；
-     ③ index.html 补 <script src="data/SECTOR_LEADERS.js?v=42583b248e"> 注入。
+     ③ index.html 补 <script src="data/SECTOR_LEADERS.js?v=989cf3fd41"> 注入。
    口径：主升=5日>3%且20日>5%；启动=5日>1.5%且20日>-8%（与「板块资金趋势」卡/生成器 _phase_of 三处同规则）。
    ⚠️ 护栏：无数据 ⇒ 卡保持 display:none（不产出空壳卡）；body.innerHTML 幂等重渲（重复调用不叠加）。 */
   /* ═══ 🌙 2026-09-19 主人令：隔夜美股强势 → A股/港股 映射 · 填充函数 ═══
@@ -21076,7 +21076,7 @@ window.__renderV8CalToday();
   try{ window._v8ResUrl = _v8ResUrl; }catch(e){}
   var BIG=[
     {name:'STOCK_LIST',    url:'data/STOCK_LIST.js?v=de74bc3ede', fallbacks:[A2_CDN+'STOCK_LIST.js']},
-    {name:'STOCK_QUOTE',   url:'data/STOCK_QUOTE.js?v=f409312b57', fallbacks:[A2_CDN+'STOCK_QUOTE.js']},
+    {name:'STOCK_QUOTE',   url:'data/STOCK_QUOTE.js?v=c6ef301764', fallbacks:[A2_CDN+'STOCK_QUOTE.js']},
     {name:'LHB_HISTORY',   url:'data/LHB_HISTORY.js?v=235bbd6063', fallbacks:[A2_CDN+'LHB_HISTORY.js']}
   ];
   function loadOne(item, done){
