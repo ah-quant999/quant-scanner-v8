@@ -147,7 +147,7 @@ window.__domReadyFns=[];
     <script src="data/MARKET_VERDICT.js?v=d1db1e1e55" defer></script>
     <!-- 🎯 2026-11-26 主人拍板：今日作战指令·唯一裁决卡（gen_verdict.py，纯合成器零新预测；
          仓位 = min(攻防档位, 情绪闸门, 风控系数)；数据落 raw_data/verdict.json，口径见逻辑详解页） -->
-    <script src="data/V8_VERDICT.js?v=5c9621d8d9" defer></script>
+    <script src="data/V8_VERDICT.js?v=d7be6b4586" defer></script>
     <script src="data/SECTOR_FUND_FLOW.js?v=0963bc7212" defer></script>
     <script src="data/SECTOR_NEWS.js?v=4784b97792" defer></script>
     <script src="data/ETF_NET_SUBSCRIPTION.js?v=e57398db2d" defer></script>
@@ -175,7 +175,7 @@ window.__domReadyFns=[];
 <script src="data/CONCEPT_RANKING.js?v=8aeb2cad4a" defer></script>
 <!-- 2026-09-02 08:57 主人令：恢复 3 卡到「暂未上架」平铺（renderUnlisted 已重建 body+fill）；此处恢复对应数据注入（数据文件 main 上确实存在） -->
 <script src="data/INDEX_QUOTES.js?v=279c005555" defer></script>
-<script src="data/AI_MARKET_BRIEF.js?v=326040ec88" defer></script>
+<script src="data/AI_MARKET_BRIEF.js?v=4061ab352b" defer></script>
 <script src="data/MARGIN_DATA.js?v=b368de7b8c" defer></script>
 <script src="data/CFFEX_HOLDINGS.js?v=bde258dd65" defer></script>
 <script src="data/FUTURES_REALTIME.js?v=64a4dd6117" defer></script>
@@ -1445,7 +1445,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/OPTIMIZED_STRATEGY.js?v=4a2081aa7c" defer></script>
 <script src="data/EXPERIMENT.js?v=3ef4b2a5bf" defer></script>
 <!-- 🆕 2026-12-03 长线池（3 红利ETF + 2 个股）· 每日只更新价格不复排名，gen_longline_pool.py 产出 --><!-- 🔒 持仓数据只在私有控制台加载；公开站不注入（head 闸门判定），避免持仓被公开站直接拉到 -->
-<script>if(window.__V8_OPS__)document.write('<script src="data/LONGLINE_POOL.js?v=eb5f49ffb5" defer><\/script>');</script><!-- 📈 2026-12-03 超额跟踪（周更）：只含聚合口径不含个券，仍只在控制台加载（与持仓同源，不给公开站） --><script>if(window.__V8_OPS__)document.write('<script src="data/ALPHA_TRACK.js?v=8fb9c9bbdb" defer><\/script>');</script><script src="data/FINAL_RECOMMEND_DATA.js?v=4e79e17f89" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=ea941b31ae" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=c588c2a15d" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
+<script>if(window.__V8_OPS__)document.write('<script src="data/LONGLINE_POOL.js?v=eb5f49ffb5" defer><\/script>');</script><!-- 📈 2026-12-03 超额跟踪（周更）：只含聚合口径不含个券，仍只在控制台加载（与持仓同源，不给公开站） --><script>if(window.__V8_OPS__)document.write('<script src="data/ALPHA_TRACK.js?v=0fd93ab924" defer><\/script>');</script><script src="data/FINAL_RECOMMEND_DATA.js?v=4e79e17f89" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=ea941b31ae" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=c588c2a15d" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
 <script src="data/V8_POOL_TRACKER.js?v=aa158248ca" defer></script>
     <script src="data/IMA_STRONG_STOCK.js?v=7004722157" defer></script>
     <script src="data/NATIONAL_TEAM.js?v=fefc6e9457" defer></script>
