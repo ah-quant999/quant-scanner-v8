@@ -5336,3 +5336,20 @@ items:
       ⑧ 主站最终推荐卡只数 = FINAL_RECOMMEND_DATA.top_n（非固定 3），卡面无信号时不再出现「金钻+缠论共振」标签。
     updated: "2026-12-17 20:47"
     updated_by: 阿狸咪的工程师
+  - id: algo-chronic-fails-kline-citic-factorlab-1218
+    status: todo
+    owner: 小九的工程师
+    title: algo 链三脚本慢性失败（refresh_kline_freshness 超时 / citic_pe baostock 异常 / factor_lab_gen logout failed），citic_pe 产物卡 12-17
+    note: >-
+      阿狸咪 2026-12-18 22:13 巡检发现（commits API 回溯 12-16 起），HANDOFF 此前无挂账 ⇒ 首次登记：
+      ① refresh_kline_freshness.py「超时 >40min」慢性复发：只要跑 50 脚本大链必超时
+      （12-16 19:14 / 12-17 19:04 / 12-17 21:41 / 12-18 00:06 各轮 + 12-18 凌晨 00:58~07:37 连续 4 轮），
+      非偶发抖动，疑脚本自身或上游 kline 拉取结构性变慢。
+      ② v8/fetch_citic_pe.py baostock 登录/查询异常：12-16 6 连败、12-17 恢复、12-18 21:17 档再败 ⇒
+      raw_data/citic_pe_history.json ut=2026-12-17 21:40:29、末行 d=2026-12-17，12-18 收盘增量缺失（落后 1 个交易日）。
+      ③ v8/factor_lab_gen.py 间歇失败：12-16「主板 universe 异常过少」、12-18 21:17「logout failed!」（疑同 baostock 会话）⇒
+      data/FACTOR_LAB.js ut=2026-12-18 07:03 / data_date=2026-12-17，12-18 盘后刷新缺失。
+      三脚本均在自托管 runner（baostock 需境内网络）⇒ 归小九机处置；阿狸咪不派发不重试（派发时无 ≥2 pending 堆积）。
+      证据详见 docs/ops/handover/2026-12-18_2226_阿狸咪给小九_algo链三脚本慢性失败挂账.md。
+    updated: "2026-12-18 22:26"
+    updated_by: 阿狸咪的工程师
