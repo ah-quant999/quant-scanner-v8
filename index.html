@@ -139,15 +139,15 @@ window.__domReadyFns=[];
 
     <script src="data/ETF_INTRADAY_HEAT.js?v=9a3931d453" defer></script>
     <!-- 🆕 2026-11-23 主人拍板：ETF 量能配速+局部异动灯（gen_etf_pace.py，盘中链重算；口径见逻辑详解页） -->
-    <script src="data/ETF_PACE.js?v=aea85ff860" defer></script>
+    <script src="data/ETF_PACE.js?v=03677d5c92" defer></script>
     <!-- 🆕 2026-11-24 主人拍板：市场攻防档位·五信号合成（gen_market_regime.py，实验卡链重算；口径见逻辑详解页）。
          ⚠️ 命名=MARKET_TACTIC：MARKET_REGIME 已被利率板块推荐框架占用（gen_invest_avoid.py），勿撞。 -->
-    <script src="data/MARKET_TACTIC.js?v=74d78fecda" defer></script>
+    <script src="data/MARKET_TACTIC.js?v=b55769164a" defer></script>
     <!-- 🔍 2026-11-24 主人拍板：全站综合解析·15源加权合成（gen_market_verdict.py，实验卡链重算；口径见逻辑详解页） -->
-    <script src="data/MARKET_VERDICT.js?v=e32e9d3c20" defer></script>
+    <script src="data/MARKET_VERDICT.js?v=153341f781" defer></script>
     <!-- 🎯 2026-11-26 主人拍板：今日作战指令·唯一裁决卡（gen_verdict.py，纯合成器零新预测；
          仓位 = min(攻防档位, 情绪闸门, 风控系数)；数据落 raw_data/verdict.json，口径见逻辑详解页） -->
-    <script src="data/V8_VERDICT.js?v=c4b82342c7" defer></script>
+    <script src="data/V8_VERDICT.js?v=537c3cd80c" defer></script>
     <script src="data/SECTOR_FUND_FLOW.js?v=67aba8e3e9" defer></script>
     <script src="data/SECTOR_NEWS.js?v=4784b97792" defer></script>
     <script src="data/ETF_NET_SUBSCRIPTION.js?v=804798acca" defer></script>
@@ -165,6 +165,7 @@ window.__domReadyFns=[];
     <script src="data/MACRO_DATA.js?v=47339e7825" defer></script>
     <!-- 🔮 2026-10-05 主人令：未来预测子TAB（牛转熊指标观测台）数据，gen_market_thermo.py 日更 -->
     <script src="data/MARKET_THERMO.js?v=5a1daddf1f" defer></script>
+    <script src="data/OPTION_VOL.js?v=20261218a" defer></script><!-- 🌡 波动率温度计（2026-12-18 主人令「这个很好，就这么做」：上交所官方平值IV+沪深PCR） -->
     <script src="data/MACRO_BRIEF.js?v=71ec51e568" defer></script>
     <!-- 🗑 2026-09-30 主人令：「宏观景气背景 · K 型分层」整卡退役（巡检自动化已消亡、09-23 后死数据；生产者/渲染/派发/时窗一并清理，见 git 历史） -->
     <script src="data/NT_DATA.js?v=43e369fd3d" defer></script>
@@ -226,7 +227,7 @@ window.__domReadyFns=[];
          后端 update_v8.py::_emit_freshness_status_js() 每次 build 都生成 data/FRESHNESS_STATUS.js，
          前端 renderTaskSchedule()（L10793）与 logic.html 同函数真读 window.FRESHNESS_STATUS.check_time
          作时间候选，但此前从未注入 ⇒ 后端产了、前端永远拿不到。 -->
-    <script src="data/FRESHNESS_STATUS.js?v=b743ff9fe3" defer></script>
+    <script src="data/FRESHNESS_STATUS.js?v=13f15c530f" defer></script>
   <script src="data/AVG_PRICE_DATA.js?v=9854bddf96" defer></script>
     <!-- 🗑 2026-11-27：CONCEPT_ETF_MAP 注入已停（卡片下线，前端无消费方）；data/CONCEPT_ETF_MAP.js 文件保留备查。 -->    <!-- 🆕 2026-11-21 主人令「指标审计·一劳永逸」：backtest_expectancy 回测产物发布为 data/*.js，
          消除指标计分卡 P2 显示层硬表镜像滞后（09-20 镜像 vs 11-21 实测：机构变红/上涨趋势方向翻转+异号弃用）；
@@ -1483,9 +1484,9 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <!-- 2026-08-31 精简：data/CANDIDATE_QUOTES.js（31.5 KB）前端零引用，停止注入（省 31.5 KB） -->
 <script src="data/RUNNER_STATUS.js?v=23bb1b9158" defer></script>
 <script src="data/HB_XIAOJIU.js?v=2c936dea8b" defer></script>
-    <script src="data/AUDIT_TRAIL.js?v=cde76c2ae2" defer></script>
-<script src="data/HEALTH_CHECK.js?v=aae1a18fd4" defer></script>
-    <script src="data/COMMODITY_ELASTICITY.js?v=ef54e71466" defer></script>
+    <script src="data/AUDIT_TRAIL.js?v=f30badf7b9" defer></script>
+<script src="data/HEALTH_CHECK.js?v=408c628c50" defer></script>
+    <script src="data/COMMODITY_ELASTICITY.js?v=e1f09fad41" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
     <script src="data/KONDRATIEV.js?v=0d58608fdf" defer></script>
     <!-- 📊 2026-11-23 10:00 主人打包令·任务A：增持榜回测数据源，gen_shareholder_increase_backtest.py 上游全量增持公告真实回测 -->
@@ -2198,13 +2199,13 @@ window.STRATEGY_WALKFORWARD = {
          供「🧮 每日指标计算」卡读 P5 段闸门真值（指标库页唯一消费者）。
          映射见 update_v8.py DATA_SOURCES: factor_walkforward.json → FACTOR_WALKFORWARD。 -->
     <script src="data/FACTOR_WALKFORWARD.js?v=d2e837220a" defer></script>
-    <script src="data/SENTIMENT_CYCLE.js?v=1348df05a2" defer></script>
+    <script src="data/SENTIMENT_CYCLE.js?v=08f956f1f2" defer></script>
     <!-- 🗑 2026-11-30 主人令：政策事件路径卡已删 ⇒ data/INDEX_HISTORY.js 注入一并摘除（原仅本卡消费）。 -->
-    <script src="data/STOCK_MOMENTUM_STATE.js?v=c0d9b9774f" defer></script>
-    <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=bea92db984" defer></script>
+    <script src="data/STOCK_MOMENTUM_STATE.js?v=ff397f0853" defer></script>
+    <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=01668ea8b3" defer></script>
     <script src="data/MOMENTUM_FILTER.js?v=ceec03cb68" defer></script>
     <!-- 2026-09-02 主人令：策略回顾统一收纳全部算法回测，新增四量/全站/CRDS 回测注入 -->
-    <script src="data/IMA_STRONG_BACKTEST.js?v=82083d77b3" defer></script><!-- 🆕 2026-10-14 主人令「IMA 卡马上补 v2」：v1 112 ∪ v2 期归档 68 ∪ 最新 = 188 笔真实信号流（raw_data/ima_strong_history_v2.json 持久归档 + backtest_life_cards.py 合并装载） -->
+    <script src="data/IMA_STRONG_BACKTEST.js?v=3c8c14bc42" defer></script><!-- 🆕 2026-10-14 主人令「IMA 卡马上补 v2」：v1 112 ∪ v2 期归档 68 ∪ 最新 = 188 笔真实信号流（raw_data/ima_strong_history_v2.json 持久归档 + backtest_life_cards.py 合并装载） -->
     <!-- 🗑 2026-10-23 主人令：量质双擎（LQSQ）整支下架；🗑 2026-11-04 主人令：资金异动三指标（FF3 · 第四支自研算法）经独立回测差（胜率 T+1 44.8%/T+3 40%/T+5 33.3%/T+20 0%、平均收益全空）且三指标已并入指标库主评分 P5（amt60/turntrend/ivol60 纯加分项、跨期验证 验证 PASS）→ 整支下架删除（前端挂载 + 后端脚本 gen_ff3_ranksum.py/ff3_upgrade_backtest.py + data/FF3_RANKSUM_*.js + raw_data/ff3_ranksum_*.json 全部清除）。 -->
 <!-- build-bump: 2026-08-15T18:35:00+08:00 force-refresh -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
@@ -3455,11 +3456,12 @@ function fmtSigned(v){
 
     <!-- 🆕 IF会员持仓择时（2026-10-15 主人令·图4建议①：中金所前20会员净空比z分数，逆向择时） -->
         <div class="card v8grp" id="grpObs" style="border-left:4px solid #94a3b8;margin-bottom:16px">
-      <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="ic">🌙</span>盘后观测 · 风险与位置 <span class="v8grp-badge amb">🗂 折叠 3 张 · 大盘层（持仓/宽度/股债）· 点标签切换</span></h3>
+      <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="ic">🌙</span>盘后观测 · 风险与位置 <span class="v8grp-badge amb">🗂 折叠 4 张 · 大盘层（持仓/宽度/股债/波动率）· 点标签切换</span></h3>
       <div class="grp-tabs">
         <button class="grp-tab active" onclick="v8GrpTab('grpObs',0)">🧭 IF会员持仓</button>
         <button class="grp-tab" onclick="v8GrpTab('grpObs',1)">📊 市场宽度</button>
         <button class="grp-tab" onclick="v8GrpTab('grpObs',2)">⚖️ 股债性价比</button>
+        <button class="grp-tab" onclick="v8GrpTab('grpObs',3)">🌡 波动率温度计</button>
       </div>
       <div class="grp-pane active">
         <h3><span class="ic">🧭</span>IF 会员持仓择时 · <span class="fresh" id="cffexPosTime">—</span></h3>
@@ -3474,6 +3476,11 @@ function fmtSigned(v){
         <h3><span class="ic">⚖️</span>股债性价比 · 温度计 · <span class="fresh" id="eqbondTime">—</span></h3>
       <div id="eqbondBody"><div class="ipo-empty">加载中…</div></div>
       <div class="note">口径：ERP = 1 / 沪深300 PE_TTM − 10Y国债；股息利差 = A股股息率(估值源·代理口径) − 10Y国债。分位基于 1000 个交易日同日对齐样本；股债比价为沪深300 / 国债指数。<b>股息率为代理口径，与沪深300严格股息率不完全一致；温度计只做状态观测，不是机械买卖信号。</b></div>
+      </div>
+      <div class="grp-pane">
+        <h3><span class="ic">🌡</span>波动率温度计 · 期权隐含波动率 · <span class="fresh" id="optionVolTime">—</span></h3>
+      <div id="optionVolBody"><div class="ipo-empty">加载中…</div></div>
+      <div class="note">口径：ATM IV = 上交所官方风险指标平值带（|Δ|∈[0.3,0.7]）中位数，z 分位基于 252 交易日；结构分化 = 科创50 IV − 50ETF IV（spread z，捕捉「权重降完、双创未收敛」）；PCR = 认沽/认购成交比（创业板为持仓比）。<b>只做情绪状态观测，不指方向，不是买卖信号。</b></div>
       </div>
     </div>
     <!-- 🗂 2026-11-28 A4：原 5 张同组混装（大盘层 3 + 个股层 2），按对象轴拆为两行。
@@ -8388,7 +8395,7 @@ window.renderDoTSpace = function(code){
       if(!window.__doTLoading){
         window.__doTLoading = 1;
         var _ds = document.createElement('script');
-        _ds.src = 'data/DO_T_SPACE.js?v=923db068e2' + Math.floor(Date.now()/600000);
+        _ds.src = 'data/DO_T_SPACE.js?v=31e0b9cbe1' + Math.floor(Date.now()/600000);
         _ds.onload = function(){ window.__doTLoading = 0; try{ window.renderDoTSpace(code); }catch(e){} };
         _ds.onerror = function(){ window.__doTLoading = 0; console.warn('[renderDoTSpace] DO_T_SPACE 加载失败'); };
         document.head.appendChild(_ds);
@@ -12761,6 +12768,7 @@ function drawUpDownChart(){
       ? ' <span style="color:var(--sub)">（样本 '+d.sample_size+' 日，不足 252 日窗口，z 分位可信度偏低，仅作方向参考）</span>'
       : '';
     h+='<div style="font-size:11.5px;color:var(--txt);border:1px dashed rgba(251,191,36,.32);border-radius:8px;padding:8px 10px;margin-top:4px;margin-bottom:10px;line-height:1.7"><b style="color:'+st.col+'">解读：</b>'+_rd+_sampleWarn+(_drift||'')+'</div>';
+    h+= (window.__optionVolStageHtml ? window.__optionVolStageHtml() : '');  /* 🌡 波动率联动行（2026-12-18 主人令「今日解读肯定也要它」；单一真源 __optionVolStage） */
     // 近10日净空占比迷你走势（2026-11-18 主人令：默认折叠，点击展开/再点收起）
     const tail=(d.history_tail||[]).slice(-10);
     if(tail.length){
@@ -12799,6 +12807,107 @@ function drawUpDownChart(){
     }
   };
   window.renderCffexPosition = renderCffexPosition;
+
+  /* ═══ 🌡 波动率温度计（2026-12-18 主人令「这个很好，就这么做」）═══
+     数据源 data/OPTION_VOL.js：上交所官方风险指标平值IV(|Δ|∈[0.3,0.7]中位) + 沪深PCR。
+     六态阶段标注（全程生命周期）+ 结构分化旁注 + 自动解读。
+     阶段判定单一真源 __optionVolStage()：本卡与 IF 会员持仓卡解读行共用（禁止两套实现）。 */
+  window.__optionVolStage = function(){
+    var OV = window.OPTION_VOL || {};
+    var S = (OV.series || []).filter(function(x){ return x && x.iv && x.iv.e50 != null; });
+    if (S.length < 30) return null;
+    var ivs = S.map(function(x){ return x.iv.e50; });
+    var spreads = S.map(function(x){ return (x.iv.kc != null && x.iv.e50 != null) ? (x.iv.kc - x.iv.e50) : null; });
+    function zAt(arr, uptoEnd){ /* 以 [0, len-uptoEnd) 为样本算末值 z */
+      var seg = arr.slice(0, arr.length - uptoEnd);
+      if (seg.length < 30) return null;
+      var m = seg.reduce(function(a,b){return a+b;},0)/seg.length;
+      var v = seg.reduce(function(a,b){return a+(b-m)*(b-m);},0)/seg.length;
+      var sd = Math.sqrt(v); if(!sd) return null;
+      return (arr[arr.length-1-uptoEnd] - m)/sd;
+    }
+    var z = zAt(ivs, 0), z5 = zAt(ivs, 5), d5 = (z!=null && z5!=null) ? (z - z5) : null;
+    var z20 = zAt(ivs, 20), d20 = (z!=null && z20!=null) ? (z - z20) : null;
+    var spreadNow = spreads[spreads.length-1];
+    var sz = zAt(spreads.filter(function(x){return x!=null;}), 0);
+    // 低波持续天数（尾部连续 z<-1 的天数，逐点滚动 z）
+    var lowStreak = 0;
+    for (var k = 0; k < ivs.length; k++){
+      var zz = zAt(ivs, ivs.length-1-k);
+      if (zz != null && zz < -1) lowStreak++; else break;
+      if (k >= 60) break;
+    }
+    var stage, col, txt;
+    if (z != null && z >= 1.5){ stage='① 高波恐慌'; col='var(--up)'; txt='恐慌情绪高位，急跌常伴升波；盯降波拐点'; }
+    else if (d5 != null && d5 <= -0.3 && z5 != null && z5 > 0.5){ stage='② 降波释放'; col='#f59e0b'; txt=(d20!=null&&d20<-0.6)?'降波近尾声，情绪收敛到位':'降波进行中，情绪收敛、观望资金增多'; }
+    else if (z != null && z < -1 && lowStreak > 20){ stage='④ 低波钝化'; col='var(--dim)'; txt='低波超 20 日，变盘能量在积累；警惕低位升波启动'; }
+    else if (z != null && z < -1){ stage='③ 低波磨底'; col='#41c9ff'; txt='情绪收缩、跌不动涨不动；配合缩量为底部盘整特征'; }
+    else if (d5 != null && d5 >= 0.5 && z5 != null && z5 < 0){ stage='⑤ 升波启动'; col='#f59e0b'; txt='波动率自低位快速抬升，大行情/事件预期升温（方向待定，往下也是升波）'; }
+    else { stage='中性区间'; col='var(--sub)'; txt='波动率处常态区间，无极端信号'; }
+    var diverge = (sz != null && sz >= 1) ? {z: sz, now: spreadNow} : null;
+    return { stage: stage, col: col, txt: txt, z: z, d5: d5, d20: d20, iv: ivs[ivs.length-1], spread: spreadNow, spreadZ: sz, diverge: diverge, n: S.length, update_time: OV.update_time, latest_d: OV.latest && OV.latest.d };
+  };
+  /* IF 会员持仓卡解读联动行（单一真源 __optionVolStage） */
+  window.__optionVolStageHtml = function(){
+    var st = window.__optionVolStage();
+    if (!st) return '';
+    var dv = st.diverge ? ' · <b style="color:#f59e0b">双创未收敛</b>（spread z=+'+st.diverge.z.toFixed(1)+'）' : '';
+    return '<div style="font-size:11.5px;color:var(--txt);border:1px dashed rgba(65,201,255,.3);border-radius:8px;padding:8px 10px;margin-top:4px;margin-bottom:10px;line-height:1.7">🌡 <b>波动率联动：</b><b style="color:'+st.col+'">'+st.stage+'</b>（50ETF平值IV z='+(st.z!=null?st.z.toFixed(2):'--')+'）'+dv+' → '+st.txt+'</div>';
+  };
+  function renderOptionVolThermo(d){
+    var $b = document.getElementById('optionVolBody');
+    if(!$b) return;
+    d = d || window.OPTION_VOL || {};
+    var S = (d.series || []).filter(function(x){ return x && x.iv && x.iv.e50 != null; });
+    if (!S.length){ $b.innerHTML='<div class="ipo-empty">期权 IV 数据暂不可用</div>'; return; }
+    var st = window.__optionVolStage();
+    var last = S[S.length-1];
+    var pct = (st && st.z != null) ? Math.max(0, Math.min(100, (st.z + 2) / 4 * 100)) : 50;
+    /* 五段色带：低波蓝 → teal → 中性灰 → amber → 高波红 */
+    var bar = '<div style="position:relative;height:22px;border-radius:6px;overflow:hidden;display:flex;margin:6px 0 2px">'
+      + '<div style="flex:25;background:#41c9ff;opacity:.55"></div>'
+      + '<div style="flex:25;background:#2dd4bf;opacity:.5"></div>'
+      + '<div style="flex:22;background:var(--sub);opacity:.4"></div>'
+      + '<div style="flex:16;background:#f59e0b;opacity:.55"></div>'
+      + '<div style="flex:12;background:var(--up);opacity:.55"></div></div>'
+      + '<div style="position:relative;height:14px">'
+      + '<div style="position:absolute;left:'+pct.toFixed(1)+'%;top:-4px;width:2px;height:18px;background:var(--txt)"></div>'
+      + '<div style="position:absolute;left:0;font-size:10px;color:var(--dim)">-2 低波</div>'
+      + '<div style="position:absolute;left:50%;transform:translateX(-50%);font-size:10px;color:var(--dim)">0 中性</div>'
+      + '<div style="position:absolute;right:0;font-size:10px;color:var(--dim)">+2 高波</div></div>';
+    var head = '<div style="font-size:12.5px;color:var(--txt);margin-bottom:4px">50ETF 平值IV <b>'+(st&&st.iv!=null?(st.iv*100).toFixed(1)+'%':'--')+'</b>'
+      + ' · z 分位 <b style="color:'+(st&&st.z!=null&&st.z<-1?'#41c9ff':(st&&st.z!=null&&st.z>=1.5?'var(--up)':'var(--txt)'))+'">'+(st&&st.z!=null?st.z.toFixed(2):'--')+'</b>'
+      + ' · 5日Δ <b>'+(st&&st.d5!=null?(st.d5>=0?'+':'')+st.d5.toFixed(2):'--')+'</b>'
+      + ' <span style="color:var(--dim)">（样本 '+S.length+' 交易日）</span></div>';
+    var read = '';
+    if (st){
+      read += '<div style="font-size:11.5px;color:var(--txt);border:1px dashed rgba(251,191,36,.32);border-radius:8px;padding:8px 10px;margin-top:6px;line-height:1.7">'
+        + '<b style="color:'+st.col+'">解读：</b>当前处于 <b style="color:'+st.col+'">'+st.stage+'</b>（z='+(st.z!=null?st.z.toFixed(2):'--')+') → '+st.txt
+        + '；<span style="color:var(--dim)">样本 '+st.n+' 交易日，z 分位可信</span></div>';
+      read += '<div style="font-size:11.5px;color:var(--txt);line-height:1.7;margin-top:4px"><b>近期趋势：</b>平值IV近30日'+(st.d20!=null&&st.d20<0?'左移（累计 Δ '+(st.d20>=0?'+':'')+(st.d20*1).toFixed(2)+'）':'平稳')+'；'
+        + (st.d5!=null?'5日 '+ (st.d5>=0?'升':'降') +'波'+(Math.abs(st.d5)<0.15?'乏力':'明显'):'')
+        + '</div>';
+      read += '<div style="font-size:11.5px;color:var(--txt);line-height:1.7;margin-top:4px"><b>结构分化：</b>科创50 IV − 50ETF IV = <b>'+(st.spread!=null?(st.spread*100).toFixed(1)+'pct':'--')+'</b>'
+        + (st.diverge?'（spread z=<b style="color:#f59e0b">+'+st.diverge.z.toFixed(1)+'</b>）→ <b style="color:#f59e0b">权重已降完、双创仍在释放波动</b>':'（spread z='+(st.spreadZ!=null?st.spreadZ.toFixed(2):'--')+'，未极端）')
+        + '，成长端弹性'+(st.diverge?'未收敛':'已收敛')+'</div>';
+    }
+    var pcr = (last && last.pcr) || {};
+    var pcrCells = [
+      ['50ETF PCR成交', pcr.e50, '%'],
+      ['300ETF PCR成交', pcr.e300, '%'],
+      ['创业板ETF PCR持仓', pcr.cyb_pos, '%']
+    ].map(function(c){
+      return '<div style="flex:1;background:var(--card2);border:1px solid var(--border2);border-radius:8px;padding:8px 10px">'
+        + '<div style="font-size:11px;color:var(--sub)">'+c[0]+'</div>'
+        + '<div style="font-size:16px;font-weight:700;color:var(--txt)">'+(c[1]!=null?c[1]: '--')+''+(c[1]!=null?c[2]:'')+'</div></div>';
+    }).join('');
+    var pcrRow = '<div style="display:flex;gap:8px;margin-top:10px">'+pcrCells+'</div>'
+      + '<div style="font-size:10px;color:var(--dim);margin-top:4px">PCR 抬升=认沽相对放量（避险情绪升）；下降=认购占优。只做情绪观测。</div>';
+    $b.innerHTML = head + bar + read + pcrRow;
+    if (typeof setBadge === 'function'){ try{ setBadge('optionVolTime','盘后','短线', d.update_time || '', null, '盘后'); }catch(e){} }
+    else { var $t=document.getElementById('optionVolTime'); if($t) $t.textContent=(d.update_time||'').slice(5,16)||'—'; }
+  }
+  window.renderOptionVolThermo = renderOptionVolThermo;
 
   /* ---- 6c. 股债性价比温度计（2026-11-18 主人令：同 IF持仓/市场宽度卡风格） ---- */
   function renderEqbondAttraction(d){
@@ -13730,6 +13839,7 @@ window.showRestrictedItems = showRestrictedItems;
     safe(window.renderMarketBreadth, window.W52_HIGH || {});
     safe(window.renderCffexPosition, window.CFFEX_POSITION || {});  // 🆕 2026-10-15 IF会员持仓择时
     safe(window.renderEqbondAttraction, window.EQBOND_ATTRACTION || {});  // 🆕 2026-11-18 股债性价比温度计
+    safe(window.renderOptionVolThermo, window.OPTION_VOL || {});  // 🌡 波动率温度计（2026-12-18 主人令）
     safe(window.renderFuturesMain, window.FUTURES_REALTIME || window.CFFEX_HOLDINGS || {});
     safe(window.renderBondFutures, window.BOND_FUTURES || {});
     safe(window.renderSectorTech, window.SECTOR_TECH_JUDG || {});
@@ -16070,7 +16180,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
       }
       el.dataset.smsLoading='1';
       var _smsScript=document.createElement('script');
-      _smsScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE')) || 'data/STOCK_MOMENTUM_STATE.js?v=c0d9b9774f');
+      _smsScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE')) || 'data/STOCK_MOMENTUM_STATE.js?v=ff397f0853');
       _smsScript.onload=function(){ el.dataset.smsLoading=''; window.renderUnlisted(); };
       _smsScript.onerror=function(){ el.dataset.smsLoading=''; el.dataset.smsFailed='1'; window.renderUnlisted(); };
       document.head.appendChild(_smsScript);
@@ -16079,7 +16189,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     // 🚀 V2 增强数据自愈（K线验证分析）
     if(window.STOCK_MOMENTUM_STATE && !window.STOCK_MOMENTUM_ENHANCED && !el.dataset.smeFailed){
       var _smeScript=document.createElement('script');
-      _smeScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE_V2')) || 'data/STOCK_MOMENTUM_STATE_V2.js?v=bea92db984');
+      _smeScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE_V2')) || 'data/STOCK_MOMENTUM_STATE_V2.js?v=01668ea8b3');
       _smeScript.onload=function(){ window.renderUnlisted(); };
       _smeScript.onerror=function(){ el.dataset.smeFailed='1'; };  // V2 缺失不阻塞基础卡
       document.head.appendChild(_smeScript);
