@@ -94,7 +94,7 @@ description: |
    - **推仓防覆盖**：走基线断言（线上 blob 字节数 ＋ md5 与本地基线比对），
      **绝不 `git push --force`、绝不直推本地整文件**（本地底稿常落后线上数十万字节，直推即覆盖）；
      推前 `git fetch` 校验 fast-forward 友好，本地须基于 origin tip；
-     `.gitignore` 白名单放行的 `.py`/HTML/`data` 必须 `git add -f`，否则静默忽略。
+     `.gitignore` 命中路径下的**新增未跟踪**文件首次入库须 `git add -f`；**已跟踪文件**（12-13 实测 29 个 `v8/*.py` 均已入库）正常 `git add` 即可，`-f` 不是常规步骤（2026-12-18 阿狸咪审计勘误）。
    - **双机交接**：改完**立即**在 `docs/ops/HANDOFF.yaml` 登记 / 刷新对应 item
      （只增自己项、不改别人项，不写回执档 / 催办档）；**同一提交必刷新 `HANDOFF.ledger.json`**
      （否则 CI `[13/13]` 拦截）；`docs/ops/index_protected_markers.txt` 有新增防护锚点须同步登记
