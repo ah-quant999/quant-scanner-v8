@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-19 02:54:32",
+ "update_time": "2026-12-19 07:35:30",
  "data_date": "2026-09-02",
  "universe": {
   "total": 1034,
@@ -368,21 +368,6 @@
    }
   },
   {
-   "code": "002364",
-   "name": "中恒电气",
-   "case": false,
-   "price": 25.73,
-   "above_ma20": true,
-   "vol_ratio": 1.86,
-   "off_high20": -1.04,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-14",
-    "days_ago": 2,
-    "vol_ratio": 0.675
-   }
-  },
-  {
    "code": "300487",
    "name": "蓝晓科技",
    "case": false,
@@ -545,6 +530,21 @@
     "date": "2026-12-14",
     "days_ago": 4,
     "vol_ratio": 0.825
+   }
+  },
+  {
+   "code": "002364",
+   "name": "中恒电气",
+   "case": false,
+   "price": 27.99,
+   "above_ma20": true,
+   "vol_ratio": 2.508,
+   "off_high20": 0.0,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-14",
+    "days_ago": 4,
+    "vol_ratio": 0.675
    }
   },
   {
