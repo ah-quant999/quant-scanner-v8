@@ -2612,6 +2612,52 @@ def f_sector_fund_flow():
         "update_time": now_cst().strftime("%Y-%m-%d %H:%M:%S"),
     }
 
+def _tencent_quotes(codes):
+    """腾讯批量实时行情（2026-12-18 主人令「备用源更稳定更全面就直接换源」· 小九）。
+    qt.gtimg.cn 一次请求批量返回（GBK，~分隔），无激进 WAF——12-18 东财 WAF 全黑期间
+    实测本机/云端(ubuntu-latest)均通且 1.1s 返回。字段(0基)：1名称 3现价 4昨收 5今开
+    6成交量(手) 30时间 31涨跌 32涨跌% 33最高 34最低 37成交额(万元) 38换手
+    44流通市值(亿) 45总市值(亿)。北交所(bj)前缀兼容但当前未用于主链。
+    返回 {6位code: {...}}；无数据/异常返回 {}（绝不编造）。"""
+    out = {}
+    if not codes:
+        return out
+    for i in range(0, len(codes), 60):
+        batch = [c for c in codes[i:i + 60] if c]
+        if not batch:
+            continue
+        try:
+            r = _requests.get(
+                "https://qt.gtimg.cn/q=" + ",".join(batch),
+                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120",
+                         "Referer": "https://gu.qq.com/"},
+                timeout=12)
+            txt = r.content.decode("gbk", "replace")
+            for m in re.finditer(r'v_(?:sh|sz|bj)(\d{6})="([^"]*)"', txt):
+                parts = m.group(2).split("~")
+                if len(parts) < 46 or not parts[3]:
+                    continue
+                try:
+                    out[m.group(1)] = {
+                        "name": parts[1],
+                        "price": float(parts[3]),
+                        "prev_close": float(parts[4]),
+                        "chg": float(parts[31]) if parts[31] else 0.0,
+                        "chg_pct": float(parts[32]) if parts[32] else 0.0,
+                        "high": float(parts[33]) if parts[33] else 0.0,
+                        "low": float(parts[34]) if parts[34] else 0.0,
+                        "vol": int(float(parts[36] or 0)),            # 手
+                        "amount_wan": float(parts[37] or 0),          # 万元
+                        "float_mv_yi": float(parts[44] or 0),         # 亿
+                        "total_mv_yi": float(parts[45] or 0),         # 亿
+                    }
+                except ValueError:
+                    continue
+        except Exception as e:
+            print(f"  ⚠️ 腾讯行情批次失败: {str(e)[:80]}")
+    return out
+
+
 def f_index_quotes():
     # 四大核心宽基指数实时行情：上证/深证/创业板/科创50
     # 东财 ulist.np 接口，secid 规则：1=上海，0=深圳
@@ -2620,7 +2666,37 @@ def f_index_quotes():
     names = {"000001": "上证指数", "399001": "深证成指", "399006": "创业板指", "000688": "科创50"}
     short = {"000001": "沪指", "399001": "深成指", "399006": "创业板", "000688": "科创板"}
     rows = []
-    for attempt in range(3):
+    # 🟢 2026-12-18 主人令「备用源更稳定更全面就直接换源」：行情快照主源切腾讯批量
+    #   （一次请求全量、无激进 WAF；东财 ulist.np→单票 stock/get 降为兜底）。
+    #   腾讯无涨跌家数(f104/105/106) → 东财 stock/get 逐指补齐（best-effort，失败置 0）。
+    _tq = _tencent_quotes(["sh000001", "sz399001", "sz399006", "sh000688"])
+    if _tq:
+        for _sec in secids.split(","):
+            _mkt, _code = _sec.split(".")
+            _t = _tq.get(_code)
+            if not _t:
+                continue
+            rows.append({
+                "f12": _code, "f13": _mkt, "f14": _t.get("name") or names.get(_code, _code),
+                "f2": _t["price"], "f3": _t["chg_pct"], "f4": _t["chg"],
+                "f5": _t["vol"], "f6": (_t["amount_wan"] or 0) * 1e4,   # 万元→元
+                "f18": _t["prev_close"],
+                "f20": (_t["total_mv_yi"] or 0) * 1e8,   # 亿→元
+                "f21": (_t["float_mv_yi"] or 0) * 1e8,
+            })
+        for _sec in secids.split(","):   # 涨跌家数补齐（best-effort）
+            _code_b = _sec.split(".")[1]
+            _d = _em_stock_get(_sec, "f104,f105,f106")
+            if not _d:
+                continue
+            for _r in rows:
+                if str(_r.get("f12")) == _code_b:
+                    _r["f104"] = _d.get("f104")
+                    _r["f105"] = _d.get("f105")
+                    _r["f106"] = _d.get("f106")
+        if rows:
+            print(f"  🟢 指数行情主源：腾讯批量 {len(rows)} 条 + 东财涨跌家数补齐")
+    for attempt in (range(3) if not rows else ()):   # 东财 ulist 兜底（主源已得则跳过）
         try:
             r = _requests.get(
                 f"{_EM_DELAY}/api/qt/ulist.np/get",
@@ -2680,7 +2756,7 @@ def f_index_quotes():
         })
     if not items:
         return None
-    return {"items": items, "note": "东财实时指数行情(push2delay)"}
+    return {"items": items, "note": "指数实时行情(主源腾讯批量·东财兜底)"}
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 🔴 2026-12-18 一劳永逸（小九·主人令「实时数据页除AI速览全停更，赶紧修复」）：
@@ -2892,7 +2968,21 @@ def f_candidate_quotes():
     for i in range(0, len(secids), BATCH):
         batch = secids[i:i + BATCH]
         rows = []
-        for attempt in range(3):
+        # 🟢 2026-12-18 主源切腾讯批量：1 请求/批（东财 ulist→单票 stock/get 降为兜底）
+        _tq = _tencent_quotes([("sh" if s.startswith("1.") else "sz") + s.split(".")[1] for s in batch])
+        if _tq:
+            for _sec in batch:
+                _t = _tq.get(_sec.split(".")[1])
+                if not _t or not _t.get("price"):
+                    continue
+                rows.append({"f12": _sec.split(".")[1],
+                             "f14": _t.get("name") or _sec.split(".")[1],
+                             "f2": _t["price"], "f3": _t["chg_pct"],
+                             "f20": (_t["total_mv_yi"] or 0) * 1e8,
+                             "f21": (_t["float_mv_yi"] or 0) * 1e8})
+            if rows:
+                print(f"  🟢 候选池批次 {i//BATCH+1} 主源：腾讯批量 {len(rows)} 条")
+        for attempt in (range(3) if not rows else ()):   # 东财 ulist 兜底（主源已得则跳过）
             try:
                 r = _requests.get(
                     f"{_EM_DELAY}/api/qt/ulist.np/get",
@@ -2939,7 +3029,7 @@ def f_candidate_quotes():
     if not items:
         print("  ⚠️ 候选池行情无有效数据")
         return None
-    return {"items": items, "note": "候选池实时行情(涨跌幅/现价/市值)，来源东方财富push2delay"}
+    return {"items": items, "note": "候选池实时行情(涨跌幅/现价/市值)，主源腾讯批量·东财兜底"}
 
 def f_ipo_data():
     """打新日历：复用 v6 验证有效的东财 datacenter + 可转债 + 同花顺已上市补充逻辑。"""
