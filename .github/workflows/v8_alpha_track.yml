@@ -44,7 +44,10 @@ jobs:
     #   的 lemoncat-cn（xiaojiu）本机 git 直连 GitHub schannel TLS 握手失败
     #   （家用机无稳定代理，两次手动派发均卡「检出 main」），故恢复 cn 标签。
     #   待 lemoncat-cn 本机 git 出口稳定后可再纳入（恢复 xiaojiu 标签参与）。
-    runs-on: [self-hosted, cn]
+    #   2026-12-18 追加：cn 标签不够——lemoncat-cn 也挂 cn 标签且其本机 git 直连
+    #   GitHub 彻底不通（预热 4/4 loud 失败实证），会抢走任务白白失败。
+    #   ⇒ 钉 alimi-cn 独占标签 cn-cn；本机 git 出口恢复后再改回 [self-hosted, cn]。
+    runs-on: [self-hosted, cn-cn]
     timeout-minutes: 30
     steps:
       # 2026-12-18 主人令「修」（网络工程诊断）：近 6 笔 runs 全死于下方「检出 main」的
