@@ -1,42 +1,41 @@
 {
-  "update_time": "2026-12-18 07:19:20",
+  "update_time": "2026-12-18 16:01:36",
   "data_date": "2026-12-18",
   "source": "LIMIT_UP_HEATMAP",
   "phase": "回暖",
-  "color": "#10b981",
-  "score": 71.0,
-  "delta_pct": 0.0,
+  "color": "#ef5350",
+  "score": 68.0,
+  "delta_pct": 4.17,
   "advice": "🌱 情绪回暖：可适度参与，盯紧最高板扩展",
   "metrics": {
-    "total_up": 48,
-    "max_ladder": 4,
+    "total_up": 50,
+    "max_ladder": 3,
     "high_ladder_count": 2,
-    "sectors_count": 11
+    "sectors_count": 15
   },
   "ladder_dist": {
     "1": 40,
-    "2": 6,
-    "3": 1,
-    "4": 1
+    "2": 8,
+    "3": 2
   },
   "leaders": [
     {
-      "code": "600376",
-      "name": "首开股份",
-      "lbc": 4,
-      "chg": 10.09
+      "code": "002045",
+      "name": "国光电器",
+      "lbc": 3,
+      "chg": 9.97
     },
     {
-      "code": "600877",
-      "name": "电科芯片",
+      "code": "000586",
+      "name": "汇源通信",
       "lbc": 3,
       "chg": 10.04
     },
     {
-      "code": "601777",
-      "name": "千里科技",
+      "code": "002583",
+      "name": "海能达",
       "lbc": 2,
-      "chg": 10.03
+      "chg": 9.98
     }
   ],
   "prev_total": 48,

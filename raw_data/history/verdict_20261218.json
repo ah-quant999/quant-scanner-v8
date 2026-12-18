@@ -1,25 +1,25 @@
 {
  "date": "2026-12-18",
- "generated": "2026-12-18 08:49:06",
+ "generated": "2026-12-18 16:01:53",
  "verdict": {
-  "cap_pct": 50,
-  "label": "观"
+  "cap_pct": 30,
+  "label": "守"
  },
  "inputs": {
-  "tactic_score": -1,
-  "tactic_exposure": 0.5,
+  "tactic_score": -4,
+  "tactic_exposure": 0.3,
   "senti_phase": "回暖",
-  "senti_score": 71.0,
-  "zt": 48,
-  "max_ladder": 4,
-  "up": 1041,
-  "down": 1212,
-  "breadth": 0.4620505992010652,
-  "crisis": 33.8,
-  "sh_close": 3616.04,
+  "senti_score": 68.0,
+  "zt": 50,
+  "max_ladder": 3,
+  "up": 567,
+  "down": 1705,
+  "breadth": 0.24955985915492956,
+  "crisis": 39.5,
+  "sh_close": 3609.89,
   "sh_chg": -0.17,
   "zz1000_close": 6203.24,
-  "flow_in_cnt": 33,
+  "flow_in_cnt": 20,
   "top_sectors": [],
   "top_stocks": [
    "江丰电子",
@@ -32,7 +32,7 @@
  "list_gate_ok": true,
  "list_gate_why": "榜单有效",
  "forward_ref": {
-  "sh_close": 3616.04,
+  "sh_close": 3609.89,
   "date": "2026-12-18"
  }
 }
