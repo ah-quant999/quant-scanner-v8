@@ -39,9 +39,12 @@ env:
 
 jobs:
   alpha:
-    # 2026-12-06 临时固定小九（xiaojiu）：阿狸咪机（alimi-cn）当前连不上 GitHub。
-    # ⚠️ 阿狸咪网络恢复后改回 [self-hosted, cn] 恢复双机共享（谁空谁接）。
-    runs-on: [self-hosted, xiaojiu]
+    # 2026-12-18 按既定方案改回 [self-hosted, cn] 双机共享（谁空谁接）：
+    #   阿狸咪机（alimi-cn）网络已恢复（近 8h 任务 6 连绿），且 12-06 临时固定
+    #   的 lemoncat-cn（xiaojiu）本机 git 直连 GitHub schannel TLS 握手失败
+    #   （家用机无稳定代理，两次手动派发均卡「检出 main」），故恢复 cn 标签。
+    #   待 lemoncat-cn 本机 git 出口稳定后可再纳入（恢复 xiaojiu 标签参与）。
+    runs-on: [self-hosted, cn]
     timeout-minutes: 30
     steps:
       # 2026-12-06 与 v8_longline_pool.yml 同批修复（同一台 cn runner、同一套病）：
