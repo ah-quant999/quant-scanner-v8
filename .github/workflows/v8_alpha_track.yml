@@ -57,11 +57,17 @@ jobs:
         # run 块内中文串被误读可吞闭合引号（"string is missing the terminator"），
         # 0.2 秒解析即炸（50216273480 实证）。⇒ 本文件所有 run 块内输出一律 ASCII。
         run: |
+          # 2026-12-18 血证2（run 50216974161）：GitHub Actions powershell shell 置
+          # $ErrorActionPreference=stop，git 写 stderr 即被升级为终止错误——重试循环
+          # 第一次失败 12ms 后整步死亡，根本没重试。⇒ 探测改走 cmd /c（stderr 不产生
+          # PS 错误记录），并显式降 EAP；循环重试才真正生效。
+          $ErrorActionPreference = 'Continue'
           $ok = $false
           for ($i = 1; $i -le 4; $i++) {
             Write-Host "GitHub connectivity preheat attempt $i/4 ..."
-            git ls-remote https://github.com/ah-quant999/quant-scanner-v8.git HEAD 2>$null
+            cmd /c "git ls-remote https://github.com/ah-quant999/quant-scanner-v8.git HEAD >nul 2>&1"
             if ($LASTEXITCODE -eq 0) { $ok = $true; Write-Host "preheat OK"; break }
+            Write-Host "attempt $i failed (exit $LASTEXITCODE), backoff and retry"
             Start-Sleep -Seconds (10 * $i)
           }
           if (-not $ok) { Write-Host "##[error]GitHub preheat failed 4/4, abort to avoid false red"; exit 1 }
@@ -76,11 +82,13 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
-          # 2026-12-18 小九第二根因修复：filter: blob:none + 非锥形 sparse-checkout（12-06
-          #   引入）是独立于 TLS 抖动的另一元凶——部分克隆协商轮次多，最易被跨境抖动打断；
-          #   同机同期 cleanup/龙虎榜/利率罗盘 全用纯 fetch-depth:1 检出跑绿。alpha 所需
-          #   data/、raw_data/alpha_track/ 本就在主检出里，无需稀疏检出；fetch-depth:1
-          #   已足够控制 .git 体积。上方预热步骤保留，两修互补。
+          # 同 v8_longline_pool：仓库 3.4GB，中国网络全量 clone 会卡死。
+          filter: blob:none
+          sparse-checkout: |
+            algorithms
+            data
+            raw_data/alpha_track
+          sparse-checkout-cone-mode: false
 
       - name: 安装依赖（失败不阻断）
         continue-on-error: true
@@ -94,6 +102,9 @@ jobs:
       # 是同款雷，首次跑到必炸（预热步 50216273480 同字节机制实证）。中文说明一律放本注释层。）
       - name: 回写产物
         run: |
+          # 同预热步血证2：EAP=stop 会让 git push/pull 的 stderr 一杀整步，
+          # 重试循环形同虚设 ⇒ 显式降级，只认 $LASTEXITCODE。
+          $ErrorActionPreference = 'Continue'
           git config user.name "jiubao-alpha-bot"
           git config user.email "2814546@qq.com"
           git add data/ALPHA_TRACK.js raw_data/alpha_track/state.json raw_data/alpha_track/report.md
