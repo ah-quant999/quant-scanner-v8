@@ -1,10 +1,10 @@
 {
   "version": "2.0",
-  "updated": "2026-12-18 19:48:05",
+  "updated": "2026-12-18 20:39:40",
   "sources": [
     "guanlan"
   ],
-  "total": 20,
+  "total": 16,
   "stocks": [
     {
       "name": "网宿科技",
@@ -40,7 +40,7 @@
       "added_date": "2026-12-18"
     },
     {
-      "name": "康龙化成",
+      "name": "3759",
       "code": "3759",
       "full_code": "3759.HK",
       "exchange": "HK",
@@ -181,50 +181,6 @@
       "rating": "未评级",
       "source": "外资研投",
       "added_date": "2026-12-18"
-    },
-    {
-      "name": "青岛啤酒",
-      "code": "600600",
-      "full_code": "sh600600",
-      "exchange": "SH",
-      "market": "沪市",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-17"
-    },
-    {
-      "name": "燕京啤酒",
-      "code": "000729",
-      "full_code": "sz000729",
-      "exchange": "SZ",
-      "market": "深市",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-17"
-    },
-    {
-      "name": "华润啤酒",
-      "code": "00291",
-      "full_code": "00291.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-17"
-    },
-    {
-      "name": "心动公司",
-      "code": "2400",
-      "full_code": "2400.HK",
-      "exchange": "HK",
-      "market": "港股",
-      "institution": "高盛",
-      "rating": "买入",
-      "source": "外资研投",
-      "added_date": "2026-12-17"
     }
   ]
 }
