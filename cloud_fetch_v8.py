@@ -2541,6 +2541,13 @@ def f_sector_fund_flow():
                               f"{len(_old_cpts)} 个概念板块（真值兜底，非编造）")
         except Exception as _se:
             print(f"  ⚠️ 概念兜底读取失败（不影响主数据）: {_se}")
+    # 🔴 2026-12-18：clist 被端点级封锁 ⇒ 全败后接 daykline 注册表兜底（真值重组，非编造）
+    _daykline_fallback = False
+    if not items:
+        _dk_items, _dk_ok = _em_board_items_via_daykline()
+        if _dk_ok:
+            items = _dk_items
+            _daykline_fallback = True
     if not items:
         return None
     # 🛡 2026-12-17 小九：残缺腿拒绝写盘。若兜底后仍有一侧全空（例如当日首轮 push2 全挂、早前档也没有），
@@ -2601,6 +2608,7 @@ def f_sector_fund_flow():
         "concept_fallback": _concept_fallback,  # 2026-09-29：true=概念为当日早前档兜底（概念腿全败）
         "out_leg_fallback": _out_leg_fallback,  # 2026-12-16：true=流出腿本轮空，净流出条目沿用当日早前档
         "in_leg_fallback": _in_leg_fallback,    # 2026-12-17：true=流入腿本轮空，净流入条目沿用当日早前档
+        "board_daykline_fallback": _daykline_fallback,  # 2026-12-18：true=clist端点封锁，走daykline注册表兜底
         "update_time": now_cst().strftime("%Y-%m-%d %H:%M:%S"),
     }
 
@@ -2626,6 +2634,24 @@ def f_index_quotes():
         except Exception as e:
             print(f"  ⚠️ 东财指数行情失败(尝试{attempt+1}/3): {e}")
             time.sleep(1.5)
+    # 🔴 2026-12-18 兜底：ulist.np 被端点级封锁 → 逐 secid 走 qt/stock/get（字段同义映射）
+    if not rows:
+        for _sec in secids.split(","):
+            d = _em_stock_get(_sec, "f43,f44,f45,f46,f47,f48,f58,f60,f104,f105,f106,f116,f117,f170,f169")
+            if not d:
+                continue
+            _code = _sec.split(".")[1]
+            rows.append({
+                "f12": _code, "f13": "1" if _sec.startswith("1.") else "0",
+                "f14": d.get("f58") or names.get(_code, _code),
+                "f2": d.get("f43"), "f3": d.get("f170"), "f4": d.get("f169"),
+                "f5": d.get("f47"), "f6": d.get("f48"), "f18": d.get("f60"),
+                "f20": d.get("f116"), "f21": d.get("f117"),
+                "f104": d.get("f104"), "f105": d.get("f105"), "f106": d.get("f106"),
+            })
+        rows = _em_clean_rows(rows)
+        if rows:
+            print(f"  🛟 指数行情兜底：ulist.np 封锁 → stock/get 逐 secid {len(rows)} 条")
     items = []
     for r in rows:
         code = str(r.get("f12") or "")
@@ -2656,7 +2682,104 @@ def f_index_quotes():
         return None
     return {"items": items, "note": "东财实时指数行情(push2delay)"}
 
-CONCEPT_NOTE_MAIN = "概念板块列表(涨跌幅/主力净流入亿)，来源东方财富push2delay"
+# ─────────────────────────────────────────────────────────────────────────────
+# 🔴 2026-12-18 一劳永逸（小九·主人令「实时数据页除AI速览全停更，赶紧修复」）：
+#   东财自当日 13:50 起 WAF **端点级**封锁批量接口 ulist.np / clist——push2delay、
+#   push2、12 个数字镜像全 host、全浏览器 UA 姿势均 TCP Reset；实测 stock/get
+#   单票、push2his daykline/fflow、push2ex、datacenter-web 全通，新浪/腾讯正常。
+#   ⇒ f_sector_fund_flow / f_concept_ranking / f_capital_flow_data / f_index_quotes /
+#      f_candidate_quotes 全部断供，主站实时数据页大面积停更 2 小时+（13:50→16:00）。
+#   修法（三层兜底，数据零编造——只重组真实接口返回值）：
+#   ① 指数 f_index_quotes：ulist.np 死 → 逐 secid 走 qt/stock/get（字段同义映射）；
+#   ② 板块列表：clist 死 → 用 raw_data/em_boards_cache.json（scripts/fetch_sector_leaders.py
+#      维护的 name→BK 注册表，成功轮全量回写、随 git 跨 run 累积）逐板块走
+#      push2his fflow daykline 取**当日**主力净额+涨跌幅，组装消费端同构行；
+#   ③ 个股资金榜 f_capital_flow_data：全市场 5000 票逐票不可行 → 维持诚实降级
+#      （market_net=None / degraded=True，绝不半边加和，绝不编造）。
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _em_stock_get(secid, fields, timeout=8):
+    """qt/stock/get 单票/单板块查询（2026-12-18 ulist.np 被端点级封锁后的兜底通道）。
+    成功返回 data dict；rc!=0 或异常返回 None。走 82.push2 镜像 + 全 host 轮换重试。"""
+    try:
+        d = _em_get_with_retry(
+            "https://82.push2.eastmoney.com/api/qt/stock/get",
+            params={"secid": secid, "fltt": "2", "invt": "2",
+                    "ut": "b2884a393a59ad64002292a3e90d46a5",
+                    "fields": fields},
+            headers=_EM_HEADERS, timeout=timeout, max_attempts=3,
+            label="stock/get %s" % secid,
+            hosts=_EM_HOSTS)
+        return d.get("data") or None
+    except Exception:
+        return None
+
+
+def _em_board_items_via_daykline():
+    """clist 全灭时的板块资金流兜底（2026-12-18）。
+    注册表：raw_data/em_boards_cache.json（name→BK，无则放弃，绝不编造代码）；
+    类型表：raw_data/sector_fund_flow.json top_list 的 name→type（最近一次好档，
+    缺省按「概念」处理——概念板块数量占绝对多数）。
+    逐板块 push2his fflow daykline 取**当日**行：主力净额(元→亿)+涨跌幅。
+    非当日数据的板块直接跳过（宁缺勿假，绝不套当日戳）。"""
+    today = now_cst().strftime("%Y-%m-%d")
+    try:
+        cache = json.loads((RAW_DIR / "em_boards_cache.json").read_text(encoding="utf-8"))
+        boards = cache.get("boards") or {}
+    except Exception as e:
+        print(f"  ⚠️ daykline 兜底：em_boards_cache.json 读取失败: {e}")
+        return [], False
+    if not boards:
+        print("  ⚠️ daykline 兜底：注册表为空，放弃")
+        return [], False
+    type_map = {}
+    try:
+        _sff = json.loads((RAW_DIR / "sector_fund_flow.json").read_text(encoding="utf-8"))
+        for _x in (_sff.get("top_list") or []):
+            if _x.get("name") and _x.get("type"):
+                type_map[_x["name"]] = _x["type"]
+    except Exception:
+        pass
+
+    def _one(item):
+        name, bk = item
+        try:
+            d = _em_get_with_retry(
+                "https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get",
+                params={"lmt": "1", "klt": "101", "secid": "90.%s" % bk,
+                        "fields1": "f1,f2,f3,f7",
+                        "fields2": "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61,f62,f63,f64,f65"},
+                headers=_EM_HEADERS, timeout=8, max_attempts=3,
+                label="fflow %s" % name,
+                hosts=("https://push2his.eastmoney.com",))
+            ks = ((d.get("data") or {}).get("klines")) or []
+            if not ks:
+                return None
+            parts = str(ks[-1]).split(",")
+            if len(parts) < 13 or parts[0] != today:
+                return None          # 非当日 ⇒ 跳过（宁缺勿假）
+            net = float(parts[1] or 0) / 1e8
+            chg = float(parts[12] or 0)
+            return {"name": name, "type": type_map.get(name, "概念"),
+                    "net": round(net, 2), "chg": round(chg, 2)}
+        except Exception:
+            return None
+
+    from concurrent.futures import ThreadPoolExecutor
+    pairs = list(boards.items())
+    out = []
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for r in ex.map(_one, pairs):
+            if r:
+                out.append(r)
+    ok = len(out) > 0
+    if ok:
+        print(f"  🛟 daykline 兜底：注册表 {len(pairs)} 板块 → 当日有效 {len(out)} 条"
+              f"（缺类型按概念 {sum(1 for x in out if x['type'] == '概念')}）")
+    return out, ok
+
+
+CONCEPT_NOTE_MAIN = "概念板块列表(涨跌幅/主力净流入亿)，来源东方财富push2delay""概念板块列表(涨跌幅/主力净流入亿)，来源东方财富push2delay"
 CONCEPT_NOTE_FALLBACK = "概念板块列表(涨跌幅/主力净流入亿)，来源：复用本轮板块资金流(sector_fund_flow)概念条目"
 
 
@@ -2785,6 +2908,18 @@ def f_candidate_quotes():
             except Exception as e:
                 print(f"  ⚠️ 候选池行情批次 {i//BATCH+1} 尝试{attempt+1}失败: {str(e)[:60]}")
                 time.sleep(2 * (attempt + 1))
+        if not rows:
+            # 🔴 2026-12-18 兜底：ulist.np 端点级封锁 → 逐票 stock/get（候选池量小可行）
+            for _sec in batch:
+                d = _em_stock_get(_sec, "f43,f58,f170,f116,f117")
+                if not d or d.get("f43") in (None, "-"):
+                    continue
+                rows.append({"f12": _sec.split(".")[1],
+                             "f14": d.get("f58") or _sec.split(".")[1],
+                             "f2": d.get("f43"), "f3": d.get("f170"),
+                             "f20": d.get("f116"), "f21": d.get("f117")})
+            if rows:
+                print(f"  🛟 候选池批次 {i//BATCH+1} 兜底：stock/get 逐票 {len(rows)} 条")
         for r in rows:
             code = str(r.get("f12") or "")
             if not code:
