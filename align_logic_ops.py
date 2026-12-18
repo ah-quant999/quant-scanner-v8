@@ -218,6 +218,10 @@ MUST_HAVE_CRON = {
     #   ubuntu-latest，跑 algorithms/fetch_sector_news.py → data/SECTOR_NEWS.js）。
     #   2026-12-04 建链时漏登记本名单 ⇒ 2026-12-06 Pre-deploy audit 方向2 判红、云端 deploy 全链阻断。
     "v8_sector_news": "📰 板块催化新闻(东财快讯·板块别名匹配·每日两次)",
+    # 🌡 波动率温度计（2026-12-18 小九 · 主人令「这个很好，就这么做」：上交所官方平值IV+沪深PCR，
+    #   ubuntu-latest，每交易日 16:45 CST 盘后，跑 algorithms/fetch_option_vol.py → data/OPTION_VOL.js；
+    #   前端=「盘后观测·风险与位置」第4子标签 + IF会员持仓卡解读联动行）。
+    "v8_option_vol": "🌡 波动率温度计(官方平值IV+沪深PCR·每交易日16:45CST盘后)",
     # 🛡 仓库体积守卫（cron '10 16/22/4/10 * * *' = 北京 00:10 / 06:10 / 12:10 / 18:10 四班，
     #   ubuntu-latest，跑 scripts/repo_size_guard.py 四道闸判仓库膨胀）。
     #   2026-12-08 建链「🛡 仓库体积守卫：四道闸防膨胀」当轮漏双登记 ⇒ 同族第 5 次复发：
