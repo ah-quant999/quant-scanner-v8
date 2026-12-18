@@ -156,6 +156,23 @@ jobs:
 
     steps:
 
+      # 🛡 2026-12-19 一劳永逸（主人令）：部署链连续 3 次 checkout 因网络断流失败
+      #   （connection refused / HTTP/2 stream CANCEL + bad pack header，GitHub status 全绿=路径侧抖动）。
+      #   checkout 前强制 git 走 HTTP/1.1 + 加大缓冲（HTTP/2 多路复用在抖动链路下易整流报废）。
+      - name: Pre-checkout git harden (HTTP/1.1 anti stream-cancel)
+
+        shell: bash
+
+        run: |
+
+          git config --global http.version HTTP/1.1
+
+          git config --global http.postBuffer 524288000
+
+          git config --global http.lowSpeedLimit 0
+
+          git config --global http.lowSpeedTime 999999
+
       - name: Checkout (clean, fetch-depth 1)
 
         uses: actions/checkout@v4
