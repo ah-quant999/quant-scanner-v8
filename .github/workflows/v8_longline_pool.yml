@@ -132,8 +132,13 @@ jobs:
           }
           git commit -m ("longline pool daily " + (Get-Date -Format 'yyyy-MM-dd'))
           # push retry x3 with backoff; rebase conflict keeps theirs; loud fail
+          # 2026-12-18 alpha blood (run 50220025226): aborted runs leave .git/rebase-merge
+          # behind; later "git pull --rebase" fatals "already in another rebase" and
+          # push rejects 3/3 => clean stale rebase state before each pull attempt.
           $pushed = $false
           for ($i = 1; $i -le 3; $i++) {
+            if (Test-Path .git\rebase-merge) { Remove-Item -Recurse -Force .git\rebase-merge; Write-Host "stale rebase-merge removed" }
+            if (Test-Path .git\rebase-apply) { Remove-Item -Recurse -Force .git\rebase-apply; Write-Host "stale rebase-apply removed" }
             git pull --rebase --autostash origin main
             if ($LASTEXITCODE -ne 0) {
               git pull --rebase --autostash --strategy-option=theirs origin main
