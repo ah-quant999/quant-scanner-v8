@@ -23,6 +23,10 @@
 2. ✅ `align_logic_ops.py` 三死路径修复：本机缺失时净室拉 origin/main 真身，不再恒 WARN 跳过。
 3. ✅ 文件名勘误：密码墙真身是 `_worker.js`（CF Pages 高级模式单 Worker），
    `functions/_middleware.js` 不存在于真身（build_console.py 兼容产物路径保留）。
-4. ⏳ 「.gitignore 白名单必须 git add -f 否则静默忽略」失效条款：在 HANDOFF.yaml /
-   DO_NOT_DELETE.md / v8/console/README 均未找到原文；12-13 实测 29 个 v8/*.py 已跟踪、
-   check-ignore 不命中。**待阿狸咪指出出处后修订，暂不动 5338 行 HANDOFF.yaml。**
+4. ✅ 「.gitignore 白名单必须 git add -f 否则静默忽略」失效条款：出处 =
+   `docs/ops/skills/v8-handoff-gateway/SKILL.md:97`（§3 ❷ 推仓入库防覆盖），
+   2026-12-18 同批修正——改为「仅 ignore 路径下**新增未跟踪**文件首次入库须 -f，
+   已跟踪文件正常 add」。HANDOFF.yaml:532/577 系 step24 历史叙述、非 ignore 规则，不改（阿狸咪核实）。
+5. ℹ️ HANDOFF.ledger.json 口径更正（2026-12-18）：**ledger 活跃使用中**（最新条目 12-17），
+   此前小九回执「远端已 404 退役」系 Contents API 调用失败误读，特此更正；
+   不删不改，按 [13/13] 外部锚协议照常维护（哈希口径 desync 前科在案，不盲写哈希）。
