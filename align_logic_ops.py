@@ -327,10 +327,24 @@ def main():
         _ops = None
         for _c in ("E:/v8_console_private/public/index.html",
                    "E:/v8_console_private/src/v8_index_with_ops.html",
-                   os.path.join(ROOT, "..", "v8_console_private", "public", "index.html")):
+                   os.path.join(ROOT, "..", "v8_console_private", "public", "index.html"),
+                   os.path.join(ROOT, "v8", "console", "v8_index_with_ops.html")):
             if os.path.isfile(_c):
                 _ops = _c
                 break
+        if _ops is None:
+            # 🛠 2026-12-18 主人令「修」（阿狸咪审计 Issue 1）：三候选只在小九机存在，
+            #   他机/CI 恒 None ⇒ 检验永远降级 WARN 跳过。overlay 已入仓 ⇒ 净室拉 origin/main 真身。
+            import tempfile as _tf
+            import urllib.request as _ur
+            try:
+                _cache = os.path.join(_tf.gettempdir(), "v8_console_ops_page.origin_main.html")
+                _ur.urlretrieve("https://raw.githubusercontent.com/ah-quant999/quant-scanner-v8/main/"
+                                "v8/console/v8_index_with_ops.html", _cache)
+                if os.path.isfile(_cache) and os.path.getsize(_cache) > 10000:
+                    _ops = _cache
+            except Exception:
+                _ops = None
     if _ops:
         DOC_SOURCES.append((_ops, "op", "私有控制台运维页#sec-op"))
     if not os.path.exists(INDEX):
