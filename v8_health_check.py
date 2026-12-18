@@ -344,7 +344,10 @@ CARD_DEFS = [
     # {"id": "FOUR_VOLUME_TRACK", "name": "四量跟踪", "page": "选股策略", "freq": "收盘后(算法链)", "max_age": 1440, "key_fields": ["update_time"], "heal_cat": "algo_run", "picking": True},
     {"id": "VOLATILITY", "name": "波动率", "page": "选股策略", "freq": "收盘后(算法链)", "max_age": 1440, "key_fields": ["update_time"], "heal_cat": "algo_run"},
     # 运维/静态说明页（逻辑详解页「防删」子页）
-    {"id": "DO_NOT_DELETE", "name": "防误删清单", "page": "运维", "freq": "周日+手动", "max_age": 10080, "key_fields": ["update_time"], "_window_var": "DO_NOT_DELETE", "heal_cat": "algo_run"},
+    # 🔴 2026-12-18 一劳永逸（主人令）：max_age 10080→11520 —— 周日清理链 cron 恒延迟至
+    #   周一 04:00-13:30 CST 才跑，健康周档缺口实测 10085~10100 分钟，恒超 7 天红线=结构性
+    #   误报（铁律㊻「档位未到不判红」）；8 天红线覆盖延迟，真停 8 天仍会报红。
+    {"id": "DO_NOT_DELETE", "name": "防误删清单", "page": "运维", "freq": "周日+手动", "max_age": 11520, "key_fields": ["update_time"], "_window_var": "DO_NOT_DELETE", "heal_cat": "algo_run"},
     # 🗑 2026-10-08 主人令：「实验区·模块去向索引」卡整链退役 —— 前端卡+_renderV8StockLists 渲染函数+
     #   UNLISTED_PANEL.js 注入+scripts/build_unlisted_panel.py 生成器同批删除，CARD_DEFS 登记随之移除
     #   （同 DELISTED 2026-09-09 先例：删文件后不注销登记会报「缺失红灯」）。沿革：2026-08-30 注册、
