@@ -17062,35 +17062,53 @@ window.__renderComprehensiveSynthesis = function(){
          + '<span style="font-size:10.5px;color:var(--dim)">\u4e00\u53e5\u8bdd\u7ed3\u8bba \u00b7 \u4e09\u6863\u5168\u6587\u5728\u4e0b\u65b9\u6298\u53e0</span>'
          + '</div>'
          + (function(){
-             /* 🔴 2026-12-06 主人令（截图「本期裁决」）：conclusion 原文是
-                「做什么：… 不做什么：…」一整段连排，读起来分不清该做/不该做。
-                按标记切成两段**分行**纵排：做=主色金条，不做=灰蓝虚条；
-                零新增胶囊、零新增数据字段、不改生成器与红线。
-                无标记时原样整段输出（旧数据/别的写法不炸、不丢字）。 */
-             /* ⚠️ 只认「不做什么：」这一个明确标记：曾想兼容「不做：」，实测会把
-                「只看不做：仓位零动」这类句子误切成两行（前置字符是「不看」不是分句），
-                宁可退回整段也不能切错。半角冒号一并兼容。 */
-             var _kw = '', _d = -1;
-             var _cand = ['不做什么：', '不做什么:'];
-             for(var _i = 0; _i < _cand.length; _i++){
-               var _p = _mhCon.indexOf(_cand[_i]);
-               if(_p > 0){ _kw = _cand[_i]; _d = _p; break; }
-             }
-             if(_d <= 0) return '<div style="font-size:13px;line-height:1.75;color:var(--txt)">' + esc(_mhCon) + '</div>';
-             var _do = _mhCon.slice(0, _d).replace(/^做什么[：:]/, '').replace(/[；;、，,\s]+$/, '').trim();
-             var _no = _mhCon.slice(_d + _kw.length).replace(/[；;、，,\s]+$/, '').trim();
-             /* 版式：两行纵排、各有标签，第二行虚线分隔。
-                **不在行内再加色条** —— 外层已有金色左边框，行内再描一道就是重复描边。
-                与今日页 today.html「🧭 当日机构裁决」同款（同一份数据，版式必须一致）。 */
-             var _row = function(lbl, txt, col, sep){
+             /* 📌 2026-12-18 主人令（截图三行重排）：conclusion 已是三段式
+                「做什么：… 不做什么：… 为什么：…（+尾部免责）」——按主人图样
+                （AI 解析建议卡的 核心/用法/限制 排法）重排为三行，各占一行：
+                📌 做什么=金 · 🚫 不做什么=灰蓝 · 💡 原因=蓝；尾部免责拆独立小字行。
+                历史沿革：12-06 两行版（做什么/不做什么）→ 本版三行；缺「为什么」
+                标记自动退回两行版，无标记整段输出（旧数据不炸、不丢字）。
+                ⚠️ 仍只认「不做什么：」全称（「不做：」会误切「只看不做：」），
+                半角冒号一并兼容；「为什么」兼认「原因：」。 */
+             var _cut = function(from, marks){
+               for(var i = 0; i < marks.length; i++){
+                 var p = _mhCon.indexOf(marks[i], from);
+                 if(p >= 0) return { kw: marks[i], p: p };
+               }
+               return null;
+             };
+             var _seg = function(a, b){
+               return _mhCon.slice(a, b).replace(/[。；;、，,\s]+$/, '').trim();
+             };
+             var _row = function(icon, lbl, txt, col, sep){
+               if(!txt) return '';
                return '<div style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.75'
-                    + (sep ? ';margin-top:7px;padding-top:7px;border-top:1px dashed rgba(148,163,184,.28)' : '') + '">'
-                    + '<span style="flex:0 0 auto;font-weight:700;color:' + col + ';white-space:nowrap">' + lbl + '</span>'
+                    + (sep ? ';margin-top:8px;padding-top:8px;border-top:1px dashed rgba(148,163,184,.28)' : '') + '">'
+                    + '<span style="flex:0 0 auto;font-weight:700;color:' + col + ';white-space:nowrap">' + icon + ' ' + lbl + '</span>'
                     + '<span style="flex:1 1 20px;color:var(--txt)">' + esc(txt) + '</span>'
                     + '</div>';
              };
-             return _row('做什么', _do, '#ffd024', false)
-                  + _row('不做什么', _no, '#94a3b8', true);
+             var mDo = _cut(0, ['做什么：', '做什么:']);
+             var mNo = mDo ? _cut(mDo.p + mDo.kw.length, ['不做什么：', '不做什么:']) : null;
+             var mWy = mNo ? _cut(mNo.p + mNo.kw.length, ['为什么：', '为什么:']) : null;
+             /* 三段式齐 → 12-18 三行版 */
+             if(mDo && mNo && mWy && mWy.p > mNo.p){
+               var _whyAll = _seg(mWy.p + mWy.kw.length, _mhCon.length);
+               var _dp = _whyAll.indexOf('仅供参考');
+               var _why = (_dp > 0 ? _whyAll.slice(0, _dp) : _whyAll).replace(/[。；\s]+$/, '').trim();
+               var _disc = _dp > 0 ? _whyAll.slice(_dp).trim() : '';
+               return _row('📌', '做什么', _seg(mDo.p === 0 ? mDo.kw.length : 0, mNo.p), '#ffd024', false)
+                    + _row('🚫', '不做什么', _seg(mNo.p + mNo.kw.length, mWy.p), '#94a3b8', true)
+                    + _row('💡', '原因', _why, '#41c9ff', true)
+                    + (_disc ? '<div style="margin-top:8px;padding-top:7px;border-top:1px dashed rgba(148,163,184,.2);font-size:10.5px;color:var(--dim)">' + esc(_disc) + '</div>' : '');
+             }
+             /* 旧两段式 → 12-06 两行版兜底 */
+             if(mDo && mNo && mNo.p > mDo.p){
+               return _row('📌', '做什么', _seg(mDo.p === 0 ? mDo.kw.length : 0, mNo.p), '#ffd024', false)
+                    + _row('🚫', '不做什么', _seg(mNo.p + mNo.kw.length, _mhCon.length), '#94a3b8', true);
+             }
+             /* 无标记 → 整段原样 */
+             return '<div style="font-size:13px;line-height:1.75;color:var(--txt)">' + esc(_mhCon) + '</div>';
            })();
       var _mhPts = [['\u5f20\u529b', '#41c9ff', _mhDS.tension], ['\u53d8\u5316', '#22c55e', _mhDS.delta], ['\u5bf9\u9f50', '#ffd024', _mhDS.align]];
       var _mhBody = '';
