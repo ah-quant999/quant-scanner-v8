@@ -1,0 +1,74 @@
+# 九宝量化 v8.0 — 波动率温度计数据链（2026-12-18 主人令「这个很好，就这么做」）
+#
+# 数据: 上交所官方风险指标(平值IV) + 沪深两所日统计(PCR) → data/OPTION_VOL.js
+# 口径: ATM |Δ|∈[0.3,0.7] 中位数; 判新鲜只认 TRADE_DATE(铁律⑧)
+# 档位: 每交易日 16:45 CST 盘后一档(云端 ubuntu 主力, 境外可访问上交所 query 接口;
+#       若实测被拒再按 10-09 架构降级 cn runner——先实测说话)
+# 首跑: 手动 dispatch mode=backfill 回填 252 交易日(约 15-20 分钟, 限速 1.2s/请求)
+# 回写: ubuntu 原生 git(无 cn runner 跨境坑); run 块全 ASCII(GBK 吞引号教训通用化)
+# 幂等: 节假日/未收盘 → fetcher 静默 exit 0, 无害空转; state 只增不改防回退
+
+name: "v8 option vol thermometer"
+
+on:
+  schedule:
+    - cron: '45 8 * * 1-5'   # 16:45 CST 盘后 (UTC 08:45)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "increment(default) | backfill252"
+        required: false
+        default: "increment"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v8-option-vol
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: pip install -q akshare==1.18.64 pandas
+
+      - name: Fetch option vol
+        run: |
+          MODE="${{ github.event.inputs.mode || 'increment' }}"
+          if [ "$MODE" = "backfill252" ]; then
+            python algorithms/fetch_option_vol.py --backfill 252
+          else
+            python algorithms/fetch_option_vol.py
+          fi
+
+      - name: Writeback artifacts
+        run: |
+          git config user.name "jiubao-option-bot"
+          git config user.email "2814546@qq.com"
+          git add data/OPTION_VOL.js raw_data/option_vol/state.json
+          if git diff --cached --quiet; then
+            echo "no changes, skip commit"
+            exit 0
+          fi
+          git commit -m "option vol thermometer daily $(date +%F)"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main || {
+            echo "push failed, retry after 15s"
+            sleep 15
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          }
