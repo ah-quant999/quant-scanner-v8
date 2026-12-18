@@ -52,14 +52,41 @@ jobs:
               print("✅ 仓库内无 v6/旧备份残留，清理范围安全")
           PY
 
-      - name: "🛡 同步 DO_NOT_DELETE.js（周日固定：md → js 渲染，逻辑详解页「防删」子页注入）"
+      - name: "🛡 同步 DO_NOT_DELETE.js（周日固定：md → js 渲染 + 专步即时推送）"
+        env:
+          GIT_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "── 同步 DO_NOT_DELETE.md → data/DO_NOT_DELETE.js（v8 逻辑详解页防删子页用）──"
           python3 scripts/gen_do_not_delete_js.py
           if [ ! -f data/DO_NOT_DELETE.js ]; then
-            echo "⚠️ DO_NOT_DELETE.js 未生成（缺少 DO_NOT_DELETE.md？），跳过"
+            echo "❌ DO_NOT_DELETE.js 未生成（缺少 DO_NOT_DELETE.md？）——不再静默跳过（12-14 血证：静默=侦烟红卡 11 天）"
+            exit 1
+          fi
+          echo "✅ DO_NOT_DELETE.js 已重生成，sha10=$(head -1 data/DO_NOT_DELETE.js | grep -oE '[a-f0-9]{10}' | head -1)"
+          # 🔴 2026-12-18 一劳永逸（主人令）：专步只 add 本步两产物并即时推送，绝不依赖
+          #   末段 git add -A 大提交 —— 12-14 血证：rebase 失败的 autostash 把刚生成的
+          #   文件收进 stash（"changes are safe in the stash"），commit 只剩心跳日志，
+          #   文件 11 天没上线。推送失败 loud exit 1，杜绝假成功。
+          git config user.name "v8-cloud-bot"
+          git config user.email "v8-bot@users.noreply.github.com"
+          git add data/DO_NOT_DELETE.js index.html
+          if git diff --cached --quiet; then
+            echo "ℹ️ DO_NOT_DELETE.js 内容无变化，跳过推送"
           else
-            echo "✅ DO_NOT_DELETE.js 已重生成，sha10=$(head -1 data/DO_NOT_DELETE.js | grep -oE '[a-f0-9]{10}' | head -1)"
+            git commit -m "v8 cleanup: sync DO_NOT_DELETE.js $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+            _OK=0
+            for _i in 1 2 3; do
+              if bash v8_git_push.sh "https://x-access-token:${GIT_TOKEN}@github.com/ah-quant999/quant-scanner-v8.git" HEAD:main; then
+                echo "✅ DO_NOT_DELETE.js 已推送（第 ${_i} 次尝试）"; _OK=1; break
+              fi
+              echo "⚠️ 推送第 ${_i}/3 次失败，重取基底重试"
+              git fetch origin main && git -c rebase.autoStash=true rebase origin/main || { git rebase --abort 2>/dev/null || true; }
+              sleep 10
+            done
+            if [ "${_OK}" != "1" ]; then
+              echo "❌ DO_NOT_DELETE.js 三次推送全失败——假成功不容忍"
+              exit 1
+            fi
           fi
 
       - name: "🧹 清理缓存与修剪心跳日志"
