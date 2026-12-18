@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-18 13:09:05",
+  "update_time": "2026-12-18 13:24:24",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -12,7 +12,7 @@
     "12/18"
   ],
   "columns": 15,
-  "cycle_count": 12,
+  "cycle_count": 13,
   "cycles": [
     {
       "sector": "AI算力",
@@ -41,6 +41,19 @@
       "ongoing": true
     },
     {
+      "sector": "军工",
+      "start": "11/30",
+      "end": "12/04",
+      "start_idx": 0,
+      "end_idx": 4,
+      "days": 5,
+      "hot_days": 5,
+      "peak": 8,
+      "peak_date": "12/02",
+      "total": 26,
+      "ongoing": false
+    },
+    {
       "sector": "医药",
       "start": "11/30",
       "end": "12/17",
@@ -50,7 +63,7 @@
       "hot_days": 14,
       "peak": 28,
       "peak_date": "12/14",
-      "total": 152,
+      "total": 151,
       "ongoing": true
     },
     {
