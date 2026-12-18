@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-18 19:56:35",
+ "update_time": "2026-12-18 07:14:06",
  "meta": {
   "method": "信号日次一交易日开盘买入，持有N日收盘卖出；扣双边0.30%；真实日K",
   "cost_pct_roundtrip": 0.3,
@@ -176,14 +176,14 @@
      "avg_shrunk": 4.68
     },
     "5": {
-     "n": 12,
-     "win": 75.0,
-     "avg": 10.02,
-     "med": 15.35,
+     "n": 11,
+     "win": 81.8,
+     "avg": 11.04,
+     "med": 19.33,
      "best": 28.77,
      "worst": -10.46,
-     "win_shrunk": 63.6,
-     "avg_shrunk": 5.46
+     "win_shrunk": 66.7,
+     "avg_shrunk": 5.78
     },
     "10": {
      "n": 11,
@@ -206,7 +206,7 @@
      "avg_shrunk": 12.66
     }
    },
-   "winrate_score": 56.45,
+   "winrate_score": 55.74,
    "rank": 3
   },
   {
@@ -222,14 +222,14 @@
    "is_final": true,
    "horizons": {
     "1": {
-     "n": 13,
-     "win": 46.2,
-     "avg": 1.18,
-     "med": -1.12,
+     "n": 11,
+     "win": 36.4,
+     "avg": 1.13,
+     "med": -2.18,
      "best": 15.23,
      "worst": -5.45,
-     "win_shrunk": 47.8,
-     "avg_shrunk": 0.67
+     "win_shrunk": 42.9,
+     "avg_shrunk": 0.59
     },
     "3": {
      "n": 11,
@@ -496,14 +496,14 @@
      "avg_shrunk": 2.17
     },
     "3": {
-     "n": 11,
-     "win": 90.9,
-     "avg": 14.95,
+     "n": 9,
+     "win": 88.9,
+     "avg": 16.88,
      "med": 17.96,
      "best": 29.91,
      "worst": -7.86,
-     "win_shrunk": 71.4,
-     "avg_shrunk": 7.83
+     "win_shrunk": 68.4,
+     "avg_shrunk": 8.0
     },
     "5": {
      "n": 9,
@@ -693,14 +693,14 @@
      "avg_shrunk": 3.56
     },
     "5": {
-     "n": 13,
-     "win": 61.5,
-     "avg": 6.52,
-     "med": 6.59,
+     "n": 11,
+     "win": 72.7,
+     "avg": 8.3,
+     "med": 8.25,
      "best": 38.0,
      "worst": -7.09,
-     "win_shrunk": 56.5,
-     "avg_shrunk": 3.68
+     "win_shrunk": 61.9,
+     "avg_shrunk": 4.35
     },
     "10": {
      "n": 10,
@@ -723,7 +723,7 @@
      "avg_shrunk": 2.09
     }
    },
-   "winrate_score": 26.07,
+   "winrate_score": 28.58,
    "rank": 11
   },
   {
@@ -861,34 +861,34 @@
    "is_final": true,
    "horizons": {
     "1": {
-     "n": 22,
-     "win": 54.5,
-     "avg": -0.03,
+     "n": 20,
+     "win": 60.0,
+     "avg": 0.23,
      "med": 0.28,
      "best": 5.61,
      "worst": -4.52,
-     "win_shrunk": 53.1,
-     "avg_shrunk": -0.02
+     "win_shrunk": 56.7,
+     "avg_shrunk": 0.15
     },
     "3": {
-     "n": 18,
-     "win": 44.4,
-     "avg": 0.91,
-     "med": -0.34,
+     "n": 17,
+     "win": 47.1,
+     "avg": 1.02,
+     "med": -0.09,
      "best": 12.2,
      "worst": -3.88,
-     "win_shrunk": 46.4,
-     "avg_shrunk": 0.59
+     "win_shrunk": 48.1,
+     "avg_shrunk": 0.65
     },
     "5": {
-     "n": 13,
-     "win": 92.3,
-     "avg": 3.58,
-     "med": 3.79,
+     "n": 11,
+     "win": 90.9,
+     "avg": 4.07,
+     "med": 4.0,
      "best": 10.54,
      "worst": -2.97,
-     "win_shrunk": 73.9,
-     "avg_shrunk": 2.03
+     "win_shrunk": 71.4,
+     "avg_shrunk": 2.13
     },
     "10": {
      "n": 9,
@@ -911,7 +911,7 @@
      "avg_shrunk": 4.15
     }
    },
-   "winrate_score": 21.95,
+   "winrate_score": 20.84,
    "rank": 14
   },
   {
@@ -927,14 +927,14 @@
    "is_final": true,
    "horizons": {
     "1": {
-     "n": 10,
-     "win": 60.0,
-     "avg": 3.77,
-     "med": 0.87,
+     "n": 9,
+     "win": 66.7,
+     "avg": 4.48,
+     "med": 1.15,
      "best": 21.56,
      "worst": -12.27,
-     "win_shrunk": 55.0,
-     "avg_shrunk": 1.89
+     "win_shrunk": 57.9,
+     "avg_shrunk": 2.12
     },
     "3": {
      "n": 7,
@@ -969,72 +969,6 @@
    },
    "winrate_score": 20.75,
    "rank": 15
-  },
-  {
-   "code": "300408",
-   "name": "三环集团",
-   "n_signals": 14,
-   "kinds": [
-    "final",
-    "top10"
-   ],
-   "first_seen": "2026-07-25",
-   "last_seen": "2026-12-17",
-   "is_final": true,
-   "horizons": {
-    "1": {
-     "n": 13,
-     "win": 30.8,
-     "avg": -0.01,
-     "med": -1.73,
-     "best": 18.83,
-     "worst": -8.76,
-     "win_shrunk": 39.1,
-     "avg_shrunk": -0.01
-    },
-    "3": {
-     "n": 12,
-     "win": 91.7,
-     "avg": 5.24,
-     "med": 2.4,
-     "best": 24.16,
-     "worst": -4.27,
-     "win_shrunk": 72.7,
-     "avg_shrunk": 2.86
-    },
-    "5": {
-     "n": 7,
-     "win": 85.7,
-     "avg": 9.22,
-     "med": 10.76,
-     "best": 26.96,
-     "worst": -5.51,
-     "win_shrunk": 64.7,
-     "avg_shrunk": 3.8
-    },
-    "10": {
-     "n": 6,
-     "win": 83.3,
-     "avg": 9.52,
-     "med": 9.7,
-     "best": 23.32,
-     "worst": -12.03,
-     "win_shrunk": 62.5,
-     "avg_shrunk": 3.57
-    },
-    "20": {
-     "n": 4,
-     "win": 75.0,
-     "avg": 3.37,
-     "med": 5.64,
-     "best": 5.83,
-     "worst": -3.65,
-     "win_shrunk": 57.1,
-     "avg_shrunk": 0.96
-    }
-   },
-   "winrate_score": 18.78,
-   "rank": 16
   },
   {
    "code": "300726",
@@ -1099,72 +1033,7 @@
     }
    },
    "winrate_score": 18.68,
-   "rank": 17
-  },
-  {
-   "code": "002270",
-   "name": "华明装备",
-   "n_signals": 11,
-   "kinds": [
-    "top10"
-   ],
-   "first_seen": "2026-09-17",
-   "last_seen": "2026-12-10",
-   "is_final": false,
-   "horizons": {
-    "1": {
-     "n": 11,
-     "win": 63.6,
-     "avg": 1.79,
-     "med": 1.0,
-     "best": 7.55,
-     "worst": -1.66,
-     "win_shrunk": 57.1,
-     "avg_shrunk": 0.94
-    },
-    "3": {
-     "n": 11,
-     "win": 54.5,
-     "avg": 2.6,
-     "med": 2.55,
-     "best": 8.91,
-     "worst": -2.13,
-     "win_shrunk": 52.4,
-     "avg_shrunk": 1.36
-    },
-    "5": {
-     "n": 11,
-     "win": 90.9,
-     "avg": 4.24,
-     "med": 3.99,
-     "best": 8.78,
-     "worst": -7.19,
-     "win_shrunk": 71.4,
-     "avg_shrunk": 2.22
-    },
-    "10": {
-     "n": 6,
-     "win": 100.0,
-     "avg": 6.48,
-     "med": 5.85,
-     "best": 13.21,
-     "worst": 3.37,
-     "win_shrunk": 68.8,
-     "avg_shrunk": 2.43
-    },
-    "20": {
-     "n": 4,
-     "win": 100.0,
-     "avg": 5.74,
-     "med": 4.98,
-     "best": 8.03,
-     "worst": 4.98,
-     "win_shrunk": 64.3,
-     "avg_shrunk": 1.64
-    }
-   },
-   "winrate_score": 18.52,
-   "rank": 18
+   "rank": 16
   },
   {
    "code": "300302",
@@ -1229,7 +1098,73 @@
     }
    },
    "winrate_score": 17.66,
-   "rank": 19
+   "rank": 17
+  },
+  {
+   "code": "688411",
+   "name": "海博思创",
+   "n_signals": 15,
+   "kinds": [
+    "final",
+    "top10"
+   ],
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-12-04",
+   "is_final": true,
+   "horizons": {
+    "1": {
+     "n": 15,
+     "win": 40.0,
+     "avg": -0.46,
+     "med": -3.28,
+     "best": 12.09,
+     "worst": -14.62,
+     "win_shrunk": 44.0,
+     "avg_shrunk": -0.28
+    },
+    "3": {
+     "n": 15,
+     "win": 46.7,
+     "avg": 0.63,
+     "med": -0.47,
+     "best": 28.06,
+     "worst": -20.76,
+     "win_shrunk": 48.0,
+     "avg_shrunk": 0.38
+    },
+    "5": {
+     "n": 15,
+     "win": 46.7,
+     "avg": 2.46,
+     "med": -3.87,
+     "best": 40.82,
+     "worst": -21.28,
+     "win_shrunk": 48.0,
+     "avg_shrunk": 1.48
+    },
+    "10": {
+     "n": 12,
+     "win": 58.3,
+     "avg": 7.81,
+     "med": 3.92,
+     "best": 29.9,
+     "worst": -15.03,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 4.26
+    },
+    "20": {
+     "n": 9,
+     "win": 44.4,
+     "avg": -5.37,
+     "med": -13.66,
+     "best": 20.6,
+     "worst": -17.4,
+     "win_shrunk": 47.4,
+     "avg_shrunk": -2.54
+    }
+   },
+   "winrate_score": 17.55,
+   "rank": 18
   },
   {
    "code": "600186",
@@ -1295,72 +1230,137 @@
     }
    },
    "winrate_score": 16.83,
-   "rank": 20
+   "rank": 19
   },
   {
-   "code": "688411",
-   "name": "海博思创",
-   "n_signals": 15,
+   "code": "300408",
+   "name": "三环集团",
+   "n_signals": 14,
    "kinds": [
     "final",
     "top10"
    ],
-   "first_seen": "2026-10-26",
-   "last_seen": "2026-12-04",
+   "first_seen": "2026-07-25",
+   "last_seen": "2026-12-17",
    "is_final": true,
    "horizons": {
     "1": {
-     "n": 15,
-     "win": 40.0,
-     "avg": -0.46,
-     "med": -3.28,
-     "best": 12.09,
-     "worst": -14.62,
-     "win_shrunk": 44.0,
-     "avg_shrunk": -0.28
+     "n": 12,
+     "win": 33.3,
+     "avg": 0.06,
+     "med": -1.73,
+     "best": 18.83,
+     "worst": -8.76,
+     "win_shrunk": 40.9,
+     "avg_shrunk": 0.03
     },
     "3": {
-     "n": 15,
-     "win": 46.7,
-     "avg": 0.63,
-     "med": -0.47,
-     "best": 28.06,
-     "worst": -20.76,
-     "win_shrunk": 48.0,
-     "avg_shrunk": 0.38
+     "n": 11,
+     "win": 90.9,
+     "avg": 5.41,
+     "med": 2.4,
+     "best": 24.16,
+     "worst": -4.27,
+     "win_shrunk": 71.4,
+     "avg_shrunk": 2.84
     },
     "5": {
-     "n": 15,
-     "win": 46.7,
-     "avg": 2.46,
-     "med": -3.87,
-     "best": 40.82,
-     "worst": -21.28,
-     "win_shrunk": 48.0,
-     "avg_shrunk": 1.48
+     "n": 6,
+     "win": 83.3,
+     "avg": 10.17,
+     "med": 10.76,
+     "best": 26.96,
+     "worst": -5.51,
+     "win_shrunk": 62.5,
+     "avg_shrunk": 3.81
     },
     "10": {
-     "n": 14,
-     "win": 50.0,
-     "avg": 4.98,
-     "med": -0.96,
-     "best": 29.9,
-     "worst": -15.03,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 2.91
+     "n": 6,
+     "win": 83.3,
+     "avg": 9.52,
+     "med": 9.7,
+     "best": 23.32,
+     "worst": -12.03,
+     "win_shrunk": 62.5,
+     "avg_shrunk": 3.57
     },
     "20": {
-     "n": 9,
-     "win": 44.4,
-     "avg": -5.37,
-     "med": -13.66,
-     "best": 20.6,
-     "worst": -17.4,
-     "win_shrunk": 47.4,
-     "avg_shrunk": -2.54
+     "n": 4,
+     "win": 75.0,
+     "avg": 3.37,
+     "med": 5.64,
+     "best": 5.83,
+     "worst": -3.65,
+     "win_shrunk": 57.1,
+     "avg_shrunk": 0.96
     }
    },
-   "winrate_score": 14.4,
+   "winrate_score": 16.56,
+   "rank": 20
+  },
+  {
+   "code": "002270",
+   "name": "华明装备",
+   "n_signals": 11,
+   "kinds": [
+    "top10"
+   ],
+   "first_seen": "2026-09-17",
+   "last_seen": "2026-12-10",
+   "is_final": false,
+   "horizons": {
+    "1": {
+     "n": 11,
+     "win": 63.6,
+     "avg": 1.79,
+     "med": 1.0,
+     "best": 7.55,
+     "worst": -1.66,
+     "win_shrunk": 57.1,
+     "avg_shrunk": 0.94
+    },
+    "3": {
+     "n": 11,
+     "win": 54.5,
+     "avg": 2.6,
+     "med": 2.55,
+     "best": 8.91,
+     "worst": -2.13,
+     "win_shrunk": 52.4,
+     "avg_shrunk": 1.36
+    },
+    "5": {
+     "n": 10,
+     "win": 90.0,
+     "avg": 4.03,
+     "med": 3.87,
+     "best": 8.78,
+     "worst": -7.19,
+     "win_shrunk": 70.0,
+     "avg_shrunk": 2.01
+    },
+    "10": {
+     "n": 5,
+     "win": 100.0,
+     "avg": 6.83,
+     "med": 5.85,
+     "best": 13.21,
+     "worst": 3.37,
+     "win_shrunk": 66.7,
+     "avg_shrunk": 2.28
+    },
+    "20": {
+     "n": 4,
+     "win": 100.0,
+     "avg": 5.74,
+     "med": 4.98,
+     "best": 8.03,
+     "worst": 4.98,
+     "win_shrunk": 64.3,
+     "avg_shrunk": 1.64
+    }
+   },
+   "winrate_score": 15.15,
    "rank": 21
   },
   {
@@ -1497,44 +1497,44 @@
    "is_final": true,
    "horizons": {
     "1": {
-     "n": 16,
-     "win": 43.8,
-     "avg": 0.5,
-     "med": -0.74,
+     "n": 15,
+     "win": 46.7,
+     "avg": 0.57,
+     "med": -0.92,
      "best": 6.94,
      "worst": -2.2,
-     "win_shrunk": 46.2,
-     "avg_shrunk": 0.31
+     "win_shrunk": 48.0,
+     "avg_shrunk": 0.34
     },
     "3": {
-     "n": 14,
-     "win": 42.9,
-     "avg": 1.77,
-     "med": -0.33,
+     "n": 13,
+     "win": 46.2,
+     "avg": 2.02,
+     "med": -0.3,
      "best": 9.12,
      "worst": -1.53,
-     "win_shrunk": 45.8,
-     "avg_shrunk": 1.04
+     "win_shrunk": 47.8,
+     "avg_shrunk": 1.14
     },
     "5": {
-     "n": 12,
-     "win": 58.3,
-     "avg": 2.56,
-     "med": 0.73,
+     "n": 11,
+     "win": 63.6,
+     "avg": 2.85,
+     "med": 1.11,
      "best": 16.34,
      "worst": -3.73,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 1.39
+     "win_shrunk": 57.1,
+     "avg_shrunk": 1.49
     },
     "10": {
-     "n": 9,
-     "win": 55.6,
-     "avg": 5.09,
-     "med": 3.72,
+     "n": 7,
+     "win": 71.4,
+     "avg": 6.78,
+     "med": 6.18,
      "best": 19.89,
      "worst": -4.08,
-     "win_shrunk": 52.6,
-     "avg_shrunk": 2.41
+     "win_shrunk": 58.8,
+     "avg_shrunk": 2.79
     },
     "20": {
      "n": 5,
@@ -1547,7 +1547,7 @@
      "avg_shrunk": 1.72
     }
    },
-   "winrate_score": 12.83,
+   "winrate_score": 12.94,
    "rank": 24
   },
   {
@@ -1778,14 +1778,14 @@
      "avg_shrunk": 4.22
     },
     "5": {
-     "n": 6,
-     "win": 83.3,
-     "avg": 7.04,
-     "med": 6.81,
+     "n": 5,
+     "win": 100.0,
+     "avg": 8.75,
+     "med": 8.6,
      "best": 17.89,
-     "worst": -1.51,
-     "win_shrunk": 62.5,
-     "avg_shrunk": 2.64
+     "worst": 0.6,
+     "win_shrunk": 66.7,
+     "avg_shrunk": 2.92
     },
     "10": {
      "n": 3,
@@ -1808,74 +1808,8 @@
      "avg_shrunk": -0.28
     }
    },
-   "winrate_score": 11.16,
+   "winrate_score": 10.65,
    "rank": 28
-  },
-  {
-   "code": "688036",
-   "name": "传音控股",
-   "n_signals": 19,
-   "kinds": [
-    "final",
-    "top10"
-   ],
-   "first_seen": "2026-08-01",
-   "last_seen": "2026-12-16",
-   "is_final": true,
-   "horizons": {
-    "1": {
-     "n": 19,
-     "win": 63.2,
-     "avg": -0.92,
-     "med": 0.21,
-     "best": 4.74,
-     "worst": -10.46,
-     "win_shrunk": 58.6,
-     "avg_shrunk": -0.6
-    },
-    "3": {
-     "n": 17,
-     "win": 35.3,
-     "avg": -0.11,
-     "med": -1.31,
-     "best": 18.52,
-     "worst": -11.14,
-     "win_shrunk": 40.7,
-     "avg_shrunk": -0.07
-    },
-    "5": {
-     "n": 16,
-     "win": 62.5,
-     "avg": 1.82,
-     "med": 1.05,
-     "best": 16.28,
-     "worst": -13.26,
-     "win_shrunk": 57.7,
-     "avg_shrunk": 1.12
-    },
-    "10": {
-     "n": 10,
-     "win": 50.0,
-     "avg": 3.89,
-     "med": 5.1,
-     "best": 18.09,
-     "worst": -14.29,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 1.94
-    },
-    "20": {
-     "n": 8,
-     "win": 62.5,
-     "avg": 14.64,
-     "med": 28.71,
-     "best": 32.3,
-     "worst": -13.01,
-     "win_shrunk": 55.6,
-     "avg_shrunk": 6.51
-    }
-   },
-   "winrate_score": 11.11,
-   "rank": 29
   },
   {
    "code": "002138",
@@ -1941,7 +1875,7 @@
     }
    },
    "winrate_score": 10.63,
-   "rank": 30
+   "rank": 29
   },
   {
    "code": "300199",
@@ -2007,6 +1941,72 @@
     }
    },
    "winrate_score": 10.56,
+   "rank": 30
+  },
+  {
+   "code": "688036",
+   "name": "传音控股",
+   "n_signals": 19,
+   "kinds": [
+    "final",
+    "top10"
+   ],
+   "first_seen": "2026-08-01",
+   "last_seen": "2026-12-16",
+   "is_final": true,
+   "horizons": {
+    "1": {
+     "n": 18,
+     "win": 61.1,
+     "avg": -0.99,
+     "med": 0.21,
+     "best": 4.74,
+     "worst": -10.46,
+     "win_shrunk": 57.1,
+     "avg_shrunk": -0.63
+    },
+    "3": {
+     "n": 16,
+     "win": 31.2,
+     "avg": -0.37,
+     "med": -1.31,
+     "best": 18.52,
+     "worst": -11.14,
+     "win_shrunk": 38.5,
+     "avg_shrunk": -0.22
+    },
+    "5": {
+     "n": 15,
+     "win": 60.0,
+     "avg": 1.68,
+     "med": 0.75,
+     "best": 16.28,
+     "worst": -13.26,
+     "win_shrunk": 56.0,
+     "avg_shrunk": 1.01
+    },
+    "10": {
+     "n": 8,
+     "win": 62.5,
+     "avg": 5.2,
+     "med": 11.89,
+     "best": 18.09,
+     "worst": -14.29,
+     "win_shrunk": 55.6,
+     "avg_shrunk": 2.31
+    },
+    "20": {
+     "n": 8,
+     "win": 62.5,
+     "avg": 14.64,
+     "med": 28.71,
+     "best": 32.3,
+     "worst": -13.01,
+     "win_shrunk": 55.6,
+     "avg_shrunk": 6.51
+    }
+   },
+   "winrate_score": 10.41,
    "rank": 31
   },
   {
@@ -2317,14 +2317,14 @@
    "is_final": false,
    "horizons": {
     "1": {
-     "n": 9,
-     "win": 55.6,
-     "avg": 1.02,
-     "med": 1.03,
+     "n": 8,
+     "win": 62.5,
+     "avg": 1.51,
+     "med": 1.8,
      "best": 13.4,
      "worst": -6.03,
-     "win_shrunk": 52.6,
-     "avg_shrunk": 0.48
+     "win_shrunk": 55.6,
+     "avg_shrunk": 0.67
     },
     "3": {
      "n": 8,
@@ -2357,14 +2357,14 @@
      "avg_shrunk": -0.27
     },
     "20": {
-     "n": 5,
-     "win": 20.0,
-     "avg": -3.88,
-     "med": -5.35,
-     "best": 4.92,
+     "n": 4,
+     "win": 0.0,
+     "avg": -6.09,
+     "med": -6.14,
+     "best": -4.92,
      "worst": -7.15,
-     "win_shrunk": 40.0,
-     "avg_shrunk": -1.29
+     "win_shrunk": 35.7,
+     "avg_shrunk": -1.74
     }
    },
    "winrate_score": 7.81,
@@ -2382,14 +2382,14 @@
    "is_final": false,
    "horizons": {
     "1": {
-     "n": 10,
-     "win": 50.0,
-     "avg": 0.14,
-     "med": -0.26,
-     "best": 10.85,
+     "n": 9,
+     "win": 44.4,
+     "avg": -1.05,
+     "med": -3.1,
+     "best": 9.52,
      "worst": -8.58,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 0.07
+     "win_shrunk": 47.4,
+     "avg_shrunk": -0.5
     },
     "3": {
      "n": 8,
@@ -2422,148 +2422,18 @@
      "avg_shrunk": 1.86
     },
     "20": {
-     "n": 3,
-     "win": 33.3,
-     "avg": -0.05,
+     "n": 2,
+     "win": 0.0,
+     "avg": -10.06,
      "med": -10.06,
-     "best": 19.99,
+     "best": -10.06,
      "worst": -10.06,
-     "win_shrunk": 46.2,
-     "avg_shrunk": -0.01
+     "win_shrunk": 41.7,
+     "avg_shrunk": -1.68
     }
    },
    "winrate_score": 7.37,
    "rank": 38
-  },
-  {
-   "code": "002371",
-   "name": "北方华创",
-   "n_signals": 16,
-   "kinds": [
-    "top10"
-   ],
-   "first_seen": "2026-07-21",
-   "last_seen": "2026-12-14",
-   "is_final": false,
-   "horizons": {
-    "1": {
-     "n": 16,
-     "win": 18.8,
-     "avg": -1.99,
-     "med": -2.87,
-     "best": 8.62,
-     "worst": -11.91,
-     "win_shrunk": 30.8,
-     "avg_shrunk": -1.23
-    },
-    "3": {
-     "n": 16,
-     "win": 50.0,
-     "avg": 2.56,
-     "med": 0.63,
-     "best": 14.81,
-     "worst": -7.52,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 1.57
-    },
-    "5": {
-     "n": 15,
-     "win": 60.0,
-     "avg": 1.53,
-     "med": 1.44,
-     "best": 18.22,
-     "worst": -10.66,
-     "win_shrunk": 56.0,
-     "avg_shrunk": 0.92
-    },
-    "10": {
-     "n": 13,
-     "win": 46.2,
-     "avg": 0.85,
-     "med": -1.47,
-     "best": 16.74,
-     "worst": -13.59,
-     "win_shrunk": 47.8,
-     "avg_shrunk": 0.48
-    },
-    "20": {
-     "n": 10,
-     "win": 40.0,
-     "avg": -0.22,
-     "med": -9.11,
-     "best": 18.74,
-     "worst": -17.42,
-     "win_shrunk": 45.0,
-     "avg_shrunk": -0.11
-    }
-   },
-   "winrate_score": 7.16,
-   "rank": 39
-  },
-  {
-   "code": "300007",
-   "name": "汉威科技",
-   "n_signals": 5,
-   "kinds": [
-    "top10"
-   ],
-   "first_seen": "2026-10-20",
-   "last_seen": "2026-12-11",
-   "is_final": false,
-   "horizons": {
-    "1": {
-     "n": 5,
-     "win": 80.0,
-     "avg": 2.33,
-     "med": 1.4,
-     "best": 12.47,
-     "worst": -9.23,
-     "win_shrunk": 60.0,
-     "avg_shrunk": 0.78
-    },
-    "3": {
-     "n": 5,
-     "win": 100.0,
-     "avg": 10.95,
-     "med": 11.09,
-     "best": 20.09,
-     "worst": 3.05,
-     "win_shrunk": 66.7,
-     "avg_shrunk": 3.65
-    },
-    "5": {
-     "n": 4,
-     "win": 100.0,
-     "avg": 9.72,
-     "med": 5.54,
-     "best": 25.51,
-     "worst": 2.27,
-     "win_shrunk": 64.3,
-     "avg_shrunk": 2.78
-    },
-    "10": {
-     "n": 3,
-     "win": 66.7,
-     "avg": 6.71,
-     "med": 2.72,
-     "best": 19.47,
-     "worst": -2.06,
-     "win_shrunk": 53.8,
-     "avg_shrunk": 1.55
-    },
-    "20": {
-     "n": 1,
-     "win": 100.0,
-     "avg": 7.86,
-     "med": 7.86,
-     "best": 7.86,
-     "worst": 7.86,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 0.71
-    }
-   },
-   "winrate_score": 7.14,
-   "rank": 40
   },
   {
    "code": "688332",
@@ -2628,7 +2498,7 @@
     }
    },
    "winrate_score": 6.85,
-   "rank": 41
+   "rank": 39
   },
   {
    "code": "000066",
@@ -2693,7 +2563,72 @@
     }
    },
    "winrate_score": 6.43,
-   "rank": 42
+   "rank": 40
+  },
+  {
+   "code": "002371",
+   "name": "北方华创",
+   "n_signals": 16,
+   "kinds": [
+    "top10"
+   ],
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-12-14",
+   "is_final": false,
+   "horizons": {
+    "1": {
+     "n": 16,
+     "win": 18.8,
+     "avg": -1.99,
+     "med": -2.87,
+     "best": 8.62,
+     "worst": -11.91,
+     "win_shrunk": 30.8,
+     "avg_shrunk": -1.23
+    },
+    "3": {
+     "n": 15,
+     "win": 46.7,
+     "avg": 2.14,
+     "med": -1.5,
+     "best": 14.81,
+     "worst": -7.52,
+     "win_shrunk": 48.0,
+     "avg_shrunk": 1.28
+    },
+    "5": {
+     "n": 14,
+     "win": 57.1,
+     "avg": 1.43,
+     "med": 0.93,
+     "best": 18.22,
+     "worst": -10.66,
+     "win_shrunk": 54.2,
+     "avg_shrunk": 0.83
+    },
+    "10": {
+     "n": 13,
+     "win": 46.2,
+     "avg": 0.85,
+     "med": -1.47,
+     "best": 16.74,
+     "worst": -13.59,
+     "win_shrunk": 47.8,
+     "avg_shrunk": 0.48
+    },
+    "20": {
+     "n": 10,
+     "win": 40.0,
+     "avg": -0.22,
+     "med": -9.11,
+     "best": 18.74,
+     "worst": -17.42,
+     "win_shrunk": 45.0,
+     "avg_shrunk": -0.11
+    }
+   },
+   "winrate_score": 6.35,
+   "rank": 41
   },
   {
    "code": "688392",
@@ -2758,7 +2693,7 @@
     }
    },
    "winrate_score": 6.33,
-   "rank": 43
+   "rank": 42
   },
   {
    "code": "603799",
@@ -2814,7 +2749,7 @@
     }
    },
    "winrate_score": 6.26,
-   "rank": 44
+   "rank": 43
   },
   {
    "code": "000603",
@@ -2879,7 +2814,7 @@
     }
    },
    "winrate_score": 6.17,
-   "rank": 45
+   "rank": 44
   },
   {
    "code": "300033",
@@ -2904,24 +2839,24 @@
      "avg_shrunk": 0.15
     },
     "3": {
-     "n": 12,
-     "win": 58.3,
-     "avg": 1.04,
-     "med": 1.45,
+     "n": 11,
+     "win": 63.6,
+     "avg": 1.28,
+     "med": 2.41,
      "best": 8.95,
      "worst": -4.18,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 0.57
+     "win_shrunk": 57.1,
+     "avg_shrunk": 0.67
     },
     "5": {
-     "n": 10,
-     "win": 70.0,
-     "avg": 1.94,
-     "med": 2.26,
+     "n": 9,
+     "win": 77.8,
+     "avg": 2.41,
+     "med": 2.48,
      "best": 7.82,
-     "worst": -2.31,
-     "win_shrunk": 60.0,
-     "avg_shrunk": 0.97
+     "worst": -0.81,
+     "win_shrunk": 63.2,
+     "avg_shrunk": 1.14
     },
     "10": {
      "n": 8,
@@ -2944,8 +2879,138 @@
      "avg_shrunk": 1.52
     }
    },
-   "winrate_score": 5.05,
+   "winrate_score": 5.57,
+   "rank": 45
+  },
+  {
+   "code": "300007",
+   "name": "汉威科技",
+   "n_signals": 5,
+   "kinds": [
+    "top10"
+   ],
+   "first_seen": "2026-10-20",
+   "last_seen": "2026-12-11",
+   "is_final": false,
+   "horizons": {
+    "1": {
+     "n": 5,
+     "win": 80.0,
+     "avg": 2.33,
+     "med": 1.4,
+     "best": 12.47,
+     "worst": -9.23,
+     "win_shrunk": 60.0,
+     "avg_shrunk": 0.78
+    },
+    "3": {
+     "n": 5,
+     "win": 100.0,
+     "avg": 10.95,
+     "med": 11.09,
+     "best": 20.09,
+     "worst": 3.05,
+     "win_shrunk": 66.7,
+     "avg_shrunk": 3.65
+    },
+    "5": {
+     "n": 3,
+     "win": 100.0,
+     "avg": 12.2,
+     "med": 5.91,
+     "best": 25.51,
+     "worst": 5.18,
+     "win_shrunk": 61.5,
+     "avg_shrunk": 2.81
+    },
+    "10": {
+     "n": 3,
+     "win": 66.7,
+     "avg": 6.71,
+     "med": 2.72,
+     "best": 19.47,
+     "worst": -2.06,
+     "win_shrunk": 53.8,
+     "avg_shrunk": 1.55
+    },
+    "20": {
+     "n": 1,
+     "win": 100.0,
+     "avg": 7.86,
+     "med": 7.86,
+     "best": 7.86,
+     "worst": 7.86,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 0.71
+    }
+   },
+   "winrate_score": 5.52,
    "rank": 46
+  },
+  {
+   "code": "300613",
+   "name": "富瀚微",
+   "n_signals": 10,
+   "kinds": [
+    "top10"
+   ],
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-12-10",
+   "is_final": false,
+   "horizons": {
+    "1": {
+     "n": 10,
+     "win": 40.0,
+     "avg": -2.61,
+     "med": -2.67,
+     "best": 10.68,
+     "worst": -11.53,
+     "win_shrunk": 45.0,
+     "avg_shrunk": -1.31
+    },
+    "3": {
+     "n": 10,
+     "win": 90.0,
+     "avg": 1.1,
+     "med": 1.45,
+     "best": 7.06,
+     "worst": -7.25,
+     "win_shrunk": 70.0,
+     "avg_shrunk": 0.55
+    },
+    "5": {
+     "n": 9,
+     "win": 55.6,
+     "avg": 2.34,
+     "med": 5.67,
+     "best": 13.29,
+     "worst": -13.35,
+     "win_shrunk": 52.6,
+     "avg_shrunk": 1.11
+    },
+    "10": {
+     "n": 9,
+     "win": 33.3,
+     "avg": 0.57,
+     "med": -2.3,
+     "best": 28.98,
+     "worst": -12.37,
+     "win_shrunk": 42.1,
+     "avg_shrunk": 0.27
+    },
+    "20": {
+     "n": 8,
+     "win": 87.5,
+     "avg": 11.09,
+     "med": 5.56,
+     "best": 39.79,
+     "worst": -2.14,
+     "win_shrunk": 66.7,
+     "avg_shrunk": 4.93
+    }
+   },
+   "winrate_score": 5.1,
+   "rank": 47
   },
   {
    "code": "002466",
@@ -3010,7 +3075,7 @@
     }
    },
    "winrate_score": 4.8,
-   "rank": 47
+   "rank": 48
   },
   {
    "code": "688018",
@@ -3056,71 +3121,6 @@
     }
    },
    "winrate_score": 4.77,
-   "rank": 48
-  },
-  {
-   "code": "000951",
-   "name": "中国重汽",
-   "n_signals": 7,
-   "kinds": [
-    "top10"
-   ],
-   "first_seen": "2026-07-17",
-   "last_seen": "2026-12-17",
-   "is_final": false,
-   "horizons": {
-    "1": {
-     "n": 6,
-     "win": 66.7,
-     "avg": 2.12,
-     "med": 2.72,
-     "best": 6.2,
-     "worst": -1.22,
-     "win_shrunk": 56.2,
-     "avg_shrunk": 0.79
-    },
-    "3": {
-     "n": 4,
-     "win": 100.0,
-     "avg": 5.51,
-     "med": 5.76,
-     "best": 9.68,
-     "worst": 0.85,
-     "win_shrunk": 64.3,
-     "avg_shrunk": 1.57
-    },
-    "5": {
-     "n": 4,
-     "win": 100.0,
-     "avg": 5.37,
-     "med": 4.74,
-     "best": 7.69,
-     "worst": 4.32,
-     "win_shrunk": 64.3,
-     "avg_shrunk": 1.53
-    },
-    "10": {
-     "n": 2,
-     "win": 100.0,
-     "avg": 7.83,
-     "med": 7.83,
-     "best": 8.93,
-     "worst": 6.73,
-     "win_shrunk": 58.3,
-     "avg_shrunk": 1.31
-    },
-    "20": {
-     "n": 1,
-     "win": 100.0,
-     "avg": 2.88,
-     "med": 2.88,
-     "best": 2.88,
-     "worst": 2.88,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 0.26
-    }
-   },
-   "winrate_score": 4.35,
    "rank": 49
   },
   {
@@ -3254,71 +3254,6 @@
    "rank": 51
   },
   {
-   "code": "300613",
-   "name": "富瀚微",
-   "n_signals": 10,
-   "kinds": [
-    "top10"
-   ],
-   "first_seen": "2026-07-20",
-   "last_seen": "2026-12-10",
-   "is_final": false,
-   "horizons": {
-    "1": {
-     "n": 10,
-     "win": 40.0,
-     "avg": -2.61,
-     "med": -2.67,
-     "best": 10.68,
-     "worst": -11.53,
-     "win_shrunk": 45.0,
-     "avg_shrunk": -1.31
-    },
-    "3": {
-     "n": 10,
-     "win": 90.0,
-     "avg": 1.1,
-     "med": 1.45,
-     "best": 7.06,
-     "worst": -7.25,
-     "win_shrunk": 70.0,
-     "avg_shrunk": 0.55
-    },
-    "5": {
-     "n": 10,
-     "win": 50.0,
-     "avg": 1.69,
-     "med": 1.18,
-     "best": 13.29,
-     "worst": -13.35,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 0.84
-    },
-    "10": {
-     "n": 9,
-     "win": 33.3,
-     "avg": 0.57,
-     "med": -2.3,
-     "best": 28.98,
-     "worst": -12.37,
-     "win_shrunk": 42.1,
-     "avg_shrunk": 0.27
-    },
-    "20": {
-     "n": 8,
-     "win": 87.5,
-     "avg": 11.09,
-     "med": 5.56,
-     "best": 39.79,
-     "worst": -2.14,
-     "win_shrunk": 66.7,
-     "avg_shrunk": 4.93
-    }
-   },
-   "winrate_score": 4.01,
-   "rank": 52
-  },
-  {
    "code": "300623",
    "name": "捷捷微电",
    "n_signals": 3,
@@ -3381,7 +3316,7 @@
     }
    },
    "winrate_score": 3.94,
-   "rank": 53
+   "rank": 52
   },
   {
    "code": "300045",
@@ -3447,7 +3382,7 @@
     }
    },
    "winrate_score": 3.69,
-   "rank": 54
+   "rank": 53
   },
   {
    "code": "688147",
@@ -3512,73 +3447,72 @@
     }
    },
    "winrate_score": 3.59,
-   "rank": 55
+   "rank": 54
   },
   {
-   "code": "600036",
-   "name": "招商银行",
-   "n_signals": 13,
+   "code": "000951",
+   "name": "中国重汽",
+   "n_signals": 7,
    "kinds": [
-    "final",
     "top10"
    ],
-   "first_seen": "2026-08-31",
+   "first_seen": "2026-07-17",
    "last_seen": "2026-12-17",
-   "is_final": true,
+   "is_final": false,
    "horizons": {
     "1": {
-     "n": 12,
-     "win": 33.3,
-     "avg": 0.09,
-     "med": -0.13,
-     "best": 1.98,
-     "worst": -1.73,
-     "win_shrunk": 40.9,
-     "avg_shrunk": 0.05
+     "n": 5,
+     "win": 80.0,
+     "avg": 2.78,
+     "med": 3.05,
+     "best": 6.2,
+     "worst": -0.91,
+     "win_shrunk": 60.0,
+     "avg_shrunk": 0.93
     },
     "3": {
-     "n": 12,
-     "win": 50.0,
-     "avg": 0.13,
-     "med": -0.05,
-     "best": 3.82,
-     "worst": -1.57,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 0.07
+     "n": 4,
+     "win": 100.0,
+     "avg": 5.51,
+     "med": 5.76,
+     "best": 9.68,
+     "worst": 0.85,
+     "win_shrunk": 64.3,
+     "avg_shrunk": 1.57
     },
     "5": {
-     "n": 10,
-     "win": 70.0,
-     "avg": 0.23,
-     "med": 0.08,
-     "best": 1.85,
-     "worst": -1.17,
-     "win_shrunk": 60.0,
-     "avg_shrunk": 0.12
+     "n": 3,
+     "win": 100.0,
+     "avg": 5.72,
+     "med": 4.81,
+     "best": 7.69,
+     "worst": 4.67,
+     "win_shrunk": 61.5,
+     "avg_shrunk": 1.32
     },
     "10": {
-     "n": 7,
-     "win": 85.7,
-     "avg": 0.87,
-     "med": 0.61,
-     "best": 2.35,
-     "worst": -0.69,
-     "win_shrunk": 64.7,
-     "avg_shrunk": 0.36
+     "n": 1,
+     "win": 100.0,
+     "avg": 8.93,
+     "med": 8.93,
+     "best": 8.93,
+     "worst": 8.93,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 0.81
     },
     "20": {
-     "n": 4,
-     "win": 75.0,
-     "avg": 0.84,
-     "med": 0.92,
-     "best": 2.75,
-     "worst": -1.24,
-     "win_shrunk": 57.1,
-     "avg_shrunk": 0.24
+     "n": 1,
+     "win": 100.0,
+     "avg": 2.88,
+     "med": 2.88,
+     "best": 2.88,
+     "worst": 2.88,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 0.26
     }
    },
-   "winrate_score": 3.13,
-   "rank": 56
+   "winrate_score": 2.72,
+   "rank": 55
   },
   {
    "code": "002415",
@@ -3643,6 +3577,72 @@
     }
    },
    "winrate_score": 2.72,
+   "rank": 56
+  },
+  {
+   "code": "600036",
+   "name": "招商银行",
+   "n_signals": 13,
+   "kinds": [
+    "final",
+    "top10"
+   ],
+   "first_seen": "2026-08-31",
+   "last_seen": "2026-12-17",
+   "is_final": true,
+   "horizons": {
+    "1": {
+     "n": 12,
+     "win": 33.3,
+     "avg": 0.09,
+     "med": -0.13,
+     "best": 1.98,
+     "worst": -1.73,
+     "win_shrunk": 40.9,
+     "avg_shrunk": 0.05
+    },
+    "3": {
+     "n": 11,
+     "win": 54.5,
+     "avg": 0.16,
+     "med": 0.04,
+     "best": 3.82,
+     "worst": -1.57,
+     "win_shrunk": 52.4,
+     "avg_shrunk": 0.08
+    },
+    "5": {
+     "n": 9,
+     "win": 66.7,
+     "avg": 0.26,
+     "med": 0.12,
+     "best": 1.85,
+     "worst": -1.17,
+     "win_shrunk": 57.9,
+     "avg_shrunk": 0.12
+    },
+    "10": {
+     "n": 7,
+     "win": 85.7,
+     "avg": 0.87,
+     "med": 0.61,
+     "best": 2.35,
+     "worst": -0.69,
+     "win_shrunk": 64.7,
+     "avg_shrunk": 0.36
+    },
+    "20": {
+     "n": 4,
+     "win": 75.0,
+     "avg": 0.84,
+     "med": 0.92,
+     "best": 2.75,
+     "worst": -1.24,
+     "win_shrunk": 57.1,
+     "avg_shrunk": 0.24
+    }
+   },
+   "winrate_score": 2.71,
    "rank": 57
   },
   {
@@ -3657,14 +3657,14 @@
    "is_final": false,
    "horizons": {
     "1": {
-     "n": 9,
-     "win": 11.1,
-     "avg": -2.44,
-     "med": -3.94,
+     "n": 8,
+     "win": 12.5,
+     "avg": -1.99,
+     "med": -3.17,
      "best": 7.28,
-     "worst": -6.09,
-     "win_shrunk": 31.6,
-     "avg_shrunk": -1.16
+     "worst": -5.37,
+     "win_shrunk": 33.3,
+     "avg_shrunk": -0.88
     },
     "3": {
      "n": 8,
@@ -3776,71 +3776,6 @@
    "rank": 59
   },
   {
-   "code": "603829",
-   "name": "洛凯股份",
-   "n_signals": 4,
-   "kinds": [
-    "top10"
-   ],
-   "first_seen": "2026-11-04",
-   "last_seen": "2026-12-15",
-   "is_final": false,
-   "horizons": {
-    "1": {
-     "n": 4,
-     "win": 75.0,
-     "avg": 0.7,
-     "med": 3.58,
-     "best": 6.13,
-     "worst": -10.49,
-     "win_shrunk": 57.1,
-     "avg_shrunk": 0.2
-    },
-    "3": {
-     "n": 3,
-     "win": 66.7,
-     "avg": 2.54,
-     "med": 3.99,
-     "best": 10.88,
-     "worst": -7.23,
-     "win_shrunk": 53.8,
-     "avg_shrunk": 0.59
-    },
-    "5": {
-     "n": 3,
-     "win": 66.7,
-     "avg": 6.49,
-     "med": 5.18,
-     "best": 16.69,
-     "worst": -2.39,
-     "win_shrunk": 53.8,
-     "avg_shrunk": 1.5
-    },
-    "10": {
-     "n": 2,
-     "win": 50.0,
-     "avg": 0.5,
-     "med": 0.5,
-     "best": 9.64,
-     "worst": -8.63,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 0.08
-    },
-    "20": {
-     "n": 1,
-     "win": 0.0,
-     "avg": -5.06,
-     "med": -5.06,
-     "best": -5.06,
-     "worst": -5.06,
-     "win_shrunk": 45.5,
-     "avg_shrunk": -0.46
-    }
-   },
-   "winrate_score": 2.42,
-   "rank": 60
-  },
-  {
    "code": "688380",
    "name": "中微半导",
    "n_signals": 7,
@@ -3903,6 +3838,71 @@
     }
    },
    "winrate_score": 2.24,
+   "rank": 60
+  },
+  {
+   "code": "603829",
+   "name": "洛凯股份",
+   "n_signals": 4,
+   "kinds": [
+    "top10"
+   ],
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-12-15",
+   "is_final": false,
+   "horizons": {
+    "1": {
+     "n": 4,
+     "win": 75.0,
+     "avg": 0.7,
+     "med": 3.58,
+     "best": 6.13,
+     "worst": -10.49,
+     "win_shrunk": 57.1,
+     "avg_shrunk": 0.2
+    },
+    "3": {
+     "n": 3,
+     "win": 66.7,
+     "avg": 2.54,
+     "med": 3.99,
+     "best": 10.88,
+     "worst": -7.23,
+     "win_shrunk": 53.8,
+     "avg_shrunk": 0.59
+    },
+    "5": {
+     "n": 3,
+     "win": 66.7,
+     "avg": 6.49,
+     "med": 5.18,
+     "best": 16.69,
+     "worst": -2.39,
+     "win_shrunk": 53.8,
+     "avg_shrunk": 1.5
+    },
+    "10": {
+     "n": 1,
+     "win": 0.0,
+     "avg": -8.63,
+     "med": -8.63,
+     "best": -8.63,
+     "worst": -8.63,
+     "win_shrunk": 45.5,
+     "avg_shrunk": -0.78
+    },
+    "20": {
+     "n": 1,
+     "win": 0.0,
+     "avg": -5.06,
+     "med": -5.06,
+     "best": -5.06,
+     "worst": -5.06,
+     "win_shrunk": 45.5,
+     "avg_shrunk": -0.46
+    }
+   },
+   "winrate_score": 2.09,
    "rank": 61
   },
   {
@@ -3971,72 +3971,6 @@
    "rank": 62
   },
   {
-   "code": "601088",
-   "name": "中国神华",
-   "n_signals": 8,
-   "kinds": [
-    "final",
-    "top10"
-   ],
-   "first_seen": "2026-10-09",
-   "last_seen": "2026-12-17",
-   "is_final": true,
-   "horizons": {
-    "1": {
-     "n": 7,
-     "win": 42.9,
-     "avg": 0.3,
-     "med": -0.3,
-     "best": 2.02,
-     "worst": -0.56,
-     "win_shrunk": 47.1,
-     "avg_shrunk": 0.13
-    },
-    "3": {
-     "n": 5,
-     "win": 80.0,
-     "avg": 1.4,
-     "med": 0.8,
-     "best": 4.36,
-     "worst": -0.16,
-     "win_shrunk": 60.0,
-     "avg_shrunk": 0.47
-    },
-    "5": {
-     "n": 5,
-     "win": 60.0,
-     "avg": 1.91,
-     "med": 1.33,
-     "best": 6.26,
-     "worst": -0.26,
-     "win_shrunk": 53.3,
-     "avg_shrunk": 0.64
-    },
-    "10": {
-     "n": 1,
-     "win": 100.0,
-     "avg": 5.48,
-     "med": 5.48,
-     "best": 5.48,
-     "worst": 5.48,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 0.5
-    },
-    "20": {
-     "n": 1,
-     "win": 100.0,
-     "avg": 4.26,
-     "med": 4.26,
-     "best": 4.26,
-     "worst": 4.26,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 0.39
-    }
-   },
-   "winrate_score": 2.02,
-   "rank": 63
-  },
-  {
    "code": "688661",
    "name": "和林微纳",
    "n_signals": 1,
@@ -4099,7 +4033,7 @@
     }
    },
    "winrate_score": 1.99,
-   "rank": 64
+   "rank": 63
   },
   {
    "code": "002491",
@@ -4164,7 +4098,7 @@
     }
    },
    "winrate_score": 1.86,
-   "rank": 65
+   "rank": 64
   },
   {
    "code": "688795",
@@ -4229,7 +4163,7 @@
     }
    },
    "winrate_score": 1.83,
-   "rank": 66
+   "rank": 65
   },
   {
    "code": "300133",
@@ -4244,14 +4178,14 @@
    "is_final": true,
    "horizons": {
     "1": {
-     "n": 6,
-     "win": 50.0,
-     "avg": 1.17,
-     "med": 1.51,
+     "n": 5,
+     "win": 60.0,
+     "avg": 2.01,
+     "med": 3.06,
      "best": 3.99,
-     "worst": -3.02,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 0.44
+     "worst": -0.95,
+     "win_shrunk": 53.3,
+     "avg_shrunk": 0.67
     },
     "3": {
      "n": 4,
@@ -4295,7 +4229,7 @@
     }
    },
    "winrate_score": 1.74,
-   "rank": 67
+   "rank": 66
   },
   {
    "code": "300489",
@@ -4360,7 +4294,7 @@
     }
    },
    "winrate_score": 1.73,
-   "rank": 68
+   "rank": 67
   },
   {
    "code": "688200",
@@ -4425,7 +4359,7 @@
     }
    },
    "winrate_score": 1.69,
-   "rank": 69
+   "rank": 68
   },
   {
    "code": "300319",
@@ -4490,7 +4424,7 @@
     }
    },
    "winrate_score": 1.68,
-   "rank": 70
+   "rank": 69
   },
   {
    "code": "301487",
@@ -4555,7 +4489,7 @@
     }
    },
    "winrate_score": 1.59,
-   "rank": 71
+   "rank": 70
   },
   {
    "code": "000062",
@@ -4610,7 +4544,7 @@
     }
    },
    "winrate_score": 1.57,
-   "rank": 72
+   "rank": 71
   },
   {
    "code": "601229",
@@ -4675,62 +4609,7 @@
     }
    },
    "winrate_score": 1.57,
-   "rank": 73
-  },
-  {
-   "code": "688836",
-   "name": "宇树科技",
-   "n_signals": 5,
-   "kinds": [
-    "top10"
-   ],
-   "first_seen": "2026-11-24",
-   "last_seen": "2026-12-14",
-   "is_final": false,
-   "horizons": {
-    "1": {
-     "n": 5,
-     "win": 60.0,
-     "avg": -0.45,
-     "med": 1.16,
-     "best": 6.76,
-     "worst": -6.5,
-     "win_shrunk": 53.3,
-     "avg_shrunk": -0.15
-    },
-    "3": {
-     "n": 5,
-     "win": 60.0,
-     "avg": 3.62,
-     "med": 0.74,
-     "best": 13.91,
-     "worst": -4.15,
-     "win_shrunk": 53.3,
-     "avg_shrunk": 1.21
-    },
-    "5": {
-     "n": 4,
-     "win": 75.0,
-     "avg": 2.26,
-     "med": 1.8,
-     "best": 6.94,
-     "worst": -1.51,
-     "win_shrunk": 57.1,
-     "avg_shrunk": 0.64
-    },
-    "10": {
-     "n": 2,
-     "win": 50.0,
-     "avg": -1.95,
-     "med": -1.95,
-     "best": 0.59,
-     "worst": -4.49,
-     "win_shrunk": 50.0,
-     "avg_shrunk": -0.32
-    }
-   },
-   "winrate_score": 1.53,
-   "rank": 74
+   "rank": 72
   },
   {
    "code": "600887",
@@ -4795,7 +4674,7 @@
     }
    },
    "winrate_score": 1.41,
-   "rank": 75
+   "rank": 73
   },
   {
    "code": "600173",
@@ -4860,7 +4739,7 @@
     }
    },
    "winrate_score": 1.36,
-   "rank": 76
+   "rank": 74
   },
   {
    "code": "002709",
@@ -4925,73 +4804,7 @@
     }
    },
    "winrate_score": 1.32,
-   "rank": 77
-  },
-  {
-   "code": "600406",
-   "name": "国电南瑞",
-   "n_signals": 8,
-   "kinds": [
-    "final",
-    "top10"
-   ],
-   "first_seen": "2026-10-08",
-   "last_seen": "2026-12-17",
-   "is_final": true,
-   "horizons": {
-    "1": {
-     "n": 7,
-     "win": 28.6,
-     "avg": -0.53,
-     "med": -0.3,
-     "best": 0.67,
-     "worst": -2.59,
-     "win_shrunk": 41.2,
-     "avg_shrunk": -0.22
-    },
-    "3": {
-     "n": 5,
-     "win": 20.0,
-     "avg": -0.83,
-     "med": -0.17,
-     "best": 0.47,
-     "worst": -2.93,
-     "win_shrunk": 40.0,
-     "avg_shrunk": -0.28
-    },
-    "5": {
-     "n": 5,
-     "win": 60.0,
-     "avg": 0.07,
-     "med": 0.76,
-     "best": 1.39,
-     "worst": -2.29,
-     "win_shrunk": 53.3,
-     "avg_shrunk": 0.02
-    },
-    "10": {
-     "n": 4,
-     "win": 100.0,
-     "avg": 2.98,
-     "med": 2.82,
-     "best": 4.73,
-     "worst": 1.53,
-     "win_shrunk": 64.3,
-     "avg_shrunk": 0.85
-    },
-    "20": {
-     "n": 3,
-     "win": 100.0,
-     "avg": 3.46,
-     "med": 3.17,
-     "best": 4.44,
-     "worst": 2.78,
-     "win_shrunk": 61.5,
-     "avg_shrunk": 0.8
-    }
-   },
-   "winrate_score": 1.3,
-   "rank": 78
+   "rank": 75
   },
   {
    "code": "688608",
@@ -5036,7 +4849,7 @@
     }
    },
    "winrate_score": 1.28,
-   "rank": 79
+   "rank": 76
   },
   {
    "code": "300189",
@@ -5101,7 +4914,7 @@
     }
    },
    "winrate_score": 1.26,
-   "rank": 80
+   "rank": 77
   },
   {
    "code": "300438",
@@ -5166,7 +4979,7 @@
     }
    },
    "winrate_score": 1.26,
-   "rank": 81
+   "rank": 78
   },
   {
    "code": "300706",
@@ -5231,7 +5044,73 @@
     }
    },
    "winrate_score": 1.26,
-   "rank": 82
+   "rank": 79
+  },
+  {
+   "code": "601088",
+   "name": "中国神华",
+   "n_signals": 8,
+   "kinds": [
+    "final",
+    "top10"
+   ],
+   "first_seen": "2026-10-09",
+   "last_seen": "2026-12-17",
+   "is_final": true,
+   "horizons": {
+    "1": {
+     "n": 6,
+     "win": 33.3,
+     "avg": 0.18,
+     "med": -0.3,
+     "best": 2.02,
+     "worst": -0.56,
+     "win_shrunk": 43.8,
+     "avg_shrunk": 0.07
+    },
+    "3": {
+     "n": 5,
+     "win": 80.0,
+     "avg": 1.4,
+     "med": 0.8,
+     "best": 4.36,
+     "worst": -0.16,
+     "win_shrunk": 60.0,
+     "avg_shrunk": 0.47
+    },
+    "5": {
+     "n": 4,
+     "win": 50.0,
+     "avg": 1.77,
+     "med": 0.54,
+     "best": 6.26,
+     "worst": -0.26,
+     "win_shrunk": 50.0,
+     "avg_shrunk": 0.51
+    },
+    "10": {
+     "n": 1,
+     "win": 100.0,
+     "avg": 5.48,
+     "med": 5.48,
+     "best": 5.48,
+     "worst": 5.48,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 0.5
+    },
+    "20": {
+     "n": 1,
+     "win": 100.0,
+     "avg": 4.26,
+     "med": 4.26,
+     "best": 4.26,
+     "worst": 4.26,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 0.39
+    }
+   },
+   "winrate_score": 1.24,
+   "rank": 80
   },
   {
    "code": "300852",
@@ -5286,7 +5165,7 @@
     }
    },
    "winrate_score": 1.23,
-   "rank": 83
+   "rank": 81
   },
   {
    "code": "000333",
@@ -5351,7 +5230,7 @@
     }
    },
    "winrate_score": 1.21,
-   "rank": 84
+   "rank": 82
   },
   {
    "code": "002396",
@@ -5416,72 +5295,62 @@
     }
    },
    "winrate_score": 1.21,
-   "rank": 85
+   "rank": 83
   },
   {
-   "code": "603966",
-   "name": "法兰泰克",
-   "n_signals": 8,
+   "code": "688836",
+   "name": "宇树科技",
+   "n_signals": 5,
    "kinds": [
     "top10"
    ],
-   "first_seen": "2026-11-04",
-   "last_seen": "2026-12-17",
+   "first_seen": "2026-11-24",
+   "last_seen": "2026-12-14",
    "is_final": false,
    "horizons": {
     "1": {
-     "n": 7,
-     "win": 28.6,
-     "avg": -0.83,
-     "med": -0.16,
-     "best": 1.34,
-     "worst": -4.2,
-     "win_shrunk": 41.2,
-     "avg_shrunk": -0.34
+     "n": 5,
+     "win": 60.0,
+     "avg": -0.45,
+     "med": 1.16,
+     "best": 6.76,
+     "worst": -6.5,
+     "win_shrunk": 53.3,
+     "avg_shrunk": -0.15
     },
     "3": {
-     "n": 5,
-     "win": 40.0,
-     "avg": 0.11,
-     "med": -0.15,
-     "best": 2.68,
-     "worst": -2.18,
-     "win_shrunk": 46.7,
-     "avg_shrunk": 0.04
+     "n": 4,
+     "win": 75.0,
+     "avg": 4.54,
+     "med": 4.19,
+     "best": 13.91,
+     "worst": -4.15,
+     "win_shrunk": 57.1,
+     "avg_shrunk": 1.3
     },
     "5": {
      "n": 3,
-     "win": 100.0,
-     "avg": 2.3,
-     "med": 2.1,
-     "best": 3.63,
-     "worst": 1.19,
-     "win_shrunk": 61.5,
-     "avg_shrunk": 0.53
+     "win": 66.7,
+     "avg": 2.75,
+     "med": 2.82,
+     "best": 6.94,
+     "worst": -1.51,
+     "win_shrunk": 53.8,
+     "avg_shrunk": 0.63
     },
     "10": {
-     "n": 2,
-     "win": 50.0,
-     "avg": -0.6,
-     "med": -0.6,
-     "best": 1.35,
-     "worst": -2.54,
-     "win_shrunk": 50.0,
-     "avg_shrunk": -0.1
-    },
-    "20": {
      "n": 1,
-     "win": 0.0,
-     "avg": -5.49,
-     "med": -5.49,
-     "best": -5.49,
-     "worst": -5.49,
-     "win_shrunk": 45.5,
-     "avg_shrunk": -0.5
+     "win": 100.0,
+     "avg": 0.59,
+     "med": 0.59,
+     "best": 0.59,
+     "worst": 0.59,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 0.05
     }
    },
-   "winrate_score": 1.19,
-   "rank": 86
+   "winrate_score": 1.17,
+   "rank": 84
   },
   {
    "code": "605488",
@@ -5526,7 +5395,72 @@
     }
    },
    "winrate_score": 1.15,
-   "rank": 87
+   "rank": 85
+  },
+  {
+   "code": "603966",
+   "name": "法兰泰克",
+   "n_signals": 8,
+   "kinds": [
+    "top10"
+   ],
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-12-17",
+   "is_final": false,
+   "horizons": {
+    "1": {
+     "n": 6,
+     "win": 33.3,
+     "avg": -0.94,
+     "med": -0.45,
+     "best": 1.34,
+     "worst": -4.2,
+     "win_shrunk": 43.8,
+     "avg_shrunk": -0.35
+    },
+    "3": {
+     "n": 4,
+     "win": 50.0,
+     "avg": 0.68,
+     "med": 0.62,
+     "best": 2.68,
+     "worst": -1.17,
+     "win_shrunk": 50.0,
+     "avg_shrunk": 0.2
+    },
+    "5": {
+     "n": 3,
+     "win": 100.0,
+     "avg": 2.3,
+     "med": 2.1,
+     "best": 3.63,
+     "worst": 1.19,
+     "win_shrunk": 61.5,
+     "avg_shrunk": 0.53
+    },
+    "10": {
+     "n": 1,
+     "win": 0.0,
+     "avg": -2.54,
+     "med": -2.54,
+     "best": -2.54,
+     "worst": -2.54,
+     "win_shrunk": 45.5,
+     "avg_shrunk": -0.23
+    },
+    "20": {
+     "n": 1,
+     "win": 0.0,
+     "avg": -5.49,
+     "med": -5.49,
+     "best": -5.49,
+     "worst": -5.49,
+     "win_shrunk": 45.5,
+     "avg_shrunk": -0.5
+    }
+   },
+   "winrate_score": 1.09,
+   "rank": 86
   },
   {
    "code": "600028",
@@ -5591,7 +5525,7 @@
     }
    },
    "winrate_score": 1.05,
-   "rank": 88
+   "rank": 87
   },
   {
    "code": "603381",
@@ -5656,7 +5590,138 @@
     }
    },
    "winrate_score": 0.97,
+   "rank": 88
+  },
+  {
+   "code": "002050",
+   "name": "三花智控",
+   "n_signals": 13,
+   "kinds": [
+    "top10"
+   ],
+   "first_seen": "2026-07-17",
+   "last_seen": "2026-12-09",
+   "is_final": false,
+   "horizons": {
+    "1": {
+     "n": 13,
+     "win": 23.1,
+     "avg": -1.34,
+     "med": -1.7,
+     "best": 4.99,
+     "worst": -6.91,
+     "win_shrunk": 34.8,
+     "avg_shrunk": -0.76
+    },
+    "3": {
+     "n": 13,
+     "win": 38.5,
+     "avg": 0.34,
+     "med": -1.84,
+     "best": 8.4,
+     "worst": -6.17,
+     "win_shrunk": 43.5,
+     "avg_shrunk": 0.19
+    },
+    "5": {
+     "n": 13,
+     "win": 46.2,
+     "avg": -0.13,
+     "med": -2.55,
+     "best": 10.5,
+     "worst": -9.11,
+     "win_shrunk": 47.8,
+     "avg_shrunk": -0.08
+    },
+    "10": {
+     "n": 11,
+     "win": 54.5,
+     "avg": 1.6,
+     "med": 2.94,
+     "best": 9.82,
+     "worst": -9.39,
+     "win_shrunk": 52.4,
+     "avg_shrunk": 0.84
+    },
+    "20": {
+     "n": 11,
+     "win": 27.3,
+     "avg": -1.73,
+     "med": -2.63,
+     "best": 2.99,
+     "worst": -4.6,
+     "win_shrunk": 38.1,
+     "avg_shrunk": -0.91
+    }
+   },
+   "winrate_score": 0.95,
    "rank": 89
+  },
+  {
+   "code": "600406",
+   "name": "国电南瑞",
+   "n_signals": 8,
+   "kinds": [
+    "final",
+    "top10"
+   ],
+   "first_seen": "2026-10-08",
+   "last_seen": "2026-12-17",
+   "is_final": true,
+   "horizons": {
+    "1": {
+     "n": 6,
+     "win": 33.3,
+     "avg": -0.57,
+     "med": -0.49,
+     "best": 0.67,
+     "worst": -2.59,
+     "win_shrunk": 43.8,
+     "avg_shrunk": -0.21
+    },
+    "3": {
+     "n": 5,
+     "win": 20.0,
+     "avg": -0.83,
+     "med": -0.17,
+     "best": 0.47,
+     "worst": -2.93,
+     "win_shrunk": 40.0,
+     "avg_shrunk": -0.28
+    },
+    "5": {
+     "n": 5,
+     "win": 60.0,
+     "avg": 0.07,
+     "med": 0.76,
+     "best": 1.39,
+     "worst": -2.29,
+     "win_shrunk": 53.3,
+     "avg_shrunk": 0.02
+    },
+    "10": {
+     "n": 3,
+     "win": 100.0,
+     "avg": 3.46,
+     "med": 3.14,
+     "best": 4.73,
+     "worst": 2.51,
+     "win_shrunk": 61.5,
+     "avg_shrunk": 0.8
+    },
+    "20": {
+     "n": 3,
+     "win": 100.0,
+     "avg": 3.46,
+     "med": 3.17,
+     "best": 4.44,
+     "worst": 2.78,
+     "win_shrunk": 61.5,
+     "avg_shrunk": 0.8
+    }
+   },
+   "winrate_score": 0.94,
+   "rank": 90
   },
   {
    "code": "000819",
@@ -5721,7 +5786,7 @@
     }
    },
    "winrate_score": 0.9,
-   "rank": 90
+   "rank": 91
   },
   {
    "code": "688508",
@@ -5786,7 +5851,7 @@
     }
    },
    "winrate_score": 0.89,
-   "rank": 91
+   "rank": 92
   },
   {
    "code": "688690",
@@ -5851,137 +5916,7 @@
     }
    },
    "winrate_score": 0.85,
-   "rank": 92
-  },
-  {
-   "code": "301583",
-   "name": "托伦斯",
-   "n_signals": 2,
-   "kinds": [
-    "top10"
-   ],
-   "first_seen": "2026-11-18",
-   "last_seen": "2026-12-10",
-   "is_final": false,
-   "horizons": {
-    "1": {
-     "n": 2,
-     "win": 100.0,
-     "avg": 3.0,
-     "med": 3.0,
-     "best": 4.37,
-     "worst": 1.62,
-     "win_shrunk": 58.3,
-     "avg_shrunk": 0.5
-    },
-    "3": {
-     "n": 2,
-     "win": 100.0,
-     "avg": 7.65,
-     "med": 7.65,
-     "best": 8.89,
-     "worst": 6.42,
-     "win_shrunk": 58.3,
-     "avg_shrunk": 1.28
-    },
-    "5": {
-     "n": 2,
-     "win": 50.0,
-     "avg": 2.31,
-     "med": 2.31,
-     "best": 4.74,
-     "worst": -0.13,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 0.38
-    },
-    "10": {
-     "n": 1,
-     "win": 100.0,
-     "avg": 13.03,
-     "med": 13.03,
-     "best": 13.03,
-     "worst": 13.03,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 1.18
-    },
-    "20": {
-     "n": 1,
-     "win": 100.0,
-     "avg": 15.04,
-     "med": 15.04,
-     "best": 15.04,
-     "worst": 15.04,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 1.37
-    }
-   },
-   "winrate_score": 0.8,
    "rank": 93
-  },
-  {
-   "code": "002050",
-   "name": "三花智控",
-   "n_signals": 13,
-   "kinds": [
-    "top10"
-   ],
-   "first_seen": "2026-07-17",
-   "last_seen": "2026-12-09",
-   "is_final": false,
-   "horizons": {
-    "1": {
-     "n": 13,
-     "win": 23.1,
-     "avg": -1.34,
-     "med": -1.7,
-     "best": 4.99,
-     "worst": -6.91,
-     "win_shrunk": 34.8,
-     "avg_shrunk": -0.76
-    },
-    "3": {
-     "n": 13,
-     "win": 38.5,
-     "avg": 0.34,
-     "med": -1.84,
-     "best": 8.4,
-     "worst": -6.17,
-     "win_shrunk": 43.5,
-     "avg_shrunk": 0.19
-    },
-    "5": {
-     "n": 13,
-     "win": 46.2,
-     "avg": -0.13,
-     "med": -2.55,
-     "best": 10.5,
-     "worst": -9.11,
-     "win_shrunk": 47.8,
-     "avg_shrunk": -0.08
-    },
-    "10": {
-     "n": 12,
-     "win": 50.0,
-     "avg": 1.44,
-     "med": 1.29,
-     "best": 9.82,
-     "worst": -9.39,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 0.78
-    },
-    "20": {
-     "n": 11,
-     "win": 27.3,
-     "avg": -1.73,
-     "med": -2.63,
-     "best": 2.99,
-     "worst": -4.6,
-     "win_shrunk": 38.1,
-     "avg_shrunk": -0.91
-    }
-   },
-   "winrate_score": 0.75,
-   "rank": 94
   },
   {
    "code": "300866",
@@ -6046,7 +5981,7 @@
     }
    },
    "winrate_score": 0.71,
-   "rank": 95
+   "rank": 94
   },
   {
    "code": "301002",
@@ -6101,7 +6036,7 @@
     }
    },
    "winrate_score": 0.68,
-   "rank": 96
+   "rank": 95
   },
   {
    "code": "301080",
@@ -6166,7 +6101,7 @@
     }
    },
    "winrate_score": 0.68,
-   "rank": 97
+   "rank": 96
   },
   {
    "code": "688233",
@@ -6180,24 +6115,24 @@
    "is_final": false,
    "horizons": {
     "1": {
-     "n": 5,
-     "win": 60.0,
-     "avg": -0.07,
-     "med": 0.99,
+     "n": 4,
+     "win": 75.0,
+     "avg": 1.66,
+     "med": 1.79,
      "best": 5.65,
-     "worst": -7.02,
-     "win_shrunk": 53.3,
-     "avg_shrunk": -0.02
+     "worst": -2.58,
+     "win_shrunk": 57.1,
+     "avg_shrunk": 0.48
     },
     "3": {
-     "n": 3,
-     "win": 33.3,
-     "avg": -0.34,
-     "med": -0.16,
+     "n": 2,
+     "win": 50.0,
+     "avg": -0.44,
+     "med": -0.44,
      "best": 2.5,
      "worst": -3.37,
-     "win_shrunk": 46.2,
-     "avg_shrunk": -0.08
+     "win_shrunk": 50.0,
+     "avg_shrunk": -0.07
     },
     "5": {
      "n": 2,
@@ -6231,7 +6166,7 @@
     }
    },
    "winrate_score": 0.6,
-   "rank": 98
+   "rank": 97
   },
   {
    "code": "300628",
@@ -6296,7 +6231,7 @@
     }
    },
    "winrate_score": 0.59,
-   "rank": 99
+   "rank": 98
   },
   {
    "code": "300497",
@@ -6342,7 +6277,7 @@
     }
    },
    "winrate_score": 0.51,
-   "rank": 100
+   "rank": 99
   },
   {
    "code": "002223",
@@ -6387,7 +6322,7 @@
     }
    },
    "winrate_score": 0.43,
-   "rank": 101
+   "rank": 100
   },
   {
    "code": "300940",
@@ -6452,7 +6387,7 @@
     }
    },
    "winrate_score": 0.43,
-   "rank": 102
+   "rank": 101
   },
   {
    "code": "600397",
@@ -6517,7 +6452,7 @@
     }
    },
    "winrate_score": 0.43,
-   "rank": 103
+   "rank": 102
   },
   {
    "code": "000631",
@@ -6582,7 +6517,7 @@
     }
    },
    "winrate_score": 0.36,
-   "rank": 104
+   "rank": 103
   },
   {
    "code": "601985",
@@ -6637,7 +6572,7 @@
     }
    },
    "winrate_score": 0.35,
-   "rank": 105
+   "rank": 104
   },
   {
    "code": "601169",
@@ -6692,6 +6627,71 @@
     }
    },
    "winrate_score": 0.34,
+   "rank": 105
+  },
+  {
+   "code": "301583",
+   "name": "托伦斯",
+   "n_signals": 2,
+   "kinds": [
+    "top10"
+   ],
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-12-10",
+   "is_final": false,
+   "horizons": {
+    "1": {
+     "n": 2,
+     "win": 100.0,
+     "avg": 3.0,
+     "med": 3.0,
+     "best": 4.37,
+     "worst": 1.62,
+     "win_shrunk": 58.3,
+     "avg_shrunk": 0.5
+    },
+    "3": {
+     "n": 2,
+     "win": 100.0,
+     "avg": 7.65,
+     "med": 7.65,
+     "best": 8.89,
+     "worst": 6.42,
+     "win_shrunk": 58.3,
+     "avg_shrunk": 1.28
+    },
+    "5": {
+     "n": 1,
+     "win": 0.0,
+     "avg": -0.13,
+     "med": -0.13,
+     "best": -0.13,
+     "worst": -0.13,
+     "win_shrunk": 45.5,
+     "avg_shrunk": -0.01
+    },
+    "10": {
+     "n": 1,
+     "win": 100.0,
+     "avg": 13.03,
+     "med": 13.03,
+     "best": 13.03,
+     "worst": 13.03,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 1.18
+    },
+    "20": {
+     "n": 1,
+     "win": 100.0,
+     "avg": 15.04,
+     "med": 15.04,
+     "best": 15.04,
+     "worst": 15.04,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 1.37
+    }
+   },
+   "winrate_score": 0.31,
    "rank": 106
   },
   {
@@ -7317,24 +7317,24 @@
    "is_final": false,
    "horizons": {
     "1": {
-     "n": 5,
-     "win": 20.0,
-     "avg": -0.96,
-     "med": -0.86,
+     "n": 4,
+     "win": 25.0,
+     "avg": -1.17,
+     "med": -1.52,
      "best": 1.78,
      "worst": -3.44,
-     "win_shrunk": 40.0,
-     "avg_shrunk": -0.32
+     "win_shrunk": 42.9,
+     "avg_shrunk": -0.34
     },
     "3": {
-     "n": 3,
+     "n": 2,
      "win": 0.0,
-     "avg": -0.99,
-     "med": -1.05,
-     "best": -0.49,
+     "avg": -1.24,
+     "med": -1.24,
+     "best": -1.05,
      "worst": -1.43,
-     "win_shrunk": 38.5,
-     "avg_shrunk": -0.23
+     "win_shrunk": 41.7,
+     "avg_shrunk": -0.21
     },
     "5": {
      "n": 1,
@@ -7351,6 +7351,72 @@
    "rank": 117
   },
   {
+   "code": "600999",
+   "name": "招商证券",
+   "n_signals": 13,
+   "kinds": [
+    "final",
+    "top10"
+   ],
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-12-15",
+   "is_final": true,
+   "horizons": {
+    "1": {
+     "n": 13,
+     "win": 30.8,
+     "avg": -0.82,
+     "med": -0.94,
+     "best": 4.42,
+     "worst": -4.83,
+     "win_shrunk": 39.1,
+     "avg_shrunk": -0.47
+    },
+    "3": {
+     "n": 12,
+     "win": 58.3,
+     "avg": 0.04,
+     "med": 0.14,
+     "best": 4.23,
+     "worst": -4.19,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 0.02
+    },
+    "5": {
+     "n": 12,
+     "win": 66.7,
+     "avg": 0.37,
+     "med": 1.32,
+     "best": 2.57,
+     "worst": -4.97,
+     "win_shrunk": 59.1,
+     "avg_shrunk": 0.2
+    },
+    "10": {
+     "n": 10,
+     "win": 20.0,
+     "avg": -1.41,
+     "med": -2.17,
+     "best": 1.34,
+     "worst": -2.88,
+     "win_shrunk": 35.0,
+     "avg_shrunk": -0.7
+    },
+    "20": {
+     "n": 1,
+     "win": 0.0,
+     "avg": -3.9,
+     "med": -3.9,
+     "best": -3.9,
+     "worst": -3.9,
+     "win_shrunk": 45.5,
+     "avg_shrunk": -0.35
+    }
+   },
+   "winrate_score": 0.15,
+   "rank": 118
+  },
+  {
    "code": "688826",
    "name": "频准激光",
    "n_signals": 6,
@@ -7362,24 +7428,24 @@
    "is_final": false,
    "horizons": {
     "1": {
-     "n": 6,
-     "win": 33.3,
-     "avg": 0.08,
-     "med": -1.96,
+     "n": 5,
+     "win": 40.0,
+     "avg": 1.46,
+     "med": -1.35,
      "best": 16.77,
-     "worst": -6.84,
-     "win_shrunk": 43.8,
-     "avg_shrunk": 0.03
+     "worst": -5.68,
+     "win_shrunk": 46.7,
+     "avg_shrunk": 0.49
     },
     "3": {
-     "n": 4,
+     "n": 3,
      "win": 0.0,
-     "avg": -3.96,
-     "med": -3.74,
+     "avg": -2.85,
+     "med": -3.53,
      "best": -1.06,
-     "worst": -7.3,
-     "win_shrunk": 35.7,
-     "avg_shrunk": -1.13
+     "worst": -3.96,
+     "win_shrunk": 38.5,
+     "avg_shrunk": -0.66
     },
     "5": {
      "n": 2,
@@ -7403,7 +7469,7 @@
     }
    },
    "winrate_score": 0.15,
-   "rank": 118
+   "rank": 119
   },
   {
    "code": "300014",
@@ -7417,24 +7483,24 @@
    "is_final": false,
    "horizons": {
     "1": {
-     "n": 9,
-     "win": 44.4,
-     "avg": -0.14,
-     "med": -0.37,
+     "n": 8,
+     "win": 50.0,
+     "avg": 0.25,
+     "med": -0.13,
      "best": 6.44,
      "worst": -5.2,
-     "win_shrunk": 47.4,
-     "avg_shrunk": -0.07
+     "win_shrunk": 50.0,
+     "avg_shrunk": 0.11
     },
     "3": {
-     "n": 7,
-     "win": 42.9,
-     "avg": 0.08,
-     "med": -0.94,
+     "n": 6,
+     "win": 50.0,
+     "avg": 0.5,
+     "med": -0.18,
      "best": 8.62,
      "worst": -4.24,
-     "win_shrunk": 47.1,
-     "avg_shrunk": 0.03
+     "win_shrunk": 50.0,
+     "avg_shrunk": 0.19
     },
     "5": {
      "n": 5,
@@ -7468,7 +7534,7 @@
     }
    },
    "winrate_score": 0.08,
-   "rank": 119
+   "rank": 120
   },
   {
    "code": "600519",
@@ -7484,56 +7550,56 @@
     "1": {
      "n": 2,
      "win": 100.0,
-     "avg": 1.13,
-     "med": 1.13,
-     "best": 1.35,
-     "worst": 0.91,
+     "avg": 1.11,
+     "med": 1.11,
+     "best": 1.32,
+     "worst": 0.89,
      "win_shrunk": 58.3,
-     "avg_shrunk": 0.19
+     "avg_shrunk": 0.18
     },
     "3": {
      "n": 2,
      "win": 100.0,
-     "avg": 2.56,
-     "med": 2.56,
-     "best": 3.08,
-     "worst": 2.03,
+     "avg": 2.5,
+     "med": 2.5,
+     "best": 3.02,
+     "worst": 1.99,
      "win_shrunk": 58.3,
-     "avg_shrunk": 0.43
+     "avg_shrunk": 0.42
     },
     "5": {
      "n": 2,
      "win": 50.0,
      "avg": -0.22,
      "med": -0.22,
-     "best": 2.32,
-     "worst": -2.76,
+     "best": 2.27,
+     "worst": -2.71,
      "win_shrunk": 50.0,
      "avg_shrunk": -0.04
     },
     "10": {
      "n": 2,
      "win": 50.0,
-     "avg": 1.03,
-     "med": 1.03,
-     "best": 3.92,
-     "worst": -1.87,
+     "avg": 1.0,
+     "med": 1.0,
+     "best": 3.84,
+     "worst": -1.84,
      "win_shrunk": 50.0,
      "avg_shrunk": 0.17
     },
     "20": {
      "n": 1,
      "win": 0.0,
-     "avg": -0.99,
-     "med": -0.99,
-     "best": -0.99,
-     "worst": -0.99,
+     "avg": -0.98,
+     "med": -0.98,
+     "best": -0.98,
+     "worst": -0.98,
      "win_shrunk": 45.5,
      "avg_shrunk": -0.09
     }
    },
    "winrate_score": 0.02,
-   "rank": 120
+   "rank": 121
   },
   {
    "code": "000823",
@@ -7598,7 +7664,7 @@
     }
    },
    "winrate_score": 0.01,
-   "rank": 121
+   "rank": 122
   },
   {
    "code": "002716",
@@ -7633,7 +7699,7 @@
     }
    },
    "winrate_score": 0.0,
-   "rank": 122
+   "rank": 123
   },
   {
    "code": "003010",
@@ -7668,7 +7734,7 @@
     }
    },
    "winrate_score": 0.0,
-   "rank": 123
+   "rank": 124
   },
   {
    "code": "300773",
@@ -7703,7 +7769,7 @@
     }
    },
    "winrate_score": 0.0,
-   "rank": 124
+   "rank": 125
   },
   {
    "code": "300870",
@@ -7728,7 +7794,7 @@
     }
    },
    "winrate_score": 0.0,
-   "rank": 125
+   "rank": 126
   },
   {
    "code": "601126",
@@ -7753,7 +7819,7 @@
     }
    },
    "winrate_score": 0.0,
-   "rank": 126
+   "rank": 127
   },
   {
    "code": "601991",
@@ -7779,7 +7845,7 @@
     }
    },
    "winrate_score": 0.0,
-   "rank": 127
+   "rank": 128
   },
   {
    "code": "603650",
@@ -7804,7 +7870,7 @@
     }
    },
    "winrate_score": 0.0,
-   "rank": 128
+   "rank": 129
   },
   {
    "code": "605358",
@@ -7829,7 +7895,7 @@
     }
    },
    "winrate_score": 0.0,
-   "rank": 129
+   "rank": 130
   },
   {
    "code": "600103",
@@ -7884,7 +7950,7 @@
     }
    },
    "winrate_score": -0.01,
-   "rank": 130
+   "rank": 131
   },
   {
    "code": "000933",
@@ -7949,7 +8015,7 @@
     }
    },
    "winrate_score": -0.02,
-   "rank": 131
+   "rank": 132
   },
   {
    "code": "600893",
@@ -8014,7 +8080,7 @@
     }
    },
    "winrate_score": -0.02,
-   "rank": 132
+   "rank": 133
   },
   {
    "code": "688027",
@@ -8079,7 +8145,7 @@
     }
    },
    "winrate_score": -0.03,
-   "rank": 133
+   "rank": 134
   },
   {
    "code": "003025",
@@ -8144,7 +8210,7 @@
     }
    },
    "winrate_score": -0.06,
-   "rank": 134
+   "rank": 135
   },
   {
    "code": "003816",
@@ -8168,14 +8234,14 @@
      "avg_shrunk": -0.01
     },
     "3": {
-     "n": 4,
+     "n": 3,
      "win": 0.0,
-     "avg": -2.21,
-     "med": -2.47,
+     "avg": -1.81,
+     "med": -1.53,
      "best": -0.3,
      "worst": -3.6,
-     "win_shrunk": 35.7,
-     "avg_shrunk": -0.63
+     "win_shrunk": 38.5,
+     "avg_shrunk": -0.42
     },
     "5": {
      "n": 2,
@@ -8189,7 +8255,7 @@
     }
    },
    "winrate_score": -0.07,
-   "rank": 135
+   "rank": 136
   },
   {
    "code": "300882",
@@ -8254,7 +8320,7 @@
     }
    },
    "winrate_score": -0.07,
-   "rank": 136
+   "rank": 137
   },
   {
    "code": "300247",
@@ -8319,7 +8385,7 @@
     }
    },
    "winrate_score": -0.08,
-   "rank": 137
+   "rank": 138
   },
   {
    "code": "300671",
@@ -8384,7 +8450,7 @@
     }
    },
    "winrate_score": -0.08,
-   "rank": 138
+   "rank": 139
   },
   {
    "code": "688728",
@@ -8439,7 +8505,7 @@
     }
    },
    "winrate_score": -0.08,
-   "rank": 139
+   "rank": 140
   },
   {
    "code": "600724",
@@ -8504,7 +8570,7 @@
     }
    },
    "winrate_score": -0.09,
-   "rank": 140
+   "rank": 141
   },
   {
    "code": "688596",
@@ -8569,7 +8635,7 @@
     }
    },
    "winrate_score": -0.1,
-   "rank": 141
+   "rank": 142
   },
   {
    "code": "300166",
@@ -8634,7 +8700,7 @@
     }
    },
    "winrate_score": -0.11,
-   "rank": 142
+   "rank": 143
   },
   {
    "code": "600000",
@@ -8658,14 +8724,14 @@
      "avg_shrunk": -0.09
     },
     "3": {
-     "n": 4,
-     "win": 50.0,
-     "avg": 0.1,
-     "med": 0.19,
-     "best": 1.66,
+     "n": 3,
+     "win": 33.3,
+     "avg": -0.42,
+     "med": -1.25,
+     "best": 1.64,
      "worst": -1.66,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 0.03
+     "win_shrunk": 46.2,
+     "avg_shrunk": -0.1
     },
     "5": {
      "n": 2,
@@ -8679,7 +8745,7 @@
     }
    },
    "winrate_score": -0.11,
-   "rank": 143
+   "rank": 144
   },
   {
    "code": "300496",
@@ -8744,7 +8810,7 @@
     }
    },
    "winrate_score": -0.14,
-   "rank": 144
+   "rank": 145
   },
   {
    "code": "002938",
@@ -8809,7 +8875,7 @@
     }
    },
    "winrate_score": -0.16,
-   "rank": 145
+   "rank": 146
   },
   {
    "code": "000021",
@@ -8874,7 +8940,7 @@
     }
    },
    "winrate_score": -0.17,
-   "rank": 146
+   "rank": 147
   },
   {
    "code": "300184",
@@ -8939,7 +9005,7 @@
     }
    },
    "winrate_score": -0.17,
-   "rank": 147
+   "rank": 148
   },
   {
    "code": "300402",
@@ -9004,7 +9070,7 @@
     }
    },
    "winrate_score": -0.17,
-   "rank": 148
+   "rank": 149
   },
   {
    "code": "688729",
@@ -9069,7 +9135,7 @@
     }
    },
    "winrate_score": -0.17,
-   "rank": 149
+   "rank": 150
   },
   {
    "code": "600026",
@@ -9134,7 +9200,7 @@
     }
    },
    "winrate_score": -0.19,
-   "rank": 150
+   "rank": 151
   },
   {
    "code": "000001",
@@ -9149,47 +9215,47 @@
    "horizons": {
     "1": {
      "n": 1,
-     "win": 100.0,
-     "avg": 0.35,
-     "med": 0.35,
-     "best": 0.35,
-     "worst": 0.35,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 0.03
+     "win": 0.0,
+     "avg": -0.71,
+     "med": -0.71,
+     "best": -0.71,
+     "worst": -0.71,
+     "win_shrunk": 45.5,
+     "avg_shrunk": -0.06
     },
     "3": {
      "n": 1,
      "win": 0.0,
-     "avg": -1.0,
-     "med": -1.0,
-     "best": -1.0,
-     "worst": -1.0,
+     "avg": -0.05,
+     "med": -0.05,
+     "best": -0.05,
+     "worst": -0.05,
      "win_shrunk": 45.5,
-     "avg_shrunk": -0.09
+     "avg_shrunk": -0.0
     },
     "5": {
      "n": 1,
      "win": 0.0,
-     "avg": -0.43,
-     "med": -0.43,
-     "best": -0.43,
-     "worst": -0.43,
+     "avg": -0.05,
+     "med": -0.05,
+     "best": -0.05,
+     "worst": -0.05,
      "win_shrunk": 45.5,
-     "avg_shrunk": -0.04
+     "avg_shrunk": -0.0
     },
     "10": {
      "n": 1,
      "win": 0.0,
-     "avg": -0.76,
-     "med": -0.76,
-     "best": -0.76,
-     "worst": -0.76,
+     "avg": -2.36,
+     "med": -2.36,
+     "best": -2.36,
+     "worst": -2.36,
      "win_shrunk": 45.5,
-     "avg_shrunk": -0.07
+     "avg_shrunk": -0.21
     }
    },
    "winrate_score": -0.23,
-   "rank": 151
+   "rank": 152
   },
   {
    "code": "300832",
@@ -9254,7 +9320,7 @@
     }
    },
    "winrate_score": -0.24,
-   "rank": 152
+   "rank": 153
   },
   {
    "code": "601598",
@@ -9299,7 +9365,7 @@
     }
    },
    "winrate_score": -0.24,
-   "rank": 153
+   "rank": 154
   },
   {
    "code": "002653",
@@ -9364,7 +9430,7 @@
     }
    },
    "winrate_score": -0.26,
-   "rank": 154
+   "rank": 155
   },
   {
    "code": "300024",
@@ -9429,7 +9495,7 @@
     }
    },
    "winrate_score": -0.26,
-   "rank": 155
+   "rank": 156
   },
   {
    "code": "002837",
@@ -9494,7 +9560,7 @@
     }
    },
    "winrate_score": -0.27,
-   "rank": 156
+   "rank": 157
   },
   {
    "code": "300418",
@@ -9559,7 +9625,72 @@
     }
    },
    "winrate_score": -0.28,
-   "rank": 157
+   "rank": 158
+  },
+  {
+   "code": "300447",
+   "name": "全信股份",
+   "n_signals": 2,
+   "kinds": [
+    "top10"
+   ],
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-12-03",
+   "is_final": false,
+   "horizons": {
+    "1": {
+     "n": 2,
+     "win": 0.0,
+     "avg": -5.32,
+     "med": -5.32,
+     "best": -1.09,
+     "worst": -9.54,
+     "win_shrunk": 41.7,
+     "avg_shrunk": -0.89
+    },
+    "3": {
+     "n": 2,
+     "win": 50.0,
+     "avg": -1.25,
+     "med": -1.25,
+     "best": 3.11,
+     "worst": -5.61,
+     "win_shrunk": 50.0,
+     "avg_shrunk": -0.21
+    },
+    "5": {
+     "n": 2,
+     "win": 50.0,
+     "avg": -0.18,
+     "med": -0.18,
+     "best": 4.85,
+     "worst": -5.21,
+     "win_shrunk": 50.0,
+     "avg_shrunk": -0.03
+    },
+    "10": {
+     "n": 1,
+     "win": 0.0,
+     "avg": -8.15,
+     "med": -8.15,
+     "best": -8.15,
+     "worst": -8.15,
+     "win_shrunk": 45.5,
+     "avg_shrunk": -0.74
+    },
+    "20": {
+     "n": 1,
+     "win": 0.0,
+     "avg": -3.31,
+     "med": -3.31,
+     "best": -3.31,
+     "worst": -3.31,
+     "win_shrunk": 45.5,
+     "avg_shrunk": -0.3
+    }
+   },
+   "winrate_score": -0.32,
+   "rank": 159
   },
   {
    "code": "300149",
@@ -9624,7 +9755,7 @@
     }
    },
    "winrate_score": -0.34,
-   "rank": 158
+   "rank": 160
   },
   {
    "code": "600900",
@@ -9689,7 +9820,7 @@
     }
    },
    "winrate_score": -0.34,
-   "rank": 159
+   "rank": 161
   },
   {
    "code": "300979",
@@ -9754,7 +9885,7 @@
     }
    },
    "winrate_score": -0.35,
-   "rank": 160
+   "rank": 162
   },
   {
    "code": "600019",
@@ -9819,7 +9950,7 @@
     }
    },
    "winrate_score": -0.35,
-   "rank": 161
+   "rank": 163
   },
   {
    "code": "300558",
@@ -9884,7 +10015,7 @@
     }
    },
    "winrate_score": -0.36,
-   "rank": 162
+   "rank": 164
   },
   {
    "code": "002636",
@@ -9949,7 +10080,7 @@
     }
    },
    "winrate_score": -0.38,
-   "rank": 163
+   "rank": 165
   },
   {
    "code": "601113",
@@ -10014,7 +10145,7 @@
     }
    },
    "winrate_score": -0.38,
-   "rank": 164
+   "rank": 166
   },
   {
    "code": "000688",
@@ -10069,7 +10200,7 @@
     }
    },
    "winrate_score": -0.39,
-   "rank": 165
+   "rank": 167
   },
   {
    "code": "000759",
@@ -10134,7 +10265,7 @@
     }
    },
    "winrate_score": -0.4,
-   "rank": 166
+   "rank": 168
   },
   {
    "code": "300384",
@@ -10199,7 +10330,7 @@
     }
    },
    "winrate_score": -0.41,
-   "rank": 167
+   "rank": 169
   },
   {
    "code": "688777",
@@ -10264,7 +10395,7 @@
     }
    },
    "winrate_score": -0.41,
-   "rank": 168
+   "rank": 170
   },
   {
    "code": "300725",
@@ -10329,73 +10460,7 @@
     }
    },
    "winrate_score": -0.45,
-   "rank": 169
-  },
-  {
-   "code": "600999",
-   "name": "招商证券",
-   "n_signals": 13,
-   "kinds": [
-    "final",
-    "top10"
-   ],
-   "first_seen": "2026-11-18",
-   "last_seen": "2026-12-15",
-   "is_final": true,
-   "horizons": {
-    "1": {
-     "n": 13,
-     "win": 30.8,
-     "avg": -0.82,
-     "med": -0.94,
-     "best": 4.42,
-     "worst": -4.83,
-     "win_shrunk": 39.1,
-     "avg_shrunk": -0.47
-    },
-    "3": {
-     "n": 12,
-     "win": 58.3,
-     "avg": 0.04,
-     "med": 0.14,
-     "best": 4.23,
-     "worst": -4.19,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 0.02
-    },
-    "5": {
-     "n": 12,
-     "win": 66.7,
-     "avg": 0.37,
-     "med": 1.32,
-     "best": 2.57,
-     "worst": -4.97,
-     "win_shrunk": 59.1,
-     "avg_shrunk": 0.2
-    },
-    "10": {
-     "n": 11,
-     "win": 18.2,
-     "avg": -1.55,
-     "med": -2.4,
-     "best": 1.34,
-     "worst": -3.04,
-     "win_shrunk": 33.3,
-     "avg_shrunk": -0.81
-    },
-    "20": {
-     "n": 2,
-     "win": 0.0,
-     "avg": -3.47,
-     "med": -3.47,
-     "best": -3.04,
-     "worst": -3.9,
-     "win_shrunk": 41.7,
-     "avg_shrunk": -0.58
-    }
-   },
-   "winrate_score": -0.45,
-   "rank": 170
+   "rank": 171
   },
   {
    "code": "300107",
@@ -10450,7 +10515,7 @@
     }
    },
    "winrate_score": -0.47,
-   "rank": 171
+   "rank": 172
   },
   {
    "code": "601288",
@@ -10505,7 +10570,7 @@
     }
    },
    "winrate_score": -0.47,
-   "rank": 172
+   "rank": 173
   },
   {
    "code": "002462",
@@ -10570,7 +10635,7 @@
     }
    },
    "winrate_score": -0.49,
-   "rank": 173
+   "rank": 174
   },
   {
    "code": "002616",
@@ -10635,7 +10700,7 @@
     }
    },
    "winrate_score": -0.49,
-   "rank": 174
+   "rank": 175
   },
   {
    "code": "600803",
@@ -10659,14 +10724,14 @@
      "avg_shrunk": -0.37
     },
     "3": {
-     "n": 4,
-     "win": 50.0,
-     "avg": 0.57,
-     "med": 0.5,
+     "n": 3,
+     "win": 33.3,
+     "avg": 0.24,
+     "med": -0.58,
      "best": 2.02,
      "worst": -0.72,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 0.16
+     "win_shrunk": 46.2,
+     "avg_shrunk": 0.06
     },
     "5": {
      "n": 2,
@@ -10680,7 +10745,7 @@
     }
    },
    "winrate_score": -0.49,
-   "rank": 175
+   "rank": 176
   },
   {
    "code": "603228",
@@ -10745,7 +10810,7 @@
     }
    },
    "winrate_score": -0.5,
-   "rank": 176
+   "rank": 177
   },
   {
    "code": "300506",
@@ -10810,71 +10875,6 @@
     }
    },
    "winrate_score": -0.51,
-   "rank": 177
-  },
-  {
-   "code": "300447",
-   "name": "全信股份",
-   "n_signals": 2,
-   "kinds": [
-    "top10"
-   ],
-   "first_seen": "2026-11-04",
-   "last_seen": "2026-12-03",
-   "is_final": false,
-   "horizons": {
-    "1": {
-     "n": 2,
-     "win": 0.0,
-     "avg": -5.32,
-     "med": -5.32,
-     "best": -1.09,
-     "worst": -9.54,
-     "win_shrunk": 41.7,
-     "avg_shrunk": -0.89
-    },
-    "3": {
-     "n": 2,
-     "win": 50.0,
-     "avg": -1.25,
-     "med": -1.25,
-     "best": 3.11,
-     "worst": -5.61,
-     "win_shrunk": 50.0,
-     "avg_shrunk": -0.21
-    },
-    "5": {
-     "n": 2,
-     "win": 50.0,
-     "avg": -0.18,
-     "med": -0.18,
-     "best": 4.85,
-     "worst": -5.21,
-     "win_shrunk": 50.0,
-     "avg_shrunk": -0.03
-    },
-    "10": {
-     "n": 2,
-     "win": 0.0,
-     "avg": -6.35,
-     "med": -6.35,
-     "best": -4.55,
-     "worst": -8.15,
-     "win_shrunk": 41.7,
-     "avg_shrunk": -1.06
-    },
-    "20": {
-     "n": 1,
-     "win": 0.0,
-     "avg": -3.31,
-     "med": -3.31,
-     "best": -3.31,
-     "worst": -3.31,
-     "win_shrunk": 45.5,
-     "avg_shrunk": -0.3
-    }
-   },
-   "winrate_score": -0.52,
    "rank": 178
   },
   {
@@ -11008,72 +11008,6 @@
    "rank": 180
   },
   {
-   "code": "002311",
-   "name": "海大集团",
-   "n_signals": 15,
-   "kinds": [
-    "final",
-    "top10"
-   ],
-   "first_seen": "2026-10-01",
-   "last_seen": "2026-12-17",
-   "is_final": true,
-   "horizons": {
-    "1": {
-     "n": 14,
-     "win": 50.0,
-     "avg": 0.25,
-     "med": 0.27,
-     "best": 5.85,
-     "worst": -4.3,
-     "win_shrunk": 50.0,
-     "avg_shrunk": 0.15
-    },
-    "3": {
-     "n": 12,
-     "win": 66.7,
-     "avg": 0.43,
-     "med": 0.53,
-     "best": 4.19,
-     "worst": -4.46,
-     "win_shrunk": 59.1,
-     "avg_shrunk": 0.23
-    },
-    "5": {
-     "n": 10,
-     "win": 40.0,
-     "avg": 0.0,
-     "med": -0.83,
-     "best": 5.0,
-     "worst": -3.47,
-     "win_shrunk": 45.0,
-     "avg_shrunk": 0.0
-    },
-    "10": {
-     "n": 2,
-     "win": 50.0,
-     "avg": -0.01,
-     "med": -0.01,
-     "best": 0.82,
-     "worst": -0.85,
-     "win_shrunk": 50.0,
-     "avg_shrunk": -0.0
-    },
-    "20": {
-     "n": 1,
-     "win": 100.0,
-     "avg": 15.72,
-     "med": 15.72,
-     "best": 15.72,
-     "worst": 15.72,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 1.43
-    }
-   },
-   "winrate_score": -0.62,
-   "rank": 181
-  },
-  {
    "code": "601318",
    "name": "中国平安",
    "n_signals": 5,
@@ -11125,18 +11059,18 @@
      "avg_shrunk": -0.65
     },
     "20": {
-     "n": 3,
+     "n": 2,
      "win": 0.0,
-     "avg": -4.41,
-     "med": -5.32,
-     "best": -1.19,
+     "avg": -6.02,
+     "med": -6.02,
+     "best": -5.32,
      "worst": -6.73,
-     "win_shrunk": 38.5,
-     "avg_shrunk": -1.02
+     "win_shrunk": 41.7,
+     "avg_shrunk": -1.0
     }
    },
    "winrate_score": -0.64,
-   "rank": 182
+   "rank": 181
   },
   {
    "code": "688362",
@@ -11201,7 +11135,7 @@
     }
    },
    "winrate_score": -0.64,
-   "rank": 183
+   "rank": 182
   },
   {
    "code": "002594",
@@ -11266,7 +11200,7 @@
     }
    },
    "winrate_score": -0.65,
-   "rank": 184
+   "rank": 183
   },
   {
    "code": "000651",
@@ -11331,7 +11265,7 @@
     }
    },
    "winrate_score": -0.67,
-   "rank": 185
+   "rank": 184
   },
   {
    "code": "002602",
@@ -11396,7 +11330,7 @@
     }
    },
    "winrate_score": -0.7,
-   "rank": 186
+   "rank": 185
   },
   {
    "code": "002472",
@@ -11461,6 +11395,72 @@
     }
    },
    "winrate_score": -0.71,
+   "rank": 186
+  },
+  {
+   "code": "002311",
+   "name": "海大集团",
+   "n_signals": 15,
+   "kinds": [
+    "final",
+    "top10"
+   ],
+   "first_seen": "2026-10-01",
+   "last_seen": "2026-12-17",
+   "is_final": true,
+   "horizons": {
+    "1": {
+     "n": 13,
+     "win": 53.8,
+     "avg": 0.36,
+     "med": 0.61,
+     "best": 5.85,
+     "worst": -4.3,
+     "win_shrunk": 52.2,
+     "avg_shrunk": 0.21
+    },
+    "3": {
+     "n": 11,
+     "win": 72.7,
+     "avg": 0.87,
+     "med": 1.04,
+     "best": 4.19,
+     "worst": -3.88,
+     "win_shrunk": 61.9,
+     "avg_shrunk": 0.46
+    },
+    "5": {
+     "n": 10,
+     "win": 40.0,
+     "avg": 0.0,
+     "med": -0.83,
+     "best": 5.0,
+     "worst": -3.47,
+     "win_shrunk": 45.0,
+     "avg_shrunk": 0.0
+    },
+    "10": {
+     "n": 1,
+     "win": 0.0,
+     "avg": -0.85,
+     "med": -0.85,
+     "best": -0.85,
+     "worst": -0.85,
+     "win_shrunk": 45.5,
+     "avg_shrunk": -0.08
+    },
+    "20": {
+     "n": 1,
+     "win": 100.0,
+     "avg": 15.72,
+     "med": 15.72,
+     "best": 15.72,
+     "worst": 15.72,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 1.43
+    }
+   },
+   "winrate_score": -0.72,
    "rank": 187
   },
   {
@@ -12746,14 +12746,14 @@
      "avg_shrunk": -0.61
     },
     "20": {
-     "n": 2,
+     "n": 1,
      "win": 100.0,
-     "avg": 1.69,
-     "med": 1.69,
-     "best": 1.88,
+     "avg": 1.5,
+     "med": 1.5,
+     "best": 1.5,
      "worst": 1.5,
-     "win_shrunk": 58.3,
-     "avg_shrunk": 0.28
+     "win_shrunk": 54.5,
+     "avg_shrunk": 0.14
     }
    },
    "winrate_score": -1.0,
@@ -19655,6 +19655,72 @@
    "rank": 317
   },
   {
+   "code": "688213",
+   "name": "思特威",
+   "n_signals": 14,
+   "kinds": [
+    "final",
+    "top10"
+   ],
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-12-03",
+   "is_final": true,
+   "horizons": {
+    "1": {
+     "n": 14,
+     "win": 92.9,
+     "avg": 1.22,
+     "med": 1.24,
+     "best": 5.42,
+     "worst": -9.01,
+     "win_shrunk": 75.0,
+     "avg_shrunk": 0.71
+    },
+    "3": {
+     "n": 14,
+     "win": 28.6,
+     "avg": -2.2,
+     "med": -1.38,
+     "best": 3.01,
+     "worst": -8.1,
+     "win_shrunk": 37.5,
+     "avg_shrunk": -1.28
+    },
+    "5": {
+     "n": 14,
+     "win": 35.7,
+     "avg": -1.06,
+     "med": -0.92,
+     "best": 7.68,
+     "worst": -6.47,
+     "win_shrunk": 41.7,
+     "avg_shrunk": -0.62
+    },
+    "10": {
+     "n": 13,
+     "win": 53.8,
+     "avg": -1.29,
+     "med": 0.68,
+     "best": 5.17,
+     "worst": -6.01,
+     "win_shrunk": 52.2,
+     "avg_shrunk": -0.73
+    },
+    "20": {
+     "n": 9,
+     "win": 11.1,
+     "avg": -3.45,
+     "med": -5.11,
+     "best": 5.12,
+     "worst": -6.04,
+     "win_shrunk": 31.6,
+     "avg_shrunk": -1.64
+    }
+   },
+   "winrate_score": -6.2,
+   "rank": 318
+  },
+  {
    "code": "600030",
    "name": "中信证券",
    "n_signals": 7,
@@ -19718,7 +19784,7 @@
     }
    },
    "winrate_score": -6.22,
-   "rank": 318
+   "rank": 319
   },
   {
    "code": "300274",
@@ -19783,7 +19849,7 @@
     }
    },
    "winrate_score": -6.31,
-   "rank": 319
+   "rank": 320
   },
   {
    "code": "301526",
@@ -19848,7 +19914,7 @@
     }
    },
    "winrate_score": -6.33,
-   "rank": 320
+   "rank": 321
   },
   {
    "code": "300567",
@@ -19913,7 +19979,7 @@
     }
    },
    "winrate_score": -6.34,
-   "rank": 321
+   "rank": 322
   },
   {
    "code": "688017",
@@ -19978,7 +20044,7 @@
     }
    },
    "winrate_score": -6.38,
-   "rank": 322
+   "rank": 323
   },
   {
    "code": "600111",
@@ -20043,7 +20109,7 @@
     }
    },
    "winrate_score": -6.44,
-   "rank": 323
+   "rank": 324
   },
   {
    "code": "300534",
@@ -20108,7 +20174,7 @@
     }
    },
    "winrate_score": -6.54,
-   "rank": 324
+   "rank": 325
   },
   {
    "code": "002155",
@@ -20164,7 +20230,7 @@
     }
    },
    "winrate_score": -6.57,
-   "rank": 325
+   "rank": 326
   },
   {
    "code": "000988",
@@ -20229,7 +20295,7 @@
     }
    },
    "winrate_score": -6.62,
-   "rank": 326
+   "rank": 327
   },
   {
    "code": "000807",
@@ -20295,7 +20361,7 @@
     }
    },
    "winrate_score": -6.77,
-   "rank": 327
+   "rank": 328
   },
   {
    "code": "300450",
@@ -20361,72 +20427,6 @@
     }
    },
    "winrate_score": -6.89,
-   "rank": 328
-  },
-  {
-   "code": "688213",
-   "name": "思特威",
-   "n_signals": 14,
-   "kinds": [
-    "final",
-    "top10"
-   ],
-   "first_seen": "2026-07-27",
-   "last_seen": "2026-12-03",
-   "is_final": true,
-   "horizons": {
-    "1": {
-     "n": 14,
-     "win": 92.9,
-     "avg": 1.22,
-     "med": 1.24,
-     "best": 5.42,
-     "worst": -9.01,
-     "win_shrunk": 75.0,
-     "avg_shrunk": 0.71
-    },
-    "3": {
-     "n": 14,
-     "win": 28.6,
-     "avg": -2.2,
-     "med": -1.38,
-     "best": 3.01,
-     "worst": -8.1,
-     "win_shrunk": 37.5,
-     "avg_shrunk": -1.28
-    },
-    "5": {
-     "n": 14,
-     "win": 35.7,
-     "avg": -1.06,
-     "med": -0.92,
-     "best": 7.68,
-     "worst": -6.47,
-     "win_shrunk": 41.7,
-     "avg_shrunk": -0.62
-    },
-    "10": {
-     "n": 14,
-     "win": 50.0,
-     "avg": -1.67,
-     "med": -2.22,
-     "best": 5.17,
-     "worst": -6.65,
-     "win_shrunk": 50.0,
-     "avg_shrunk": -0.98
-    },
-    "20": {
-     "n": 9,
-     "win": 11.1,
-     "avg": -3.45,
-     "med": -5.11,
-     "best": 5.12,
-     "worst": -6.04,
-     "win_shrunk": 31.6,
-     "avg_shrunk": -1.64
-    }
-   },
-   "winrate_score": -6.92,
    "rank": 329
   },
   {
