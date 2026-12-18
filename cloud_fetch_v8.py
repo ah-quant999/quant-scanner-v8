@@ -2689,6 +2689,10 @@ def f_index_quotes():
             _d = _em_stock_get(_sec, "f104,f105,f106")
             if not _d:
                 continue
+            # 探针v3实证：收盘后东财返回 '-'，非数值一律不合并（int('-') 会崩）
+            _vals = [_d.get("f104"), _d.get("f105"), _d.get("f106")]
+            if not all(isinstance(v, (int, float)) or (isinstance(v, str) and v.lstrip("-").isdigit()) for v in _vals):
+                continue
             for _r in rows:
                 if str(_r.get("f12")) == _code_b:
                     _r["f104"] = _d.get("f104")
