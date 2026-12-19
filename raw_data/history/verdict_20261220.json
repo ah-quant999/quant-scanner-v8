@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "generated": "2026-12-20 00:53:10",
+ "generated": "2026-12-20 02:55:54",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
@@ -20,15 +20,11 @@
   "sh_chg": 0.1,
   "zz1000_close": 6130.16,
   "flow_in_cnt": 20,
-  "top_sectors": [
-   "5G",
-   "共封装光学(CPO)",
-   "人民币贬值受益"
-  ],
+  "top_sectors": [],
   "top_stocks": [
+   "新产业",
    "伊利股份",
-   "中国神华",
-   "冰山冷热"
+   "中国神华"
   ]
  },
  "checks_hit": 4,

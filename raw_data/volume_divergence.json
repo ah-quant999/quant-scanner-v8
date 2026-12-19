@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-20 00:53:08",
+ "update_time": "2026-12-20 02:55:51",
  "data_date": "2026-09-02",
  "universe": {
   "total": 1037,
@@ -50,6 +50,21 @@
     "date": "2026-12-16",
     "days_ago": 0,
     "vol_ratio": 0.721
+   }
+  },
+  {
+   "code": "688593",
+   "name": "新相微",
+   "case": false,
+   "price": 24.04,
+   "above_ma20": true,
+   "vol_ratio": 0.74,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-12-18",
+    "days_ago": 0,
+    "vol_ratio": 0.74
    }
   },
   {
@@ -173,18 +188,18 @@
    }
   },
   {
-   "code": "688696",
-   "name": "极米科技",
+   "code": "688192",
+   "name": "迪哲医药-U",
    "case": false,
-   "price": 124.45,
+   "price": 65.34,
    "above_ma20": true,
-   "vol_ratio": 0.836,
+   "vol_ratio": 0.845,
    "off_high20": 0.0,
    "hit_now": true,
    "recent": {
-    "date": "2026-12-15",
+    "date": "2026-12-18",
     "days_ago": 0,
-    "vol_ratio": 0.836
+    "vol_ratio": 0.845
    }
   },
   {
@@ -200,6 +215,21 @@
     "date": "2026-12-17",
     "days_ago": 1,
     "vol_ratio": 0.652
+   }
+  },
+  {
+   "code": "600547",
+   "name": "山东黄金",
+   "case": false,
+   "price": 25.05,
+   "above_ma20": true,
+   "vol_ratio": 0.681,
+   "off_high20": -1.34,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-17",
+    "days_ago": 1,
+    "vol_ratio": 0.749
    }
   },
   {
@@ -275,6 +305,21 @@
     "date": "2026-12-17",
     "days_ago": 1,
     "vol_ratio": 0.817
+   }
+  },
+  {
+   "code": "688208",
+   "name": "道通科技",
+   "case": false,
+   "price": 19.25,
+   "above_ma20": true,
+   "vol_ratio": 0.828,
+   "off_high20": -1.58,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-17",
+    "days_ago": 1,
+    "vol_ratio": 0.833
    }
   },
   {
@@ -368,18 +413,18 @@
    }
   },
   {
-   "code": "688611",
-   "name": "杭州柯林",
+   "code": "300825",
+   "name": "阿尔特",
    "case": false,
-   "price": 79.46,
+   "price": 13.51,
    "above_ma20": true,
-   "vol_ratio": 0.98,
-   "off_high20": 0.0,
+   "vol_ratio": 0.993,
+   "off_high20": -0.66,
    "hit_now": false,
    "recent": {
-    "date": "2026-12-11",
+    "date": "2026-12-16",
     "days_ago": 2,
-    "vol_ratio": 0.796
+    "vol_ratio": 0.774
    }
   },
   {
@@ -410,6 +455,21 @@
     "date": "2026-12-15",
     "days_ago": 3,
     "vol_ratio": 0.591
+   }
+  },
+  {
+   "code": "688696",
+   "name": "极米科技",
+   "case": false,
+   "price": 119.47,
+   "above_ma20": true,
+   "vol_ratio": 0.723,
+   "off_high20": -4.0,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-15",
+    "days_ago": 3,
+    "vol_ratio": 0.836
    }
   },
   {
@@ -575,6 +635,21 @@
     "date": "2026-09-09",
     "days_ago": 5,
     "vol_ratio": 0.819
+   }
+  },
+  {
+   "code": "688611",
+   "name": "杭州柯林",
+   "case": false,
+   "price": 69.35,
+   "above_ma20": true,
+   "vol_ratio": 1.215,
+   "off_high20": -12.72,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-11",
+    "days_ago": 5,
+    "vol_ratio": 0.796
    }
   },
   {
