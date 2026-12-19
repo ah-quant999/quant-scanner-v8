@@ -1,12 +1,12 @@
 {
-  "update_time": "2026-12-19 17:59",
+  "update_time": "2026-12-19 20:28",
   "data_type": "real",
   "summary": {
     "in_count": 20,
     "out_count": 20,
     "in_text": "高股息精选(30.4亿)、银行(17.9亿)、证金持股(9.4亿)、白酒(5.5亿)、跨境支付(CIPS)(4.9亿)",
     "out_text": "融资融券(-619.1亿)、深股通(-417.9亿)、机器人概念(-328.1亿)、华为概念(-309.9亿)、新能源汽车(-272.3亿)",
-    "alert": "🔥 20个板块大幅流入；⚠️ 20个板块大幅流出；🚀 高股息精选+30.4亿(连2天)、银行+17.9亿(连2天)；💨 融资融券-619.1亿(连2天)、深股通-417.9亿(连2天)、机器人概念-328.1亿(连2天)"
+    "alert": "🔥 20个板块大幅流入；⚠️ 20个板块大幅流出；🚀 高股息精选+30.4亿(连2天)、银行+17.9亿(连2天)；💨 融资融券-619.1亿、深股通-417.9亿、机器人概念-328.1亿(连2天)"
   },
   "sectors_in": [
     {
@@ -286,7 +286,7 @@
       "net_60d": -10109.49,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 2,
+      "consecutive_days": 1,
       "trend": "out"
     },
     {
@@ -302,7 +302,7 @@
       "net_60d": -5469.05,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 2,
+      "consecutive_days": 1,
       "trend": "out"
     },
     {
@@ -430,7 +430,7 @@
       "net_60d": -4348.5,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 2,
+      "consecutive_days": 1,
       "trend": "out"
     },
     {
@@ -853,7 +853,7 @@
       "net_60d": -10109.49,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 2,
+      "consecutive_days": 1,
       "trend": "out"
     },
     {
@@ -869,7 +869,7 @@
       "net_60d": -5469.05,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 2,
+      "consecutive_days": 1,
       "trend": "out"
     },
     {
@@ -997,7 +997,7 @@
       "net_60d": -4348.5,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 2,
+      "consecutive_days": 1,
       "trend": "out"
     },
     {
@@ -1226,11 +1226,11 @@
       "trend": "in"
     },
     "融资融券": {
-      "days": 2,
+      "days": 1,
       "trend": "out"
     },
     "深股通": {
-      "days": 2,
+      "days": 1,
       "trend": "out"
     },
     "机器人概念": {
@@ -1262,7 +1262,7 @@
       "trend": "out"
     },
     "沪股通": {
-      "days": 2,
+      "days": 1,
       "trend": "out"
     },
     "2026中报预增": {
@@ -2114,18 +2114,22 @@
   "semi_gate": {
     "name": "半导体",
     "days": 1,
-    "trend": "in",
-    "today_net": 13.39,
-    "last_date": "2026-12-18",
-    "is_today": false,
+    "trend": "out",
+    "today_net": -5.89,
+    "last_date": "2026-12-19",
+    "is_today": true,
     "series": [
       {
         "date": "2026-12-18",
         "net": 13.39
+      },
+      {
+        "date": "2026-12-19",
+        "net": -5.89
       }
     ],
     "rule": "连续3日资金净流出 → 减一档",
     "hit": false,
-    "note": "历史缺今日记录，连续天数仅供参考（不计命中）"
+    "note": ""
   }
 }

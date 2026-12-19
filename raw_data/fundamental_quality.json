@@ -1,12 +1,12 @@
 {
-  "update_time": "2026-12-19 16:26:15",
-  "total": 1682,
+  "update_time": "2026-12-19 18:42:54",
+  "total": 1685,
   "grade_summary": {
     "A": 29,
     "B": 33,
     "C": 353,
-    "D": 1004,
-    "no_data": 263
+    "D": 1005,
+    "no_data": 265
   },
   "stocks": {
     "hk_00001": {
@@ -884,6 +884,13 @@
       "revenue_growth": null,
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
+    "hk_02525": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
     "hk_02577": {
       "score": 0,
       "grade": "",
@@ -1032,6 +1039,13 @@
       "reason": "港股暂无基本面数据源(中性不扣分)"
     },
     "hk_03618": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "港股暂无基本面数据源(中性不扣分)"
+    },
+    "hk_03625": {
       "score": 0,
       "grade": "",
       "roe": null,
@@ -16632,6 +16646,50 @@
         ]
       }
     },
+    "sh_601311": {
+      "score": 30,
+      "grade": "D",
+      "roe": 2.7931999999999997,
+      "revenue_growth": 48.3558,
+      "reason": "ROE差(2.8%) | 营收高增(48.4%)",
+      "statDate": "2026-06-30",
+      "cfo_to_asset": -0.52,
+      "cfo_to_or": -0.0108,
+      "asset_turn": 0.4836,
+      "cf_queried": true
+    },
+    "sz_513150": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "无基本面数据",
+      "cf_queried": true
+    },
+    "sz_516730": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "无基本面数据",
+      "cf_queried": true
+    },
+    "sz_520860": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "无基本面数据",
+      "cf_queried": true
+    },
+    "sz_561930": {
+      "score": 0,
+      "grade": "",
+      "roe": null,
+      "revenue_growth": null,
+      "reason": "无基本面数据",
+      "cf_queried": true
+    },
     "sz_399006": {
       "score": 0,
       "grade": "",
@@ -17041,38 +17099,6 @@
       "cf_queried": true
     },
     "sz_561760": {
-      "score": 0,
-      "grade": "",
-      "roe": null,
-      "revenue_growth": null,
-      "reason": "无基本面数据",
-      "cf_queried": true
-    },
-    "sz_513150": {
-      "score": 0,
-      "grade": "",
-      "roe": null,
-      "revenue_growth": null,
-      "reason": "无基本面数据",
-      "cf_queried": true
-    },
-    "sz_516730": {
-      "score": 0,
-      "grade": "",
-      "roe": null,
-      "revenue_growth": null,
-      "reason": "无基本面数据",
-      "cf_queried": true
-    },
-    "sz_520860": {
-      "score": 0,
-      "grade": "",
-      "roe": null,
-      "revenue_growth": null,
-      "reason": "无基本面数据",
-      "cf_queried": true
-    },
-    "sz_561930": {
       "score": 0,
       "grade": "",
       "roe": null,
