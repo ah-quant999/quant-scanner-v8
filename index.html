@@ -139,22 +139,22 @@ window.__domReadyFns=[];
 
     <script src="data/ETF_INTRADAY_HEAT.js?v=06e614bfd5" defer></script>
     <!-- 🆕 2026-11-23 主人拍板：ETF 量能配速+局部异动灯（gen_etf_pace.py，盘中链重算；口径见逻辑详解页） -->
-    <script src="data/ETF_PACE.js?v=85e1d94220" defer></script>
+    <script src="data/ETF_PACE.js?v=148f5c1591" defer></script>
     <!-- 🆕 2026-11-24 主人拍板：市场攻防档位·五信号合成（gen_market_regime.py，实验卡链重算；口径见逻辑详解页）。
          ⚠️ 命名=MARKET_TACTIC：MARKET_REGIME 已被利率板块推荐框架占用（gen_invest_avoid.py），勿撞。 -->
-    <script src="data/MARKET_TACTIC.js?v=a915a937f9" defer></script>
+    <script src="data/MARKET_TACTIC.js?v=1a42f909ce" defer></script>
     <!-- 🔍 2026-11-24 主人拍板：全站综合解析·15源加权合成（gen_market_verdict.py，实验卡链重算；口径见逻辑详解页） -->
-    <script src="data/MARKET_VERDICT.js?v=ad508e273c" defer></script>
+    <script src="data/MARKET_VERDICT.js?v=4e2a1ad71a" defer></script>
     <!-- 🎯 2026-11-26 主人拍板：今日作战指令·唯一裁决卡（gen_verdict.py，纯合成器零新预测；
          仓位 = min(攻防档位, 情绪闸门, 风控系数)；数据落 raw_data/verdict.json，口径见逻辑详解页） -->
-    <script src="data/V8_VERDICT.js?v=d3b00222b9" defer></script>
+    <script src="data/V8_VERDICT.js?v=cdaf217400" defer></script>
     <script src="data/SECTOR_FUND_FLOW.js?v=79dd74a847" defer></script>
     <script src="data/SECTOR_NEWS.js?v=781df49336" defer></script>
     <script src="data/ETF_NET_SUBSCRIPTION.js?v=c0fe1b2517" defer></script>
     <script src="data/ETF_SUBSCRIPTION_TYPE.js?v=592d98b04c" defer></script>
 
     <script src="data/SECTOR_FUND_FLOW_TREND.js?v=8c6e3603a2" defer></script>
-    <script src="data/SECTOR_FUND_FLOW_INTRADAY.js?v=d87e746ea3" defer></script>
+    <script src="data/SECTOR_FUND_FLOW_INTRADAY.js?v=9c62a08d8d" defer></script>
     <script src="data/DO_NOT_DELETE.js?v=fc617997a2" defer></script>
     <!-- 2026-08-31 精简：data/ANALYST_RATINGS.js（3.5 KB）前端零引用，停止注入（省 3.5 KB） -->
     <script src="data/SUSPENSION_ALERT.js?v=f4dd7fae57" defer></script>
@@ -1484,9 +1484,9 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <!-- 2026-08-31 精简：data/CANDIDATE_QUOTES.js（31.5 KB）前端零引用，停止注入（省 31.5 KB） -->
 <script src="data/RUNNER_STATUS.js?v=0bff101164" defer></script>
 <script src="data/HB_XIAOJIU.js?v=891f5b38a0" defer></script>
-    <script src="data/AUDIT_TRAIL.js?v=10d9c030c0" defer></script>
-<script src="data/HEALTH_CHECK.js?v=e0dace8e53" defer></script>
-    <script src="data/COMMODITY_ELASTICITY.js?v=13e9a594dc" defer></script>
+    <script src="data/AUDIT_TRAIL.js?v=f4998a4678" defer></script>
+<script src="data/HEALTH_CHECK.js?v=8cf28b4713" defer></script>
+    <script src="data/COMMODITY_ELASTICITY.js?v=cb5f6c01e8" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
     <script src="data/KONDRATIEV.js?v=0d58608fdf" defer></script>
     <!-- 📊 2026-11-23 10:00 主人打包令·任务A：增持榜回测数据源，gen_shareholder_increase_backtest.py 上游全量增持公告真实回测 -->
@@ -2199,10 +2199,10 @@ window.STRATEGY_WALKFORWARD = {
          供「🧮 每日指标计算」卡读 P5 段闸门真值（指标库页唯一消费者）。
          映射见 update_v8.py DATA_SOURCES: factor_walkforward.json → FACTOR_WALKFORWARD。 -->
     <script src="data/FACTOR_WALKFORWARD.js?v=e6070370cd" defer></script>
-    <script src="data/SENTIMENT_CYCLE.js?v=723e834590" defer></script>
+    <script src="data/SENTIMENT_CYCLE.js?v=d26e05488b" defer></script>
     <!-- 🗑 2026-11-30 主人令：政策事件路径卡已删 ⇒ data/INDEX_HISTORY.js 注入一并摘除（原仅本卡消费）。 -->
     <script src="data/STOCK_MOMENTUM_STATE.js?v=e17c51c221" defer></script>
-    <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=55a35822c4" defer></script>
+    <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=f7ba1f3728" defer></script>
     <script src="data/MOMENTUM_FILTER.js?v=5bd312865e" defer></script>
     <!-- 2026-09-02 主人令：策略回顾统一收纳全部算法回测，新增四量/全站/CRDS 回测注入 -->
     <script src="data/IMA_STRONG_BACKTEST.js?v=09ed71128e" defer></script><!-- 🆕 2026-10-14 主人令「IMA 卡马上补 v2」：v1 112 ∪ v2 期归档 68 ∪ 最新 = 188 笔真实信号流（raw_data/ima_strong_history_v2.json 持久归档 + backtest_life_cards.py 合并装载） -->
@@ -16246,7 +16246,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     // 🚀 V2 增强数据自愈（K线验证分析）
     if(window.STOCK_MOMENTUM_STATE && !window.STOCK_MOMENTUM_ENHANCED && !el.dataset.smeFailed){
       var _smeScript=document.createElement('script');
-      _smeScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE_V2')) || 'data/STOCK_MOMENTUM_STATE_V2.js?v=55a35822c4');
+      _smeScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE_V2')) || 'data/STOCK_MOMENTUM_STATE_V2.js?v=f7ba1f3728');
       _smeScript.onload=function(){ window.renderUnlisted(); };
       _smeScript.onerror=function(){ el.dataset.smeFailed='1'; };  // V2 缺失不阻塞基础卡
       document.head.appendChild(_smeScript);
