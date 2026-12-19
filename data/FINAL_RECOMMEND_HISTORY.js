@@ -1,7 +1,7 @@
 /* 最终推荐 · 每日 Top3 历史 — gen_final_recommend_history.py 产出 */
 window.FINAL_RECOMMEND_HISTORY = {
-  "generated": "2026-12-20 02:14:47",
-  "update_time": "2026-12-20 02:14:47",
+  "generated": "2026-12-20 02:48:21",
+  "update_time": "2026-12-20 02:48:21",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
@@ -2285,7 +2285,7 @@ window.FINAL_RECOMMEND_HISTORY = {
     },
     "2026-12-18": {
       "date": "2026-12-18",
-      "update_time": "2026-12-20 00:46:19",
+      "update_time": "2026-12-20 02:46:07",
       "file": "final_recommend_20261220.json",
       "degraded": false,
       "top3": [

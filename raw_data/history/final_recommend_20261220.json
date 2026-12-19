@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-20 00:46:19",
+  "update_time": "2026-12-20 02:46:07",
   "crisis_score": 30.9,
   "crisis_high": false,
   "crisis_note": "逆势龙头已于 2026-10-11 下架，不再并入最终推荐",
@@ -7,13 +7,13 @@
   "top_n": 2,
   "data_degraded": false,
   "signal_edge": {
-    "source": "backtest_expectancy@2026-12-19 23:41:52",
+    "source": "backtest_expectancy@2026-12-20 01:54:13",
     "degraded": false,
     "effective": {
-      "jinzuan": -1.57,
-      "chan": -0.095,
-      "trend": -0.403,
-      "jigou": 0.509
+      "jinzuan": -1.574,
+      "chan": -0.099,
+      "trend": -0.407,
+      "jigou": 0.505
     },
     "hardcoded_default": {
       "jinzuan": -0.522,
@@ -34,7 +34,7 @@
       "jigou": false
     },
     "loaded": {
-      "generated": "2026-12-19 23:41:52",
+      "generated": "2026-12-20 01:54:13",
       "hit": 4,
       "n_snapshots": 134,
       "date_range": [
@@ -132,14 +132,14 @@
       "reason": "因子积分榜入选（第1名）",
       "industry": "食品制造业",
       "concepts": [
-        "新零售",
-        "婴童概念",
-        "茅指数",
-        "上证180",
-        "行业龙头",
-        "味蕾经济",
-        "央视50",
-        "MSCI中国"
+        "HS300",
+        "机构重仓",
+        "沪股通",
+        "证金持股",
+        "西部大开发",
+        "富时罗素",
+        "融资融券",
+        "新零售"
       ],
       "tracking": {
         "entry_date": "2026-12-18",
@@ -185,7 +185,7 @@
       "sector_hits": [],
       "sector_fund": [],
       "final_score": 6.1,
-      "mix_pct": 68.4,
+      "mix_pct": 66.7,
       "buy_score": 6.1,
       "enter_date": "2026-12-18",
       "signals": [
@@ -195,14 +195,14 @@
       "reason": "因子积分榜入选（第2名）",
       "industry": "煤炭开采和洗选业",
       "concepts": [
-        "权重股",
-        "中字头",
-        "上证180",
-        "中特估",
-        "行业龙头",
-        "央视50",
-        "MSCI中国",
-        "融资融券"
+        "煤化工概念",
+        "央国企改革",
+        "HS300",
+        "机构重仓",
+        "沪股通",
+        "证金持股",
+        "富时罗素",
+        "周期股"
       ],
       "tracking": {
         "entry_date": "2026-12-18",
@@ -256,14 +256,14 @@
       "reason": "强势跟踪（短线情绪选股）当日新入选·强度分 90；高手强势股跟踪池共振（IMA 状态有效）；高手短线新入选·纳入Top3竞位（2026-11-21 主人令，映射分与因子榜同量纲）",
       "industry": "计算机、通信和其他电子设备制造业",
       "concepts": [
-        "创业板综",
-        "AI智能体",
-        "智能电网",
         "小盘股",
-        "DeepSeek概念",
-        "5G概念",
+        "创业板综",
+        "富时罗素",
         "区块链",
-        "物联网"
+        "融资融券",
+        "AI智能体",
+        "边缘计算",
+        "移动支付"
       ],
       "tracking": {
         "entry_date": "2026-12-17",
@@ -314,14 +314,14 @@
       "reason": "因子积分榜入选（第1名）",
       "industry": "食品制造业",
       "concepts": [
-        "新零售",
-        "婴童概念",
-        "茅指数",
-        "上证180",
-        "行业龙头",
-        "味蕾经济",
-        "央视50",
-        "MSCI中国"
+        "HS300",
+        "机构重仓",
+        "沪股通",
+        "证金持股",
+        "西部大开发",
+        "富时罗素",
+        "融资融券",
+        "新零售"
       ],
       "tracking": {
         "entry_date": "2026-12-18",
@@ -359,14 +359,14 @@
       ],
       "industry": "计算机、通信和其他电子设备制造业",
       "concepts": [
-        "创业板综",
-        "AI智能体",
-        "智能电网",
         "小盘股",
-        "DeepSeek概念",
-        "5G概念",
+        "创业板综",
+        "富时罗素",
         "区块链",
-        "物联网"
+        "融资融券",
+        "AI智能体",
+        "边缘计算",
+        "移动支付"
       ],
       "enter_date": "2026-12-17",
       "stop_loss": 17.61,
@@ -397,14 +397,14 @@
       ],
       "industry": "食品制造业",
       "concepts": [
-        "新零售",
-        "婴童概念",
-        "茅指数",
-        "上证180",
-        "行业龙头",
-        "味蕾经济",
-        "央视50",
-        "MSCI中国"
+        "HS300",
+        "机构重仓",
+        "沪股通",
+        "证金持股",
+        "西部大开发",
+        "富时罗素",
+        "融资融券",
+        "新零售"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 30.51,
@@ -425,7 +425,7 @@
       "close_verified": false,
       "pct_chg": null,
       "final_score": 6.1,
-      "mix_pct": 68.4,
+      "mix_pct": 66.7,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -435,14 +435,14 @@
       ],
       "industry": "煤炭开采和洗选业",
       "concepts": [
-        "权重股",
-        "中字头",
-        "上证180",
-        "中特估",
-        "行业龙头",
-        "央视50",
-        "MSCI中国",
-        "融资融券"
+        "煤化工概念",
+        "央国企改革",
+        "HS300",
+        "机构重仓",
+        "沪股通",
+        "证金持股",
+        "富时罗素",
+        "周期股"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 45.89,
@@ -463,7 +463,7 @@
       "close_verified": false,
       "pct_chg": null,
       "final_score": 5.9,
-      "mix_pct": 57.9,
+      "mix_pct": 55.6,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -473,14 +473,14 @@
       ],
       "industry": "通用设备制造业",
       "concepts": [
-        "储能概念",
-        "IPO受益",
-        "大数据",
-        "碳交易",
-        "汽车热管理",
         "冷链物流",
-        "体育产业",
-        "物联网"
+        "边缘计算",
+        "IPO受益",
+        "储能概念",
+        "参股券商",
+        "AB股",
+        "空气能热泵",
+        "机构重仓"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 9.32,
@@ -501,7 +501,7 @@
       "close_verified": false,
       "pct_chg": null,
       "final_score": 5.7,
-      "mix_pct": 47.4,
+      "mix_pct": 44.4,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -511,14 +511,14 @@
       ],
       "industry": "电气机械和器材制造业",
       "concepts": [
-        "股权激励",
-        "权重股",
-        "深证100R",
-        "智能家居",
-        "鸿蒙概念",
-        "空气能热泵",
-        "茅指数",
-        "行业龙头"
+        "参股银行",
+        "HS300",
+        "机构重仓",
+        "证金持股",
+        "数据中心",
+        "融资融券",
+        "新能源车",
+        "深成500"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 83.97,
@@ -539,7 +539,7 @@
       "close_verified": false,
       "pct_chg": null,
       "final_score": 5.6,
-      "mix_pct": 42.1,
+      "mix_pct": 38.9,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -550,13 +550,13 @@
       "industry": "燃气生产和供应业",
       "concepts": [
         "行业龙头",
-        "天然气",
-        "上证180",
+        "HS300",
+        "燃料电池概念",
+        "中盘股",
+        "沪股通",
         "碳交易",
-        "MSCI中国",
-        "油气资源",
-        "融资融券",
-        "雄安新区"
+        "中盘价值",
+        "氢能源"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 19.61,
@@ -577,7 +577,7 @@
       "close_verified": false,
       "pct_chg": null,
       "final_score": 5.6,
-      "mix_pct": 42.1,
+      "mix_pct": 38.9,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -587,14 +587,14 @@
       ],
       "industry": "多式联运和运输代理业",
       "concepts": [
-        "上证380",
-        "一带一路",
+        "央国企改革",
         "跨境电商",
-        "中字头",
-        "中特估",
-        "区块链",
+        "机构重仓",
+        "中证500",
         "统一大市场",
-        "融资融券"
+        "沪股通",
+        "富时罗素",
+        "区块链"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 6.53,
@@ -615,7 +615,7 @@
       "close_verified": false,
       "pct_chg": null,
       "final_score": 5.4,
-      "mix_pct": 31.6,
+      "mix_pct": 27.8,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -625,14 +625,14 @@
       ],
       "industry": "软件和信息技术服务业",
       "concepts": [
-        "一带一路",
-        "光伏概念",
-        "智能电网",
-        "上证180",
-        "中特估",
-        "行业龙头",
+        "充电桩",
+        "央国企改革",
+        "HS300",
+        "机构重仓",
+        "沪股通",
+        "证金持股",
         "PPP模式",
-        "MSCI中国"
+        "数据中心"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 22.58,
@@ -640,44 +640,6 @@
       "risk_reward": 0.12,
       "support": 24.08,
       "resistance": 25.38,
-      "factor_actions": []
-    },
-    {
-      "code": "600000",
-      "name": "浦发银行",
-      "market": "沪市",
-      "board": "主板",
-      "horizon": "中长线",
-      "close": null,
-      "close_date": null,
-      "close_verified": false,
-      "pct_chg": null,
-      "final_score": 5.3,
-      "mix_pct": 26.3,
-      "resonance": 1,
-      "sources": [
-        "因子榜"
-      ],
-      "signals": [
-        "因子榜入选"
-      ],
-      "industry": "货币金融服务",
-      "concepts": [
-        "权重股",
-        "破净股",
-        "上证180",
-        "互联网金融",
-        "MSCI中国",
-        "融资融券",
-        "富时罗素",
-        "长期破净"
-      ],
-      "enter_date": "2026-12-18",
-      "stop_loss": 9.37,
-      "target_price": 10.89,
-      "risk_reward": 0.46,
-      "support": 10.03,
-      "resistance": 10.86,
       "factor_actions": []
     },
     {
@@ -690,8 +652,8 @@
       "close_date": null,
       "close_verified": false,
       "pct_chg": null,
-      "final_score": 5.3,
-      "mix_pct": 26.3,
+      "final_score": 5.4,
+      "mix_pct": 27.8,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -701,14 +663,14 @@
       ],
       "industry": "土木工程建筑业",
       "concepts": [
-        "装配建筑",
-        "工程建设",
-        "一带一路",
-        "破净股",
-        "中字头",
-        "上证180",
-        "中特估",
-        "行业龙头"
+        "央国企改革",
+        "HS300",
+        "机构重仓",
+        "沪股通",
+        "证金持股",
+        "PPP模式",
+        "富时罗素",
+        "融资融券"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 4.28,
@@ -728,8 +690,8 @@
       "close_date": null,
       "close_verified": false,
       "pct_chg": null,
-      "final_score": 5.3,
-      "mix_pct": 26.3,
+      "final_score": 5.4,
+      "mix_pct": 27.8,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -739,14 +701,14 @@
       ],
       "industry": "铁路运输业",
       "concepts": [
-        "大盘股",
-        "行业龙头",
-        "上证180",
-        "MSCI中国",
         "铁路基建",
-        "融资融券",
+        "MSCI中国",
+        "中特估",
+        "央国企改革",
+        "HS300",
         "机构重仓",
-        "沪股通"
+        "沪股通",
+        "上证180"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 4.79,
@@ -754,6 +716,44 @@
       "risk_reward": 0.24,
       "support": 5.11,
       "resistance": 5.45,
+      "factor_actions": []
+    },
+    {
+      "code": "600000",
+      "name": "浦发银行",
+      "market": "沪市",
+      "board": "主板",
+      "horizon": "中长线",
+      "close": null,
+      "close_date": null,
+      "close_verified": false,
+      "pct_chg": null,
+      "final_score": 5.3,
+      "mix_pct": 22.2,
+      "resonance": 1,
+      "sources": [
+        "因子榜"
+      ],
+      "signals": [
+        "因子榜入选"
+      ],
+      "industry": "货币金融服务",
+      "concepts": [
+        "HS300",
+        "机构重仓",
+        "沪股通",
+        "证金持股",
+        "富时罗素",
+        "融资融券",
+        "跨境支付",
+        "长江三角"
+      ],
+      "enter_date": "2026-12-18",
+      "stop_loss": 9.37,
+      "target_price": 10.89,
+      "risk_reward": 0.46,
+      "support": 10.03,
+      "resistance": 10.86,
       "factor_actions": []
     },
     {
@@ -767,7 +767,7 @@
       "close_verified": false,
       "pct_chg": null,
       "final_score": 5.3,
-      "mix_pct": 26.3,
+      "mix_pct": 22.2,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -777,14 +777,14 @@
       ],
       "industry": "货币金融服务",
       "concepts": [
-        "权重股",
-        "茅指数",
-        "破净股",
+        "HS300",
+        "沪股通",
+        "富时罗素",
+        "融资融券",
+        "跨境支付",
         "上证180",
-        "互联网金融",
-        "央视50",
-        "MSCI中国",
-        "融资融券"
+        "价值股",
+        "金融地产风格"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 38.5,
@@ -792,6 +792,45 @@
       "risk_reward": 0.32,
       "support": 41.43,
       "resistance": 44.0,
+      "factor_actions": []
+    },
+    {
+      "code": "301210",
+      "name": "金杨精密",
+      "market": "深市",
+      "board": "创业板",
+      "horizon": "短线",
+      "close": null,
+      "close_date": null,
+      "close_verified": false,
+      "pct_chg": null,
+      "final_score": 5.26,
+      "mix_pct": 20.0,
+      "resonance": 1,
+      "sources": [
+        "强势跟踪"
+      ],
+      "signals": [
+        "强势跟踪·当日新入选",
+        "高手共振"
+      ],
+      "industry": "电气机械和器材制造业",
+      "concepts": [
+        "小米概念",
+        "储能概念",
+        "2026中报预增",
+        "锂电池概念",
+        "深股通",
+        "破发股",
+        "电池技术",
+        "创业板综"
+      ],
+      "enter_date": "2026-12-17",
+      "stop_loss": null,
+      "target_price": null,
+      "risk_reward": null,
+      "support": null,
+      "resistance": null,
       "factor_actions": []
     },
     {
@@ -805,7 +844,7 @@
       "close_verified": false,
       "pct_chg": null,
       "final_score": 5.2,
-      "mix_pct": 21.1,
+      "mix_pct": 16.7,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -815,14 +854,14 @@
       ],
       "industry": "食品制造业",
       "concepts": [
-        "DeepSeek概念",
+        "破增发价股",
         "深成500",
-        "深股通",
-        "小盘股",
-        "创业板综",
         "养老概念",
-        "融资融券",
-        "婴童概念"
+        "DeepSeek概念",
+        "中证500",
+        "深股通",
+        "小盘价值",
+        "小盘股"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 9.41,
@@ -843,7 +882,7 @@
       "close_verified": false,
       "pct_chg": null,
       "final_score": 5.2,
-      "mix_pct": 21.1,
+      "mix_pct": 16.7,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -853,14 +892,14 @@
       ],
       "industry": "专业技术服务业",
       "concepts": [
-        "创业板综",
+        "中证500",
+        "创新医疗服务",
         "小盘股",
-        "土壤修复",
-        "味蕾经济",
-        "MSCI中国",
+        "创业板综",
+        "创业成份",
         "融资融券",
-        "低空经济",
-        "创新医疗服务"
+        "深成500",
+        "味蕾经济"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 14.8,
@@ -868,45 +907,6 @@
       "risk_reward": 0.27,
       "support": 14.9,
       "resistance": 16.89,
-      "factor_actions": []
-    },
-    {
-      "code": "301210",
-      "name": "金杨精密",
-      "market": "深市",
-      "board": "创业板",
-      "horizon": "短线",
-      "close": null,
-      "close_date": null,
-      "close_verified": false,
-      "pct_chg": null,
-      "final_score": 5.18,
-      "mix_pct": 20.0,
-      "resonance": 1,
-      "sources": [
-        "强势跟踪"
-      ],
-      "signals": [
-        "强势跟踪·当日新入选",
-        "高手共振"
-      ],
-      "industry": "电气机械和器材制造业",
-      "concepts": [
-        "储能概念",
-        "锂电池概念",
-        "深股通",
-        "电池技术",
-        "破发股",
-        "创业板综",
-        "融资融券",
-        "转债标的"
-      ],
-      "enter_date": "2026-12-17",
-      "stop_loss": null,
-      "target_price": null,
-      "risk_reward": null,
-      "support": null,
-      "resistance": null,
       "factor_actions": []
     },
     {
@@ -920,7 +920,7 @@
       "close_verified": false,
       "pct_chg": null,
       "final_score": 5.1,
-      "mix_pct": 15.8,
+      "mix_pct": 11.1,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -930,12 +930,12 @@
       ],
       "industry": "专用设备制造业",
       "concepts": [
-        "深股通",
-        "智能穿戴",
-        "创业板综",
-        "融资融券",
         "消费电子概念",
-        "AI眼镜"
+        "深股通",
+        "创业板综",
+        "AI眼镜",
+        "智能穿戴",
+        "融资融券"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 32.94,
@@ -943,6 +943,82 @@
       "risk_reward": 1.53,
       "support": 32.68,
       "resistance": 42.21,
+      "factor_actions": []
+    },
+    {
+      "code": "601857",
+      "name": "中国石油",
+      "market": "沪市",
+      "board": "主板",
+      "horizon": "中长线",
+      "close": null,
+      "close_date": null,
+      "close_verified": false,
+      "pct_chg": null,
+      "final_score": 5.0,
+      "mix_pct": 5.6,
+      "resonance": 1,
+      "sources": [
+        "因子榜"
+      ],
+      "signals": [
+        "因子榜入选"
+      ],
+      "industry": "石油和天然气开采业",
+      "concepts": [
+        "央国企改革",
+        "HS300",
+        "机构重仓",
+        "沪股通",
+        "证金持股",
+        "周期股",
+        "天然气",
+        "融资融券"
+      ],
+      "enter_date": "2026-12-18",
+      "stop_loss": 11.1,
+      "target_price": 14.07,
+      "risk_reward": 1.41,
+      "support": 11.67,
+      "resistance": 13.15,
+      "factor_actions": []
+    },
+    {
+      "code": "003816",
+      "name": "中国广核",
+      "market": "深市",
+      "board": "主板",
+      "horizon": "中长线",
+      "close": null,
+      "close_date": null,
+      "close_verified": false,
+      "pct_chg": null,
+      "final_score": 5.0,
+      "mix_pct": 5.6,
+      "resonance": 1,
+      "sources": [
+        "因子榜"
+      ],
+      "signals": [
+        "因子榜入选"
+      ],
+      "industry": "电力、热力生产和供应业",
+      "concepts": [
+        "中特估",
+        "央国企改革",
+        "大盘价值",
+        "AH股",
+        "HS300",
+        "深成500",
+        "机构重仓",
+        "深证100R"
+      ],
+      "enter_date": "2026-12-18",
+      "stop_loss": 4.2,
+      "target_price": 4.98,
+      "risk_reward": 0.66,
+      "support": 4.54,
+      "resistance": 4.98,
       "factor_actions": []
     },
     {
@@ -956,7 +1032,7 @@
       "close_verified": false,
       "pct_chg": null,
       "final_score": 5.0,
-      "mix_pct": 10.5,
+      "mix_pct": 5.6,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -966,14 +1042,14 @@
       ],
       "industry": "电力、热力生产和供应业",
       "concepts": [
-        "大盘股",
+        "中特估",
         "央国企改革",
-        "上证180",
-        "标准普尔",
-        "风能",
-        "融资融券",
-        "绿色电力",
-        "新能源"
+        "HS300",
+        "水利建设",
+        "趋势股",
+        "沪股通",
+        "西部大开发",
+        "光伏概念"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 10.41,
@@ -984,41 +1060,111 @@
       "factor_actions": []
     },
     {
-      "code": "601857",
-      "name": "中国石油",
-      "market": "沪市",
+      "code": "000573",
+      "name": "粤宏远A",
+      "market": "深市",
       "board": "主板",
-      "horizon": "中长线",
+      "horizon": "短线",
       "close": null,
       "close_date": null,
       "close_verified": false,
       "pct_chg": null,
       "final_score": 4.9,
-      "mix_pct": 5.3,
+      "mix_pct": 0.0,
       "resonance": 1,
       "sources": [
-        "因子榜"
+        "强势跟踪"
       ],
       "signals": [
-        "因子榜入选"
+        "强势跟踪·当日新入选",
+        "高手共振"
       ],
-      "industry": "石油和天然气开采业",
+      "industry": "废弃资源综合利用业",
       "concepts": [
-        "权重股",
-        "一带一路",
-        "中字头",
-        "参股保险",
-        "上证180",
-        "中特估",
-        "行业龙头",
-        "天然气"
+        "并购重组概念",
+        "创投",
+        "2026中报预减"
       ],
-      "enter_date": "2026-12-18",
-      "stop_loss": 11.1,
-      "target_price": 14.07,
-      "risk_reward": 1.41,
-      "support": 11.67,
-      "resistance": 13.15,
+      "enter_date": "2026-12-17",
+      "stop_loss": null,
+      "target_price": null,
+      "risk_reward": null,
+      "support": null,
+      "resistance": null,
+      "factor_actions": []
+    },
+    {
+      "code": "001208",
+      "name": "华菱线缆",
+      "market": "深市",
+      "board": "主板",
+      "horizon": "短线",
+      "close": null,
+      "close_date": null,
+      "close_verified": false,
+      "pct_chg": null,
+      "final_score": 4.9,
+      "mix_pct": 0.0,
+      "resonance": 1,
+      "sources": [
+        "强势跟踪"
+      ],
+      "signals": [
+        "强势跟踪·当日新入选",
+        "高手共振"
+      ],
+      "industry": "电气机械和器材制造业",
+      "concepts": [
+        "可控核聚变",
+        "央国企改革",
+        "充电桩",
+        "特高压",
+        "机构重仓",
+        "雅下水电概念",
+        "机器人概念",
+        "卫星互联网"
+      ],
+      "enter_date": "2026-12-17",
+      "stop_loss": null,
+      "target_price": null,
+      "risk_reward": null,
+      "support": null,
+      "resistance": null,
+      "factor_actions": []
+    },
+    {
+      "code": "603400",
+      "name": "华之杰",
+      "market": "沪市",
+      "board": "主板",
+      "horizon": "短线",
+      "close": null,
+      "close_date": null,
+      "close_verified": false,
+      "pct_chg": null,
+      "final_score": 4.9,
+      "mix_pct": 0.0,
+      "resonance": 1,
+      "sources": [
+        "强势跟踪"
+      ],
+      "signals": [
+        "强势跟踪·当日新入选",
+        "高手共振"
+      ],
+      "industry": "通用设备制造业",
+      "concepts": [
+        "融资融券",
+        "充电桩",
+        "QFII重仓",
+        "沪股通"
+      ],
+      "enter_date": "2026-12-17",
+      "stop_loss": null,
+      "target_price": null,
+      "risk_reward": null,
+      "support": null,
+      "resistance": null,
       "factor_actions": []
     },
     {
@@ -1032,7 +1178,7 @@
       "close_verified": false,
       "pct_chg": null,
       "final_score": 4.9,
-      "mix_pct": 5.3,
+      "mix_pct": 0.0,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -1042,14 +1188,14 @@
       ],
       "industry": "电气机械和器材制造业",
       "concepts": [
-        "一带一路",
-        "光伏概念",
-        "氢能源",
-        "智能电网",
-        "MSCI中国",
-        "融资融券",
+        "充电桩",
+        "央国企改革",
+        "中证500",
+        "数据中心",
         "富时罗素",
-        "特高压"
+        "融资融券",
+        "可控核聚变",
+        "深成500"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 23.58,
@@ -1070,7 +1216,7 @@
       "close_verified": false,
       "pct_chg": null,
       "final_score": 4.9,
-      "mix_pct": 5.3,
+      "mix_pct": 0.0,
       "resonance": 1,
       "sources": [
         "因子榜"
@@ -1080,14 +1226,14 @@
       ],
       "industry": "铁路、船舶、航空航天和其他运输设备制造业",
       "concepts": [
-        "磁悬浮概念",
+        "央国企改革",
+        "HS300",
+        "机构重仓",
+        "沪股通",
+        "证金持股",
+        "PPP模式",
         "交运设备",
-        "一带一路",
-        "破净股",
-        "中字头",
-        "氢能源",
-        "参股保险",
-        "雄安新区"
+        "富时罗素"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 6.15,
@@ -1095,152 +1241,6 @@
       "risk_reward": 0.2,
       "support": 6.52,
       "resistance": 6.97,
-      "factor_actions": []
-    },
-    {
-      "code": "003816",
-      "name": "中国广核",
-      "market": "深市",
-      "board": "主板",
-      "horizon": "中长线",
-      "close": null,
-      "close_date": null,
-      "close_verified": false,
-      "pct_chg": null,
-      "final_score": 4.9,
-      "mix_pct": 5.3,
-      "resonance": 1,
-      "sources": [
-        "因子榜"
-      ],
-      "signals": [
-        "因子榜入选"
-      ],
-      "industry": "电力、热力生产和供应业",
-      "concepts": [
-        "深成500",
-        "深股通",
-        "大盘股",
-        "深圳特区",
-        "深证100R",
-        "融资融券",
-        "转债标的",
-        "核能核电"
-      ],
-      "enter_date": "2026-12-18",
-      "stop_loss": 4.2,
-      "target_price": 4.98,
-      "risk_reward": 0.66,
-      "support": 4.54,
-      "resistance": 4.98,
-      "factor_actions": []
-    },
-    {
-      "code": "000573",
-      "name": "粤宏远A",
-      "market": "深市",
-      "board": "主板",
-      "horizon": "短线",
-      "close": null,
-      "close_date": null,
-      "close_verified": false,
-      "pct_chg": null,
-      "final_score": 4.8,
-      "mix_pct": 0.0,
-      "resonance": 1,
-      "sources": [
-        "强势跟踪"
-      ],
-      "signals": [
-        "强势跟踪·当日新入选",
-        "高手共振"
-      ],
-      "industry": "废弃资源综合利用业",
-      "concepts": [
-        "2026中报预减",
-        "创投",
-        "并购重组概念"
-      ],
-      "enter_date": "2026-12-17",
-      "stop_loss": null,
-      "target_price": null,
-      "risk_reward": null,
-      "support": null,
-      "resistance": null,
-      "factor_actions": []
-    },
-    {
-      "code": "001208",
-      "name": "华菱线缆",
-      "market": "深市",
-      "board": "主板",
-      "horizon": "短线",
-      "close": null,
-      "close_date": null,
-      "close_verified": false,
-      "pct_chg": null,
-      "final_score": 4.8,
-      "mix_pct": 0.0,
-      "resonance": 1,
-      "sources": [
-        "强势跟踪"
-      ],
-      "signals": [
-        "强势跟踪·当日新入选",
-        "高手共振"
-      ],
-      "industry": "电气机械和器材制造业",
-      "concepts": [
-        "军工",
-        "特高压",
-        "可控核聚变",
-        "深股通",
-        "专精特新",
-        "商业航天",
-        "雅下水电概念",
-        "空间站概念"
-      ],
-      "enter_date": "2026-12-17",
-      "stop_loss": null,
-      "target_price": null,
-      "risk_reward": null,
-      "support": null,
-      "resistance": null,
-      "factor_actions": []
-    },
-    {
-      "code": "603400",
-      "name": "华之杰",
-      "market": "沪市",
-      "board": "主板",
-      "horizon": "短线",
-      "close": null,
-      "close_date": null,
-      "close_verified": false,
-      "pct_chg": null,
-      "final_score": 4.8,
-      "mix_pct": 0.0,
-      "resonance": 1,
-      "sources": [
-        "强势跟踪"
-      ],
-      "signals": [
-        "强势跟踪·当日新入选",
-        "高手共振"
-      ],
-      "industry": "通用设备制造业",
-      "concepts": [
-        "充电桩",
-        "QFII重仓",
-        "融资融券",
-        "沪股通"
-      ],
-      "enter_date": "2026-12-17",
-      "stop_loss": null,
-      "target_price": null,
-      "risk_reward": null,
-      "support": null,
-      "resistance": null,
       "factor_actions": []
     },
     {
@@ -1253,7 +1253,7 @@
       "close_date": null,
       "close_verified": false,
       "pct_chg": null,
-      "final_score": 4.8,
+      "final_score": 4.9,
       "mix_pct": 0.0,
       "resonance": 1,
       "sources": [
@@ -1264,14 +1264,14 @@
       ],
       "industry": "航空运输业",
       "concepts": [
-        "上证380",
-        "冷链物流",
-        "融资融券",
-        "中盘股",
         "一带一路",
+        "冷链物流",
         "价值股",
-        "中盘价值",
-        "机构重仓"
+        "央国企改革",
+        "跨境电商",
+        "机构重仓",
+        "中盘股",
+        "中证500"
       ],
       "enter_date": "2026-12-18",
       "stop_loss": 18.88,
@@ -1283,7 +1283,7 @@
     }
   ],
   "factor_chain": {
-    "update_time": "2026-12-20 00:46:19",
+    "update_time": "2026-12-20 02:46:07",
     "score_formula": "final_score = 因子榜 TOP10_DAILY.total_score（2026-09-20 唯一口径：第二套 final_score 公式已整段清除）",
     "where": "algorithms/final_recommend.py :: 方案B 因子融合 + scored 计分",
     "gate": {
@@ -1338,13 +1338,13 @@
     "board_status": "ok",
     "board_date": "2026-12-18",
     "board_expect_date": "2026-12-18",
-    "board_update_time": "2026-12-18 23:46:51",
+    "board_update_time": "2026-12-18 01:59:42",
     "board_reason": "因子榜有效",
-    "assessed_at": "2026-12-20 00:46:19"
+    "assessed_at": "2026-12-20 02:46:07"
   },
   "intake_diag": {
     "factor_top10_n": 20,
-    "factor_top10_update": "2026-12-18 23:46:51",
+    "factor_top10_update": "2026-12-18 01:59:42",
     "factor_into_pool_n": 20,
     "ima_pool_n": 8,
     "ima_data_date": "2026-12-17",
