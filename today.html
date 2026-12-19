@@ -55,6 +55,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 .pill.gold{color:var(--gold);border-color:rgba(240,180,41,.35);background:rgba(240,180,41,.08)}
 .pill.up{color:var(--up);border-color:rgba(239,83,80,.35);background:rgba(239,83,80,.08)}
 .pill.down{color:var(--down);border-color:rgba(38,166,154,.35);background:rgba(38,166,154,.08)}
+/* 统一「更新于」徽标（2026-12-19 21:56 主人令「都删掉…统一版式，不要一会儿黄一会儿白的，T+1的要明显标注」）：
+   全部卡名后徽标统一 .pill.upd 金色＝「盘中/盘后更新 · 更新于 hh:mm」；
+   数据落昨日及更早（或 data-t1="1" 强制 T+1，如国家队份额口径）⇒ .pill.upd.t1 红框醒目＋「T+N」 */
+.pill.upd{color:var(--gold);border-color:rgba(240,180,41,.35);background:rgba(240,180,41,.08)}
+.pill.upd.t1{color:var(--up);border-color:rgba(239,83,80,.45);background:rgba(239,83,80,.10);font-weight:700}
 
 .capbox{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 15px}
 .capbox .ct{font-size:11px;color:var(--dim);letter-spacing:1px}
@@ -287,19 +292,17 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
     </div>
   </section>
 
-  <!-- ═══ 盘中更新组（2026-12-19 21:42 主人令「盘中更新的移到上方，盘后的移到下面，最好能归类」。
-       盘中=大盘定性/今日可买/当日机构裁决/别碰/ETF资金与量能；盘后=今日国家队/双温度计。
-       卡名后金框徽标保留（b968e918），分组标签只作区块导航。） -->
+  <!-- ═══ 盘中更新组（2026-12-19 21:42 主人令「盘中更新的移到上方」；21:56 再令「ETF|国家队一行两列，国家队右」） -->
   <div class="grp">🟢 盘中更新<span class="gtag">交易时段内高频刷新 · 看最新即可</span></div>
 
   <!-- 大盘定性 + 今日可买 -->
   <div class="cols2">
     <div class="card" id="whyCard">
-      <h2>🧭 大盘定性<span class="pill gold">盘中更新</span><span class="rt" id="whyR"></span></h2>
+      <h2>🧭 大盘定性<span class="pill upd" id="whyTs" data-cad="盘中">盘中更新</span><span class="rt" id="whyR"></span></h2>
       <div class="body" id="whyBox"></div>
     </div>
     <div class="card" id="buyCard">
-      <h2>🎯 今日可买<span class="pill gold">盘中更新</span><span class="rt" id="buyR"></span></h2>
+      <h2>🎯 今日可买<span class="pill upd" id="buyTs" data-cad="盘中">盘中更新</span><span class="rt" id="buyR"></span></h2>
       <div class="body" id="buyBox"></div>
     </div>
   </div>
@@ -308,28 +311,28 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
        数据源 MAHARO_INSIGHTS.compare；取不到就出 missBox，不占位、不冒充。） -->
   <div style="display:flex;gap:11px;align-items:stretch;flex-wrap:wrap;margin-bottom:11px">
     <div class="card" id="adjCard" style="flex:2 1 0;min-width:300px;margin:0">
-      <h2>🧭 当日机构裁决<span class="pill gold">盘中更新</span><span class="rt" id="adjR"></span></h2>
+      <h2>🧭 当日机构裁决<span class="pill upd" id="adjTs" data-cad="盘中">盘中更新</span><span class="rt" id="adjR"></span></h2>
       <div class="body" id="adjBox"><div class="miss">裁决数据加载中…</div></div>
     </div>
     <div class="card" id="avoidCard" style="flex:1 1 0;min-width:212px;margin:0">
-      <h2>⛔ 别碰<span class="pill gold">盘中更新</span><span class="rt" id="avoidR"></span></h2>
+      <h2>⛔ 别碰<span class="pill upd" id="avoidTs" data-cad="盘中">盘中更新</span><span class="rt" id="avoidR"></span></h2>
       <div class="body" id="avoidBox"></div>
     </div>
   </div>
 
-  <!-- ETF 资金与量能（盘中高频源，单独整行收尾盘中组） -->
-  <div class="card" id="etfCard" style="margin-bottom:14px">
-    <h2>🔥 ETF 资金与量能<span class="pill gold">盘中更新</span><span class="rt" id="etfR"></span></h2>
-    <div class="body" id="etfBox"></div>
-  </div>
-
-  <!-- ═══ 盘后更新组（同上主人令：收盘后官方数据落定的卡归到下方） -->
+  <!-- ═══ 盘后更新组（21:56 主人令：ETF|国家队一行两列收尾在两组交界，国家队右；国家队份额 T+1 ⇒ data-t1 红框醒目） -->
   <div class="grp" style="margin-top:4px">🌙 盘后更新<span class="gtag">收盘后官方数据落定 · 晚间盘后复核用</span></div>
 
-  <!-- 今日国家队（上交所/中金所盘后官方数据，单独整行） -->
-  <div class="card" id="teamCard" style="margin-bottom:11px">
-    <h2>🇨🇳 今日国家队<span class="pill gold">盘后更新</span><span class="rt" id="teamR"></span></h2>
-    <div class="body" id="teamBox"></div>
+  <!-- ETF 资金与量能 | 今日国家队（21:56 主人令「这两个一行两列，国家队写在右侧」） -->
+  <div class="cols2">
+    <div class="card" id="etfCard">
+      <h2>🔥 ETF 资金与量能<span class="pill upd" id="etfTs" data-cad="盘中">盘中更新</span><span class="rt" id="etfR"></span></h2>
+      <div class="body" id="etfBox"></div>
+    </div>
+    <div class="card" id="teamCard">
+      <h2>🇨🇳 今日国家队<span class="pill upd" id="teamTs" data-cad="盘后" data-t1="1">盘后更新</span><span class="rt" id="teamR"></span></h2>
+      <div class="body" id="teamBox"></div>
+    </div>
   </div>
 
   <!-- 双温度计一行两列（2026-12-19 21:01 主人令：市场温度计 + 波动率温度计并排，保持不动）。
@@ -338,11 +341,11 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
        无数据整卡隐藏不产空壳。 -->
   <div class="cols2" style="margin-bottom:14px">
     <div class="card" id="tempCard">
-      <h2>🌡️ 市场温度计<span class="pill gold">盘后更新</span><span class="rt" id="tempR"></span></h2>
+      <h2>🌡️ 市场温度计<span class="pill upd" id="tempTs" data-cad="盘后">盘后更新</span><span class="rt" id="tempR"></span></h2>
       <div class="body" id="tempBox"></div>
     </div>
     <div class="card" id="optVolCard" style="display:none">
-      <h2>🌡 波动率温度计<span class="pill gold">盘后更新</span><span class="rt" id="optVolR"></span></h2>
+      <h2>🌡 波动率温度计<span class="pill upd" id="optVolTs" data-cad="盘后">盘后更新</span><span class="rt" id="optVolR"></span></h2>
       <div class="body" id="optVolBox"></div>
     </div>
   </div>
@@ -410,25 +413,30 @@ function dayDiff(iso){
   var b = new Date(n.getFullYear(), n.getMonth(), n.getDate());
   return Math.round((b - a) / 86400000);
 }
-/* 🔴 2026-12-10 主人令「今日操作指南这些卡，哪些是实时的、哪些是盘后的？
-   最好更新时间都各自写在各自的胶囊名后面」—— 全页唯一口径，禁止各卡自己拼时间串。
-   输出：今日 →「盘中 11:15」/「盘前 08:30」/「盘后 15:02」
-        昨日 →「昨日盘后 20:37」  更早 →「12-08 盘后」
-   只认 update_time（铁律：判新鲜度只认 update_time，绝不用文件 mtime）；
-   无 update_time 的源（如中金所持仓）由调用方自行标注归属日 + 盘后。 */
-function tsChip(ts){
+/* 2026-12-19 21:56 主人令「都删掉直接在卡名+盘中盘后后面加上更新于什么时间，要统一版式，
+   不要一会儿黄一会儿白的，T+1 的要明显标注」—— 全页唯一徽标口径（取代 12-10 tsChip 右侧胶囊口径）：
+   卡名后统一 .pill.upd（金色）＝「盘中/盘后更新 · 更新于 hh:mm」；
+   数据落昨日及更早（或 data-t1="1" 强制，如国家队份额口径）⇒ .pill.upd.t1 红框醒目＋「T+N」。
+   档位按数据自身生成时刻判（沿用 12-10 铁律：早上 08:30 的稿永远标盘前，不随查看时间漂移）；
+   只认 update_time，绝不用文件 mtime。右侧 rt 胶囊全部停用（结论信息卡内正文已有）。 */
+function setUpd(id, ts){
+  var el = $(id);
+  if(!el) return;
+  var cad = el.getAttribute('data-cad') || '盘中';
   var s = String(ts == null ? '' : ts).replace('T', ' ').trim();
-  if(s.length < 16) return '';
-  var d = s.slice(0, 10), hm = s.slice(11, 16);
-  var n = dayDiff(d);
-  if(n === null) return '';
-  /* ⚠️ 档位必须按**数据自身的生成时刻**判，不能按「现在几点」判 ——
-     否则早上 08:30 出的盘前稿，到 11:26 再看会被标成「盘中 08:30」（自相矛盾）。
-     数据是什么时候算的，就永久标那个档；盘中是否断更由看门狗负责。 */
-  var hmN = parseInt(hm.slice(0, 2), 10) * 100 + parseInt(hm.slice(3, 5), 10);
-  if(n === 0) return (hmN < 930 ? '盘前 ' : (hmN >= 1500 ? '盘后 ' : '盘中 ')) + hm;
-  if(n === 1) return '昨日盘后 ' + hm;
-  return d.slice(5) + ' 盘后';
+  var d = s.slice(0, 10);
+  var hm = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(s) ? s.slice(11, 16) : '';
+  var n = /^\d{4}-\d{2}-\d{2}/.test(d) ? dayDiff(d) : null;
+  var forceT1 = el.getAttribute('data-t1') === '1';
+  var when = '';
+  if(n === 0 && hm) when = hm;
+  else if(n === 1) when = '昨日' + (hm ? ' ' + hm : '');
+  else if(n >= 2) when = d.slice(5) + (hm ? ' ' + hm : '');
+  var txt = cad + '更新' + (when ? ' · 更新于 ' + when : '');
+  var t1 = forceT1 || (n !== null && n >= 1);
+  if(t1) txt += ' · T+' + Math.max(1, n || 1);
+  el.textContent = txt;
+  el.className = 'pill upd' + (t1 ? ' t1' : '');
 }
 function isHttp(){ return LOC.protocol === 'http:' || LOC.protocol === 'https:'; }
 
@@ -690,9 +698,9 @@ function renderWhy(D){
   });
 
   $('whyBox').innerHTML = h || '<div class="empty">定性文案未到位</div>';
-  var _wt = tsChip(D.update_time);
-  $('whyR').innerHTML = '<span class="pill">' + esc((D.head || {}).label || '')
-    + (_wt ? ' · ' + esc(_wt) : '') + '</span>';
+  /* 21:56 主人令：右侧胶囊停用，时间并入卡名徽标 */
+  $('whyR').innerHTML = '';
+  setUpd('whyTs', D.update_time);
 }
 
 /* ══════════ 三、今日可买（无指令不列个股，位置保留）══════════ */
@@ -706,11 +714,9 @@ function renderBuy(D){
   var factor = (buy.factor != null) ? Number(buy.factor) : null;
   var noBuy = (buy.mode === 'none') || (factor != null && factor <= 0) || (first != null && first <= 0);
 
-  var _bt = tsChip(D.update_time);
-  var _bsfx = _bt ? ' · ' + esc(_bt) : '';
-  rt.innerHTML = noBuy
-    ? '<span class="pill gold">无买入指令' + _bsfx + '</span>'
-    : '<span class="pill up">' + esc(buy.mode_txt || '可动手') + _bsfx + '</span>';
+  /* 21:56 主人令：右侧胶囊停用，时间并入卡名徽标 */
+  rt.innerHTML = '';
+  setUpd('buyTs', D.update_time);
 
   var h = '';
 
@@ -782,9 +788,10 @@ function renderTeam(N){
   h += '<div class="tmline" style="border-top:none;padding-top:0;margin-top:3px">'
     +  esc(N.lag_summary || '') + '｜代理推算，非汇金官方持仓</div>';
   box.innerHTML = h;
-  /* 份额是 T+1 口径：update_time 必然落在「昨日盘后」，胶囊里如实标出，不冒充今日 */
-  var _tt = tsChip(N.update_time);
-  rt.innerHTML = '<span class="pill">T+1 份额口径' + (_tt ? ' · ' + esc(_tt) : '') + '</span>';
+  /* 份额是 T+1 口径：update_time 必然落在「昨日盘后」；21:56 主人令停用右侧胶囊，
+     T+1 由徽标 data-t1="1" 强制红框醒目标出，不冒充今日 */
+  rt.innerHTML = '';
+  setUpd('teamTs', N.update_time);
 }
 
 /* ══════════ 五、近期 ETF 热点 ══════════ */
@@ -833,8 +840,8 @@ function renderEtf(P, M){
   /* 本卡混两个源：量能配速（ETF_PACE）与主力净流入（ETF_DAILY_MONITOR），
      取较新者当「本卡最近一次拿到新数据」的时刻，旧的写死在卡内文案里不重复。 */
   var _pu = (P && P.update_time) || '', _mu = (M && M.update_time) || '';
-  var _et = tsChip(_pu > _mu ? _pu : _mu);
-  rt.innerHTML = '<span class="pill">' + (_et ? esc(_et) : esc((P && P.data_date) || '')) + '</span>';
+  rt.innerHTML = '';
+  setUpd('etfTs', _pu > _mu ? _pu : _mu);
 }
 
 /* ══════════ 六、市场温度计（IF 会员持仓）══════════ */
@@ -872,10 +879,10 @@ function renderTemp(C){
                 : '多头持仓拥挤（z ≤ −1）→ 逆向信号<b style="color:var(--down)">偏空/减仓</b>');
   h += '<div class="tpRd">' + rd + '</div>';
   box.innerHTML = h;
-  /* 中金所 IF 会员持仓是收盘后公布，只有 data_date、没有 update_time
-     ⇒ 不猜时刻，标「持仓归属日 + 盘后」，与国家队 T+1 同一诚实口径 */
-  var _cd = String(C.data_date).slice(5);
-  rt.innerHTML = '<span class="pill">逆向择时 · ' + esc(_cd) + ' 盘后</span>';
+  /* 中金所 IF 会员持仓是收盘后公布（update_time 16:30 后），21:56 主人令停用右侧胶囊，
+     时间并入卡名徽标，不猜时刻 */
+  rt.innerHTML = '';
+  setUpd('tempTs', C.update_time);
 }
 
 /* ══════════ 六之二、波动率温度计 · 迷你（2026-12-19 主人令）══════════ */
@@ -943,8 +950,8 @@ function renderOptVolMini(D){
   }
   h += '<div class="tpRd"><b>近期趋势：</b>平值IV近30日'+trend+(d5txt?'；'+d5txt:'')+'</div>';
   box.innerHTML = h;
-  var _u = String(D.update_time || (D.latest && D.latest.d) || '').slice(5,16);
-  if(rt) rt.innerHTML = '<span class="pill">上交所官方IV'+(_u ? ' · '+_u : '')+' 盘后</span>';
+  if(rt) rt.innerHTML = '';
+  setUpd('optVolTs', (D && (D.update_time || (D.latest && D.latest.d))) || '');
 }
 
 /* ══════════ 七、别碰 ══════════ */
@@ -965,11 +972,9 @@ function renderAvoid(D){
   });
   if(note) h += '<div class="avoidline" style="margin-top:' + (av.length ? '7px' : '0') + '">' + md(note) + '</div>';
   box.innerHTML = h || '<div class="empty">今日无明确禁区</div>';
-  var _dt = tsChip(D.update_time);
-  var _dsfx = _dt ? ' · ' + esc(_dt) : '';
-  rt.innerHTML = av.length
-    ? '<span class="pill down">' + av.length + ' 个板块' + _dsfx + '</span>'
-    : '<span class="pill">仅个股提示' + _dsfx + '</span>';
+  var _dt = D.update_time;
+  rt.innerHTML = '';
+  setUpd('avoidTs', _dt);
 }
 
 /* ══════════ 七之二、当日机构裁决（2026-12-04 主人令：从控制台最终推荐页搬到本页，
@@ -1043,10 +1048,8 @@ function renderAdj(M){
        + '<span style="color:var(--sub)">' + esc(v) + '</span></div>';
   });
   box.innerHTML = h;
-  if(rt){
-    var _at = tsChip(M.update_time);
-    rt.innerHTML = _at ? '<span class="pill">' + esc(_at) + '</span>' : '';
-  }
+  if(rt) rt.innerHTML = '';
+  setUpd('adjTs', M ? M.update_time : '');
 }
 
 /* ══════════ 八、新鲜度 ══════════ */
