@@ -12843,7 +12843,7 @@ function drawUpDownChart(){
     else if (z != null && z < -1 && lowStreak > 20){ stage='④ 低波钝化'; col='var(--dim)'; txt='低波超 20 日，变盘能量在积累；警惕低位升波启动'; }
     else if (z != null && z < -1){ stage='③ 低波磨底'; col='#41c9ff'; txt='情绪收缩、跌不动涨不动；配合缩量为底部盘整特征'; }
     else if (d5 != null && d5 >= 0.5 && z5 != null && z5 < 0){ stage='⑤ 升波启动'; col='#f59e0b'; txt='波动率自低位快速抬升，大行情/事件预期升温（方向待定，往下也是升波）'; }
-    else { stage='常态区间'; col='var(--sub)'; txt='未触发 ①高波恐慌 / ②降波释放 / ③低波磨底 / ④低波钝化 / ⑤升波启动 任一阶段（z 处 −1~+1.5 常态带）；⑥结构分化仅作旁注'; }
+    else { stage='常态区间'; col='var(--sub)'; txt='介于 ③低波磨底 与 ①高波恐慌 之间（z 处 −1~+1.5 常态带）'; }
     var diverge = (sz != null && sz >= 1) ? {z: sz, now: spreadNow} : null;
     return { stage: stage, col: col, txt: txt, z: z, d5: d5, d20: d20, iv: ivs[ivs.length-1], spread: spreadNow, spreadZ: sz, diverge: diverge, n: S.length, update_time: OV.update_time, latest_d: OV.latest && OV.latest.d };
   };
