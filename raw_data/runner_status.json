@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-19 09:21:35",
+  "update_time": "2026-12-19 09:24:51",
   "run_time": "2026-12-19 08:41:18",
   "category": "post_close",
   "hostname": "",
@@ -64,7 +64,7 @@
   "worker_logs": {
     "ok": true,
     "errors": [],
-    "scanned": 1,
+    "scanned": 0,
     "message": "最近日志无错误"
   },
   "github": {
