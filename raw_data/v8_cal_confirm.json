@@ -1,21 +1,22 @@
 {
- "update_time": "2026-12-18 13:47:53",
+ "update_time": "2026-12-19 13:59:37",
  "events": {
   "cewc": {
    "label": "中央经济工作会议",
-   "title": "解读中央经济工作会议|申万宏源王胜：以新质生产力为重要抓手，投资、消费等多领域发力共推经济高质量发展",
-   "src_date": "2026-12-18",
-   "url": "https://finance.eastmoney.com/news/11383,202612183958932231.html",
-   "checked": "2026-12-18",
-   "date": "2026-12-18"
+   "title": "扎实办好民生实事 ——论学习贯彻中央经济工作会议精神",
+   "src_date": "2026-12-19",
+   "url": "https://finance.eastmoney.com/news/1352,202612193959480041.html",
+   "checked": "2026-12-19",
+   "date": "2026-12-19"
   },
   "cwec": {
    "label": "中央农村工作会议",
-   "title": "中央农村工作会议在京召开 习近平对做好“三农”工作作出重要指示",
-   "src_date": "2026-12-18",
-   "url": "https://finance.eastmoney.com/news/1345,202612183958894766.html",
-   "checked": "2026-12-18",
-   "date": "2026-12-18"
+   "title": "中央农村工作会议召开，这些新提法有何深意？",
+   "src_date": "2026-12-19",
+   "url": "https://finance.eastmoney.com/news/11383,202612193959716487.html",
+   "checked": "2026-12-19",
+   "date": "2026-12-17",
+   "end": "2026-12-18"
   }
  }
 }
