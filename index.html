@@ -12843,7 +12843,7 @@ function drawUpDownChart(){
     else if (z != null && z < -1 && lowStreak > 20){ stage='④ 低波钝化'; col='var(--dim)'; txt='低波超 20 日，变盘能量在积累；警惕低位升波启动'; }
     else if (z != null && z < -1){ stage='③ 低波磨底'; col='#41c9ff'; txt='情绪收缩、跌不动涨不动；配合缩量为底部盘整特征'; }
     else if (d5 != null && d5 >= 0.5 && z5 != null && z5 < 0){ stage='⑤ 升波启动'; col='#f59e0b'; txt='波动率自低位快速抬升，大行情/事件预期升温（方向待定，往下也是升波）'; }
-    else { stage='中性区间'; col='var(--sub)'; txt='波动率处常态区间，无极端信号'; }
+    else { stage='常态（未入①–⑤）'; col='var(--sub)'; txt='波动率处常态区间，无极端信号；⑥结构分化仅旁注'; }
     var diverge = (sz != null && sz >= 1) ? {z: sz, now: spreadNow} : null;
     return { stage: stage, col: col, txt: txt, z: z, d5: d5, d20: d20, iv: ivs[ivs.length-1], spread: spreadNow, spreadZ: sz, diverge: diverge, n: S.length, update_time: OV.update_time, latest_d: OV.latest && OV.latest.d };
   };
@@ -12901,12 +12901,12 @@ function drawUpDownChart(){
         ['⑥ 结构分化', 'spread z≥+1 旁注', !!st.diverge, '#c084fc', 'rgba(192,132,252,.12)']
       ];
       read += '<div style="font-size:11.5px;color:var(--dim);margin-top:10px;margin-bottom:5px">六态阶段标注（全生命周期）</div>'
-        + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">'
+        + '<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px">'
         + _cells.map(function(c){
             var on=c[2];
-            return '<div style="border:1px solid '+(on?c[3]:'rgba(255,255,255,.10)')+';background:'+(on?c[4]:'transparent')+';border-radius:8px;padding:6px 9px">'
+            return '<div style="border:1px solid '+(on?c[3]:'rgba(255,255,255,.10)')+';background:'+(on?c[4]:'transparent')+';border-radius:8px;padding:6px 7px;overflow-wrap:anywhere">'
               + '<div style="font-size:12px;font-weight:700;color:'+(on?c[3]:'var(--sub)')+'">'+c[0]+'</div>'
-              + '<div style="font-size:10.5px;color:'+(on?'var(--txt)':'var(--dim)')+';margin-top:2px">'+c[1]+'</div></div>';
+              + '<div style="font-size:10.5px;line-height:1.35;color:'+(on?'var(--txt)':'var(--dim)')+';margin-top:2px">'+c[1]+'</div></div>';
           }).join('') + '</div>';
     }
     var pcr = (last && last.pcr) || {};
