@@ -26,7 +26,7 @@
 # ============================================================================
 
 meta:
-  updated: "2026-12-17 20:47"
+  updated: "2026-12-19 16:00"
   updated_by: 阿狸咪的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
@@ -34,7 +34,7 @@ meta:
   #   D 🔴 API 路径（本仓主用）：推单文件前重取该文件 blob sha；与读取时不一致
   #     ⇒ 不是 abort，而是**基于新内容重放**（追加语义天然可重放）
   #   E 推本文件时同一提交同步刷新 docs/ops/HANDOFF.ledger.json（[13/13] 门禁的外部锚）
-  next_id_seq: 206
+  next_id_seq: 207
   # 🔴 2026-11-06 瘦身：done/dropped 共 192 项归档至 docs/ops/HANDOFF.archive.yaml；活跃项仅留 68 项。同提交刷新 ledger.ids。
 items:
   - id: cred-ledger-js-build-race-deleted-1115
@@ -5373,3 +5373,24 @@ items:
       推送遗漏，同提交 ledger 已重算），audit 16/16 过绿；本轮错位与该修复无关。
     updated: "2026-12-19 00:57"
     updated_by: 阿狸咪的工程师
+  - id: console-sync-optionvol-1219
+    status: todo
+    owner: 小九的工程师
+    priority: P0
+    title: 主站波动率温度计 12-19 15:23–15:46 三处改动已上线，jiubao-console 仍是 04:02 旧快照 → 立即重打重发
+    note: >-
+      12-17 主人铁律「主站 index.html 结构改动上线后，必须立即同款补丁对应到 jiubao-console 并重发」。
+      12-19 04:02 BJ 部署（latest_deployment 2026-12-18T20:02:59Z）只含 03:56 六态网格初版；其后三处主站提交未重发，
+      控制台仍为旧「中性区间/常态（未入①–⑤）」+ 3 列网格：① 15:23 c6c2574db4 六态网格改一行 6 列；
+      ② 15:26 f0b50ee270 近期趋势 5日升/降波明显与乏力补口径说明；③ 15:46 5faccb8ef4 常态解读改六态标签原文
+      （stage='常态区间'，txt='未触发 ①高波恐慌 / ②降波释放 / ③低波磨底 / ④低波钝化 / ⑤升波启动 任一阶段（z 处 −1~+1.5 常态带）；⑥结构分化仅作旁注'）。
+      阿狸咪机无控制台私有 build.py/_worker.js 口令墙真值（仓库版 ACCOUNTS 占位符），按 12-13 事故后约定不碰控制台部署 ⇒ 仅小九机重打。
+    verify_how: >-
+      ① Cloudflare API latest_deployment.created_on > 2026-12-19 15:46 BJ；
+      ② 控制台首页（带登录）源码含 stage='常态区间'、未触发 ①高波恐慌、repeat(6,minmax(0,1fr));gap:5px、回落幅度≥0.15、抬升幅度≥0.15、变动不足0.15，
+         且不含 stage='中性区间'、六态网格处不含 repeat(3,1fr);gap:6px；
+      ③ 根路径 curl 仍 401 + WWW-Authenticate realm="Jiubao Console"（未授权不得 200）；
+      ④ 控制台「波动率温度计」卡六态一行 6 列，常态解读显示六态标签原文。
+    updated: "2026-12-19 16:00"
+    updated_by: 阿狸咪的工程师
+    doc: 2026-12-19_1559_URGENT_阿狸咪给小九_主站波动率温度计改动已上线请立即重打控制台.md
