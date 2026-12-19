@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-19 15:45",
+  "update_time": "2026-12-19 17:59",
   "data_type": "real",
   "summary": {
     "in_count": 20,
@@ -153,8 +153,6 @@
       "net_10d": 1.27,
       "net_10d_days": 10,
       "net_20d_days": 20,
-      "net_60d": -47.55,
-      "net_60d_days": 60,
       "source": "东财日K",
       "consecutive_days": 2,
       "trend": "in"
@@ -724,8 +722,6 @@
       "net_10d": 1.27,
       "net_10d_days": 10,
       "net_20d_days": 20,
-      "net_60d": -47.55,
-      "net_60d_days": 60,
       "source": "东财日K",
       "consecutive_days": 2,
       "trend": "in"
@@ -1519,8 +1515,6 @@
       "net_10d": 1.27,
       "net_10d_days": 10,
       "net_20d_days": 20,
-      "net_60d": -47.55,
-      "net_60d_days": 60,
       "source": "东财日K",
       "consecutive_days": 2,
       "trend": "in"
@@ -1646,8 +1640,6 @@
       "net_10d": 1.27,
       "net_10d_days": 10,
       "net_20d_days": 20,
-      "net_60d": -47.55,
-      "net_60d_days": 60,
       "source": "东财日K",
       "consecutive_days": 2,
       "trend": "in"
@@ -1856,8 +1848,6 @@
       "net_10d": 1.27,
       "net_10d_days": 10,
       "net_20d_days": 20,
-      "net_60d": -47.55,
-      "net_60d_days": 60,
       "source": "东财日K",
       "consecutive_days": 2,
       "trend": "in"
@@ -1993,22 +1983,6 @@
       "trend": "in"
     },
     {
-      "name": "自由贸易港",
-      "net": 3.14,
-      "net_5d": -2.37,
-      "net_20d": -3.8,
-      "type": "概念",
-      "net_5d_days": 5,
-      "net_10d": 1.27,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d": -47.55,
-      "net_60d_days": 60,
-      "source": "东财日K",
-      "consecutive_days": 2,
-      "trend": "in"
-    },
-    {
       "name": "石油加工贸易",
       "net": 2.95,
       "net_5d": -0.3,
@@ -2119,6 +2093,22 @@
       "trend": "in",
       "net_5d_days": 2,
       "net_20d_days": 2
+    },
+    {
+      "name": "人民币贬值受益",
+      "net": -136.42,
+      "net_5d": 33.85,
+      "net_20d": 67.84,
+      "type": "概念",
+      "net_5d_days": 5,
+      "net_10d": 82.04,
+      "net_10d_days": 10,
+      "net_20d_days": 20,
+      "net_60d": -502.34,
+      "net_60d_days": 60,
+      "source": "东财日K",
+      "consecutive_days": 2,
+      "trend": "out"
     }
   ],
   "semi_gate": {

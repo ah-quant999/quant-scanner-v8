@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-19 15:44:43",
-  "summary": "上证指数涨0.10%。",
+  "update_time": "2026-12-19 17:59:15",
+  "summary": "上证指数涨0.10%，涨停50只、跌停0只。情绪积极。",
   "indices": [
     {
       "name": "上证指数",
@@ -54,5 +54,11 @@
   ],
   "top_sectors": [],
   "bottom_sectors": [],
-  "mood": {}
+  "mood": {
+    "up": 1607,
+    "down": 3459,
+    "flat": 229,
+    "limit_up": 50,
+    "limit_down": 0
+  }
 }
