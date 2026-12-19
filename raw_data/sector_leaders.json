@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-19 00:03",
-  "republish_time": "2026-12-19 07:37:49",
+  "update_time": "2026-12-19 05:22",
+  "republish_time": "2026-12-19 16:10:46",
   "data_date": "2026-12-18",
   "rule_ver": 2,
   "top_n": 5,
@@ -1040,42 +1040,42 @@
       "name": "AI算力",
       "today": 5,
       "sum5": 38,
-      "cons_count": 287,
+      "cons_count": 305,
       "leaders": [
+        {
+          "code": "300078",
+          "name": "思创智联",
+          "price": 2.74,
+          "chg": 20.18,
+          "main_net": 100347140.0
+        },
         {
           "code": "300518",
           "name": "新迅达",
           "price": 18.79,
           "chg": 19.99,
-          "main_net": null
+          "main_net": 80455631.0
         },
         {
           "code": "300730",
           "name": "科创信息",
           "price": 10.54,
           "chg": 13.21,
-          "main_net": null
+          "main_net": 63825459.0
         },
         {
           "code": "002609",
           "name": "捷顺科技",
           "price": 8.2,
           "chg": 10.07,
-          "main_net": null
+          "main_net": 92170419.0
         },
         {
           "code": "002642",
           "name": "荣联科技",
           "price": 11.09,
           "chg": 10.02,
-          "main_net": null
-        },
-        {
-          "code": "002368",
-          "name": "太极股份",
-          "price": 14.32,
-          "chg": 9.98,
-          "main_net": null
+          "main_net": 549848498.0
         }
       ],
       "board_count": 4,
@@ -1156,5 +1156,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "live",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-19 07:30:50 跟随 FINAL 重算(一劳永逸) | fr_sectors 已于 2026-12-19 07:37:49 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-19 16:10:46 跟随 FINAL 重算(一劳永逸)"
 }

@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-19 06:21:54",
+ "update_time": "2026-12-19 15:03:00",
  "meta": {
   "method": "信号日次一交易日开盘买入，持有N日收盘卖出；扣双边0.30%；真实日K",
   "cost_pct_roundtrip": 0.3,
@@ -3973,7 +3973,7 @@
   {
    "code": "601088",
    "name": "中国神华",
-   "n_signals": 9,
+   "n_signals": 10,
    "kinds": [
     "final",
     "top10"
@@ -9150,7 +9150,7 @@
   {
    "code": "300832",
    "name": "新产业",
-   "n_signals": 4,
+   "n_signals": 3,
    "kinds": [
     "final",
     "top10"

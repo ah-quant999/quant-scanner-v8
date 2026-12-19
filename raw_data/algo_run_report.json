@@ -1,12 +1,20 @@
 {
-  "update_time": "2026-12-19 07:33:50",
-  "run_start": "2026-12-19 05:15:32",
-  "ok": 50,
-  "fail": 1,
+  "update_time": "2026-12-19 16:13:16",
+  "run_start": "2026-12-19 13:58:58",
+  "ok": 48,
+  "fail": 3,
   "failed_scripts": [
     {
       "script": "refresh_kline_freshness.py",
       "reason": "超时 >40min"
+    },
+    {
+      "script": "v8/factor_lab_gen.py",
+      "reason": "退出码 1 | logout failed!"
+    },
+    {
+      "script": "v8/fetch_citic_pe.py",
+      "reason": "退出码 1 | [citic-pe-fetch] ❌ 增量拉取失败（baostock 登录/查询异常），退出"
     }
   ],
   "skipped_by_time_gate": []
