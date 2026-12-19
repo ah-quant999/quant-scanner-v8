@@ -310,6 +310,14 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
     </div>
   </div>
 
+  <!-- 🌡 波动率温度计 · 迷你（2026-12-19 主人令「把盘后数据的波动率温度计放到市场温度计下方，
+       展示温度计、解读、近期趋势即可」。数据 data/OPTION_VOL.js 上交所官方平值IV，
+       阶段判定与主站 __optionVolStage 同口径；无数据整卡隐藏不产空壳。） -->
+  <div class="card" id="optVolCard" style="margin-bottom:14px;display:none">
+    <h2>🌡 波动率温度计<span class="rt" id="optVolR"></span></h2>
+    <div class="body" id="optVolBox"></div>
+  </div>
+
   <!-- 四、当日机构裁决 + 别碰（2026-12-04 主人令「移到今日操作指南的市场温度计下方」；
        同日再令「别碰占整行宽度的后三分之一，机构的占三分之二」⇒ flex 2:1，basis 0 保证精确比例。
        数据源 MAHARO_INSIGHTS.compare；取不到就出 missBox，不占位、不冒充。） -->
@@ -412,7 +420,7 @@ function isHttp(){ return LOC.protocol === 'http:' || LOC.protocol === 'https:';
 /* ══════════ 数据加载：同域 → Pages → raw → 离线快照 ══════════ */
 var BASE_PAGES = 'https://ah-quant999.github.io/quant-scanner-v8/';
 var BASE_RAW   = 'https://raw.githubusercontent.com/ah-quant999/quant-scanner-v8/main/';
-var KEYS = ['V8_VERDICT','NATIONAL_TEAM','ETF_PACE','ETF_DAILY_MONITOR','CFFEX_POSITION'];
+var KEYS = ['V8_VERDICT','NATIONAL_TEAM','ETF_PACE','ETF_DAILY_MONITOR','CFFEX_POSITION','OPTION_VOL'];
 
 function loadInto(key, bases, cb){
   var i = 0;
@@ -538,6 +546,7 @@ function run(D, isSnap){
   try{ renderTeam(D.NATIONAL_TEAM); }catch(e){}
   try{ renderEtf(D.ETF_PACE, D.ETF_DAILY_MONITOR); }catch(e){}
   try{ renderTemp(D.CFFEX_POSITION); }catch(e){}
+  try{ renderOptVolMini(D.OPTION_VOL); }catch(e){}
   try{ renderAvoid(D.V8_VERDICT); }catch(e){}
   try{ if(!window.__mahoroLoaded){ window.__mahoroLoaded = 1; loadMahoro(); } }catch(e){}
   markFresh(D.V8_VERDICT, isSnap);
@@ -846,14 +855,81 @@ function renderTemp(C){
       ? '多空持仓均衡（|z|=' + Math.abs(z).toFixed(2) + ' ＜ 1）→ 无逆向信号，中性观察'
       : (z >= 1 ? '空头持仓拥挤（z ≥ +1）→ 逆向信号<b style="color:var(--up)">偏多</b>'
                 : '多头持仓拥挤（z ≤ −1）→ 逆向信号<b style="color:var(--down)">偏空/减仓</b>');
-  var warn = (typeof C.sample_size === 'number' && C.sample_size > 0 && C.sample_size < 60)
-    ? '（样本 ' + C.sample_size + ' 日，不足 252 日窗口，z 可信度偏低，仅作方向参考）' : '';
-  h += '<div class="tpRd">' + rd + ' <span style="color:var(--dim)">' + warn + '</span></div>';
+  h += '<div class="tpRd">' + rd + '</div>';
   box.innerHTML = h;
   /* 中金所 IF 会员持仓是收盘后公布，只有 data_date、没有 update_time
      ⇒ 不猜时刻，标「持仓归属日 + 盘后」，与国家队 T+1 同一诚实口径 */
   var _cd = String(C.data_date).slice(5);
   rt.innerHTML = '<span class="pill">逆向择时 · ' + esc(_cd) + ' 盘后</span>';
+}
+
+/* ══════════ 六之二、波动率温度计 · 迷你（2026-12-19 主人令）══════════ */
+/* 阶段判定与主站 index.html __optionVolStage 同口径复刻（252 日窗口 z、5日Δ、低波持续天数）；
+   文案与其保持同步（常态解读=简版「介于 ③ 与 ① 之间」）。只展示：温度计 / 解读 / 近期趋势。 */
+function optVolStageCalc(OV){
+  var S = (OV.series || []).filter(function(x){ return x && x.iv && x.iv.e50 != null; });
+  if(S.length < 30) return null;
+  var ivs = S.map(function(x){ return x.iv.e50; });
+  function zAt(arr, uptoEnd){
+    var seg = arr.slice(0, arr.length - uptoEnd);
+    if(seg.length < 30) return null;
+    var m = seg.reduce(function(a,b){return a+b;},0)/seg.length;
+    var v = seg.reduce(function(a,b){return a+(b-m)*(b-m);},0)/seg.length;
+    var sd = Math.sqrt(v); if(!sd) return null;
+    return (arr[arr.length-1-uptoEnd] - m)/sd;
+  }
+  var z = zAt(ivs,0), z5 = zAt(ivs,5), d5 = (z!=null && z5!=null) ? (z-z5) : null;
+  var z20 = zAt(ivs,20), d20 = (z!=null && z20!=null) ? (z-z20) : null;
+  var lowStreak = 0;
+  for(var k=0;k<ivs.length;k++){
+    var zz = zAt(ivs, ivs.length-1-k);
+    if(zz!=null && zz<-1) lowStreak++; else break;
+    if(k>=60) break;
+  }
+  var stage,col,txt;
+  if(z!=null && z>=1.5){ stage='① 高波恐慌'; col='#ef5350'; txt='恐慌情绪高位，急跌常伴升波；盯降波拐点'; }
+  else if(d5!=null && d5<=-0.3 && z5!=null && z5>0.5){ stage='② 降波释放'; col='#f59e0b'; txt=(d20!=null&&d20<-0.6)?'降波近尾声，情绪收敛到位':'降波进行中，情绪收敛、观望资金增多'; }
+  else if(z!=null && z<-1 && lowStreak>20){ stage='④ 低波钝化'; col='#94a3b8'; txt='低波超 20 日，变盘能量在积累；警惕低位升波启动'; }
+  else if(z!=null && z<-1){ stage='③ 低波磨底'; col='#41c9ff'; txt='情绪收缩、跌不动涨不动；配合缩量为底部盘整特征'; }
+  else if(d5!=null && d5>=0.5 && z5!=null && z5<0){ stage='⑤ 升波启动'; col='#f59e0b'; txt='波动率自低位快速抬升，大行情/事件预期升温（方向待定，往下也是升波）'; }
+  else { stage='常态区间'; col='#94a3b8'; txt='介于 ③低波磨底 与 ①高波恐慌 之间（z 处 −1~+1.5 常态带）'; }
+  return {stage:stage,col:col,txt:txt,z:z,d5:d5,d20:d20,iv:ivs[ivs.length-1],n:S.length};
+}
+function renderOptVolMini(D){
+  var card=$('optVolCard'), box=$('optVolBox'), rt=$('optVolR');
+  if(!card || !box) return;
+  var st = D ? optVolStageCalc(D) : null;
+  if(!st){ card.style.display='none'; if(rt) rt.innerHTML=''; return; }
+  card.style.display='';
+  var ivp = (st.iv!=null) ? (st.iv*100).toFixed(1)+'%' : '—';
+  var h = '<div class="tpTop">50ETF 平值IV <b>'+ivp+'</b> · z <b style="color:'+st.col+'">'+(st.z!=null?st.z.toFixed(2):'—')+'</b>'
+    + '<span class="pill" style="margin-left:auto;color:'+st.col+';border-color:currentColor;background:transparent">'+st.stage+'</span></div>';
+  h += '<div style="position:relative;margin:10px 0 2px">'
+    + '<div style="height:12px;border-radius:6px;overflow:hidden;display:flex">'
+    + '<div style="flex:25;background:#41c9ff;opacity:.55"></div>'
+    + '<div style="flex:25;background:#2dd4bf;opacity:.5"></div>'
+    + '<div style="flex:22;background:#64748b;opacity:.4"></div>'
+    + '<div style="flex:16;background:#f59e0b;opacity:.55"></div>'
+    + '<div style="flex:12;background:#ef5350;opacity:.55"></div></div>'
+    + (st.z!=null ? '<span style="position:absolute;left:calc('+Math.max(2,Math.min(98,(st.z+2)/4*100)).toFixed(1)+'% - 1.5px);top:-3px;width:2px;height:18px;background:#e6edf6"></span>' : '')
+    + '</div>'
+    + '<div style="display:flex;justify-content:space-between;font-size:10px;color:#64748b;margin-bottom:9px"><span>−2 低波</span><span>0 中性</span><span>+2 高波</span></div>';
+  h += '<div class="tpRd"><b style="color:'+st.col+'">解读：</b>当前处于 <b style="color:'+st.col+'">'+st.stage+'</b>'
+    + (st.z!=null?'（z='+st.z.toFixed(2)+'）':'')+' → '+st.txt+'</div>';
+  var trend = '平稳';
+  if(st.d20!=null && st.d20<0) trend = '左移（累计 Δ '+(st.d20>=0?'+':'')+(st.d20*1).toFixed(2)+'）';
+  var d5txt = '';
+  if(st.d5!=null){
+    var strong = Math.abs(st.d5) >= 0.15;
+    var note = strong ? (st.d5>=0 ? '近5日 IV z分位抬升幅度≥0.15，期权隐含波动率/事件定价升温'
+                                  : '近5日 IV z分位回落幅度≥0.15，期权隐含波动率/避险溢价降温')
+                      : '近5日 IV z分位变动不足0.15，方向未明';
+    d5txt = '5日 '+(st.d5>=0?'升':'降')+'波'+(strong?'明显':'乏力')+'（'+note+'）';
+  }
+  h += '<div class="tpRd"><b>近期趋势：</b>平值IV近30日'+trend+(d5txt?'；'+d5txt:'')+'</div>';
+  box.innerHTML = h;
+  var _u = String(D.update_time || (D.latest && D.latest.d) || '').slice(5,16);
+  if(rt) rt.innerHTML = '<span class="pill">上交所官方IV'+(_u ? ' · '+_u : '')+' 盘后</span>';
 }
 
 /* ══════════ 七、别碰 ══════════ */
