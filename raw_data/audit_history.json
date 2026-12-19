@@ -1,79 +1,5 @@
 [
  {
-  "date": "2026-09-17",
-  "time": "02:17:51",
-  "tz": "Asia/Shanghai",
-  "overall": "warn",
-  "summary": {
-   "ok": 112,
-   "warn": 9,
-   "fail": 2,
-   "limited": 2,
-   "info": 1,
-   "other": 0,
-   "total": 126
-  },
-  "warn_items": [
-   {
-    "id": "FACTOR_LAB",
-    "name": "因子实验室",
-    "message": "更新于 2天前 23:13"
-   },
-   {
-    "id": "dom_taskScheduleBody",
-    "name": "DOM #taskScheduleBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttBackBody",
-    "name": "DOM #ttBackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttThrBody",
-    "name": "DOM #ttThrBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttSvlBody",
-    "name": "DOM #ttSvlBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttTrackBody",
-    "name": "DOM #ttTrackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsAdvBody",
-    "name": "DOM #stcrdsAdvBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsEliteBody",
-    "name": "DOM #stcrdsEliteBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_healthCheckBody",
-    "name": "DOM #healthCheckBody",
-    "message": "静态占位符(JS渲染)"
-   }
-  ],
-  "fail_items": [
-   {
-    "id": "FOUR_VOLUME_BACKTEST",
-    "name": "四量终极回测",
-    "message": "更新于 2天前 17:25；超过阈值 827 分钟"
-   },
-   {
-    "id": "FOUR_VOLUME",
-    "name": "四量终极",
-    "message": "更新于 昨日 02:08；超过阈值 827 分钟"
-   }
-  ]
- },
- {
   "date": "2026-09-18",
   "time": "02:25:43",
   "tz": "Asia/Shanghai",
@@ -3084,6 +3010,29 @@
     "id": "all_ALPHA_TRACK",
     "name": "ALPHA_TRACK",
     "message": "ALPHA_TRACK.js 更新于 2026-12-03 19:46:46；超过低频红线 12960 分钟（9 天，按生产者节拍） —— 请检查周末批是否执行（run_algorithms.py weekend stage / v8_we"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "time": "02:41:11",
+  "tz": "Asia/Shanghai",
+  "overall": "warn",
+  "summary": {
+   "ok": 141,
+   "warn": 0,
+   "fail": 1,
+   "limited": 0,
+   "info": 0,
+   "other": 0,
+   "total": 142
+  },
+  "warn_items": [],
+  "fail_items": [
+   {
+    "id": "CFFEX_HOLDINGS",
+    "name": "股指期货持仓",
+    "message": "日行情数据日 2026-12-16 落后最近交易日 2026-12-18 达 2 个交易日（刷新时间 12-17 14:13），中金所日行情链疑似停更"
    }
   ]
  }
