@@ -294,8 +294,8 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
     </div>
   </div>
 
-  <!-- 三、国家队 / ETF 热点 / IF 温度计 -->
-  <div class="cols3">
+  <!-- 三、国家队 / ETF 热点（2026-12-19 21:01 主人令：改一行两列） -->
+  <div class="cols2">
     <div class="card" id="teamCard">
       <h2>🇨🇳 今日国家队<span class="rt" id="teamR"></span></h2>
       <div class="body" id="teamBox"></div>
@@ -304,18 +304,21 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
       <h2>🔥 ETF 资金与量能<span class="rt" id="etfR"></span></h2>
       <div class="body" id="etfBox"></div>
     </div>
+  </div>
+
+  <!-- 四、双温度计一行两列（2026-12-19 21:01 主人令：市场温度计 + 波动率温度计并排）。
+       🌡 波动率温度计 · 迷你（同日 20:19 主人令「放到市场温度计下方，展示温度计、解读、近期趋势即可」）。
+       数据 data/OPTION_VOL.js 上交所官方平值IV，阶段判定与主站 __optionVolStage 同口径；
+       无数据整卡隐藏不产空壳。 -->
+  <div class="cols2" style="margin-bottom:14px">
     <div class="card" id="tempCard">
       <h2>🌡️ 市场温度计<span class="rt" id="tempR"></span></h2>
       <div class="body" id="tempBox"></div>
     </div>
-  </div>
-
-  <!-- 🌡 波动率温度计 · 迷你（2026-12-19 主人令「把盘后数据的波动率温度计放到市场温度计下方，
-       展示温度计、解读、近期趋势即可」。数据 data/OPTION_VOL.js 上交所官方平值IV，
-       阶段判定与主站 __optionVolStage 同口径；无数据整卡隐藏不产空壳。） -->
-  <div class="card" id="optVolCard" style="margin-bottom:14px;display:none">
-    <h2>🌡 波动率温度计<span class="rt" id="optVolR"></span></h2>
-    <div class="body" id="optVolBox"></div>
+    <div class="card" id="optVolCard" style="display:none">
+      <h2>🌡 波动率温度计<span class="rt" id="optVolR"></span></h2>
+      <div class="body" id="optVolBox"></div>
+    </div>
   </div>
 
   <!-- 四、当日机构裁决 + 别碰（2026-12-04 主人令「移到今日操作指南的市场温度计下方」；
