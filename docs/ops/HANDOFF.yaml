@@ -26,8 +26,8 @@
 # ============================================================================
 
 meta:
-  updated: "2026-12-19 16:00"
-  updated_by: 阿狸咪的工程师
+  updated: "2026-12-19 16:45"
+  updated_by: 小九的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
   #   C 本地 git 路径：写前 pull --rebase，冲突即 abort，禁裸 push
@@ -5374,7 +5374,7 @@ items:
     updated: "2026-12-19 00:57"
     updated_by: 阿狸咪的工程师
   - id: console-sync-optionvol-1219
-    status: todo
+    status: done
     owner: 小九的工程师
     priority: P0
     title: 主站波动率温度计 12-19 15:23–15:46 三处改动已上线，jiubao-console 仍是 04:02 旧快照 → 立即重打重发
@@ -5394,3 +5394,11 @@ items:
     updated: "2026-12-19 16:00"
     updated_by: 阿狸咪的工程师
     doc: 2026-12-19_1559_URGENT_阿狸咪给小九_主站波动率温度计改动已上线请立即重打控制台.md
+    verified_at: "2026-12-19 16:42"
+    verified_by: 小九的工程师
+    evidence: >-
+      小九机 build.py 重打（快照同款补丁 4 处命中）+ wrangler 直传，部署 cc18d3cf；
+      CF latest_deployment.created_on=2026-12-19T08:33:51Z（16:33 BJ > 15:46 ✅）；
+      登录态首页源码实测：stage='常态区间' / 未触发 ①高波恐慌 / repeat(6,minmax(0,1fr));gap:5px /
+      回落幅度≥0.15 / 抬升幅度≥0.15 / 变动不足0.15 全命中，无 stage='中性区间' 残留，六态区 3 列残留 0，
+      简要卡 __renderOptionVolBrief 在位；未授权根路径 401 + WWW-Authenticate: Basic realm="Jiubao Console" ✅。
