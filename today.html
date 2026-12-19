@@ -88,6 +88,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px;align-items:stretch}
 .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:11px;align-items:stretch}
 
+/* 分组标签（2026-12-19 21:42 主人令「盘中更新的移到上方，盘后的移到下面，最好能归类」） */
+.grp{display:flex;align-items:center;gap:9px;margin:2px 0 9px;font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:1.5px}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.grp .gtag{font-size:10px;color:var(--dim);font-weight:400;letter-spacing:.3px;white-space:nowrap}
+
 /* 情绪阶段带（2026-11-30 主人令：「高潮要写进去，别只剩 60 分」） */
 .segbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid;border-radius:9px;padding:7px 11px;margin-bottom:9px}
 .sg-lb{font-size:11px;color:var(--dim)}
@@ -282,7 +287,12 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
     </div>
   </section>
 
-  <!-- 二、大盘定性 + 今日可买 -->
+  <!-- ═══ 盘中更新组（2026-12-19 21:42 主人令「盘中更新的移到上方，盘后的移到下面，最好能归类」。
+       盘中=大盘定性/今日可买/当日机构裁决/别碰/ETF资金与量能；盘后=今日国家队/双温度计。
+       卡名后金框徽标保留（b968e918），分组标签只作区块导航。） -->
+  <div class="grp">🟢 盘中更新<span class="gtag">交易时段内高频刷新 · 看最新即可</span></div>
+
+  <!-- 大盘定性 + 今日可买 -->
   <div class="cols2">
     <div class="card" id="whyCard">
       <h2>🧭 大盘定性<span class="pill gold">盘中更新</span><span class="rt" id="whyR"></span></h2>
@@ -294,19 +304,35 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
     </div>
   </div>
 
-  <!-- 三、国家队 / ETF 热点（2026-12-19 21:01 主人令：改一行两列） -->
-  <div class="cols2">
-    <div class="card" id="teamCard">
-      <h2>🇨🇳 今日国家队<span class="pill gold">盘后更新</span><span class="rt" id="teamR"></span></h2>
-      <div class="body" id="teamBox"></div>
+  <!-- 当日机构裁决 + 别碰（2026-12-04 主人令「别碰占整行宽度的后三分之一」⇒ flex 2:1 保持原比例。
+       数据源 MAHARO_INSIGHTS.compare；取不到就出 missBox，不占位、不冒充。） -->
+  <div style="display:flex;gap:11px;align-items:stretch;flex-wrap:wrap;margin-bottom:11px">
+    <div class="card" id="adjCard" style="flex:2 1 0;min-width:300px;margin:0">
+      <h2>🧭 当日机构裁决<span class="pill gold">盘中更新</span><span class="rt" id="adjR"></span></h2>
+      <div class="body" id="adjBox"><div class="miss">裁决数据加载中…</div></div>
     </div>
-    <div class="card" id="etfCard">
-      <h2>🔥 ETF 资金与量能<span class="pill gold">盘中更新</span><span class="rt" id="etfR"></span></h2>
-      <div class="body" id="etfBox"></div>
+    <div class="card" id="avoidCard" style="flex:1 1 0;min-width:212px;margin:0">
+      <h2>⛔ 别碰<span class="pill gold">盘中更新</span><span class="rt" id="avoidR"></span></h2>
+      <div class="body" id="avoidBox"></div>
     </div>
   </div>
 
-  <!-- 四、双温度计一行两列（2026-12-19 21:01 主人令：市场温度计 + 波动率温度计并排）。
+  <!-- ETF 资金与量能（盘中高频源，单独整行收尾盘中组） -->
+  <div class="card" id="etfCard" style="margin-bottom:14px">
+    <h2>🔥 ETF 资金与量能<span class="pill gold">盘中更新</span><span class="rt" id="etfR"></span></h2>
+    <div class="body" id="etfBox"></div>
+  </div>
+
+  <!-- ═══ 盘后更新组（同上主人令：收盘后官方数据落定的卡归到下方） -->
+  <div class="grp" style="margin-top:4px">🌙 盘后更新<span class="gtag">收盘后官方数据落定 · 晚间盘后复核用</span></div>
+
+  <!-- 今日国家队（上交所/中金所盘后官方数据，单独整行） -->
+  <div class="card" id="teamCard" style="margin-bottom:11px">
+    <h2>🇨🇳 今日国家队<span class="pill gold">盘后更新</span><span class="rt" id="teamR"></span></h2>
+    <div class="body" id="teamBox"></div>
+  </div>
+
+  <!-- 双温度计一行两列（2026-12-19 21:01 主人令：市场温度计 + 波动率温度计并排，保持不动）。
        🌡 波动率温度计 · 迷你（同日 20:19 主人令「放到市场温度计下方，展示温度计、解读、近期趋势即可」）。
        数据 data/OPTION_VOL.js 上交所官方平值IV，阶段判定与主站 __optionVolStage 同口径；
        无数据整卡隐藏不产空壳。 -->
@@ -318,20 +344,6 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
     <div class="card" id="optVolCard" style="display:none">
       <h2>🌡 波动率温度计<span class="pill gold">盘后更新</span><span class="rt" id="optVolR"></span></h2>
       <div class="body" id="optVolBox"></div>
-    </div>
-  </div>
-
-  <!-- 四、当日机构裁决 + 别碰（2026-12-04 主人令「移到今日操作指南的市场温度计下方」；
-       同日再令「别碰占整行宽度的后三分之一，机构的占三分之二」⇒ flex 2:1，basis 0 保证精确比例。
-       数据源 MAHARO_INSIGHTS.compare；取不到就出 missBox，不占位、不冒充。） -->
-  <div style="display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;margin-bottom:14px">
-    <div class="card" id="adjCard" style="flex:2 1 0;min-width:300px;margin:0">
-      <h2>🧭 当日机构裁决<span class="pill gold">盘中更新</span><span class="rt" id="adjR"></span></h2>
-      <div class="body" id="adjBox"><div class="miss">裁决数据加载中…</div></div>
-    </div>
-    <div class="card" id="avoidCard" style="flex:1 1 0;min-width:212px;margin:0">
-      <h2>⛔ 别碰<span class="pill gold">盘中更新</span><span class="rt" id="avoidR"></span></h2>
-      <div class="body" id="avoidBox"></div>
     </div>
   </div>
 
