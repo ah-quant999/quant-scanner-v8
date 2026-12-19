@@ -1,9 +1,9 @@
 {
- "update_time": "2026-12-19 07:35:30",
+ "update_time": "2026-12-20 00:53:08",
  "data_date": "2026-09-02",
  "universe": {
-  "total": 1034,
-  "scanned": 1029
+  "total": 1037,
+  "scanned": 1032
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
@@ -335,6 +335,21 @@
     "date": "2026-12-17",
     "days_ago": 1,
     "vol_ratio": 0.84
+   }
+  },
+  {
+   "code": "300375",
+   "name": "鹏翎股份",
+   "case": false,
+   "price": 3.73,
+   "above_ma20": true,
+   "vol_ratio": 0.895,
+   "off_high20": -0.27,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-16",
+    "days_ago": 2,
+    "vol_ratio": 0.809
    }
   },
   {

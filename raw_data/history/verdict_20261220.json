@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-18",
+ "generated": "2026-12-20 00:53:10",
+ "verdict": {
+  "cap_pct": 30,
+  "label": "守"
+ },
+ "inputs": {
+  "tactic_score": -3,
+  "tactic_exposure": 0.3,
+  "senti_phase": "回暖",
+  "senti_score": 68.0,
+  "zt": 50,
+  "max_ladder": 3,
+  "up": 726,
+  "down": 1527,
+  "breadth": 0.322237017310253,
+  "crisis": 30.9,
+  "sh_close": 3619.74,
+  "sh_chg": 0.1,
+  "zz1000_close": 6130.16,
+  "flow_in_cnt": 20,
+  "top_sectors": [
+   "5G",
+   "共封装光学(CPO)",
+   "人民币贬值受益"
+  ],
+  "top_stocks": [
+   "伊利股份",
+   "中国神华",
+   "冰山冷热"
+  ]
+ },
+ "checks_hit": 4,
+ "checks_total": 8,
+ "list_gate_ok": true,
+ "list_gate_why": "榜单有效",
+ "forward_ref": {
+  "sh_close": 3619.74,
+  "date": "2026-12-18"
+ }
+}
