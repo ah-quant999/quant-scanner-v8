@@ -2201,7 +2201,7 @@ window.STRATEGY_WALKFORWARD = {
     <script src="data/FACTOR_WALKFORWARD.js?v=8e279fe224" defer></script>
     <script src="data/SENTIMENT_CYCLE.js?v=afa74c9ccb" defer></script>
     <!-- 🗑 2026-11-30 主人令：政策事件路径卡已删 ⇒ data/INDEX_HISTORY.js 注入一并摘除（原仅本卡消费）。 -->
-    <script src="data/STOCK_MOMENTUM_STATE.js?v=b236f2d278" defer></script>
+    <script src="data/STOCK_MOMENTUM_STATE.js?v=d925a8b605" defer></script>
     <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=7a0eda6eab" defer></script>
     <script src="data/MOMENTUM_FILTER.js?v=9ff714525e" defer></script>
     <!-- 2026-09-02 主人令：策略回顾统一收纳全部算法回测，新增四量/全站/CRDS 回测注入 -->
@@ -16248,7 +16248,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
       }
       el.dataset.smsLoading='1';
       var _smsScript=document.createElement('script');
-      _smsScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE')) || 'data/STOCK_MOMENTUM_STATE.js?v=b236f2d278');
+      _smsScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE')) || 'data/STOCK_MOMENTUM_STATE.js?v=d925a8b605');
       _smsScript.onload=function(){ el.dataset.smsLoading=''; window.renderUnlisted(); };
       _smsScript.onerror=function(){ el.dataset.smsLoading=''; el.dataset.smsFailed='1'; window.renderUnlisted(); };
       document.head.appendChild(_smsScript);
