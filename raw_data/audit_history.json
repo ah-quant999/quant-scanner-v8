@@ -1,69 +1,5 @@
 [
  {
-  "date": "2026-09-18",
-  "time": "02:25:43",
-  "tz": "Asia/Shanghai",
-  "overall": "warn",
-  "summary": {
-   "ok": 117,
-   "warn": 8,
-   "fail": 1,
-   "limited": 2,
-   "info": 1,
-   "other": 0,
-   "total": 129
-  },
-  "warn_items": [
-   {
-    "id": "dom_taskScheduleBody",
-    "name": "DOM #taskScheduleBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttBackBody",
-    "name": "DOM #ttBackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttThrBody",
-    "name": "DOM #ttThrBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttSvlBody",
-    "name": "DOM #ttSvlBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttTrackBody",
-    "name": "DOM #ttTrackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsAdvBody",
-    "name": "DOM #stcrdsAdvBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsEliteBody",
-    "name": "DOM #stcrdsEliteBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_healthCheckBody",
-    "name": "DOM #healthCheckBody",
-    "message": "静态占位符(JS渲染)"
-   }
-  ],
-  "fail_items": [
-   {
-    "id": "FOUR_VOLUME_60M",
-    "name": "四量终极60m",
-    "message": "更新于 昨日 06:54；超过阈值 835 分钟"
-   }
-  ]
- },
- {
   "date": "2026-09-19",
   "time": "01:47:05",
   "tz": "Asia/Shanghai",
@@ -3033,6 +2969,40 @@
     "id": "CFFEX_HOLDINGS",
     "name": "股指期货持仓",
     "message": "日行情数据日 2026-12-16 落后最近交易日 2026-12-18 达 2 个交易日（刷新时间 12-17 14:13），中金所日行情链疑似停更"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "time": "02:43:40",
+  "tz": "Asia/Shanghai",
+  "overall": "warn",
+  "summary": {
+   "ok": 142,
+   "warn": 1,
+   "fail": 2,
+   "limited": 0,
+   "info": 0,
+   "other": 0,
+   "total": 145
+  },
+  "warn_items": [
+   {
+    "id": "all_CRED_LEDGER",
+    "name": "CRED_LEDGER（凭证台账）",
+    "message": "凭证台账按剩余天数判定（非文件时间，台账内容仅在换新时变）：zsxq 剩4天；qqmail SMTP 授权码无固定有效期（改密/取消授权才失效），不参与到期倒计时 —— 请尽快换新凭证（改 data/*_token.json 的 updat"
+   }
+  ],
+  "fail_items": [
+   {
+    "id": "CFFEX_HOLDINGS",
+    "name": "股指期货持仓",
+    "message": "日行情数据日 2026-12-16 落后最近交易日 2026-12-18 达 2 个交易日（刷新时间 12-17 14:13），中金所日行情链疑似停更"
+   },
+   {
+    "id": "MARKET_THERMO",
+    "name": "未来预测·牛转熊观测台",
+    "message": "更新于 12-17 23:02；超过阈值 4320 分钟"
    }
   ]
  }
