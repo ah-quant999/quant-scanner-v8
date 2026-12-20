@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-21 06:05:40",
+  "update_time": "2026-12-21 07:01:32",
   "run_time": "2026-12-21 02:57:09",
   "category": "all",
   "hostname": "",
@@ -87,10 +87,9 @@
   "process": {
     "ok": true,
     "listener": true,
-    "worker": true,
+    "worker": false,
     "details": [
-      "runner.listener",
-      "runner.worker"
+      "runner.listener"
     ]
   },
   "service": {
@@ -101,7 +100,7 @@
   "worker_logs": {
     "ok": true,
     "errors": [],
-    "scanned": 1,
+    "scanned": 0,
     "message": "最近日志无错误"
   },
   "github": {
