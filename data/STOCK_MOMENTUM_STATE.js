@@ -1,11 +1,11 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-20 23:53",
- "generated": "2026-12-20 23:53",
+ "update_time": "2026-12-21 00:01",
+ "generated": "2026-12-21 00:01",
  "meta": {
-  "generated": "2026-12-20 23:53",
+  "generated": "2026-12-21 00:01",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
-  "total_days": 5,
+  "total_days": 6,
   "days_with_consensus": 0,
   "total_consensus_stocks": 0
  },
@@ -1372,6 +1372,270 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "电子城",
       "change_pct": 9.949,
       "price": 4.31,
+      "category": "短线选股"
+     }
+    ]
+   },
+   "consensus": []
+  },
+  {
+   "date": "2026-12-21",
+   "categories": {
+    "突破": [
+     {
+      "code": "002467",
+      "name": "二六三",
+      "change_pct": 3.758,
+      "price": 7.73,
+      "category": "突破"
+     },
+     {
+      "code": "002724",
+      "name": "海洋王",
+      "change_pct": 9.962,
+      "price": 11.59,
+      "category": "突破"
+     },
+     {
+      "code": "000978",
+      "name": "桂林旅游",
+      "change_pct": 3.415,
+      "price": 6.36,
+      "category": "突破"
+     },
+     {
+      "code": "002172",
+      "name": "澳洋健康",
+      "change_pct": 6.195,
+      "price": 4.8,
+      "category": "突破"
+     },
+     {
+      "code": "300741",
+      "name": "华宝股份",
+      "change_pct": 8.361,
+      "price": 22.94,
+      "category": "突破"
+     },
+     {
+      "code": "002514",
+      "name": "*ST宝馨",
+      "change_pct": 10.241,
+      "price": 1.83,
+      "category": "突破"
+     },
+     {
+      "code": "600658",
+      "name": "电子城",
+      "change_pct": 9.949,
+      "price": 4.31,
+      "category": "突破"
+     },
+     {
+      "code": "002357",
+      "name": "富临运业",
+      "change_pct": 4.826,
+      "price": 10.86,
+      "category": "突破"
+     },
+     {
+      "code": "000993",
+      "name": "闽东电力",
+      "change_pct": 3.79,
+      "price": 12.87,
+      "category": "突破"
+     },
+     {
+      "code": "603109",
+      "name": "神驰机电",
+      "change_pct": 10.006,
+      "price": 17.92,
+      "category": "突破"
+     },
+     {
+      "code": "000056",
+      "name": "*ST皇庭",
+      "change_pct": 5.263,
+      "price": 2.2,
+      "category": "突破"
+     },
+     {
+      "code": "002432",
+      "name": "九安医疗",
+      "change_pct": 4.959,
+      "price": 63.5,
+      "category": "突破"
+     }
+    ],
+    "加速": [
+     {
+      "code": "002467",
+      "name": "二六三",
+      "change_pct": 3.758,
+      "price": 7.73,
+      "category": "加速"
+     },
+     {
+      "code": "002724",
+      "name": "海洋王",
+      "change_pct": 9.962,
+      "price": 11.59,
+      "category": "加速"
+     },
+     {
+      "code": "000978",
+      "name": "桂林旅游",
+      "change_pct": 3.415,
+      "price": 6.36,
+      "category": "加速"
+     },
+     {
+      "code": "002172",
+      "name": "澳洋健康",
+      "change_pct": 6.195,
+      "price": 4.8,
+      "category": "加速"
+     },
+     {
+      "code": "300741",
+      "name": "华宝股份",
+      "change_pct": 8.361,
+      "price": 22.94,
+      "category": "加速"
+     },
+     {
+      "code": "002514",
+      "name": "*ST宝馨",
+      "change_pct": 10.241,
+      "price": 1.83,
+      "category": "加速"
+     },
+     {
+      "code": "600658",
+      "name": "电子城",
+      "change_pct": 9.949,
+      "price": 4.31,
+      "category": "加速"
+     },
+     {
+      "code": "002357",
+      "name": "富临运业",
+      "change_pct": 4.826,
+      "price": 10.86,
+      "category": "加速"
+     },
+     {
+      "code": "000993",
+      "name": "闽东电力",
+      "change_pct": 3.79,
+      "price": 12.87,
+      "category": "加速"
+     },
+     {
+      "code": "603109",
+      "name": "神驰机电",
+      "change_pct": 10.006,
+      "price": 17.92,
+      "category": "加速"
+     },
+     {
+      "code": "000056",
+      "name": "*ST皇庭",
+      "change_pct": 5.263,
+      "price": 2.2,
+      "category": "加速"
+     },
+     {
+      "code": "002432",
+      "name": "九安医疗",
+      "change_pct": 4.959,
+      "price": 63.5,
+      "category": "加速"
+     }
+    ],
+    "短线选股": [
+     {
+      "code": "002467",
+      "name": "二六三",
+      "change_pct": 3.758,
+      "price": 7.73,
+      "category": "短线选股"
+     },
+     {
+      "code": "002724",
+      "name": "海洋王",
+      "change_pct": 9.962,
+      "price": 11.59,
+      "category": "短线选股"
+     },
+     {
+      "code": "000978",
+      "name": "桂林旅游",
+      "change_pct": 3.415,
+      "price": 6.36,
+      "category": "短线选股"
+     },
+     {
+      "code": "002172",
+      "name": "澳洋健康",
+      "change_pct": 6.195,
+      "price": 4.8,
+      "category": "短线选股"
+     },
+     {
+      "code": "300741",
+      "name": "华宝股份",
+      "change_pct": 8.361,
+      "price": 22.94,
+      "category": "短线选股"
+     },
+     {
+      "code": "002514",
+      "name": "*ST宝馨",
+      "change_pct": 10.241,
+      "price": 1.83,
+      "category": "短线选股"
+     },
+     {
+      "code": "600658",
+      "name": "电子城",
+      "change_pct": 9.949,
+      "price": 4.31,
+      "category": "短线选股"
+     },
+     {
+      "code": "002357",
+      "name": "富临运业",
+      "change_pct": 4.826,
+      "price": 10.86,
+      "category": "短线选股"
+     },
+     {
+      "code": "000993",
+      "name": "闽东电力",
+      "change_pct": 3.79,
+      "price": 12.87,
+      "category": "短线选股"
+     },
+     {
+      "code": "603109",
+      "name": "神驰机电",
+      "change_pct": 10.006,
+      "price": 17.92,
+      "category": "短线选股"
+     },
+     {
+      "code": "000056",
+      "name": "*ST皇庭",
+      "change_pct": 5.263,
+      "price": 2.2,
+      "category": "短线选股"
+     },
+     {
+      "code": "002432",
+      "name": "九安医疗",
+      "change_pct": 4.959,
+      "price": 63.5,
       "category": "短线选股"
      }
     ]
