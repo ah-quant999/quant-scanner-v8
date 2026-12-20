@@ -1,20 +1,20 @@
 {
- "update_time": "2026-12-19 13:59:37",
+ "update_time": "2026-12-20 08:46:09",
  "events": {
   "cewc": {
    "label": "中央经济工作会议",
-   "title": "扎实办好民生实事 ——论学习贯彻中央经济工作会议精神",
-   "src_date": "2026-12-19",
-   "url": "https://finance.eastmoney.com/news/1352,202612193959480041.html",
-   "checked": "2026-12-19",
-   "date": "2026-12-19"
+   "title": "统筹近中远期，积小胜为大胜 ——论学习贯彻中央经济工作会议精神",
+   "src_date": "2026-12-20",
+   "url": "https://finance.eastmoney.com/news/11383,202612203959794338.html",
+   "checked": "2026-12-20",
+   "date": "2026-12-20"
   },
   "cwec": {
    "label": "中央农村工作会议",
    "title": "中央农村工作会议召开，这些新提法有何深意？",
    "src_date": "2026-12-19",
    "url": "https://finance.eastmoney.com/news/11383,202612193959716487.html",
-   "checked": "2026-12-19",
+   "checked": "2026-12-20",
    "date": "2026-12-17",
    "end": "2026-12-18"
   }
