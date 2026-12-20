@@ -1,1 +1,1 @@
-window.KEY_NOTICES = {"update_time":"2026-12-20 15:40:08","date":"2026-12-20","items":[],"republish_time":"2026-12-20 15:44:38"};
+window.KEY_NOTICES = {"update_time":"2026-12-20 21:46:35","date":"2026-12-20","items":[{"code":"920575","name":"*ST康乐","title":"*ST康乐:关于收到北京证券交易所问询函的公告","cat":"风险警示","date":"20261220"}],"republish_time":"2026-12-20 21:52:17"};
