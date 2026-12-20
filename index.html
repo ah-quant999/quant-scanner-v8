@@ -139,15 +139,15 @@ window.__domReadyFns=[];
 
     <script src="data/ETF_INTRADAY_HEAT.js?v=c150345657" defer></script>
     <!-- 🆕 2026-11-23 主人拍板：ETF 量能配速+局部异动灯（gen_etf_pace.py，盘中链重算；口径见逻辑详解页） -->
-    <script src="data/ETF_PACE.js?v=e56a4ca070" defer></script>
+    <script src="data/ETF_PACE.js?v=f05e5c58ac" defer></script>
     <!-- 🆕 2026-11-24 主人拍板：市场攻防档位·五信号合成（gen_market_regime.py，实验卡链重算；口径见逻辑详解页）。
          ⚠️ 命名=MARKET_TACTIC：MARKET_REGIME 已被利率板块推荐框架占用（gen_invest_avoid.py），勿撞。 -->
-    <script src="data/MARKET_TACTIC.js?v=b9c0beecb5" defer></script>
+    <script src="data/MARKET_TACTIC.js?v=7efbe23910" defer></script>
     <!-- 🔍 2026-11-24 主人拍板：全站综合解析·15源加权合成（gen_market_verdict.py，实验卡链重算；口径见逻辑详解页） -->
-    <script src="data/MARKET_VERDICT.js?v=84ea78fcbe" defer></script>
+    <script src="data/MARKET_VERDICT.js?v=e99714b486" defer></script>
     <!-- 🎯 2026-11-26 主人拍板：今日作战指令·唯一裁决卡（gen_verdict.py，纯合成器零新预测；
          仓位 = min(攻防档位, 情绪闸门, 风控系数)；数据落 raw_data/verdict.json，口径见逻辑详解页） -->
-    <script src="data/V8_VERDICT.js?v=a63c7b5206" defer></script>
+    <script src="data/V8_VERDICT.js?v=aa1c2963e6" defer></script>
     <script src="data/SECTOR_FUND_FLOW.js?v=353a3a578d" defer></script>
     <script src="data/SECTOR_NEWS.js?v=781df49336" defer></script>
     <script src="data/ETF_NET_SUBSCRIPTION.js?v=91e10d8069" defer></script>
@@ -1484,9 +1484,9 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <!-- 2026-08-31 精简：data/CANDIDATE_QUOTES.js（31.5 KB）前端零引用，停止注入（省 31.5 KB） -->
 <script src="data/RUNNER_STATUS.js?v=51ab86db51" defer></script>
 <script src="data/HB_XIAOJIU.js?v=e823e47000" defer></script>
-    <script src="data/AUDIT_TRAIL.js?v=f3c636b44b" defer></script>
-<script src="data/HEALTH_CHECK.js?v=5330f4272a" defer></script>
-    <script src="data/COMMODITY_ELASTICITY.js?v=300715d442" defer></script>
+    <script src="data/AUDIT_TRAIL.js?v=d014c55a7b" defer></script>
+<script src="data/HEALTH_CHECK.js?v=96541a6928" defer></script>
+    <script src="data/COMMODITY_ELASTICITY.js?v=9c4087468c" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
     <script src="data/KONDRATIEV.js?v=0d58608fdf" defer></script>
     <!-- 📊 2026-11-23 10:00 主人打包令·任务A：增持榜回测数据源，gen_shareholder_increase_backtest.py 上游全量增持公告真实回测 -->
@@ -2199,10 +2199,10 @@ window.STRATEGY_WALKFORWARD = {
          供「🧮 每日指标计算」卡读 P5 段闸门真值（指标库页唯一消费者）。
          映射见 update_v8.py DATA_SOURCES: factor_walkforward.json → FACTOR_WALKFORWARD。 -->
     <script src="data/FACTOR_WALKFORWARD.js?v=8e279fe224" defer></script>
-    <script src="data/SENTIMENT_CYCLE.js?v=f7cca7999b" defer></script>
+    <script src="data/SENTIMENT_CYCLE.js?v=50d849c40a" defer></script>
     <!-- 🗑 2026-11-30 主人令：政策事件路径卡已删 ⇒ data/INDEX_HISTORY.js 注入一并摘除（原仅本卡消费）。 -->
     <script src="data/STOCK_MOMENTUM_STATE.js?v=277a4ec7a2" defer></script>
-    <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=6a4bef6e09" defer></script>
+    <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=5bd18d1b9a" defer></script>
     <script src="data/MOMENTUM_FILTER.js?v=9ff714525e" defer></script>
     <!-- 2026-09-02 主人令：策略回顾统一收纳全部算法回测，新增四量/全站/CRDS 回测注入 -->
     <script src="data/IMA_STRONG_BACKTEST.js?v=6d97542a3e" defer></script><!-- 🆕 2026-10-14 主人令「IMA 卡马上补 v2」：v1 112 ∪ v2 期归档 68 ∪ 最新 = 188 笔真实信号流（raw_data/ima_strong_history_v2.json 持久归档 + backtest_life_cards.py 合并装载） -->
@@ -16257,7 +16257,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     // 🚀 V2 增强数据自愈（K线验证分析）
     if(window.STOCK_MOMENTUM_STATE && !window.STOCK_MOMENTUM_ENHANCED && !el.dataset.smeFailed){
       var _smeScript=document.createElement('script');
-      _smeScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE_V2')) || 'data/STOCK_MOMENTUM_STATE_V2.js?v=6a4bef6e09');
+      _smeScript.src=((window._v8ResUrl&&window._v8ResUrl('STOCK_MOMENTUM_STATE_V2')) || 'data/STOCK_MOMENTUM_STATE_V2.js?v=5bd18d1b9a');
       _smeScript.onload=function(){ window.renderUnlisted(); };
       _smeScript.onerror=function(){ el.dataset.smeFailed='1'; };  // V2 缺失不阻塞基础卡
       document.head.appendChild(_smeScript);
