@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-20 10:25:17",
+  "update_time": "2026-12-20 10:26:50",
   "run_time": "2026-12-20 08:46:39",
   "category": "all",
   "hostname": "",
@@ -148,7 +148,7 @@
   "worker_logs": {
     "ok": true,
     "errors": [],
-    "scanned": 1,
+    "scanned": 2,
     "message": "最近日志无错误"
   },
   "github": {
