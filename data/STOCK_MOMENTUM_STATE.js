@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-20 19:30",
- "generated": "2026-12-20 19:30",
+ "update_time": "2026-12-20 19:37",
+ "generated": "2026-12-20 19:37",
  "meta": {
-  "generated": "2026-12-20 19:30",
+  "generated": "2026-12-20 19:37",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 5,
   "days_with_consensus": 0,
