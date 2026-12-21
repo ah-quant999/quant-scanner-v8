@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: v8-sector-tech-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false  # 🔴 2026-12-21：改排队不互掐——看门狗重复派发曾把在跑实例全数 cancelled，数据永远产不出
 # 🔴 铁律⑤ 全站北京时间（UTC+8）· 2026-12-01 主人令「全部用北京时间，怎么改安全就怎么改」
 #   云端 ubuntu runner 默认 UTC，裸 datetime.now() 会少 8 小时
 #   （血证 2026-11-30：V8_VERDICT update_time 21:53 被写成 13:53，页面显示「13:53 盘中」）。
@@ -32,7 +32,7 @@ env:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50  # 🔴 2026-12-21：两轮抓取+申万兜底需要更长窗口
     # shell / 编码显式钉死，避免 cn 中文 Windows 的 heredoc ParserError + GBK UnicodeEncodeError 重演。
     defaults:
       run:
