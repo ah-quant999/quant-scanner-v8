@@ -77,15 +77,25 @@ def update_one(code):
 def main():
     os.makedirs(CACHE, exist_ok=True)
     import akshare as ak
-    # 行业清单：优先取申万官方一级目录；失败则回退存量 CSV 文件名
+    # 行业清单：🔴 2026-12-21 一劳永逸修复（主人令「这些都一劳永逸修复」）：
+    #   【血证】12-18 起官方清单接口残表化——ak.sw_index_first_info 在 akshare>=1.20.45 已改名
+    #   index_first_info_sw，且新源返回残缺（实测只剩 2 行业）⇒ 当日缓存只更 2 个行业，
+    #   gen_market_thermo 判数据未齐整段回退旧版（MARKET_THERMO 卡 12-17 起停更）。
+    #   【修法】①接口改名兼容链（index_first_info_sw → sw_index_first_info）；
+    #           ②官方清单只作「增补」，恒与存量 CSV 清单取并集——31 行业永不低于存量底盘。
+    csv_codes = sorted(f[:-4] for f in os.listdir(CACHE) if f.endswith(".csv"))
     codes = []
-    try:
-        info = ak.sw_index_first_info()
-        codes = [str(c).split(".")[0] for c in info["行业代码"].tolist()]
-    except Exception as e:
-        print(f"⚠️ sw_index_first_info 失败({e})，回退存量 CSV 清单")
-    if not codes:
-        codes = sorted(f[:-4] for f in os.listdir(CACHE) if f.endswith(".csv"))
+    for fn in (getattr(ak, "index_first_info_sw", None), getattr(ak, "sw_index_first_info", None)):
+        if fn is None:
+            continue
+        try:
+            info = fn()
+            _col = "行业代码" if "行业代码" in info.columns else info.columns[0]
+            codes = [str(c).split(".")[0] for c in info[_col].tolist() if str(c).strip()]
+            break
+        except Exception as e:
+            print(f"⚠️ 申万清单接口失败({fn.__name__}: {e})，试下一接口")
+    codes = sorted(set(codes) | set(csv_codes))
     print(f"== 申万一级行业缓存更新：{len(codes)} 个行业 @ {datetime.now():%Y-%m-%d %H:%M} ==")
     total = 0
     for c in codes:
