@@ -16075,7 +16075,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     var stamp=String(V.update_time||'').replace(/[^0-9]/g,'').slice(0,12);
     // today.html 不在 ?v 戳体系内（独立文件）：verdict 时间戳 + 构建号双保险。
     // 构建号每次改 today.html 必须 +1，否则浏览器会一直吃旧页（「改了没生效」多半是这个）。
-    var build='b2612031950';
+    var build='b2612211125';
     var src='today.html?embed=1&b='+build+(stamp?('&t='+stamp):'');
     host.setAttribute('data-ready','1');
 

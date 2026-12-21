@@ -284,6 +284,8 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
       <div class="act" id="heroAct">—</div>
       <div class="actsay" id="heroSay">—</div>
       <div class="pills" id="heroPills"></div>
+      <!-- 💰 平均股价·官方（2026-12-21 主人令：AI速览同款搬入，置于胶囊行下方、与「不买」三行拉开距离） -->
+      <div id="heroAvg" style="margin-top:14px"></div>
     </div>
     <div class="capbox">
       <div class="ct">今日额度</div>
@@ -447,7 +449,7 @@ function isHttp(){ return LOC.protocol === 'http:' || LOC.protocol === 'https:';
 /* ══════════ 数据加载：同域 → Pages → raw → 离线快照 ══════════ */
 var BASE_PAGES = 'https://ah-quant999.github.io/quant-scanner-v8/';
 var BASE_RAW   = 'https://raw.githubusercontent.com/ah-quant999/quant-scanner-v8/main/';
-var KEYS = ['V8_VERDICT','NATIONAL_TEAM','ETF_PACE','ETF_DAILY_MONITOR','CFFEX_POSITION','OPTION_VOL'];
+var KEYS = ['V8_VERDICT','NATIONAL_TEAM','ETF_PACE','ETF_DAILY_MONITOR','CFFEX_POSITION','OPTION_VOL','AVG_PRICE_DATA'];
 
 function loadInto(key, bases, cb){
   var i = 0;
@@ -568,6 +570,7 @@ function missBox(what){
 function run(D, isSnap){
   window.__D = D;
   try{ renderHero(D.V8_VERDICT); }catch(e){}
+  try{ renderAvg(D.AVG_PRICE_DATA); }catch(e){}
   try{ renderWhy(D.V8_VERDICT); }catch(e){}
   try{ renderBuy(D.V8_VERDICT); }catch(e){}
   try{ renderTeam(D.NATIONAL_TEAM); }catch(e){}
@@ -662,6 +665,54 @@ function renderHero(D){
 }
 
 /* ══════════ 二、大盘定性 + 第 8 条闸门 ══════════ */
+/* ═══ 💰 平均股价·官方 胶囊（2026-12-21 主人令：AI速览同款搬进今日操作指南）═══
+   位置：判定位「不买」三行（大字/副题/胶囊行）下方，margin-top 14px 拉开距离，三行靠上。
+   数据源：AVG_PRICE_DATA（boot KEYS 已加取数；缺失时整段不渲染，不产空壳）。
+   字段口径与主站 AI速览完全一致：均价 / 等权涨跌幅（红涨绿跌） / MA30偏离 / KDJ K（官方源优先）；
+   数据日 ≥3 天金色明标（2026-12-10 主站治本同款）；口径中性化「官方」（2026-11-23 主站令）。 */
+function renderAvg(ap){
+  var el = $('heroAvg');
+  if(!el) return;
+  if(!ap || ap.avg_price == null){ el.innerHTML = ''; return; }
+  var chg = (ap.avg_change_pct != null) ? Number(ap.avg_change_pct) : null;
+  var cCol = (chg == null) ? 'var(--sub)' : (chg >= 0 ? 'var(--up)' : 'var(--down)');
+  var cTxt = (chg == null) ? '--' : ((chg > 0 ? '+' : '') + chg.toFixed(2) + '%');
+  /* 红涨绿跌圆点（阈值 ±0.2% 与主站一致） */
+  var dot = (chg == null) ? '#94a3b8' : (chg > 0.2 ? '#ef5350' : (chg < -0.2 ? '#26a69a' : '#f0b429'));
+  var apD = ap.date ? String(ap.date).slice(0, 10) : '';
+  var age = dayDiff(apD);
+  var daySeg = '';
+  if(age != null && age >= 3){
+    daySeg = '<span title="主口径数据日 ' + esc(apD) + '，已停更 ' + age + ' 天（上游断供）" '
+           + 'style="padding:1px 7px;border-radius:4px;font-size:10.5px;font-weight:700;color:#ffd024;'
+           + 'border:1px solid rgba(240,180,41,.55);background:rgba(240,180,41,.10);white-space:nowrap">⚠ 数据日 ' + esc(apD.slice(5)) + ' · 停更 ' + age + ' 天</span>';
+  } else if(apD){
+    daySeg = '<span style="font-size:10.5px;color:var(--dim)">数据日 ' + esc(apD.slice(5)) + '</span>';
+  }
+  var srcTag = (ap.source && (String(ap.source).indexOf('880003') >= 0 || String(ap.source).indexOf('800005') >= 0)) ? '官方' : '全A等权';
+  var devSeg = '';
+  if(ap.index_880003 != null && ap.ma30 != null && ap.ma30_ready){
+    var d3 = Number(ap.position_vs_ma30);
+    if(isFinite(d3)) devSeg = ' <span style="font-size:12px;color:' + (d3 >= 0 ? 'var(--up)' : 'var(--down)') + ';font-weight:700">偏离 ' + (d3 > 0 ? '+' : '') + d3.toFixed(2) + '%</span>';
+  }
+  var kkRaw = (ap.kdj_k != null) ? ap.kdj_k : ap.kdj_k_eq;
+  var kSeg = '';
+  if(kkRaw != null){
+    var kk = Number(kkRaw);
+    var kCal = (ap.kdj_k != null && ap.ma_caliber && String(ap.ma_caliber).indexOf('880003') >= 0) ? '·官方' : '';
+    kSeg = ' <span style="color:var(--dim);font-size:12px">KDJ</span> <span style="font-size:12px;color:' + (kk >= 50 ? 'var(--up)' : 'var(--down)') + ';font-weight:700">K ' + kk.toFixed(1) + kCal + '</span>';
+  }
+  el.innerHTML = '<div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;'
+    + 'padding:8px 14px;border-radius:8px;background:rgba(37,229,255,0.10);border-left:3px solid rgba(37,229,255,.4)">'
+    + '<span style="padding:2px 8px;border-radius:4px;background:rgba(37,229,255,0.20);color:#25e5ff;font-size:12px;font-weight:600;white-space:nowrap">💰 平均股价·' + srcTag + '</span>'
+    + daySeg
+    + '<span style="width:8px;height:8px;border-radius:50%;background:' + dot + ';display:inline-block;flex:0 0 auto"></span>'
+    + '<b style="font-size:15px;color:var(--txt)">' + Number(ap.avg_price).toFixed(2) + '</b>'
+    + '<b style="color:' + cCol + ';font-weight:700">' + cTxt + '</b>'
+    + devSeg + kSeg
+    + '</div>';
+}
+
 function renderWhy(D){
   if(!D){ $('whyBox').innerHTML = missBox('大盘定性'); return; }
   var plain = D.plain || {};
