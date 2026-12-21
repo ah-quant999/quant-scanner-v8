@@ -3203,14 +3203,63 @@ def f_cffex_holdings():
     #     ⇒ **死循环空转**白烧 CI（日志 `[HEAL✓] …近 25 分钟内已派发，跳过重复`）。
     #   【修法】窗口放宽到 15 天，覆盖国庆/春节等最长休市（含调休周末）。
     #   ⚠️ 数量级务必与语义匹配：日行情按「自然日回溯」取最近交易日，不是按分钟。
+    # 🔴 2026-12-21 一劳永逸修复（主人令截图「这些都一劳永逸修复」）：
+    #   【血证】中金所官网 2026-12-17 午后改版：/sj/hqsj/rtj/ 首页 404，akshare
+    #   get_cffex_daily 内部 URL 失配 ⇒ f_cffex_holdings 连日返回 None ⇒
+    #   CFFEX_HOLDINGS 卡停更于 12-16（落后最近交易日 2 个交易日）。
+    #   【实测】月度目录直连 CSV 仍活着：/sj/hqsj/rtj/{YYYYMM}/{DD}/{YYYYMMDD}_1.csv
+    #   （GBK，含 IF/IH/IC/IM 期货行 + 期权行），20261218_1.csv 200 OK。
+    #   【修法】自带直连抓取（无 dash 与带 dash 两种目录格式都试），akshare 降为兜底；
+    #   行过滤 ^(IF|IH|IC|IM) 股指期货，字段映射与旧 schema 完全一致（前端零改动）。
+    def _cffex_csv_daily(dd):
+        import csv as _csv, io as _io
+        ym, day = dd[:6], dd[6:8]
+        last_err = None
+        for ymdir in (ym, ym[:4] + "-" + ym[4:]):
+            url = "http://www.cffex.com.cn/sj/hqsj/rtj/%s/%s/%s_1.csv" % (ymdir, day, dd)
+            try:
+                raw = _requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+                if raw.status_code != 200 or not raw.content:
+                    last_err = "HTTP %s" % raw.status_code
+                    continue
+                txt = raw.content.decode("gbk", "replace")
+                rows = list(_csv.DictReader(_io.StringIO(txt)))
+                items = []
+                for r in rows:
+                    sym = (r.get("合约代码") or "").strip()
+                    if not re.match(r"^(IF|IH|IC|IM)", sym):
+                        continue
+                    def _f(k):
+                        try:
+                            return float(str(r.get(k) or "").replace(",", "") or 0.0)
+                        except Exception:
+                            return 0.0
+                    items.append({"symbol": sym, "date": dd,
+                                  "open": _f("今开盘"), "high": _f("最高价"), "low": _f("最低价"),
+                                  "close": _f("今收盘"), "volume": _f("成交量"),
+                                  "open_interest": _f("持仓量"), "turnover": _f("成交金额"),
+                                  "settle": _f("今结算"), "pre_settle": _f("前结算"),
+                                  "variety": sym[:2]})
+                if items:
+                    return items
+                last_err = "无股指期货行"
+            except Exception as e:
+                last_err = "%s: %s" % (type(e).__name__, str(e)[:80])
+        print("  ⚠️ cffex 直连 CSV 失败(%s): %s" % (dd, last_err), file=sys.stderr)
+        return None
+
     for back in range(0, 15):
         dd = (base - timedelta(days=back)).strftime("%Y%m%d")
-        try:
-            df = ak.get_cffex_daily(date=dd)
-        except Exception as e:
-            df = None
-        if df is not None and not df.empty:
-            out = {"items": df.to_dict(orient="records"),
+        items = _cffex_csv_daily(dd)
+        if items is None:
+            try:
+                df = ak.get_cffex_daily(date=dd)
+                if df is not None and not df.empty:
+                    items = df.to_dict(orient="records")
+            except Exception as e:
+                items = None
+        if items:
+            out = {"items": items,
                    "update_time": dd,
                    "note": "中金所股指期货日行情（最近交易日 %s）" % dd,
                    "spot": _cffex_spot_quotes()}
