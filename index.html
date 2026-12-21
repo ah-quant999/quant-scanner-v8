@@ -165,7 +165,7 @@ window.__domReadyFns=[];
     <script src="data/MACRO_DATA.js?v=d8c21cec2d" defer></script>
     <!-- 🔮 2026-10-05 主人令：未来预测子TAB（牛转熊指标观测台）数据，gen_market_thermo.py 日更 -->
     <script src="data/MARKET_THERMO.js?v=d85c1f2d0f" defer></script>
-    <script src="data/OPTION_VOL.js?v=e3c04e3588" defer></script><!-- 🌡 波动率温度计（2026-12-18 主人令「这个很好，就这么做」：上交所官方平值IV+沪深PCR） -->
+    <script src="data/OPTION_VOL.js?v=161902d7da" defer></script><!-- 🌡 波动率温度计（2026-12-18 主人令「这个很好，就这么做」：上交所官方平值IV+沪深PCR） -->
     <script src="data/MACRO_BRIEF.js?v=ab46108c0d" defer></script>
     <!-- 🗑 2026-09-30 主人令：「宏观景气背景 · K 型分层」整卡退役（巡检自动化已消亡、09-23 后死数据；生产者/渲染/派发/时窗一并清理，见 git 历史） -->
     <script src="data/NT_DATA.js?v=f1b656daef" defer></script>
@@ -1434,7 +1434,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/LIMIT_UP_HEATMAP.js?v=a0b65d863e" defer></script>
 <!-- 📚 2026-09-16 主人令「放宽，用于累积」：板块周期档案（累积型重要数据，禁止误删）
      记录每个板块的「启动 → 退潮」周期区间，可跨年回查；由 build_sector_cycle_archive.py 派生。 -->
-<script src="data/SECTOR_CYCLE_ARCHIVE.js?v=344469297d" defer></script>
+<script src="data/SECTOR_CYCLE_ARCHIVE.js?v=7c6b67be8a" defer></script>
 <script src="data/LIMIT_UP_BROKEN.js?v=8a77a9224e" defer></script>
 <script src="data/VOLATILITY.js?v=40d96d0994" defer></script>
 <script src="data/CAPITAL_FLOW_DATA.js?v=3a7b795b84" defer></script>
@@ -1447,7 +1447,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/EXPERIMENT.js?v=d41850340c" defer></script>
 <!-- 🆕 2026-12-03 长线池（3 红利ETF + 2 个股）· 每日只更新价格不复排名，gen_longline_pool.py 产出 --><!-- 🔒 持仓数据只在私有控制台加载；公开站不注入（head 闸门判定），避免持仓被公开站直接拉到 -->
 <script>if(window.__V8_OPS__)document.write('<script src="data/LONGLINE_POOL.js?v=2126aa45ae" defer><\/script>');</script><!-- 📈 2026-12-03 超额跟踪（周更）：只含聚合口径不含个券，仍只在控制台加载（与持仓同源，不给公开站） --><script>if(window.__V8_OPS__)document.write('<script src="data/ALPHA_TRACK.js?v=d50267e006" defer><\/script>');</script><script src="data/FINAL_RECOMMEND_DATA.js?v=7d07d2dea3" defer></script><script src="data/FINAL_RECOMMEND_HISTORY.js?v=995f094264" defer></script><!-- 🆕 2026-10-22 主人令「最终推荐的历史记录怎么没了？我要记录每天前3名」：每日 Top3 历史（真实每日选股 dated 快照汇总，gen_final_recommend_history.py 产出） --><script src="data/FINAL_RECOMMEND_BACKTEST.js?v=2fd0542194" defer></script><!-- 🆕 真实信号流回测（gen_final_recommend_backtest.py 每晚随 final_recommend.py 重产；2026-11-08 主人令「用真实算出来的每日股票做回测」：已删除回放归档 FINAL_RECOMMEND_REPLAY.js 引用，本卡直接读真实流） --><!-- 🆕 2026-08-31 阶段 1：v8 选股生命周期跟踪（专家方法论整合：状态机+卖点/买点提示） -->
-<script src="data/V8_POOL_TRACKER.js?v=4644a7ca5f" defer></script>
+<script src="data/V8_POOL_TRACKER.js?v=088bfc595c" defer></script>
     <script src="data/IMA_STRONG_STOCK.js?v=4a611be311" defer></script>
     <script src="data/NATIONAL_TEAM.js?v=91614ccf36" defer></script>
     <script src="data/ETF_FLOW_OBS.js?v=13e3daf337" defer></script><!-- 📈 股票型ETF申赎净流入·观测（2026-12-21 补回：数据标签缺失致卡恒隐身） -->
@@ -1460,7 +1460,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
      原 data/CANDIDATE_BACKTEST.js + data/GOLD_POOL_BACKTEST.js（E 批 backtest_pools.py 产出）
      已连同生成器一起删除 —— 池子是策略的输入宇宙，无买卖点，拿 T+1 胜率考核即误导
      （实测该数据曾被当成「低绩效策略」提请下架）。 -->
-    <script src="data/FACTOR_LAB.js?v=41c887755b" defer></script>
+    <script src="data/FACTOR_LAB.js?v=8cc16b92e4" defer></script>
 <!-- 🔴 2026-10-06 CN runner2号机的工程师：ALGO_TRACK.js 经全文件审计为「全局零读取」死注入（renderLifeBacktests 实际读 window.IMA_STRONG_BACKTEST，非 ALGO_TRACK；上方 2026-09-16 注释「回测页需要它」与实证不符）⇒ 移除前端 script 注入。生成管线与后端监控见 ALGO_TRACK 类处理（护栏：非孤立死注入前不擅删管线）。 -->
 <script src="data/ETF_PULSE.js?v=168982d667" defer></script>
 <script src="data/ETF_DAILY_MONITOR.js?v=8ab4111a0d" defer></script>
@@ -1487,7 +1487,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/HB_XIAOJIU.js?v=b3c45c4d2d" defer></script>
     <script src="data/AUDIT_TRAIL.js?v=b821783854" defer></script>
 <script src="data/HEALTH_CHECK.js?v=cf88d9a1ac" defer></script>
-    <script src="data/COMMODITY_ELASTICITY.js?v=d93ecf57cb" defer></script>
+    <script src="data/COMMODITY_ELASTICITY.js?v=0f2f50b26f" defer></script>
     <!-- 🌊 2026-11-22 主人令：康波周期观测卡（中国经济 × A股）数据源，gen_kondratiev.py 真实计算；2026-11-22 二次令迁至「观测平台>未来预测」第③层 -->
     <script src="data/KONDRATIEV.js?v=0d58608fdf" defer></script>
     <!-- 📊 2026-11-23 10:00 主人打包令·任务A：增持榜回测数据源，gen_shareholder_increase_backtest.py 上游全量增持公告真实回测 -->
@@ -1499,7 +1499,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
     <script src="data/CITIC_PE_THERMO.js?v=aacda0d5e8" defer></script>
     <script src="data/CITIC_PE_BACKTEST.js?v=17d3badc56" defer></script>
     <!-- 2026-09-09 / 2026-09-13 主人令：A股指数估值分位 + 价格中枢 合并为「A股指数观测」卡（暂未上架·大盘观测） -->
-    <script src="data/VALUATION_PERCENTILE.js?v=ae00c0a762" defer></script>
+    <script src="data/VALUATION_PERCENTILE.js?v=44fa560bee" defer></script>
     <!-- 🛡 2026-11-21 主人令「哪些卡没更新·一劳永逸修复」：回撤闸/策略跨期验证 生成器已挂 E 批链尾，
          data/*.js 恢复真实日更（下方 defer 标签线上文件会覆盖内联冻结快照；内联仅作文件缺失时兜底） -->
     <script src="data/RISK_GUARD.js?v=114f835a0d" defer></script>
@@ -2194,13 +2194,13 @@ window.STRATEGY_WALKFORWARD = {
     </script>
     <!-- 🔧 2026-09-30 23:0x CN runner2号机的工程师：补 INDEX_VALUE_FRAMEWORK 注入（建卡漏注入=恒 undefined
          ⇒ 卡上「最新价/门控/120日中枢/短长趋势」四列全为「—」，而线上文件本身有数据）。 -->
-    <script src="data/INDEX_VALUE_FRAMEWORK.js?v=73d62de2cf" defer></script>
+    <script src="data/INDEX_VALUE_FRAMEWORK.js?v=187cbf24b4" defer></script>
     <!-- 2026-09-09 / 2026-09-13 主人令：A股指数估值分位 + 价格中枢 合并为「A股指数观测」卡（暂未上架·大盘观测） -->
     <!-- 🆕 2026-09-19 主人令（CN runner2号机的工程师）：跨期验证 真值（verdict / IR_跨期 / 跑赢基准率），
          供「🧮 每日指标计算」卡读 P5 段闸门真值（指标库页唯一消费者）。
          映射见 update_v8.py DATA_SOURCES: factor_walkforward.json → FACTOR_WALKFORWARD。 -->
     <script src="data/FACTOR_WALKFORWARD.js?v=99b786ea48" defer></script>
-    <script src="data/SENTIMENT_CYCLE.js?v=8d632bc4df" defer></script>
+    <script src="data/SENTIMENT_CYCLE.js?v=f4863d33ac" defer></script>
     <!-- 🗑 2026-11-30 主人令：政策事件路径卡已删 ⇒ data/INDEX_HISTORY.js 注入一并摘除（原仅本卡消费）。 -->
     <script src="data/STOCK_MOMENTUM_STATE.js?v=ce9246740e" defer></script>
     <script src="data/STOCK_MOMENTUM_STATE_V2.js?v=b2f4ddfafd" defer></script>
@@ -21155,7 +21155,7 @@ window.__renderV8CalToday();
   try{ window._v8ResUrl = _v8ResUrl; }catch(e){}
   var BIG=[
     {name:'STOCK_LIST',    url:'data/STOCK_LIST.js?v=d94a35a52b', fallbacks:[A2_CDN+'STOCK_LIST.js']},
-    {name:'STOCK_QUOTE',   url:'data/STOCK_QUOTE.js?v=9e3179e8ee', fallbacks:[A2_CDN+'STOCK_QUOTE.js']},
+    {name:'STOCK_QUOTE',   url:'data/STOCK_QUOTE.js?v=03f5311c9f', fallbacks:[A2_CDN+'STOCK_QUOTE.js']},
     {name:'LHB_HISTORY',   url:'data/LHB_HISTORY.js?v=b0d61618d6', fallbacks:[A2_CDN+'LHB_HISTORY.js']}
   ];
   function loadOne(item, done){
