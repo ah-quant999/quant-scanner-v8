@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20 08:58:27",
- "update_time": "2026-12-20 08:58:27",
+ "generated": "2026-12-21 22:05:20",
+ "update_time": "2026-12-21 22:05:20",
  "card": "最终推荐 · Top5",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
@@ -25,116 +25,116 @@
  ],
  "signal_source": "raw_data/history/final_recommend_YYYYMMDD.json（算法链每日真实选股的 dated 快照归档 —— 真实信号流口径，非历史规则回放）",
  "attribution_rule": "update_time 小时 < 9 归前一自然日（与闸门 _NIGHT_CUT 同源）；同一入场日的多个归档版本只认最新版（旧版视为被刷新替代），杜绝周末/国庆重跑双计",
- "versions_total": 45,
- "versions_superseded": 12,
- "versions_no_entry": 3,
+ "versions_total": 46,
+ "versions_superseded": 14,
+ "versions_no_entry": 1,
  "signals_missing_kline": 0,
- "total_signals": 62,
- "signal_days": 24,
- "signal_date_range": "2026-11-02 ~ 2026-12-18",
- "kline_calendar_range": "2023-07-07 ~ 2026-12-18",
+ "total_signals": 64,
+ "signal_days": 31,
+ "signal_date_range": "2026-11-02 ~ 2026-12-21",
+ "kline_calendar_range": "2023-07-07 ~ 2026-12-21",
  "periods": {
   "1d": {
-   "samples": 58,
+   "samples": 54,
    "immature": false,
-   "win": 26,
-   "loss": 32,
-   "win_rate": 44.8,
-   "avg_return": 0.47,
-   "median_return": -0.67,
-   "best_return": 21.84,
-   "worst_return": -9.25,
-   "max_drawdown": -1.27,
-   "bench_avg_return": 0.2159,
-   "bench_win_rate": 46.15,
-   "bench_days": 23
+   "win": 23,
+   "loss": 31,
+   "win_rate": 42.6,
+   "avg_return": -0.03,
+   "median_return": -0.81,
+   "best_return": 16.17,
+   "worst_return": -7.29,
+   "max_drawdown": -1.2,
+   "bench_avg_return": -0.0388,
+   "bench_win_rate": 42.77,
+   "bench_days": 29
   },
   "2d": {
-   "samples": 55,
+   "samples": 51,
    "immature": false,
-   "win": 22,
-   "loss": 33,
-   "win_rate": 40.0,
-   "avg_return": 0.56,
+   "win": 20,
+   "loss": 31,
+   "win_rate": 39.2,
+   "avg_return": -0.2,
    "median_return": -0.3,
-   "best_return": 34.03,
-   "worst_return": -18.35,
-   "max_drawdown": -2.78,
-   "bench_avg_return": 0.7994,
-   "bench_win_rate": 52.72,
-   "bench_days": 22
+   "best_return": 21.56,
+   "worst_return": -8.39,
+   "max_drawdown": -2.55,
+   "bench_avg_return": 0.2239,
+   "bench_win_rate": 47.39,
+   "bench_days": 28
   },
   "3d": {
-   "samples": 52,
+   "samples": 49,
    "immature": false,
-   "win": 29,
+   "win": 26,
    "loss": 23,
-   "win_rate": 55.8,
-   "avg_return": 1.23,
-   "median_return": 0.24,
-   "best_return": 32.04,
-   "worst_return": -13.14,
-   "max_drawdown": -3.53,
-   "bench_avg_return": 1.2808,
-   "bench_win_rate": 53.39,
-   "bench_days": 21
+   "win_rate": 53.1,
+   "avg_return": 0.16,
+   "median_return": 0.01,
+   "best_return": 17.57,
+   "worst_return": -9.5,
+   "max_drawdown": -3.33,
+   "bench_avg_return": 0.3283,
+   "bench_win_rate": 47.06,
+   "bench_days": 27
   },
   "5d": {
-   "samples": 48,
+   "samples": 45,
    "immature": false,
-   "win": 24,
-   "loss": 24,
-   "win_rate": 50.0,
-   "avg_return": 2.12,
-   "median_return": -0.14,
-   "best_return": 55.17,
-   "worst_return": -15.3,
-   "max_drawdown": -5.15,
-   "bench_avg_return": 2.0655,
-   "bench_win_rate": 55.72,
-   "bench_days": 19
+   "win": 22,
+   "loss": 23,
+   "win_rate": 48.9,
+   "avg_return": 0.9,
+   "median_return": -0.32,
+   "best_return": 23.31,
+   "worst_return": -10.44,
+   "max_drawdown": -4.61,
+   "bench_avg_return": 0.1431,
+   "bench_win_rate": 46.15,
+   "bench_days": 25
   },
   "10d": {
-   "samples": 34,
+   "samples": 30,
    "immature": false,
-   "win": 19,
-   "loss": 15,
-   "win_rate": 55.9,
-   "avg_return": 2.37,
+   "win": 17,
+   "loss": 13,
+   "win_rate": 56.7,
+   "avg_return": 2.67,
    "median_return": 0.69,
-   "best_return": 30.54,
-   "worst_return": -32.41,
-   "max_drawdown": -10.89,
-   "bench_avg_return": 2.9071,
-   "bench_win_rate": 55.4,
-   "bench_days": 14
+   "best_return": 25.38,
+   "worst_return": -9.3,
+   "max_drawdown": -8.46,
+   "bench_avg_return": 0.3969,
+   "bench_win_rate": 46.9,
+   "bench_days": 20
   },
   "20d": {
-   "samples": 13,
+   "samples": 8,
    "immature": false,
-   "win": 8,
-   "loss": 5,
-   "win_rate": 61.5,
-   "avg_return": -0.13,
-   "median_return": 2.88,
-   "best_return": 35.53,
-   "worst_return": -32.0,
-   "max_drawdown": -24.93,
-   "bench_avg_return": 3.4674,
-   "bench_win_rate": 52.69,
-   "bench_days": 6
+   "win": 6,
+   "loss": 2,
+   "win_rate": 75.0,
+   "avg_return": 5.59,
+   "median_return": 8.3,
+   "best_return": 22.06,
+   "worst_return": -13.95,
+   "max_drawdown": -16.81,
+   "bench_avg_return": 0.9369,
+   "bench_win_rate": 44.18,
+   "bench_days": 11
   },
   "30d": {
-   "samples": 6,
+   "samples": 1,
    "immature": false,
-   "win": 1,
-   "loss": 5,
-   "win_rate": 16.7,
-   "avg_return": -8.38,
-   "median_return": -19.7,
-   "best_return": 61.27,
-   "worst_return": -32.0,
-   "max_drawdown": -39.8
+   "win": 0,
+   "loss": 1,
+   "win_rate": 0.0,
+   "avg_return": -10.12,
+   "median_return": -10.12,
+   "best_return": -10.12,
+   "worst_return": -10.12,
+   "max_drawdown": -41.11
   },
   "45d": {
    "samples": 0,
@@ -209,75 +209,431 @@
    "max_drawdown": null
   }
  },
+ "periods_short": {
+  "1d": {
+   "samples": 1,
+   "immature": false,
+   "win": 1,
+   "loss": 0,
+   "win_rate": 100.0,
+   "avg_return": 1.88,
+   "median_return": 1.88,
+   "best_return": 1.88,
+   "worst_return": 1.88,
+   "max_drawdown": 0.0,
+   "bench_avg_return": -0.6977,
+   "bench_win_rate": 35.77,
+   "bench_days": 8
+  },
+  "2d": {
+   "samples": 1,
+   "immature": false,
+   "win": 0,
+   "loss": 1,
+   "win_rate": 0.0,
+   "avg_return": -1.24,
+   "median_return": -1.24,
+   "best_return": -1.24,
+   "worst_return": -1.24,
+   "max_drawdown": -3.06,
+   "bench_avg_return": -0.962,
+   "bench_win_rate": 38.15,
+   "bench_days": 8
+  },
+  "3d": {
+   "samples": 1,
+   "immature": false,
+   "win": 1,
+   "loss": 0,
+   "win_rate": 100.0,
+   "avg_return": 3.56,
+   "median_return": 3.56,
+   "best_return": 3.56,
+   "worst_return": 3.56,
+   "max_drawdown": -3.06,
+   "bench_avg_return": -1.5989,
+   "bench_win_rate": 35.23,
+   "bench_days": 8
+  },
+  "5d": {
+   "samples": 1,
+   "immature": false,
+   "win": 1,
+   "loss": 0,
+   "win_rate": 100.0,
+   "avg_return": 10.96,
+   "median_return": 10.96,
+   "best_return": 10.96,
+   "worst_return": 10.96,
+   "max_drawdown": -3.06,
+   "bench_avg_return": -3.9992,
+   "bench_win_rate": 26.59,
+   "bench_days": 8
+  },
+  "10d": {
+   "samples": 1,
+   "immature": false,
+   "win": 1,
+   "loss": 0,
+   "win_rate": 100.0,
+   "avg_return": 9.22,
+   "median_return": 9.22,
+   "best_return": 9.22,
+   "worst_return": 9.22,
+   "max_drawdown": -13.62,
+   "bench_avg_return": -6.0,
+   "bench_win_rate": 21.95,
+   "bench_days": 8
+  },
+  "20d": {
+   "samples": 1,
+   "immature": false,
+   "win": 0,
+   "loss": 1,
+   "win_rate": 0.0,
+   "avg_return": -13.95,
+   "median_return": -13.95,
+   "best_return": -13.95,
+   "worst_return": -13.95,
+   "max_drawdown": -41.11,
+   "bench_avg_return": -1.7028,
+   "bench_win_rate": 34.97,
+   "bench_days": 8
+  },
+  "30d": {
+   "samples": 1,
+   "immature": false,
+   "win": 0,
+   "loss": 1,
+   "win_rate": 0.0,
+   "avg_return": -10.12,
+   "median_return": -10.12,
+   "best_return": -10.12,
+   "worst_return": -10.12,
+   "max_drawdown": -41.11
+  },
+  "45d": {
+   "samples": 0,
+   "immature": true,
+   "win": null,
+   "loss": null,
+   "win_rate": null,
+   "avg_return": null,
+   "median_return": null,
+   "best_return": null,
+   "worst_return": null,
+   "max_drawdown": null
+  },
+  "60d": {
+   "samples": 0,
+   "immature": true,
+   "win": null,
+   "loss": null,
+   "win_rate": null,
+   "avg_return": null,
+   "median_return": null,
+   "best_return": null,
+   "worst_return": null,
+   "max_drawdown": null
+  },
+  "75d": {
+   "samples": 0,
+   "immature": true,
+   "win": null,
+   "loss": null,
+   "win_rate": null,
+   "avg_return": null,
+   "median_return": null,
+   "best_return": null,
+   "worst_return": null,
+   "max_drawdown": null
+  },
+  "90d": {
+   "samples": 0,
+   "immature": true,
+   "win": null,
+   "loss": null,
+   "win_rate": null,
+   "avg_return": null,
+   "median_return": null,
+   "best_return": null,
+   "worst_return": null,
+   "max_drawdown": null
+  },
+  "180d": {
+   "samples": 0,
+   "immature": true,
+   "win": null,
+   "loss": null,
+   "win_rate": null,
+   "avg_return": null,
+   "median_return": null,
+   "best_return": null,
+   "worst_return": null,
+   "max_drawdown": null
+  },
+  "250d": {
+   "samples": 0,
+   "immature": true,
+   "win": null,
+   "loss": null,
+   "win_rate": null,
+   "avg_return": null,
+   "median_return": null,
+   "best_return": null,
+   "worst_return": null,
+   "max_drawdown": null
+  }
+ },
+ "periods_midlong": {
+  "1d": {
+   "samples": 53,
+   "immature": false,
+   "win": 22,
+   "loss": 31,
+   "win_rate": 41.5,
+   "avg_return": -0.07,
+   "median_return": -0.83,
+   "best_return": 16.17,
+   "worst_return": -7.29,
+   "max_drawdown": -1.22,
+   "bench_avg_return": 0.2122,
+   "bench_win_rate": 45.44,
+   "bench_days": 21
+  },
+  "2d": {
+   "samples": 50,
+   "immature": false,
+   "win": 20,
+   "loss": 30,
+   "win_rate": 40.0,
+   "avg_return": -0.18,
+   "median_return": -0.3,
+   "best_return": 21.56,
+   "worst_return": -8.39,
+   "max_drawdown": -2.54,
+   "bench_avg_return": 0.6983,
+   "bench_win_rate": 51.09,
+   "bench_days": 20
+  },
+  "3d": {
+   "samples": 48,
+   "immature": false,
+   "win": 25,
+   "loss": 23,
+   "win_rate": 52.1,
+   "avg_return": 0.09,
+   "median_return": 0.01,
+   "best_return": 17.57,
+   "worst_return": -9.5,
+   "max_drawdown": -3.33,
+   "bench_avg_return": 1.1398,
+   "bench_win_rate": 52.05,
+   "bench_days": 19
+  },
+  "5d": {
+   "samples": 44,
+   "immature": false,
+   "win": 21,
+   "loss": 23,
+   "win_rate": 47.7,
+   "avg_return": 0.67,
+   "median_return": -0.34,
+   "best_return": 23.31,
+   "worst_return": -10.44,
+   "max_drawdown": -4.65,
+   "bench_avg_return": 2.0924,
+   "bench_win_rate": 55.35,
+   "bench_days": 17
+  },
+  "10d": {
+   "samples": 29,
+   "immature": false,
+   "win": 16,
+   "loss": 13,
+   "win_rate": 55.2,
+   "avg_return": 2.44,
+   "median_return": 0.53,
+   "best_return": 25.38,
+   "worst_return": -9.3,
+   "max_drawdown": -8.29,
+   "bench_avg_return": 4.6614,
+   "bench_win_rate": 63.53,
+   "bench_days": 12
+  },
+  "20d": {
+   "samples": 7,
+   "immature": false,
+   "win": 6,
+   "loss": 1,
+   "win_rate": 85.7,
+   "avg_return": 8.38,
+   "median_return": 10.25,
+   "best_return": 22.06,
+   "worst_return": -10.43,
+   "max_drawdown": -13.34
+  },
+  "30d": {
+   "samples": 0,
+   "immature": true,
+   "win": null,
+   "loss": null,
+   "win_rate": null,
+   "avg_return": null,
+   "median_return": null,
+   "best_return": null,
+   "worst_return": null,
+   "max_drawdown": null
+  },
+  "45d": {
+   "samples": 0,
+   "immature": true,
+   "win": null,
+   "loss": null,
+   "win_rate": null,
+   "avg_return": null,
+   "median_return": null,
+   "best_return": null,
+   "worst_return": null,
+   "max_drawdown": null
+  },
+  "60d": {
+   "samples": 0,
+   "immature": true,
+   "win": null,
+   "loss": null,
+   "win_rate": null,
+   "avg_return": null,
+   "median_return": null,
+   "best_return": null,
+   "worst_return": null,
+   "max_drawdown": null
+  },
+  "75d": {
+   "samples": 0,
+   "immature": true,
+   "win": null,
+   "loss": null,
+   "win_rate": null,
+   "avg_return": null,
+   "median_return": null,
+   "best_return": null,
+   "worst_return": null,
+   "max_drawdown": null
+  },
+  "90d": {
+   "samples": 0,
+   "immature": true,
+   "win": null,
+   "loss": null,
+   "win_rate": null,
+   "avg_return": null,
+   "median_return": null,
+   "best_return": null,
+   "worst_return": null,
+   "max_drawdown": null
+  },
+  "180d": {
+   "samples": 0,
+   "immature": true,
+   "win": null,
+   "loss": null,
+   "win_rate": null,
+   "avg_return": null,
+   "median_return": null,
+   "best_return": null,
+   "worst_return": null,
+   "max_drawdown": null
+  },
+  "250d": {
+   "samples": 0,
+   "immature": true,
+   "win": null,
+   "loss": null,
+   "win_rate": null,
+   "avg_return": null,
+   "median_return": null,
+   "best_return": null,
+   "worst_return": null,
+   "max_drawdown": null
+  }
+ },
+ "pool_split": {
+  "note": "🆕 12-21 主人令分池回测：horizon=「短线」入 periods_short，其余（含早期未标样本）入 periods_midlong；口径与全量 periods 完全同源，分池样本数之和=全量。样本过小（<5 笔）的档位请勿当结论只当观测。",
+  "short_signals": 8,
+  "midlong_signals": 56
+ },
  "detail": [
-  {
-   "entry_date": "2026-11-02",
-   "code": "603131",
-   "name": "上海沪工",
-   "rank": 1,
-   "src_file": "final_recommend_20261101.json"
-  },
-  {
-   "entry_date": "2026-11-02",
-   "code": "002708",
-   "name": "光洋股份",
-   "rank": 2,
-   "src_file": "final_recommend_20261101.json"
-  },
   {
    "entry_date": "2026-11-02",
    "code": "002149",
    "name": "西部材料",
    "rank": 3,
+   "horizon": "短线",
    "src_file": "final_recommend_20261101.json"
-  },
-  {
-   "entry_date": "2026-11-05",
-   "code": "600261",
-   "name": "阳光照明",
-   "rank": 1,
-   "src_file": "final_recommend_20261104.json"
-  },
-  {
-   "entry_date": "2026-11-05",
-   "code": "002652",
-   "name": "扬子新材",
-   "rank": 2,
-   "src_file": "final_recommend_20261104.json"
   },
   {
    "entry_date": "2026-11-05",
    "code": "002522",
    "name": "浙江众成",
    "rank": 3,
+   "horizon": "短线",
    "src_file": "final_recommend_20261104.json"
-  },
-  {
-   "entry_date": "2026-11-09",
-   "code": "600327",
-   "name": "大东方",
-   "rank": 1,
-   "src_file": "final_recommend_20261108.json"
-  },
-  {
-   "entry_date": "2026-11-09",
-   "code": "601599",
-   "name": "浙文影业",
-   "rank": 2,
-   "src_file": "final_recommend_20261108.json"
   },
   {
    "entry_date": "2026-11-09",
    "code": "600371",
    "name": "万向德农",
    "rank": 3,
+   "horizon": "短线",
    "src_file": "final_recommend_20261108.json"
+  },
+  {
+   "entry_date": "2026-11-10",
+   "code": "600371",
+   "name": "万向德农",
+   "rank": 3,
+   "horizon": "短线",
+   "src_file": "final_recommend_20261109.json"
+  },
+  {
+   "entry_date": "2026-11-11",
+   "code": "600371",
+   "name": "万向德农",
+   "rank": 3,
+   "horizon": "短线",
+   "src_file": "final_recommend_20261110.json"
+  },
+  {
+   "entry_date": "2026-11-12",
+   "code": "600371",
+   "name": "万向德农",
+   "rank": 3,
+   "horizon": "短线",
+   "src_file": "final_recommend_20261111.json"
+  },
+  {
+   "entry_date": "2026-11-13",
+   "code": "600371",
+   "name": "万向德农",
+   "rank": 3,
+   "horizon": "短线",
+   "src_file": "final_recommend_20261112.json"
+  },
+  {
+   "entry_date": "2026-11-16",
+   "code": "600371",
+   "name": "万向德农",
+   "rank": 3,
+   "horizon": "短线",
+   "src_file": "final_recommend_20261115.json"
   },
   {
    "entry_date": "2026-11-18",
    "code": "300666",
    "name": "江丰电子",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261117.json"
   },
   {
@@ -285,6 +641,7 @@
    "code": "688019",
    "name": "安集科技",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261117.json"
   },
   {
@@ -292,6 +649,7 @@
    "code": "688059",
    "name": "华锐精密",
    "rank": 3,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261117.json"
   },
   {
@@ -299,6 +657,7 @@
    "code": "688082",
    "name": "盛美上海",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261118.json"
   },
   {
@@ -306,6 +665,7 @@
    "code": "603938",
    "name": "三孚股份",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261118.json"
   },
   {
@@ -313,6 +673,7 @@
    "code": "688689",
    "name": "银河微电",
    "rank": 3,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261118.json"
   },
   {
@@ -320,6 +681,7 @@
    "code": "603938",
    "name": "三孚股份",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261119.json"
   },
   {
@@ -327,6 +689,7 @@
    "code": "688689",
    "name": "银河微电",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261119.json"
   },
   {
@@ -334,6 +697,7 @@
    "code": "600186",
    "name": "莲花控股",
    "rank": 3,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261119.json"
   },
   {
@@ -341,6 +705,7 @@
    "code": "601211",
    "name": "国泰海通",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261122.json"
   },
   {
@@ -348,6 +713,7 @@
    "code": "601991",
    "name": "大唐发",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261122.json"
   },
   {
@@ -355,6 +721,7 @@
    "code": "603078",
    "name": "江化微",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261123.json"
   },
   {
@@ -362,6 +729,7 @@
    "code": "600999",
    "name": "招商证券",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261123.json"
   },
   {
@@ -369,6 +737,7 @@
    "code": "601211",
    "name": "国泰海通",
    "rank": 3,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261123.json"
   },
   {
@@ -376,6 +745,7 @@
    "code": "600999",
    "name": "招商证券",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261124.json"
   },
   {
@@ -383,6 +753,7 @@
    "code": "601211",
    "name": "国泰海通",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261124.json"
   },
   {
@@ -390,6 +761,7 @@
    "code": "600999",
    "name": "招商证券",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261125.json"
   },
   {
@@ -397,6 +769,7 @@
    "code": "601211",
    "name": "国泰海通",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261125.json"
   },
   {
@@ -404,6 +777,7 @@
    "code": "600838",
    "name": "上海九百",
    "rank": 3,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261125.json"
   },
   {
@@ -411,6 +785,7 @@
    "code": "300900",
    "name": "广联航空",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261126.json"
   },
   {
@@ -418,13 +793,23 @@
    "code": "688158",
    "name": "优刻得",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261126.json"
+  },
+  {
+   "entry_date": "2026-11-30",
+   "code": "688158",
+   "name": "优刻得",
+   "rank": 2,
+   "horizon": "中长线",
+   "src_file": "final_recommend_20261129.json"
   },
   {
    "entry_date": "2026-12-01",
    "code": "600036",
    "name": "招商银行",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261130.json"
   },
   {
@@ -432,6 +817,7 @@
    "code": "603799",
    "name": "华友钴业",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261130.json"
   },
   {
@@ -439,6 +825,7 @@
    "code": "688213",
    "name": "思特威",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261202.json"
   },
   {
@@ -446,6 +833,7 @@
    "code": "300433",
    "name": "蓝思科技",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261202.json"
   },
   {
@@ -453,6 +841,7 @@
    "code": "688411",
    "name": "海博思创",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261203.json"
   },
   {
@@ -460,6 +849,7 @@
    "code": "688036",
    "name": "传音控股",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261203.json"
   },
   {
@@ -467,6 +857,7 @@
    "code": "000776",
    "name": "广发证券",
    "rank": 3,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261203.json"
   },
   {
@@ -474,6 +865,7 @@
    "code": "002311",
    "name": "海大集团",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261206.json"
   },
   {
@@ -481,6 +873,7 @@
    "code": "600406",
    "name": "国电南瑞",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261206.json"
   },
   {
@@ -488,6 +881,7 @@
    "code": "600885",
    "name": "宏发股份",
    "rank": 3,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261206.json"
   },
   {
@@ -495,6 +889,7 @@
    "code": "002311",
    "name": "海大集团",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261207.json"
   },
   {
@@ -502,6 +897,7 @@
    "code": "601088",
    "name": "中国神华",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261207.json"
   },
   {
@@ -509,6 +905,7 @@
    "code": "002311",
    "name": "海大集团",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261208.json"
   },
   {
@@ -516,6 +913,7 @@
    "code": "601939",
    "name": "建设银行",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261208.json"
   },
   {
@@ -523,6 +921,7 @@
    "code": "688018",
    "name": "乐鑫科技",
    "rank": 3,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261208.json"
   },
   {
@@ -530,6 +929,7 @@
    "code": "688018",
    "name": "乐鑫科技",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261209.json"
   },
   {
@@ -537,6 +937,7 @@
    "code": "688036",
    "name": "传音控股",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261209.json"
   },
   {
@@ -544,6 +945,7 @@
    "code": "002311",
    "name": "海大集团",
    "rank": 3,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261209.json"
   },
   {
@@ -551,6 +953,7 @@
    "code": "688059",
    "name": "华锐精密",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261210.json"
   },
   {
@@ -558,6 +961,7 @@
    "code": "688549",
    "name": "中巨芯",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261210.json"
   },
   {
@@ -565,6 +969,7 @@
    "code": "600885",
    "name": "宏发股份",
    "rank": 3,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261210.json"
   },
   {
@@ -572,6 +977,7 @@
    "code": "688059",
    "name": "华锐精密",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261213.json"
   },
   {
@@ -579,6 +985,7 @@
    "code": "600885",
    "name": "宏发股份",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261213.json"
   },
   {
@@ -586,6 +993,7 @@
    "code": "300408",
    "name": "三环集团",
    "rank": 3,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261213.json"
   },
   {
@@ -593,6 +1001,7 @@
    "code": "688059",
    "name": "华锐精密",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261214.json"
   },
   {
@@ -600,6 +1009,7 @@
    "code": "688797",
    "name": "臻宝科技",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261214.json"
   },
   {
@@ -607,6 +1017,7 @@
    "code": "688158",
    "name": "优刻得",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261215.json"
   },
   {
@@ -614,6 +1025,7 @@
    "code": "600885",
    "name": "宏发股份",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261215.json"
   },
   {
@@ -621,6 +1033,7 @@
    "code": "688347",
    "name": "华虹宏力",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261216.json"
   },
   {
@@ -628,6 +1041,7 @@
    "code": "600885",
    "name": "宏发股份",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261216.json"
   },
   {
@@ -635,6 +1049,7 @@
    "code": "300666",
    "name": "江丰电子",
    "rank": 1,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261217.json"
   },
   {
@@ -642,7 +1057,24 @@
    "code": "600885",
    "name": "宏发股份",
    "rank": 2,
+   "horizon": "中长线",
    "src_file": "final_recommend_20261217.json"
+  },
+  {
+   "entry_date": "2026-12-21",
+   "code": "600887",
+   "name": "伊利股份",
+   "rank": 1,
+   "horizon": "中长线",
+   "src_file": "final_recommend_20261220.json"
+  },
+  {
+   "entry_date": "2026-12-21",
+   "code": "601088",
+   "name": "中国神华",
+   "rank": 2,
+   "horizon": "中长线",
+   "src_file": "final_recommend_20261220.json"
   }
  ]
 }

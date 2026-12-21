@@ -1,9 +1,9 @@
 {
-  "DATA": "out",
-  "V8_OUT_DIR": "out",
+  "DATA": "/home/runner/work/quant-scanner-v8/quant-scanner-v8/algorithms/../out",
+  "V8_OUT_DIR": "",
   "guanlan_watchlist": {
     "exists": true,
-    "stocks": 11
+    "stocks": 13
   },
   "guanlan_reports": {
     "exists": true,
@@ -17,6 +17,6 @@
     "科创板成交前100": 101,
     "全市场流动性溢出": 342,
     "港股成交前50": 97,
-    "因子优选": 115
+    "因子优选": 118
   }
 }
