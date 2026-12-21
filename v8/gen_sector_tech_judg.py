@@ -92,7 +92,7 @@ def _make_sw_ssl_ctx():
 
 _SW_SSL_CTX = _make_sw_ssl_ctx()
 
-def fetch_kline_sw(name, retries=2):
+def fetch_kline_sw(name, retries=1):
     """申万官网指数日K兜底 → 与 fetch_kline 同构 [{d,o,c,h,l,v}]（近90日升序）。
     实测直连 200（境外可达）；全量历史返回，截尾 90 根。v=成交额口径（量比为比值，无纲量可径用）。"""
     code = SW_CODE.get(name)
@@ -106,7 +106,7 @@ def fetch_kline_sw(name, retries=2):
             req = urllib.request.Request(
                 SW_TREND_URL + "?swindexcode=" + code + "&period=DAY",
                 headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"})
-            j = json.loads(urllib.request.urlopen(req, timeout=30, context=_SW_SSL_CTX).read().decode("utf-8", "replace"))
+            j = json.loads(urllib.request.urlopen(req, timeout=90, context=_SW_SSL_CTX).read().decode("utf-8", "replace"))
             data = j.get("data") or []
             rows = []
             for rec in data[-90:]:
@@ -622,6 +622,25 @@ def main():
         no_write = True
     boards = load_board_quotes()
     targets = SW31[:limit] if limit else SW31
+    # 🔴 12-21 申万兜底并发预热：push2his 对 runner 端点级屏蔽，日K全靠申万兜底。
+    #    申万 trend API 每请求返回 1999 至今全量历史（≈700KB），runner 跨境单请求
+    #    40-90s，串行 31 个必撞 50min job 闸门（12-21 实测 36min 只出 1/31）。
+    #    改 4 并发预拉进缓存（≈8 批可控在 ~12min 内），主循环兜底秒命中。
+    if targets:
+        from concurrent.futures import ThreadPoolExecutor as _TPE
+        _pre_names = [n for n in targets if SW_CODE.get(n) and n not in _SW_KLINE_CACHE]
+        if _pre_names:
+            def _pre_sw(name):
+                try:
+                    fetch_kline_sw(name, retries=1)
+                except Exception:
+                    pass
+            _t0 = time.time()
+            with _TPE(max_workers=4) as _pool:
+                list(_pool.map(_pre_sw, _pre_names))
+            _ok = sum(1 for n in _pre_names if _SW_KLINE_CACHE.get(n))
+            print("  📡 申万兜底预热: %d/%d 成功, 耗时 %.0fs" % (_ok, len(_pre_names), time.time() - _t0),
+                  file=sys.stderr)
     items = []
     missing = []   # 🔴 2026-12-07：失败清单必须显式留痕（旧版静默 continue → 卡面写31实际只出23）
     done = set()
