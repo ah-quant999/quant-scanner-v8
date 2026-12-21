@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-22 01:17",
- "generated": "2026-12-22 01:17",
+ "update_time": "2026-12-22 01:49",
+ "generated": "2026-12-22 01:49",
  "meta": {
-  "generated": "2026-12-22 01:17",
+  "generated": "2026-12-22 01:49",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 7,
   "days_with_consensus": 0,
@@ -2531,6 +2531,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "301080",
+      "name": "百普赛斯",
+      "change_pct": 19.995,
+      "price": 88.34,
+      "category": "突破"
+     },
+     {
       "code": "002285",
       "name": "世联行",
       "change_pct": 3.07,
@@ -2563,13 +2570,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "金现代",
       "change_pct": 6.175,
       "price": 7.05,
-      "category": "突破"
-     },
-     {
-      "code": "300363",
-      "name": "博腾股份",
-      "change_pct": 3.308,
-      "price": 24.67,
       "category": "突破"
      }
     ],
@@ -3004,6 +3004,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "301080",
+      "name": "百普赛斯",
+      "change_pct": 19.995,
+      "price": 88.34,
+      "category": "短线选股"
+     },
+     {
       "code": "002285",
       "name": "世联行",
       "change_pct": 3.07,
@@ -3036,13 +3043,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "金现代",
       "change_pct": 6.175,
       "price": 7.05,
-      "category": "短线选股"
-     },
-     {
-      "code": "300363",
-      "name": "博腾股份",
-      "change_pct": 3.308,
-      "price": 24.67,
       "category": "短线选股"
      }
     ],
@@ -3125,6 +3125,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
+      "code": "301080",
+      "name": "百普赛斯",
+      "change_pct": 19.995,
+      "price": 88.34,
+      "category": "强势股"
+     },
+     {
       "code": "002285",
       "name": "世联行",
       "change_pct": 3.07,
@@ -3157,13 +3164,6 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "金现代",
       "change_pct": 6.175,
       "price": 7.05,
-      "category": "强势股"
-     },
-     {
-      "code": "300363",
-      "name": "博腾股份",
-      "change_pct": 3.308,
-      "price": 24.67,
       "category": "强势股"
      }
     ]

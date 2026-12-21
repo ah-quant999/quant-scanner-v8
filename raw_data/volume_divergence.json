@@ -1,9 +1,9 @@
 {
- "update_time": "2026-12-21 22:20:21",
+ "update_time": "2026-12-22 01:50:58",
  "data_date": "2026-12-21",
  "universe": {
-  "total": 927,
-  "scanned": 922
+  "total": 930,
+  "scanned": 925
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
@@ -458,21 +458,6 @@
    }
   },
   {
-   "code": "301529",
-   "name": "福赛科技",
-   "case": false,
-   "price": 186.3,
-   "above_ma20": true,
-   "vol_ratio": 0.92,
-   "off_high20": -8.46,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-15",
-    "days_ago": 3,
-    "vol_ratio": 0.811
-   }
-  },
-  {
    "code": "001965",
    "name": "招商公路",
    "case": false,
@@ -503,6 +488,36 @@
    }
   },
   {
+   "code": "603909",
+   "name": "建发合诚",
+   "case": false,
+   "price": 8.44,
+   "above_ma20": true,
+   "vol_ratio": 0.67,
+   "off_high20": -1.97,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-14",
+    "days_ago": 4,
+    "vol_ratio": 0.775
+   }
+  },
+  {
+   "code": "301529",
+   "name": "福赛科技",
+   "case": false,
+   "price": 191.09,
+   "above_ma20": true,
+   "vol_ratio": 0.964,
+   "off_high20": -6.1,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-15",
+    "days_ago": 4,
+    "vol_ratio": 0.811
+   }
+  },
+  {
    "code": "002432",
    "name": "九安医疗",
    "case": false,
@@ -530,6 +545,21 @@
     "date": "2026-12-14",
     "days_ago": 4,
     "vol_ratio": 0.675
+   }
+  },
+  {
+   "code": "600724",
+   "name": "宁波富达",
+   "case": false,
+   "price": 4.4,
+   "above_ma20": true,
+   "vol_ratio": 0.56,
+   "off_high20": -0.9,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-14",
+    "days_ago": 5,
+    "vol_ratio": 0.849
    }
   },
   {
