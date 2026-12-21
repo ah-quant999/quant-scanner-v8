@@ -11,7 +11,7 @@
     { "date": "2026-12-01", "text": "读懂中国国际会议（广州·12/1-3）", "cls": "imp" },
 
     { "date": "2026-12-08", "text": "🇨🇳 中央政治局会议（定调次年经济）", "cls": "imp", "key": "poliburo", "est": true },
-    { "date": "2026-12-10", "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）", "cls": "imp", "key": "cewc", "est": true },
+    { "date": "2026-12-10", "text": "🇨🇳 中央经济工作会议（部署2027年经济工作）", "cls": "imp", "key": "cewc", "est": true },
 
     { "date": "2026-12-22", "text": "🇨🇳 中央农村工作会议", "cls": "imp", "key": "cwec", "est": true },
     { "date": "2026-12-25", "text": "🇨🇳 全国财政工作会议", "cls": "cb", "key": "nfwm", "est": true },
