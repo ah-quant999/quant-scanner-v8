@@ -79,6 +79,7 @@ SW_CODE = {
 BK2SW_NAME = {v: k for k, v in SW31_BK.items()}
 SW_TREND_URL = "https://www.swsresearch.com/institute-sw/api/index_publish/trend/"
 _SW_KLINE_CACHE = {}
+_KL_DEAD = False  # 🔴 12-21 熔断：push2his 全族被封时置 True，后续行业跳过无谓重试直走申万兜底
 
 
 def fetch_kline_sw(name, retries=2):
@@ -240,6 +241,11 @@ def fetch_kline(bk, retries=3):
     """
     if bk in _KLINE_CACHE:
         return _KLINE_CACHE[bk]
+    # 🔴 12-21 熔断分支：首个行业确认 push2his 全败后，后续行业零重试直走申万兜底（省 ~10 分钟）
+    if _KL_DEAD:
+        _sw = fetch_kline_sw(BK2SW_NAME.get(bk, ""))
+        _KLINE_CACHE[bk] = _sw
+        return _sw
     last = None
     for i in range(retries):
         try:
@@ -262,6 +268,7 @@ def fetch_kline(bk, retries=3):
             last = e
         time.sleep(1.2 * (i + 1))
     print("  ⚠️ 板块日K %s 重试%d次仍失败: %s → 申万官网兜底" % (bk, retries, last), file=sys.stderr)
+    globals()["_KL_DEAD"] = True  # 端点级屏蔽已实锤，本运行内不再重试 push2his
     _sw = fetch_kline_sw(BK2SW_NAME.get(bk, ""))
     _KLINE_CACHE[bk] = _sw
     return _sw
