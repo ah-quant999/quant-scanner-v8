@@ -187,7 +187,11 @@ jobs:
           fi
           git commit -q -m "snapshot: 板块资金日内快照 $(TZ=Asia/Shanghai date '+%F %H:%M') CST"
           for i in 1 2 3 4; do
-            git fetch origin >/dev/null 2>&1
+            # 🛡 2026-12-21 修复：裸 git fetch origin 在 hosted runner 上持续 fatal(exit 128)
+            #   （同日实证 4/4 轮：对齐链裸 fetch origin main 成功、本链裸 fetch 全灭，
+            #    bash -e 下首圈 fetch fatal 即杀整步，快照写成功却推不出 ⇒ 主力净额卡空数据）。
+            #   改为限定 refspec（对齐链同款已验证）+ 非致命化（失败交给 rebase/v8_git_push.sh 自行处理）。
+            git fetch origin main >/dev/null 2>&1 || echo "⚠️ fetch 失败（不阻断，rebase/推送步自行同步）"
             # 🛡 2026-09-20 小九：先清「虚拟脏」，否则 rebase 启动前即被拒（同 v8_risk_gauge 根因）
             git checkout -- . 2>/dev/null || true
             if git -c rebase.autoStash=true rebase origin/main >/dev/null 2>&1; then  # 🔴 2026-09-17 阿狸咪：加 autoStash —— 裸 rebase 遇脏树会启动前即被拒，3 次重试全空转
