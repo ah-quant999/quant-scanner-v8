@@ -57,6 +57,66 @@ SW31_BK = {
     "电力设备": "BK1200", "医药生物": "BK1216", "有色金属": "BK0478",
 }
 
+
+# 🔴 2026-12-21 一劳永逸修复（主人令截图「这些都一劳永逸修复」）：
+#   【血证】12-18 起东财 push2his 域名族（板块日K + 资金流日K）对 ubuntu runner 全线
+#   "Remote end closed connection"（clist/push2 仍可达 ⇒ 端点级屏蔽，非全站），
+#   31 行业日K 全败 + 30 分钟 job 超时 ⇒ 板块技术研判卡停更于 12-17 15:00。
+#   【实测】申万宏源研究官网 trend API 直连 200（境外可达，返回 1999 至今全量日K）。
+#   【修法】push2his 日K 失败时自动切申万官网同指标兜底（EMA/分位/压力支撑/量比口径不变，
+#   仅指数源从东财 BK 指数换为申万一级指数，卡面 source 字段如实标注）；
+#   资金流窗口（东财 fflow）不可达时四窗口如实标「资金数据缺失」，绝不冒充「全周期净流出」。
+SW_CODE = {
+    "农林牧渔": "801010", "基础化工": "801030", "钢铁": "801040", "有色金属": "801050",
+    "电子": "801080", "家用电器": "801110", "食品饮料": "801120", "纺织服饰": "801130",
+    "轻工制造": "801140", "医药生物": "801150", "公用事业": "801160", "交通运输": "801170",
+    "房地产": "801180", "商贸零售": "801200", "社会服务": "801210", "综合": "801230",
+    "建筑材料": "801710", "建筑装饰": "801720", "电力设备": "801730", "国防军工": "801740",
+    "计算机": "801750", "传媒": "801760", "通信": "801770", "银行": "801780",
+    "非银金融": "801790", "汽车": "801880", "机械设备": "801890", "煤炭": "801950",
+    "石油石化": "801960", "环保": "801970", "美容护理": "801980",
+}
+BK2SW_NAME = {v: k for k, v in SW31_BK.items()}
+SW_TREND_URL = "https://www.swsresearch.com/institute-sw/api/index_publish/trend/"
+_SW_KLINE_CACHE = {}
+
+
+def fetch_kline_sw(name, retries=2):
+    """申万官网指数日K兜底 → 与 fetch_kline 同构 [{d,o,c,h,l,v}]（近90日升序）。
+    实测直连 200（境外可达）；全量历史返回，截尾 90 根。v=成交额口径（量比为比值，无纲量可径用）。"""
+    code = SW_CODE.get(name)
+    if not code:
+        return []
+    if name in _SW_KLINE_CACHE:
+        return _SW_KLINE_CACHE[name]
+    last = None
+    for i in range(retries):
+        try:
+            req = urllib.request.Request(
+                SW_TREND_URL + "?swindexcode=" + code + "&period=DAY",
+                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"})
+            j = json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace"))
+            data = j.get("data") or []
+            rows = []
+            for rec in data[-90:]:
+                try:
+                    rows.append({"d": str(rec.get("bargaindate"))[:10],
+                                 "o": float(rec.get("openindex")), "c": float(rec.get("closeindex")),
+                                 "h": float(rec.get("maxindex")), "l": float(rec.get("minindex")),
+                                 "v": float(rec.get("bargainamount") or 0)})
+                except (TypeError, ValueError):
+                    continue
+            if rows:
+                _SW_KLINE_CACHE[name] = rows
+                return rows
+            last = RuntimeError("empty sw data")
+        except Exception as e:
+            last = e
+        time.sleep(1.0 * (i + 1))
+    print("  ⚠️ 申万官网日K %s(%s) 失败: %s" % (name, code, last), file=sys.stderr)
+    _SW_KLINE_CACHE[name] = []
+    return []
+
 _KLINE_CACHE = {}
 _FFLOW_CACHE = {}
 
@@ -201,9 +261,10 @@ def fetch_kline(bk, retries=3):
         except Exception as e:
             last = e
         time.sleep(1.2 * (i + 1))
-    print("  ⚠️ 板块日K %s 重试%d次仍失败: %s" % (bk, retries, last), file=sys.stderr)
-    _KLINE_CACHE[bk] = []
-    return []
+    print("  ⚠️ 板块日K %s 重试%d次仍失败: %s → 申万官网兜底" % (bk, retries, last), file=sys.stderr)
+    _sw = fetch_kline_sw(BK2SW_NAME.get(bk, ""))
+    _KLINE_CACHE[bk] = _sw
+    return _sw
 
 
 def fetch_fflow(bk):
@@ -373,7 +434,9 @@ def analyze(name, q):
         fund_verdict = "全周期净流出"
     else:
         fund_verdict = "资金偏弱（%d/4 窗口为正）" % pos_n
-
+    if not ff:
+        # 🔴 2026-12-21：push2his fflow 不可达时如实标缺失——旧逻辑空列表 pos_n=0 会误判「全周期净流出」
+        fund_verdict = "资金数据缺失（东财历史端点不可达）"
     # 依据句式（展开项）：四项判定 + 斐波那契压力支撑（前缀格式被 judge_points 的 ❌/✅ 匹配依赖，不可改）
     def tick(ok, txt):
         return ("✅" if ok else "❌") + txt
@@ -615,7 +678,7 @@ def main():
         #    徽章恒显盘后口径（今日/昨日 15:00），盘中误触发亦不污染。
         "update_time": _data_date + " 15:00:00",
         "data_date": _data_date,
-        "source": "东方财富行业板块日K+资金流日K（90.BKxxxx，云端；clist不可达时静态BK兜底）",
+        "source": "东财板块日K/资金流（90.BKxxxx）；push2his不可达时日K自动切申万官网指数兜底（EMA/分位口径不变），资金窗口缺失如实标注",
         "universe": "东财行业板块31（映射申万一级），点位为东财 BK 板块指数、非申万一级指数点位",
         "grading": "共振置信度：资金(net>0且涨>0)+趋势(EMA多头>=2)+位置(近60日分位>=70%)+量价(5日量比>=1.1)，4项=L4/3=L3/2=L2/<=1=L1；否决项=收盘跌破EMA20直接降一档（L1不再降）",
         "ema_bull_rule": "align_v2（2026-12-07 起）：①EMA3>EMA7 ②EMA7>EMA20 ③EMA20较前值上行，各计1分；旧版「EMA≥前一日收盘」已废止（该判据下 EMA20 恒滞后，3/3 几不可能）",
