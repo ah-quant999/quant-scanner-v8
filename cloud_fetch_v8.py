@@ -5332,13 +5332,25 @@ def _audit_holiday_authority(y, m):
 # ══════════════════════════════════════════════════════════════════════
 _CAL_CONFIRM_CACHE = None
 
-# key → (标题正则, 展示名)；与 calendar_seed.json 的 "key" 字段一一对应
+# key → (标题正则, 展示名, 正文会议名正则)；与 calendar_seed.json 的 "key" 字段一一对应
+# 🔴 2026-12-21 主人令「这个是确定无误的吗？」（中央经济工作会议被 12-21 解读稿顶成「今日」）：
+#   旧正则只认「标题含会议名」——解码/解读/侧记/学习贯彻稿全命中，会议日期被当天评论稿
+#   逐日顶成 12-18→12-19→12-20→12-21「今天」。现只认官方通稿句式：
+#   「X会议(在/于)(北京/京)?举行/召开」锚定开头且后接空格或结尾；
+#   再加 _CAL_BAD_TITLE 黑名单，评论/解读/学习体会类标题一律不认。
 _CAL_TRACK = [
-    ("poliburo", r"中央政治局(召开|会议)", "中央政治局会议"),
-    ("cewc",     r"中央经济工作会议",      "中央经济工作会议"),
-    ("cwec",     r"中央农村工作会议",      "中央农村工作会议"),
-    ("nfwm",     r"全国财政工作会议",      "全国财政工作会议"),
+    ("poliburo", r"^(?:中共中央)?政治局(?:召开)?会议.*(?:经济工作|经济形势)", "中央政治局会议", r"中央政治局(?:召开)?会议"),
+    ("cewc",     r"^中央经济工作会议(?:在|于)?(?:北京)?(?:举行|召开)(?:\s|　|$)", "中央经济工作会议", r"中央经济工作会议"),
+    ("cwec",     r"^中央农村工作会议(?:在|于)?(?:北京|京)?(?:召开|举行)(?:\s|　|$)", "中央农村工作会议", r"中央农村工作会议"),
+    ("nfwm",     r"^全国财政工作会议(?:在|于)?(?:北京)?(?:召开|举行)(?:\s|　|$)", "全国财政工作会议", r"全国财政工作会议"),
 ]
+
+# 非官方通稿字样（评论/解读/学习体会……一律不用于锁定会议日期）
+_CAL_BAD_TITLE = re.compile(
+    r"解码|解读|侧记|学习贯彻|传达学习|精神|热议|反响|评论|述评|社论|观察|访谈|综述|"
+    r"一图|速览|问答|专家|要点|聚焦|盘点|回眸|体会|举措|看点|图解|数读|海报|长图|"
+    r"微评|快评|时评|系列|深度|前瞻|展望|如何看|怎么看|何深意|新提法|重磅|独家"
+)
 
 
 def _cal_confirm_path():
@@ -5374,23 +5386,47 @@ def _cal_news_feed():
     return out
 
 
-def _cal_body_range(url):
-    """从通稿正文抽「12月10日至11日」→ (月, 起日, 止日)；单日则止日 None；抽不到 → None。"""
+def _cal_body_range(url, name_pat=None, src_date=None):
+    """从通稿正文抽会议起止日 → (月, 起日, 止日|None)；抽不到 → None。
+
+    🔴 2026-12-21 主人令「这个是确定无误的吗？」修复：
+      旧实现全文抓第一处「X月X日至Y日」、再不行抓第一处「X月X日」——
+      评论稿/解读稿里的发稿日或无关日期区间都会覆盖会议日期
+      （12-18~12-21 中央经济工作会议被解读/学习贯彻稿连续改到 12-18/19/20/21）。
+      现只认与会议名相邻的日期句：① 会议名…X月X日至Y日  ② X月X日至Y日…会议名
+      ③ 会议名 X日至Y日（月份取「新华社北京X月Y日电」电头或发稿月）。"""
     try:
         h = _cal_get(url, timeout=10).decode("utf-8", "replace")
     except Exception:
         return None
     h = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", h, flags=re.I)
     txt = re.sub(r"<[^>]+>", "", h)
-    m = re.search(r"(\d{1,2})月(\d{1,2})日\s*(?:至|到|-|—|－)\s*(?:(\d{1,2})月)?(\d{1,2})日", txt)
+    pat = name_pat or r"(?:中央经济工作会议|中央农村工作会议|中央政治局(?:召开)?会议|全国财政工作会议)"
+    rng = r"(\d{1,2})月(\d{1,2})日\s*(?:至|到|-|—|－)\s*(?:(\d{1,2})月)?(\d{1,2})日"
+    # 举行/召开 必须紧跟宾语（句读/空白收尾）——「召开的研讨会」这类评论句不算
+    _tail = r"(?:在|于)?(?:北京|京)?(?:举行|召开)(?=[。，,；;\s])"
+    # ① 通稿标准句：中央经济工作会议12月9日至10日在北京举行。
+    m = re.search(pat + r"[^。]{0,12}?" + rng + _tail, txt)
+    # ② 倒装句：12月9日至10日，中央经济工作会议在北京举行。
+    if not m:
+        m = re.search(rng + r"[^。]{0,10}?" + pat + _tail, txt)
     if m:
         return int(m.group(1)), int(m.group(2)), int(m.group(4))
-    m = re.search(r"(\d{1,2})月(\d{1,2})日", txt)
-    if m:
-        return int(m.group(1)), int(m.group(2)), None
+    # ③ 月份省略句式：「中央农村工作会议17日至18日在北京召开」→ 月份取电头/发稿月
+    m3 = re.search(pat + r"[^。]{0,10}?(\d{1,2})日\s*(?:至|到|-|—|－)\s*(\d{1,2})日" + _tail, txt)
+    if m3:
+        mm = None
+        mh = re.search(r"(\d{1,2})月(\d{1,2})日电", txt)
+        if mh:
+            mm = int(mh.group(1))
+        elif src_date:
+            try:
+                mm = int(str(src_date)[5:7])
+            except Exception:
+                mm = None
+        if mm and 1 <= mm <= 12:
+            return mm, int(m3.group(1)), int(m3.group(2))
     return None
-
-
 def _cal_probe_confirm(force=False):
     """探测四大会议官方通稿 → 合并写入 raw_data/v8_cal_confirm.json。
 
@@ -5418,16 +5454,16 @@ def _cal_probe_confirm(force=False):
 
     today_s = now_cst().strftime("%Y-%m-%d")
     changed = False
-    for key, pat, label in _CAL_TRACK:
+    for key, pat, label, name_pat in _CAL_TRACK:
         rx = re.compile(pat)
-        cands = sorted([x for x in feed if x[0] and rx.search(x[1])],
+        cands = sorted([x for x in feed if x[0] and rx.search(x[1]) and not _CAL_BAD_TITLE.search(x[1])],
                        key=lambda t: t[0], reverse=True)
         if not cands:
             continue
         src_date, title, url = cands[0]
         if not re.match(r"^\d{4}-\d{2}-\d{2}$", src_date):
             continue
-        rng = _cal_body_range(url) if url else None
+        rng = _cal_body_range(url, name_pat, src_date) if url else None
         rec = {"label": label, "title": title, "src_date": src_date,
                "url": url, "checked": today_s}
         if rng:
@@ -5438,10 +5474,15 @@ def _cal_probe_confirm(force=False):
                 yr -= 1
             elif int(src_date[5:7]) - mm >= 6:
                 yr += 1
-            rec["date"] = f"{yr:04d}-{mm:02d}-{d1:02d}"
-            if d2 and d2 >= d1:
-                rec["end"] = f"{yr:04d}-{mm:02d}-{d2:02d}"
-        else:
+            _d1 = f"{yr:04d}-{mm:02d}-{d1:02d}"
+            # 会议起日不可能晚于通稿发布日 ⇒ 晚于发稿日判为解析污染，弃用
+            if _d1 <= src_date and (not d2 or d2 >= d1):
+                rec["date"] = _d1
+                if d2 and d2 >= d1:
+                    rec["end"] = f"{yr:04d}-{mm:02d}-{d2:02d}"
+            else:
+                rng = None
+        if not rng:
             # 正文抽不到日期 ⇒ 只认通稿发布日，如实标注，不编造起止区间
             rec["date"] = src_date
             rec["date_basis"] = "通稿发布日（正文未解析出起止日）"
