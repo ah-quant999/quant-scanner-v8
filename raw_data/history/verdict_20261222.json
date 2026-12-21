@@ -1,17 +1,17 @@
 {
  "date": "2026-12-21",
- "generated": "2026-12-22 01:51:01",
+ "generated": "2026-12-22 03:38:24",
  "verdict": {
-  "cap_pct": 50,
+  "cap_pct": 30,
   "label": "观"
  },
  "inputs": {
-  "tactic_score": -1,
+  "tactic_score": 0,
   "tactic_exposure": 0.5,
-  "senti_phase": "回暖",
-  "senti_score": 60.0,
-  "zt": 99,
-  "max_ladder": 0,
+  "senti_phase": "狂热",
+  "senti_score": 89.0,
+  "zt": 86,
+  "max_ladder": 4,
   "up": 1607,
   "down": 3459,
   "breadth": 0.3172127911567311,
@@ -27,7 +27,7 @@
    "冰山冷热"
   ]
  },
- "checks_hit": 4,
+ "checks_hit": 5,
  "checks_total": 8,
  "list_gate_ok": true,
  "list_gate_why": "榜单有效",

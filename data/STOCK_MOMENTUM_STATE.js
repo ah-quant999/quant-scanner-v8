@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-22 03:30",
- "generated": "2026-12-22 03:30",
+ "update_time": "2026-12-22 03:38",
+ "generated": "2026-12-22 03:38",
  "meta": {
-  "generated": "2026-12-22 03:30",
+  "generated": "2026-12-22 03:38",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 7,
   "days_with_consensus": 0,
@@ -2454,10 +2454,24 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "688222",
+      "name": "成都先导",
+      "change_pct": 13.323,
+      "price": 35.13,
+      "category": "突破"
+     },
+     {
       "code": "600712",
       "name": "南宁百货",
       "change_pct": 5.49,
       "price": 5.38,
+      "category": "突破"
+     },
+     {
+      "code": "600990",
+      "name": "四创电子",
+      "change_pct": 6.051,
+      "price": 17.35,
       "category": "突破"
      },
      {
@@ -2489,6 +2503,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "300473",
+      "name": "德尔股份",
+      "change_pct": 19.996,
+      "price": 59.89,
+      "category": "突破"
+     },
+     {
       "code": "600977",
       "name": "中国电影",
       "change_pct": 4.501,
@@ -2507,6 +2528,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "中广天择",
       "change_pct": 5.016,
       "price": 16.75,
+      "category": "突破"
+     },
+     {
+      "code": "688131",
+      "name": "皓元医药",
+      "change_pct": 20.0,
+      "price": 108.6,
       "category": "突破"
      },
      {
@@ -2545,31 +2573,17 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "688777",
+      "name": "中控技术",
+      "change_pct": 10.087,
+      "price": 63.3,
+      "category": "突破"
+     },
+     {
       "code": "301234",
       "name": "五洲医疗",
       "change_pct": 5.934,
       "price": 128.9,
-      "category": "突破"
-     },
-     {
-      "code": "000829",
-      "name": "天音控股",
-      "change_pct": 3.738,
-      "price": 7.77,
-      "category": "突破"
-     },
-     {
-      "code": "688139",
-      "name": "海尔生物",
-      "change_pct": 4.028,
-      "price": 34.09,
-      "category": "突破"
-     },
-     {
-      "code": "300830",
-      "name": "金现代",
-      "change_pct": 6.175,
-      "price": 7.05,
       "category": "突破"
      }
     ],
@@ -2747,6 +2761,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "联合光电",
       "change_pct": 3.013,
       "price": 12.99,
+      "category": "加速"
+     },
+     {
+      "code": "688222",
+      "name": "成都先导",
+      "change_pct": 13.323,
+      "price": 35.13,
       "category": "加速"
      }
     ],
@@ -2927,10 +2948,24 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "688222",
+      "name": "成都先导",
+      "change_pct": 13.323,
+      "price": 35.13,
+      "category": "短线选股"
+     },
+     {
       "code": "600712",
       "name": "南宁百货",
       "change_pct": 5.49,
       "price": 5.38,
+      "category": "短线选股"
+     },
+     {
+      "code": "600990",
+      "name": "四创电子",
+      "change_pct": 6.051,
+      "price": 17.35,
       "category": "短线选股"
      },
      {
@@ -2962,6 +2997,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "300473",
+      "name": "德尔股份",
+      "change_pct": 19.996,
+      "price": 59.89,
+      "category": "短线选股"
+     },
+     {
       "code": "600977",
       "name": "中国电影",
       "change_pct": 4.501,
@@ -2980,6 +3022,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "中广天择",
       "change_pct": 5.016,
       "price": 16.75,
+      "category": "短线选股"
+     },
+     {
+      "code": "688131",
+      "name": "皓元医药",
+      "change_pct": 20.0,
+      "price": 108.6,
       "category": "短线选股"
      },
      {
@@ -3018,31 +3067,17 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "688777",
+      "name": "中控技术",
+      "change_pct": 10.087,
+      "price": 63.3,
+      "category": "短线选股"
+     },
+     {
       "code": "301234",
       "name": "五洲医疗",
       "change_pct": 5.934,
       "price": 128.9,
-      "category": "短线选股"
-     },
-     {
-      "code": "000829",
-      "name": "天音控股",
-      "change_pct": 3.738,
-      "price": 7.77,
-      "category": "短线选股"
-     },
-     {
-      "code": "688139",
-      "name": "海尔生物",
-      "change_pct": 4.028,
-      "price": 34.09,
-      "category": "短线选股"
-     },
-     {
-      "code": "300830",
-      "name": "金现代",
-      "change_pct": 6.175,
-      "price": 7.05,
       "category": "短线选股"
      }
     ],
@@ -3055,6 +3090,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
+      "code": "600990",
+      "name": "四创电子",
+      "change_pct": 6.051,
+      "price": 17.35,
+      "category": "强势股"
+     },
+     {
       "code": "300352",
       "name": "ST信源",
       "change_pct": 3.743,
@@ -3083,6 +3125,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
+      "code": "300473",
+      "name": "德尔股份",
+      "change_pct": 19.996,
+      "price": 59.89,
+      "category": "强势股"
+     },
+     {
       "code": "600977",
       "name": "中国电影",
       "change_pct": 4.501,
@@ -3101,6 +3150,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "中广天择",
       "change_pct": 5.016,
       "price": 16.75,
+      "category": "强势股"
+     },
+     {
+      "code": "688131",
+      "name": "皓元医药",
+      "change_pct": 20.0,
+      "price": 108.6,
       "category": "强势股"
      },
      {
@@ -3139,31 +3195,17 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
+      "code": "688777",
+      "name": "中控技术",
+      "change_pct": 10.087,
+      "price": 63.3,
+      "category": "强势股"
+     },
+     {
       "code": "301234",
       "name": "五洲医疗",
       "change_pct": 5.934,
       "price": 128.9,
-      "category": "强势股"
-     },
-     {
-      "code": "000829",
-      "name": "天音控股",
-      "change_pct": 3.738,
-      "price": 7.77,
-      "category": "强势股"
-     },
-     {
-      "code": "688139",
-      "name": "海尔生物",
-      "change_pct": 4.028,
-      "price": 34.09,
-      "category": "强势股"
-     },
-     {
-      "code": "300830",
-      "name": "金现代",
-      "change_pct": 6.175,
-      "price": 7.05,
       "category": "强势股"
      }
     ]
