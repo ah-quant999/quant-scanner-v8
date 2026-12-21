@@ -57,7 +57,9 @@ jobs:
         run: |
           git config user.name "九宝量化·历史归档"
           git config user.email "2814546@qq.com"
-          git add data/FINAL_RECOMMEND_HISTORY.js
+          # 🛡 2026-12-21 修复：聚合器同时重写 raw_data/final_recommend_history.json（update_time=生成时刻），
+          #   原先只提交 data ⇒ raw 每晚被 autostash 吞掉、停留旧时间戳 ⇒ data 比 raw 新（真错位）跨层校验拦部署。
+          git add data/FINAL_RECOMMEND_HISTORY.js raw_data/final_recommend_history.json
           if git diff --cached --quiet; then
             echo "无变化，跳过提交"
           else
