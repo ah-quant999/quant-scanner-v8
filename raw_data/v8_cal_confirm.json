@@ -1,20 +1,20 @@
 {
- "update_time": "2026-12-20 08:46:09",
+ "update_time": "2026-12-21 08:19:40",
  "events": {
   "cewc": {
    "label": "中央经济工作会议",
-   "title": "统筹近中远期，积小胜为大胜 ——论学习贯彻中央经济工作会议精神",
-   "src_date": "2026-12-20",
-   "url": "https://finance.eastmoney.com/news/11383,202612203959794338.html",
-   "checked": "2026-12-20",
-   "date": "2026-12-20"
+   "title": "解码中央经济工作会议丨多元渠道协同发力 促进投资止跌回稳",
+   "src_date": "2026-12-21",
+   "url": "https://finance.eastmoney.com/news/1352,202612213959974468.html",
+   "checked": "2026-12-21",
+   "date": "2026-12-21"
   },
   "cwec": {
    "label": "中央农村工作会议",
-   "title": "中央农村工作会议召开，这些新提法有何深意？",
-   "src_date": "2026-12-19",
-   "url": "https://finance.eastmoney.com/news/11383,202612193959716487.html",
-   "checked": "2026-12-20",
+   "title": "中央农村工作会议定调强农主线 农业上市公司迎发展新机遇",
+   "src_date": "2026-12-21",
+   "url": "https://stock.eastmoney.com/news/11219,202612213959936449.html",
+   "checked": "2026-12-21",
    "date": "2026-12-17",
    "end": "2026-12-18"
   }

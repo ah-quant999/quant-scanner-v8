@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-20 21:46",
+ "update_time": "2026-12-21 08:19",
  "legend": [
   {
    "title": "重要政策",
@@ -354,15 +354,8 @@
     {
      "num": 20,
      "dim": false,
-     "today": true,
-     "events": [
-      {
-       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
-      }
-     ]
+     "today": false,
+     "events": []
     }
    ]
   },
@@ -373,7 +366,7 @@
     {
      "num": 21,
      "dim": false,
-     "today": false,
+     "today": true,
      "events": [
       {
        "text": "LPR利率报价（1年/5年以上）",
@@ -384,6 +377,12 @@
        "text": "🇺🇸 美国领先指标",
        "cls": "us",
        "released": false
+      },
+      {
+       "text": "🇨🇳 中央经济工作会议（定调「十五五」开局）",
+       "cls": "imp",
+       "released": false,
+       "confirmed": true
       }
      ]
     },
