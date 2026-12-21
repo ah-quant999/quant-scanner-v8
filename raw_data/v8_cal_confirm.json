@@ -1,22 +1,34 @@
 {
- "update_time": "2026-12-21 08:19:40",
+ "update_time": "2026-12-21 09:34:36",
  "events": {
+  "poliburo": {
+   "label": "中央政治局会议",
+   "title": "中共中央政治局召开会议 分析研究2027年经济工作 研究部署党风廉政建设和反腐败工作 中共中央总书记习近平主持会议",
+   "src_date": "2026-12-07",
+   "url": "https://www.xinhuanet.com/politics/20261207/926182fb39e54137b7fe30bed5f37653/c.html",
+   "checked": "2026-12-21",
+   "date": "2026-12-07",
+   "date_basis": "新华社通稿：中共中央政治局12月7日召开会议，分析研究2027年经济工作"
+  },
   "cewc": {
    "label": "中央经济工作会议",
-   "title": "解码中央经济工作会议丨多元渠道协同发力 促进投资止跌回稳",
-   "src_date": "2026-12-21",
-   "url": "https://finance.eastmoney.com/news/1352,202612213959974468.html",
+   "title": "中央经济工作会议在北京举行 习近平发表重要讲话",
+   "src_date": "2026-12-10",
+   "url": "https://www.news.cn/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
    "checked": "2026-12-21",
-   "date": "2026-12-21"
+   "date": "2026-12-09",
+   "end": "2026-12-10",
+   "date_basis": "新华社通稿：中央经济工作会议12月9日至10日在北京举行"
   },
   "cwec": {
    "label": "中央农村工作会议",
-   "title": "中央农村工作会议定调强农主线 农业上市公司迎发展新机遇",
-   "src_date": "2026-12-21",
-   "url": "https://stock.eastmoney.com/news/11219,202612213959936449.html",
+   "title": "中央农村工作会议在京召开 习近平对做好“三农”工作作出重要指示",
+   "src_date": "2026-12-18",
+   "url": "https://www.news.cn/politics/20261218/28085a10895043f29d5cbf7fd66ac06c/c.html",
    "checked": "2026-12-21",
    "date": "2026-12-17",
-   "end": "2026-12-18"
+   "end": "2026-12-18",
+   "date_basis": "新华社通稿：中央农村工作会议17日至18日在北京召开"
   }
  }
 }
