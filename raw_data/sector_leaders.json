@@ -1,6 +1,6 @@
 {
   "update_time": "2026-12-22 03:26",
-  "republish_time": "2026-12-22 05:09:45",
+  "republish_time": "2026-12-22 06:32:16",
   "data_date": "2026-12-21",
   "rule_ver": 2,
   "top_n": 5,
@@ -842,42 +842,42 @@
     {
       "name": "电机",
       "bk": "BK1030",
-      "cons_count": 26,
+      "cons_count": 24,
       "leaders": [
         {
           "code": "603370",
           "name": "华新精科",
           "price": 37.2,
           "chg": 8.9,
-          "main_net": 68027606.0
+          "main_net": null
         },
         {
           "code": "003021",
           "name": "兆威机电",
           "price": 110.0,
           "chg": 8.01,
-          "main_net": 270294304.0
+          "main_net": null
         },
         {
           "code": "600416",
           "name": "湘电股份",
           "price": 7.46,
           "chg": 4.92,
-          "main_net": 18538411.0
+          "main_net": null
         },
         {
           "code": "600580",
           "name": "卧龙电驱",
           "price": 23.78,
           "chg": 3.39,
-          "main_net": 25534537.0
+          "main_net": null
         },
         {
           "code": "002892",
           "name": "科力尔",
           "price": 9.17,
           "chg": 3.38,
-          "main_net": 9855788.0
+          "main_net": null
         }
       ],
       "match": "norm"
@@ -885,42 +885,42 @@
     {
       "name": "软件开发",
       "bk": "BK0737",
-      "cons_count": 100,
+      "cons_count": 96,
       "leaders": [
         {
           "code": "300465",
           "name": "高伟达",
           "price": 11.8,
           "chg": 20.04,
-          "main_net": 134046927.0
+          "main_net": null
         },
         {
           "code": "688225",
           "name": "亚信集团",
           "price": 17.86,
           "chg": 20.03,
-          "main_net": 87957992.0
+          "main_net": null
         },
         {
           "code": "688023",
           "name": "安恒信息",
           "price": 55.66,
           "chg": 20.01,
-          "main_net": 60096150.0
+          "main_net": null
         },
         {
           "code": "300229",
           "name": "拓尔思",
           "price": 14.64,
           "chg": 20.0,
-          "main_net": 302647869.0
+          "main_net": null
         },
         {
           "code": "688435",
           "name": "英方软件",
           "price": 31.17,
           "chg": 16.31,
-          "main_net": 30361812.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -928,42 +928,42 @@
     {
       "name": "消费电子",
       "bk": "BK1037",
-      "cons_count": 96,
+      "cons_count": 87,
       "leaders": [
         {
           "code": "300433",
           "name": "蓝思科技",
           "price": 25.96,
           "chg": 11.37,
-          "main_net": 661083974.0
+          "main_net": null
         },
         {
           "code": "002045",
           "name": "国光电器",
           "price": 14.81,
           "chg": 10.03,
-          "main_net": 234484528.0
+          "main_net": null
         },
         {
           "code": "002139",
           "name": "拓邦股份",
           "price": 11.91,
           "chg": 9.97,
-          "main_net": 285607013.0
+          "main_net": null
         },
         {
           "code": "301491",
           "name": "汉桑科技",
           "price": 39.15,
           "chg": 8.33,
-          "main_net": 24222441.0
+          "main_net": null
         },
         {
           "code": "688678",
           "name": "福立旺",
           "price": 20.85,
           "chg": 6.32,
-          "main_net": 4083472.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -1658,5 +1658,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-22 05:09:45 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-22 06:32:16 跟随 FINAL 重算(一劳永逸)"
 }
