@@ -1,6 +1,6 @@
 {
  "month": "2026年12月",
- "update_time": "2026-12-21 11:18",
+ "update_time": "2026-12-21 14:00",
  "legend": [
   {
    "title": "重要政策",
@@ -102,13 +102,7 @@
      "num": 30,
      "dim": true,
      "today": false,
-     "events": [
-      {
-       "text": "🇨🇳 官方制造业PMI",
-       "cls": "data",
-       "released": false
-      }
-     ]
+     "events": []
     },
     {
      "num": 1,
@@ -119,11 +113,6 @@
        "text": "🇨🇳 财新制造业PMI",
        "cls": "caixin",
        "released": true
-      },
-      {
-       "text": "读懂中国国际会议（广州·12/1-3）",
-       "cls": "imp",
-       "released": false
       }
      ]
     },
@@ -178,12 +167,6 @@
        "text": "🇨🇳 中国出口",
        "cls": "data",
        "released": true
-      },
-      {
-       "text": "🇨🇳 中央政治局会议（定调次年经济）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
       }
      ]
     },
@@ -207,12 +190,6 @@
        "text": "CSP Q4财报",
        "cls": "us_earnings",
        "released": true
-      },
-      {
-       "text": "🇨🇳 中央经济工作会议（部署2027年经济工作）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
       }
      ]
     },
@@ -225,12 +202,6 @@
        "text": "🇨🇳 CPI/PPI数据",
        "cls": "data2",
        "released": true
-      },
-      {
-       "text": "🇨🇳 中央经济工作会议（部署2027年经济工作）（第2天）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
       }
      ]
     },
@@ -319,14 +290,7 @@
      "num": 17,
      "dim": false,
      "today": false,
-     "events": [
-      {
-       "text": "🇨🇳 中央农村工作会议",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
-      }
-     ]
+     "events": []
     },
     {
      "num": 18,
@@ -347,12 +311,6 @@
        "text": "🇺🇸 费城联储制造业指数",
        "cls": "us",
        "released": true
-      },
-      {
-       "text": "🇨🇳 中央农村工作会议（第2天）",
-       "cls": "imp",
-       "released": false,
-       "confirmed": true
       }
      ]
     },
@@ -444,12 +402,6 @@
        "text": "🇸🇬 SG公假（圣诞节）",
        "cls": "sg",
        "released": false
-      },
-      {
-       "text": "🇨🇳 全国财政工作会议",
-       "cls": "cb",
-       "released": false,
-       "est": true
       }
      ]
     },
@@ -515,11 +467,6 @@
       {
        "text": "🇨🇳 官方制造业PMI",
        "cls": "data",
-       "released": false
-      },
-      {
-       "text": "🇨🇳 年末收官 · 跨年资金面考核",
-       "cls": "data2",
        "released": false
       }
      ]
