@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-21 22:50:01",
+  "update_time": "2026-12-21 23:21:43",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -24,7 +24,7 @@
       "hot_days": 15,
       "peak": 36,
       "peak_date": "12/02",
-      "total": 265,
+      "total": 266,
       "ongoing": true
     },
     {
@@ -37,33 +37,33 @@
       "hot_days": 15,
       "peak": 120,
       "peak_date": "12/14",
-      "total": 746,
+      "total": 755,
       "ongoing": true
     },
     {
       "sector": "医药",
       "start": "12/01",
-      "end": "12/21",
+      "end": "12/17",
       "start_idx": 0,
-      "end_idx": 14,
-      "days": 15,
-      "hot_days": 14,
+      "end_idx": 12,
+      "days": 13,
+      "hot_days": 13,
       "peak": 28,
       "peak_date": "12/14",
-      "total": 156,
-      "ongoing": true
+      "total": 146,
+      "ongoing": false
     },
     {
       "sector": "半导体",
       "start": "12/01",
-      "end": "12/18",
+      "end": "12/21",
       "start_idx": 0,
-      "end_idx": 13,
-      "days": 14,
-      "hot_days": 12,
+      "end_idx": 14,
+      "days": 15,
+      "hot_days": 13,
       "peak": 30,
       "peak_date": "12/01",
-      "total": 130,
+      "total": 135,
       "ongoing": true
     },
     {
@@ -76,7 +76,7 @@
       "hot_days": 15,
       "peak": 8,
       "peak_date": "12/08",
-      "total": 87,
+      "total": 83,
       "ongoing": true
     },
     {
@@ -89,7 +89,7 @@
       "hot_days": 15,
       "peak": 18,
       "peak_date": "12/01",
-      "total": 135,
+      "total": 137,
       "ongoing": true
     },
     {
@@ -102,7 +102,7 @@
       "hot_days": 15,
       "peak": 38,
       "peak_date": "12/01",
-      "total": 305,
+      "total": 310,
       "ongoing": true
     },
     {
@@ -115,7 +115,7 @@
       "hot_days": 15,
       "peak": 20,
       "peak_date": "12/02",
-      "total": 201,
+      "total": 197,
       "ongoing": true
     },
     {
@@ -165,9 +165,9 @@
       "end_idx": 14,
       "days": 8,
       "hot_days": 8,
-      "peak": 6,
-      "peak_date": "12/21",
-      "total": 33,
+      "peak": 5,
+      "peak_date": "12/10",
+      "total": 32,
       "ongoing": true
     }
   ]
