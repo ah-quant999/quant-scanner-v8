@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-22 01:13",
-  "republish_time": "2026-12-22 03:41:23",
+  "update_time": "2026-12-22 03:26",
+  "republish_time": "2026-12-22 05:09:45",
   "data_date": "2026-12-21",
   "rule_ver": 2,
   "top_n": 5,
@@ -152,7 +152,7 @@
       "phase": "主升",
       "pct_5d": 4.28,
       "pct_20d": 7.36,
-      "cons_count": 53,
+      "cons_count": 55,
       "leaders": [
         {
           "code": "688131",
@@ -244,7 +244,7 @@
       "phase": "主升",
       "pct_5d": 3.54,
       "pct_20d": 15.64,
-      "cons_count": 83,
+      "cons_count": 79,
       "leaders": [
         {
           "code": "688489",
@@ -928,42 +928,42 @@
     {
       "name": "消费电子",
       "bk": "BK1037",
-      "cons_count": 87,
+      "cons_count": 96,
       "leaders": [
         {
           "code": "300433",
           "name": "蓝思科技",
           "price": 25.96,
           "chg": 11.37,
-          "main_net": null
+          "main_net": 661083974.0
         },
         {
           "code": "002045",
           "name": "国光电器",
           "price": 14.81,
           "chg": 10.03,
-          "main_net": null
+          "main_net": 234484528.0
         },
         {
           "code": "002139",
           "name": "拓邦股份",
           "price": 11.91,
           "chg": 9.97,
-          "main_net": null
+          "main_net": 285607013.0
         },
         {
           "code": "301491",
           "name": "汉桑科技",
           "price": 39.15,
           "chg": 8.33,
-          "main_net": null
+          "main_net": 24222441.0
         },
         {
           "code": "688678",
           "name": "福立旺",
           "price": 20.85,
           "chg": 6.32,
-          "main_net": null
+          "main_net": 4083472.0
         }
       ],
       "match": "exact"
@@ -1362,7 +1362,7 @@
       "name": "AI算力",
       "today": 28,
       "sum5": 79,
-      "cons_count": 287,
+      "cons_count": 283,
       "leaders": [
         {
           "code": "300465",
@@ -1658,5 +1658,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-22 03:41:23 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-22 05:09:45 跟随 FINAL 重算(一劳永逸)"
 }
