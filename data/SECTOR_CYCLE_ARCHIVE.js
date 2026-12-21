@@ -10,11 +10,11 @@
 //    已登记于 PROTECTED_FILES.json，由 guard_protected_files.py 守卫。
 //
 // 生成器：build_sector_cycle_archive.py
-// 最后更新：2026-12-21 12:48:47
+// 最后更新：2026-12-21 13:02:10
 // ═══════════════════════════════════════════════════════════════════════
 
 window.SECTOR_CYCLE_ARCHIVE = {
-  "update_time": "2026-12-21 12:48:47",
+  "update_time": "2026-12-21 13:02:10",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -39,7 +39,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 16,
       "peak": 36,
       "peak_date": "12/02",
-      "total": 299,
+      "total": 302,
       "ongoing": true
     },
     {
@@ -52,33 +52,33 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 16,
       "peak": 120,
       "peak_date": "12/14",
-      "total": 810,
+      "total": 805,
       "ongoing": true
     },
     {
       "sector": "医药",
       "start": "11/30",
-      "end": "12/17",
-      "start_idx": 0,
-      "end_idx": 13,
-      "days": 14,
-      "hot_days": 14,
-      "peak": 28,
-      "peak_date": "12/14",
-      "total": 152,
-      "ongoing": false
-    },
-    {
-      "sector": "半导体",
-      "start": "11/30",
       "end": "12/21",
       "start_idx": 0,
       "end_idx": 15,
       "days": 16,
-      "hot_days": 14,
+      "hot_days": 15,
+      "peak": 28,
+      "peak_date": "12/14",
+      "total": 162,
+      "ongoing": true
+    },
+    {
+      "sector": "半导体",
+      "start": "11/30",
+      "end": "12/18",
+      "start_idx": 0,
+      "end_idx": 14,
+      "days": 15,
+      "hot_days": 13,
       "peak": 33,
       "peak_date": "11/30",
-      "total": 167,
+      "total": 163,
       "ongoing": true
     },
     {
@@ -91,7 +91,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 16,
       "peak": 8,
       "peak_date": "12/08",
-      "total": 90,
+      "total": 94,
       "ongoing": true
     },
     {
@@ -104,7 +104,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 16,
       "peak": 24,
       "peak_date": "11/30",
-      "total": 160,
+      "total": 158,
       "ongoing": true
     },
     {
@@ -117,7 +117,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 16,
       "peak": 40,
       "peak_date": "11/30",
-      "total": 350,
+      "total": 344,
       "ongoing": true
     },
     {
@@ -130,7 +130,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 16,
       "peak": 26,
       "peak_date": "11/30",
-      "total": 223,
+      "total": 227,
       "ongoing": true
     },
     {
@@ -182,7 +182,7 @@ window.SECTOR_CYCLE_ARCHIVE = {
       "hot_days": 8,
       "peak": 5,
       "peak_date": "12/10",
-      "total": 32,
+      "total": 31,
       "ongoing": true
     }
   ]
