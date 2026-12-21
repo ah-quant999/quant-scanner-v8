@@ -20038,6 +20038,30 @@ window.__renderV8CalToday();
      +  '</div>'
      + '</div>';
 
+    /* ── ①-b 加仓门限逐条命中表（2026-12-21 主人令「都按你建议修改吧」）──
+       为什么：卡头只有「加仓条件 5/7」计数，看不出 7 条里哪几条够、哪几条不够；
+       事后也无法审计「今天判成 5/7 到底是哪几条命中」。
+       数据源：TR.add.items（gen_verdict.py build_triggers 产出，name/need/now/met 四元组，已在 V8_VERDICT.js 里）。
+       形态：紧凑网格逐条 ✓/✗ + 条件 + 现值；纯展示零新预测、零新数据源（原地升级替换，非新增卡）。
+       容错：items 缺失/为空 ⇒ 整段不渲染，卡面回退为原计数徽标，不产空壳。 */
+    var _gItems=(TR.add&&TR.add.items)||[];
+    if(_gItems.length){
+      var _gNeed=(TR.add.need!=null)?TR.add.need:5;
+      h+='<div style="margin-top:8px;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:9px 12px;background:rgba(255,255,255,.03)">'
+       +  '<div style="font-size:10.5px;color:'+DIM+';margin-bottom:5px">加仓门限逐条核对 —— 满足 ≥'+_gNeed+' 条才升档'+((TR.add.rule)?('；'+E(String(TR.add.rule).replace(/^上面 7 条加仓条件里 /,''))):'')+'</div>'
+       +  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:3px 16px">';
+      _gItems.forEach(function(it){
+        var met=!!it.met;
+        h+='<div style="font-size:11.5px;line-height:1.7;color:'+SUB+'">'
+         +  '<span style="color:'+(met?GRN:DIM)+';font-weight:800">'+(met?'✓':'✗')+'</span> '
+         +  '<span style="color:'+(met?TXT:SUB)+';font-weight:600">'+E(it.name||'')+'</span>'
+         +  ((it.need)?'<span style="color:'+DIM+'">｜需 '+E(it.need)+'</span>':'')
+         +  ((it.now)?'<span style="color:'+(met?GRN:SUB)+'">（现值 '+E(it.now)+'）</span>':'')
+         +  '</div>';
+      });
+      h+='</div></div>';
+    }
+
     /* ── ② 盘面解读：大盘定性 / 情绪 / 所以 / 怎么做 / 分歧点 ──
        🔴 2026-11-27 主人令：「这些也要加倒 v8」「情绪你都没解析」。
        v9 早已把 V8_VERDICT 的 plain.读今天 / plain.所以 / plain.怎么做 /
