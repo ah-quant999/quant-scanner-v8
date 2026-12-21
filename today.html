@@ -57,7 +57,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 .pill.down{color:var(--down);border-color:rgba(38,166,154,.35);background:rgba(38,166,154,.08)}
 /* 统一「更新于」徽标（2026-12-19 21:56 主人令「都删掉…统一版式，不要一会儿黄一会儿白的，T+1的要明显标注」）：
    全部卡名后徽标统一 .pill.upd 金色＝「盘中/盘后更新 · 更新于 hh:mm」；
-   数据落昨日及更早（或 data-t1="1" 强制 T+1，如国家队份额口径）⇒ .pill.upd.t1 红框醒目＋「T+N」 */
+   仅 data-t1="1"（今日国家队份额 T+1 口径）⇒ .pill.upd.t1 红框醒目＋「T+1」；
+   2026-12-21 09:21 主人令「这卡标注上T+1，其他该页的卡不要出现」：取消按滞后天数自动 T+N，
+   其余卡即使数据落昨日/更早也只金色显示「更新于 …」，绝不出现 T+N */
 .pill.upd{color:var(--gold);border-color:rgba(240,180,41,.35);background:rgba(240,180,41,.08)}
 .pill.upd.t1{color:var(--up);border-color:rgba(239,83,80,.45);background:rgba(239,83,80,.10);font-weight:700}
 
@@ -416,7 +418,9 @@ function dayDiff(iso){
 /* 2026-12-19 21:56 主人令「都删掉直接在卡名+盘中盘后后面加上更新于什么时间，要统一版式，
    不要一会儿黄一会儿白的，T+1 的要明显标注」—— 全页唯一徽标口径（取代 12-10 tsChip 右侧胶囊口径）：
    卡名后统一 .pill.upd（金色）＝「盘中/盘后更新 · 更新于 hh:mm」；
-   数据落昨日及更早（或 data-t1="1" 强制，如国家队份额口径）⇒ .pill.upd.t1 红框醒目＋「T+N」。
+   仅 data-t1="1"（今日国家队份额 T+1 口径）⇒ .pill.upd.t1 红框醒目＋「T+1」。
+   2026-12-21 09:21 主人令「这卡标注上T+1，其他该页的卡不要出现」：取消按滞后天数自动 T+N，
+   其余卡一律金色只显示「更新于 …」，绝不出现 T+N。
    档位按数据自身生成时刻判（沿用 12-10 铁律：早上 08:30 的稿永远标盘前，不随查看时间漂移）；
    只认 update_time，绝不用文件 mtime。右侧 rt 胶囊全部停用（结论信息卡内正文已有）。 */
 function setUpd(id, ts){
@@ -433,8 +437,8 @@ function setUpd(id, ts){
   else if(n === 1) when = '昨日' + (hm ? ' ' + hm : '');
   else if(n >= 2) when = d.slice(5) + (hm ? ' ' + hm : '');
   var txt = cad + '更新' + (when ? ' · 更新于 ' + when : '');
-  var t1 = forceT1 || (n !== null && n >= 1);
-  if(t1) txt += ' · T+' + Math.max(1, n || 1);
+  var t1 = forceT1;   /* 2026-12-21 主人令：只有 data-t1="1"（今日国家队）标 T+1，其他卡不出现 T+N */
+  if(t1) txt += ' · T+1';
   el.textContent = txt;
   el.className = 'pill upd' + (t1 ? ' t1' : '');
 }
