@@ -1450,6 +1450,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
 <script src="data/V8_POOL_TRACKER.js?v=8a5080583b" defer></script>
     <script src="data/IMA_STRONG_STOCK.js?v=986c297319" defer></script>
     <script src="data/NATIONAL_TEAM.js?v=e3617f9e2e" defer></script>
+    <script src="data/ETF_FLOW_OBS.js?v=70872c72f3" defer></script><!-- 📈 股票型ETF申赎净流入·观测（2026-12-21 补回：数据标签缺失致卡恒隐身） -->
 <!-- 📋 2026-10-21 主人令「这个新卡啊，我让你放暂未上架顶部」：盘前预案卡（v8/gen_morning_plan.py 工作日07:50派发；10-21 19:16 首跑真实数据） -->
 <!-- 🗑 2026-11-08 主人令：盘前预案卡整卡下线，对应数据注入一并移除 -->
     <script src="data/FACTOR_LAB_BACKTEST.js?v=41ef8af949" defer></script>
@@ -12938,44 +12939,7 @@ function drawUpDownChart(){
   }
   window.renderOptionVolThermo = renderOptionVolThermo;
 
-  /* ═══ 🌡 波动率温度计 · 简要卡（2026-12-19 主人令截图：控制台暂未上架要一张简版，样式对齐 today.html「市场温度计」卡）═══
-     单一真源 __optionVolStage()（禁止两套实现）；容器 optionVolBriefBody 由 renderUnlisted 研判类骨架按需创建，
-     元素缺失时静默早退（boot 阶段 safe 调用不炸）。无数据整卡隐藏不产空壳。 */
-  window.__renderOptionVolBrief = function(){
-    var $b = document.getElementById('optionVolBriefBody');
-    if(!$b) return;
-    var d = window.OPTION_VOL || {};
-    var st = window.__optionVolStage();
-    var $c = document.getElementById('optionVolBriefCard');
-    if(!st){ if($c) $c.style.display='none'; return; }
-    if($c) $c.style.display='';
-    var pct = (st.z!=null) ? Math.max(2, Math.min(98, (st.z+2)/4*100)) : 50;
-    var h = '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">'
-      + '<span style="font-size:12.5px;color:var(--txt)">'+(st.latest_d||'--')+' · 平值IV <b>'+(st.iv!=null?(st.iv*100).toFixed(1)+'%':'--')+'</b>'
-      + ' · z <b style="font-size:15px;color:'+st.col+'">'+(st.z!=null?st.z.toFixed(2):'--')+'</b>'
-      + (st.d5!=null?' · 5日Δ <b>'+(st.d5>=0?'+':'')+st.d5.toFixed(2)+'</b>':'')
-      + '</span>'
-      + '<span style="font-size:11.5px;font-weight:700;color:'+st.col+';border:1px solid '+st.col+';border-radius:14px;padding:2px 10px;white-space:nowrap">'+st.stage+'</span></div>';
-    h += '<div style="position:relative;margin:9px 0 2px">'
-      + '<div style="height:14px;border-radius:6px;overflow:hidden;display:flex">'
-      + '<div style="flex:25;background:#41c9ff;opacity:.55"></div>'
-      + '<div style="flex:25;background:#2dd4bf;opacity:.5"></div>'
-      + '<div style="flex:22;background:var(--sub);opacity:.4"></div>'
-      + '<div style="flex:16;background:#f59e0b;opacity:.55"></div>'
-      + '<div style="flex:12;background:var(--up);opacity:.55"></div></div>'
-      + '<div style="position:absolute;left:'+pct.toFixed(1)+'%;top:-3px;width:2px;height:20px;background:var(--txt)"></div></div>'
-      + '<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-bottom:2px"><span>−2 低波</span><span>0 中性</span><span>+2 高波</span></div>';
-    var dv = st.diverge
-      ? '；<b style="color:#f59e0b">结构分化</b>：科创50 IV − 50ETF IV = '+(st.spread!=null?(st.spread*100).toFixed(1)+'pct':'--')+'（spread z=+'+st.diverge.z.toFixed(1)+'）→ 权重已降完、双创仍在释放波动'
-      : '';
-    h += '<div style="font-size:11.5px;color:var(--txt);border:1px dashed rgba(65,201,255,.3);border-radius:8px;padding:8px 10px;margin-top:8px;line-height:1.7">'
-      + '<b style="color:'+st.col+'">解读：</b>'+st.stage+'（z='+(st.z!=null?st.z.toFixed(2):'--')+'）→ '+st.txt+dv
-      + ' <span style="color:var(--dim)">（样本 '+st.n+' 交易日，z 分位可信；只做状态观测，不指方向）</span></div>';
-    $b.innerHTML = h;
-    var $f = document.getElementById('optionVolBriefFresh');
-    if($f) $f.textContent = '更新于 '+(d.update_time||'—')+' 盘后';
-  };
-
+  
   /* ---- 6c. 股债性价比温度计（2026-11-18 主人令：同 IF持仓/市场宽度卡风格） ---- */
   function renderEqbondAttraction(d){
     const $b=$('eqbondBody'), $t=$('eqbondTime');
@@ -13907,7 +13871,6 @@ window.showRestrictedItems = showRestrictedItems;
     safe(window.renderCffexPosition, window.CFFEX_POSITION || {});  // 🆕 2026-10-15 IF会员持仓择时
     safe(window.renderEqbondAttraction, window.EQBOND_ATTRACTION || {});  // 🆕 2026-11-18 股债性价比温度计
     safe(window.renderOptionVolThermo, window.OPTION_VOL || {});  // 🌡 波动率温度计（2026-12-18 主人令）
-    safe(window.__renderOptionVolBrief, window.OPTION_VOL || {});  // 🌡 简要卡（暂未上架研判类；骨架未建时早退，进页由派发器触发）
     safe(window.renderFuturesMain, window.FUTURES_REALTIME || window.CFFEX_HOLDINGS || {});
     safe(window.renderBondFutures, window.BOND_FUTURES || {});
     safe(window.renderSectorTech, window.SECTOR_TECH_JUDG || {});
@@ -16168,7 +16131,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
       // 🚚 2026-11-24 主人令：增持榜回测→盘后数据页（switchSec('ph')）、现金流回测→个股类（stock 名单），
       //   两函数原独立卡撤壳并入主卡，研判类名单移除二者。
       var lists = {
-        research: ['__renderComprehensiveSynthesis', '__renderMarketState', 'renderSectorTech', '__renderOptionVolBrief', '_fillEtfFlowObs'],
+        research: ['__renderComprehensiveSynthesis', '__renderMarketState', 'renderSectorTech', '_fillEtfFlowObs'],
         stock: ['_fillLuLeaders', '_fillSectorLeaders', '_fillEtfMap', '_fillFrLeaders', '__renderThemeValue', '_fillUsHkMap']
       };
       var names = lists[tab] || lists.research;
@@ -16405,61 +16368,7 @@ h += '<div class="card" id="etfFlowObsCard" style="display:none;margin-bottom:16
    + '<span style="font-size:12px;color:var(--dim)">观测类 &#183; Wind 口径 &#183; 主备双源</span></div>'
    + '<div id="etfFlowObsBody"><div class="note">加载中&#x2026;</div></div></div>';
 
-// 🌡 2026-12-19 主人令（截图）：暂未上架研判类加「波动率温度计 · 简要」卡 —— 样式对齐 today.html「市场温度计」，
-//   数据源同 grpObs 主卡（window.OPTION_VOL，单一真源 __optionVolStage）；无数据整卡隐藏不产空壳。
-h += '<div class="card" id="optionVolBriefCard" style="display:none;margin-bottom:16px;border-left:4px solid #41c9ff">'
-   + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">'
-   + '<span style="font-size:15px;font-weight:700;color:#41c9ff">&#x1F321; 波动率温度计 &#183; 简要</span>'
-   + '<span class="fresh" id="optionVolBriefFresh">&#x2014;</span>'
-   + '<span style="font-size:12px;color:var(--dim)">观测类 &#183; 上交所官方平值IV &#183; 简版</span></div>'
-   + '<div id="optionVolBriefBody"><div class="note">加载中&#x2026;</div></div></div>';
 
-h += '</div>'; // /ulPaneResearch（研判类子页）
-
-// ═══ 🎯 2026-11-24 主人令：个股类子页（2026-11-30 删现金流榜一卡后 5 卡）═══
-//   顺序=主人贴图顺序：涨停热力·板块龙头 → ETF·龙头参考 → 最终推荐龙头 → 主题空间 → 隔夜美股映射
-h += '<div id="ulPaneStock" style="display:none">'
-
-
-// 🌡️ 2026-11-26 主人令：涨停热力 · 板块龙头股（个股类，置于「主升/启动 板块·龙头股」上方）。
-//   数据 window.SECTOR_LEADERS.lu_sectors（scripts/fetch_sector_leaders.py 扩展节）；
-//   板块清单 = LIMIT_UP_HEATMAP 当日涨停家数 TOP（剔除「其他」），个股 = 成分股当日涨幅前 5。
-h += '<div class="card" id="luLeadersCard" style="display:none;margin-bottom:16px;border-left:4px solid #ff9f43">'
-   + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">'
-   + '<span style="font-size:15px;font-weight:700;color:#ff9f43">&#x1F321;&#xFE0F; 涨停热力 &#183; 板块龙头股</span>'
-   + '<span class="fresh" id="luLeadersFresh">&#x2014;</span>'
-   + '<span style="font-size:12px;color:var(--dim)">个股类 &#183; 跟随「涨停热力矩阵」日更</span></div>'
-   + '<div style="border:1px solid rgba(255,159,67,0.63);border-radius:7px;padding:8px 11px;margin-bottom:10px;font-size:12px;line-height:1.7;color:var(--txt)">'
-   + '<b style="color:#ff9f43">&#x1F4CC; 核心：</b>把「涨停热力矩阵」当日涨停家数最多的板块直接翻译成龙头股。板块名单 = 矩阵当日 TOP（剔除「其他」汇总桶）<b>同源同序</b>；个股 = 主源对应板块成分股当日涨幅前 5。</div>'
-   + '<div id="luLeadersBody"><div class="note">加载中&#x2026;</div></div>'
-   + '<div style="font-size:11px;color:var(--dim);line-height:1.6;margin-top:8px">&#x26A0;&#xFE0F; 个股为板块内当日涨幅排序，<b style="color:#ffd024">非推荐信号，不构成投资建议</b>。</div></div>';
-
-// 🚚 2026-11-24 10:10 主人令：主升/启动 板块·龙头股卡移入「个股类」，置于「概念/行业→ETF·龙头参考」卡上方。
-//   数据 window.SECTOR_LEADERS（data/SECTOR_LEADERS.js，scripts/fetch_sector_leaders.py 盘后生成）。
-//   🚚 2026-11-24 主人令：空态不再隐藏——无主升/启动板块或源未产出 ⇒ 亮卡用真实数据说明情况（周期分布实况）。
-h += '<div class="card" id="sectorLeadersCard" style="display:none;margin-bottom:16px;border-left:4px solid #ff5252">'
-   + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">'
-   + '<span style="font-size:15px;font-weight:700;color:#ff5252">&#x1F680; 主升/启动 板块 &#183; 龙头股</span>'
-   + '<span class="fresh" id="prLeadersFresh">&#x2014;</span>'
-   + '<span style="font-size:12px;color:var(--dim)">个股类 · 板块周期龙头（当日涨幅前5）</span></div>'
-   + '<div id="sectorLeadersBody"><div class="note">加载中&#x2026;</div></div>'
-   + '<div style="font-size:11px;color:var(--dim);line-height:1.6;margin-top:8px">&#x26A0;&#xFE0F; 「主升/启动」判定与「板块资金趋势」卡<b style="color:#ff5252">同源同规则</b>（同一份 SECTOR_RS 数据 + 同一个判定函数）&#8658; 两卡板块计数一致（主升 5日&gt;3%且20日&gt;5%；启动 5日&gt;1.5%且20日&gt;-8%）；个股为板块内当日涨幅排序，<b style="color:#ffd024">非推荐信号，不构成投资建议</b>。</div></div>';
-
-// 🗑 2026-11-27 主人令：原「概念/行业 → ETF·龙头 参考」卡（dbgEtfMapBody）整卡删除，见 _fillEtfMap 处说明。
-
-// 📊 最终推荐 · 强势板块龙头股（个股类第 3 卡；卡壳 id frLeadersCard 未变，填充 _fillFrLeaders）
-h += '<div class="card" id="frLeadersCard" style="display:none;margin-bottom:16px;border-left:4px solid #ffd024">'
-   + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">'
-   + '<span style="font-size:15px;font-weight:700;color:#ffd024">&#x1F4CA; 最终推荐 &#183; 强势板块龙头股</span>'
-   + '<span class="fresh" id="frLeadersFresh">&#x2014;</span>'
-   + '<span style="font-size:12px;color:var(--dim)">个股类 &#183; 跟随「最终推荐」日更</span></div>'
-   + '<div style="border:1px solid rgba(255,208,36,0.63);border-radius:7px;padding:8px 11px;margin-bottom:10px;font-size:12px;line-height:1.7;color:var(--txt)">'
-   + '<b style="color:#ffd024">&#x1F4CC; 核心：</b>把「最终推荐」判定的强势板块直接翻译成龙头股。板块名单 = 最终推荐卡顶部「当前强势板块（相对强度 TOP）」<b>同一份名单、同一顺序</b>；个股 = 主源对应板块成分股当日涨幅前 5。</div>'
-   + '<div id="frLeadersBody"><div class="note">加载中&#x2026;</div></div>'
-   + '<div style="font-size:11px;color:var(--dim);line-height:1.6;margin-top:8px">&#x26A0;&#xFE0F; 个股为板块内当日涨幅排序，<b style="color:#ffd024">非推荐信号，不构成投资建议</b>。</div></div>';
-
-// 🔭 主题空间 · 概念资金热度（个股类第 4 卡；容器 id themeValueBody 未变）
-h += '<div class="card" id="themeValueBody" style="margin-bottom:16px;border-left:4px solid var(--cyan)"><div class="note" style="padding:20px;text-align:center;color:var(--dim)">&#x1F52D; 主题空间 · 概念资金热度 加载中&#x2026;</div></div>';
 
 // 🌙 隔夜美股强势 · 映射 A/港股（个股类第 5 卡；容器 id usHkMapCard 未变，填充 _fillUsHkMap）
 h += '<div class="card" id="usHkMapCard" style="display:none;margin-bottom:16px;border-left:4px solid #c084fc">'
