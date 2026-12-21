@@ -1,63 +1,5 @@
 [
  {
-  "date": "2026-09-19",
-  "time": "01:47:05",
-  "tz": "Asia/Shanghai",
-  "overall": "ok",
-  "summary": {
-   "ok": 120,
-   "warn": 8,
-   "fail": 0,
-   "limited": 1,
-   "info": 1,
-   "other": 0,
-   "total": 130
-  },
-  "warn_items": [
-   {
-    "id": "dom_taskScheduleBody",
-    "name": "DOM #taskScheduleBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttBackBody",
-    "name": "DOM #ttBackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttThrBody",
-    "name": "DOM #ttThrBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttSvlBody",
-    "name": "DOM #ttSvlBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_ttTrackBody",
-    "name": "DOM #ttTrackBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsAdvBody",
-    "name": "DOM #stcrdsAdvBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_stcrdsEliteBody",
-    "name": "DOM #stcrdsEliteBody",
-    "message": "静态占位符(JS渲染)"
-   },
-   {
-    "id": "dom_healthCheckBody",
-    "name": "DOM #healthCheckBody",
-    "message": "静态占位符(JS渲染)"
-   }
-  ],
-  "fail_items": []
- },
- {
   "date": "2026-09-20",
   "time": "01:21:37",
   "tz": "Asia/Shanghai",
@@ -3003,6 +2945,35 @@
     "id": "MARKET_THERMO",
     "name": "未来预测·牛转熊观测台",
     "message": "更新于 12-17 23:02；超过阈值 4320 分钟"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "time": "06:11:33",
+  "tz": "Asia/Shanghai",
+  "overall": "warn",
+  "summary": {
+   "ok": 145,
+   "warn": 1,
+   "fail": 1,
+   "limited": 0,
+   "info": 0,
+   "other": 0,
+   "total": 147
+  },
+  "warn_items": [
+   {
+    "id": "all_CRED_LEDGER",
+    "name": "CRED_LEDGER（凭证台账）",
+    "message": "凭证台账按剩余天数判定（非文件时间，台账内容仅在换新时变）：zsxq 剩3天；qqmail SMTP 授权码无固定有效期（改密/取消授权才失效），不参与到期倒计时 —— 请尽快换新凭证（改 data/*_token.json 的 updat"
+   }
+  ],
+  "fail_items": [
+   {
+    "id": "BOND_FUTURES",
+    "name": "国债期货利率罗盘",
+    "message": "时间戳在未来（⚠️ 未来 2026-12-22 15:15，超前 544 分钟） → 生成器疑似用「今天日期 + 历史时刻」硬拼；会伪装成超新鲜并掩盖真停更，须改为取数据自带的真实交易日（如 tradedate）"
    }
   ]
  }
