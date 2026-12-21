@@ -83,15 +83,11 @@ _KL_DEAD = False  # 🔴 12-21 熔断：push2his 全族被封时置 True，后�
 
 
 def _make_sw_ssl_ctx():
-    """12-21 runner 实测修复：GitHub runner Python 无 CA bundle，
-    urllib 默认上下文 CERTIFICATE_VERIFY_FAILED。certifi 优先（akshare/requests
-    依赖链必装），取不到则退回跳过校验（本接口仅公开行情，无敏感数据）。"""
+    """12-21 实测修复 v2：swsresearch.com 证书链不完整（服务器不发中间证书），
+    certifi 与系统 bundle 均验不过（默认上下文本机可过属 Windows 信任库差异，
+    runner OpenSSL 必挂）。本接口仅公开行情、无凭据，直接跳过证书校验。"""
     import ssl
-    try:
-        import certifi
-        return ssl.create_default_context(cafile=certifi.where())
-    except Exception:
-        return ssl._create_unverified_context()
+    return ssl._create_unverified_context()
 
 
 _SW_SSL_CTX = _make_sw_ssl_ctx()
