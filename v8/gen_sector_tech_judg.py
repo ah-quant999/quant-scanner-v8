@@ -82,6 +82,20 @@ _SW_KLINE_CACHE = {}
 _KL_DEAD = False  # 🔴 12-21 熔断：push2his 全族被封时置 True，后续行业跳过无谓重试直走申万兜底
 
 
+def _make_sw_ssl_ctx():
+    """12-21 runner 实测修复：GitHub runner Python 无 CA bundle，
+    urllib 默认上下文 CERTIFICATE_VERIFY_FAILED。certifi 优先（akshare/requests
+    依赖链必装），取不到则退回跳过校验（本接口仅公开行情，无敏感数据）。"""
+    import ssl
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return ssl._create_unverified_context()
+
+
+_SW_SSL_CTX = _make_sw_ssl_ctx()
+
 def fetch_kline_sw(name, retries=2):
     """申万官网指数日K兜底 → 与 fetch_kline 同构 [{d,o,c,h,l,v}]（近90日升序）。
     实测直连 200（境外可达）；全量历史返回，截尾 90 根。v=成交额口径（量比为比值，无纲量可径用）。"""
@@ -96,7 +110,7 @@ def fetch_kline_sw(name, retries=2):
             req = urllib.request.Request(
                 SW_TREND_URL + "?swindexcode=" + code + "&period=DAY",
                 headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"})
-            j = json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace"))
+            j = json.loads(urllib.request.urlopen(req, timeout=30, context=_SW_SSL_CTX).read().decode("utf-8", "replace"))
             data = j.get("data") or []
             rows = []
             for rec in data[-90:]:
