@@ -1,15 +1,15 @@
 {
- "update_time": "2026-12-21 20:54:28",
+ "update_time": "2026-12-22 00:25:38",
  "meta": {
   "method": "信号日次一交易日开盘买入，持有N日收盘卖出；扣双边0.30%；真实日K",
   "cost_pct_roundtrip": 0.3,
   "shrinkage_k": 10,
   "score_formula": "winrate_score = Σ_h [avg_shrunk_h×w_a + (win_shrunk_h−50)×w_w] × conf(n_h)；h∈{5:(6.0,0.15),10:(2.0,0.1)}；conf(n)=max(0.15,min(1,n/12)) 小样本可信度折扣（2026-11-01 防小样本霸榜）；2026-11-18 主人令收益率再平衡：T+5均益唯一主项、T+10慢变量减权、胜率腿减半(占比≤8%)",
-  "n_signals": 2795,
+  "n_signals": 2817,
   "n_stocks": 430,
   "signal_date_range": [
    "2026-06-06",
-   "2026-12-19"
+   "2026-12-21"
   ]
  },
  "stocks": [
@@ -947,24 +947,24 @@
    "is_final": true,
    "horizons": {
     "1": {
-     "n": 10,
-     "win": 60.0,
-     "avg": 3.77,
-     "med": 0.87,
+     "n": 11,
+     "win": 54.5,
+     "avg": 3.37,
+     "med": 0.6,
      "best": 21.56,
      "worst": -12.27,
-     "win_shrunk": 55.0,
-     "avg_shrunk": 1.89
+     "win_shrunk": 52.4,
+     "avg_shrunk": 1.77
     },
     "3": {
-     "n": 7,
-     "win": 71.4,
-     "avg": 11.22,
-     "med": 15.62,
+     "n": 9,
+     "win": 77.8,
+     "avg": 9.26,
+     "med": 3.0,
      "best": 23.88,
      "worst": -3.6,
-     "win_shrunk": 58.8,
-     "avg_shrunk": 4.62
+     "win_shrunk": 63.2,
+     "avg_shrunk": 4.39
     },
     "5": {
      "n": 7,
@@ -977,17 +977,17 @@
      "avg_shrunk": 4.54
     },
     "10": {
-     "n": 5,
+     "n": 6,
      "win": 100.0,
-     "avg": 12.22,
-     "med": 15.23,
+     "avg": 10.3,
+     "med": 13.09,
      "best": 15.25,
-     "worst": 4.44,
-     "win_shrunk": 66.7,
-     "avg_shrunk": 4.07
+     "worst": 0.67,
+     "win_shrunk": 68.8,
+     "avg_shrunk": 3.86
     }
    },
-   "winrate_score": 20.75,
+   "winrate_score": 21.46,
    "rank": 15
   },
   {
@@ -3557,13 +3557,13 @@
   {
    "code": "600036",
    "name": "招商银行",
-   "n_signals": 14,
+   "n_signals": 15,
    "kinds": [
     "final",
     "top10"
    ],
    "first_seen": "2026-08-31",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-21",
    "is_final": true,
    "horizons": {
     "1": {
@@ -4013,13 +4013,13 @@
   {
    "code": "601088",
    "name": "中国神华",
-   "n_signals": 11,
+   "n_signals": 13,
    "kinds": [
     "final",
     "top10"
    ],
    "first_seen": "2026-10-09",
-   "last_seen": "2026-12-19",
+   "last_seen": "2026-12-21",
    "is_final": true,
    "horizons": {
     "1": {
@@ -4207,6 +4207,61 @@
    "rank": 65
   },
   {
+   "code": "605488",
+   "name": "福莱新材",
+   "n_signals": 1,
+   "kinds": [
+    "final"
+   ],
+   "first_seen": "2026-12-05",
+   "last_seen": "2026-12-05",
+   "is_final": true,
+   "horizons": {
+    "1": {
+     "n": 1,
+     "win": 100.0,
+     "avg": 9.86,
+     "med": 9.86,
+     "best": 9.86,
+     "worst": 9.86,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 0.9
+    },
+    "3": {
+     "n": 1,
+     "win": 100.0,
+     "avg": 8.35,
+     "med": 8.35,
+     "best": 8.35,
+     "worst": 8.35,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 0.76
+    },
+    "5": {
+     "n": 1,
+     "win": 100.0,
+     "avg": 12.75,
+     "med": 12.75,
+     "best": 12.75,
+     "worst": 12.75,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 1.16
+    },
+    "10": {
+     "n": 1,
+     "win": 100.0,
+     "avg": 23.18,
+     "med": 23.18,
+     "best": 23.18,
+     "worst": 23.18,
+     "win_shrunk": 54.5,
+     "avg_shrunk": 2.11
+    }
+   },
+   "winrate_score": 1.85,
+   "rank": 66
+  },
+  {
    "code": "688795",
    "name": "摩尔线程",
    "n_signals": 1,
@@ -4269,7 +4324,7 @@
     }
    },
    "winrate_score": 1.83,
-   "rank": 66
+   "rank": 67
   },
   {
    "code": "300133",
@@ -4335,7 +4390,7 @@
     }
    },
    "winrate_score": 1.74,
-   "rank": 67
+   "rank": 68
   },
   {
    "code": "300489",
@@ -4400,7 +4455,7 @@
     }
    },
    "winrate_score": 1.73,
-   "rank": 68
+   "rank": 69
   },
   {
    "code": "688200",
@@ -4465,7 +4520,7 @@
     }
    },
    "winrate_score": 1.69,
-   "rank": 69
+   "rank": 70
   },
   {
    "code": "300319",
@@ -4530,7 +4585,7 @@
     }
    },
    "winrate_score": 1.68,
-   "rank": 70
+   "rank": 71
   },
   {
    "code": "301487",
@@ -4595,7 +4650,7 @@
     }
    },
    "winrate_score": 1.59,
-   "rank": 71
+   "rank": 72
   },
   {
    "code": "600173",
@@ -4660,7 +4715,7 @@
     }
    },
    "winrate_score": 1.59,
-   "rank": 72
+   "rank": 73
   },
   {
    "code": "000062",
@@ -4715,7 +4770,7 @@
     }
    },
    "winrate_score": 1.57,
-   "rank": 73
+   "rank": 74
   },
   {
    "code": "601229",
@@ -4780,7 +4835,7 @@
     }
    },
    "winrate_score": 1.57,
-   "rank": 74
+   "rank": 75
   },
   {
    "code": "688836",
@@ -4835,18 +4890,18 @@
     }
    },
    "winrate_score": 1.53,
-   "rank": 75
+   "rank": 76
   },
   {
    "code": "600887",
    "name": "伊利股份",
-   "n_signals": 7,
+   "n_signals": 9,
    "kinds": [
     "final",
     "top10"
    ],
    "first_seen": "2026-08-09",
-   "last_seen": "2026-12-19",
+   "last_seen": "2026-12-21",
    "is_final": true,
    "horizons": {
     "1": {
@@ -4901,7 +4956,7 @@
     }
    },
    "winrate_score": 1.41,
-   "rank": 76
+   "rank": 77
   },
   {
    "code": "002709",
@@ -4966,18 +5021,18 @@
     }
    },
    "winrate_score": 1.32,
-   "rank": 77
+   "rank": 78
   },
   {
    "code": "600406",
    "name": "国电南瑞",
-   "n_signals": 9,
+   "n_signals": 10,
    "kinds": [
     "final",
     "top10"
    ],
    "first_seen": "2026-10-08",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-21",
    "is_final": true,
    "horizons": {
     "1": {
@@ -5032,7 +5087,7 @@
     }
    },
    "winrate_score": 1.3,
-   "rank": 78
+   "rank": 79
   },
   {
    "code": "688608",
@@ -5077,7 +5132,7 @@
     }
    },
    "winrate_score": 1.28,
-   "rank": 79
+   "rank": 80
   },
   {
    "code": "300189",
@@ -5142,7 +5197,7 @@
     }
    },
    "winrate_score": 1.26,
-   "rank": 80
+   "rank": 81
   },
   {
    "code": "300438",
@@ -5207,7 +5262,7 @@
     }
    },
    "winrate_score": 1.26,
-   "rank": 81
+   "rank": 82
   },
   {
    "code": "300706",
@@ -5272,7 +5327,7 @@
     }
    },
    "winrate_score": 1.26,
-   "rank": 82
+   "rank": 83
   },
   {
    "code": "300852",
@@ -5337,17 +5392,17 @@
     }
    },
    "winrate_score": 1.23,
-   "rank": 83
+   "rank": 84
   },
   {
    "code": "000333",
    "name": "美的集团",
-   "n_signals": 6,
+   "n_signals": 7,
    "kinds": [
     "top10"
    ],
    "first_seen": "2026-08-01",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-21",
    "is_final": false,
    "horizons": {
     "1": {
@@ -5402,7 +5457,7 @@
     }
    },
    "winrate_score": 1.21,
-   "rank": 84
+   "rank": 85
   },
   {
    "code": "002396",
@@ -5467,7 +5522,7 @@
     }
    },
    "winrate_score": 1.21,
-   "rank": 85
+   "rank": 86
   },
   {
    "code": "603966",
@@ -5532,51 +5587,6 @@
     }
    },
    "winrate_score": 1.19,
-   "rank": 86
-  },
-  {
-   "code": "605488",
-   "name": "福莱新材",
-   "n_signals": 1,
-   "kinds": [
-    "final"
-   ],
-   "first_seen": "2026-12-05",
-   "last_seen": "2026-12-05",
-   "is_final": true,
-   "horizons": {
-    "1": {
-     "n": 1,
-     "win": 100.0,
-     "avg": 9.86,
-     "med": 9.86,
-     "best": 9.86,
-     "worst": 9.86,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 0.9
-    },
-    "3": {
-     "n": 1,
-     "win": 100.0,
-     "avg": 8.35,
-     "med": 8.35,
-     "best": 8.35,
-     "worst": 8.35,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 0.76
-    },
-    "5": {
-     "n": 1,
-     "win": 100.0,
-     "avg": 12.75,
-     "med": 12.75,
-     "best": 12.75,
-     "worst": 12.75,
-     "win_shrunk": 54.5,
-     "avg_shrunk": 1.16
-    }
-   },
-   "winrate_score": 1.15,
    "rank": 87
   },
   {
@@ -6999,12 +7009,12 @@
   {
    "code": "300012",
    "name": "华测检测",
-   "n_signals": 3,
+   "n_signals": 4,
    "kinds": [
     "top10"
    ],
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-21",
    "is_final": false,
    "horizons": {
     "1": {
@@ -7369,12 +7379,12 @@
   {
    "code": "601816",
    "name": "京沪高铁",
-   "n_signals": 6,
+   "n_signals": 7,
    "kinds": [
     "top10"
    ],
    "first_seen": "2026-12-07",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-21",
    "is_final": false,
    "horizons": {
     "1": {
@@ -8165,12 +8175,12 @@
   {
    "code": "003816",
    "name": "中国广核",
-   "n_signals": 5,
+   "n_signals": 6,
    "kinds": [
     "top10"
    ],
    "first_seen": "2026-12-07",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-21",
    "is_final": false,
    "horizons": {
     "1": {
@@ -8665,12 +8675,12 @@
   {
    "code": "600000",
    "name": "浦发银行",
-   "n_signals": 5,
+   "n_signals": 6,
    "kinds": [
     "top10"
    ],
    "first_seen": "2026-12-07",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-21",
    "is_final": false,
    "horizons": {
     "1": {
@@ -9221,12 +9231,12 @@
   {
    "code": "601598",
    "name": "中国外运",
-   "n_signals": 4,
+   "n_signals": 5,
    "kinds": [
     "top10"
    ],
    "first_seen": "2026-12-07",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-21",
    "is_final": false,
    "horizons": {
     "1": {
@@ -10667,12 +10677,12 @@
   {
    "code": "600803",
    "name": "新奥股份",
-   "n_signals": 5,
+   "n_signals": 6,
    "kinds": [
     "top10"
    ],
    "first_seen": "2026-12-07",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-21",
    "is_final": false,
    "horizons": {
     "1": {

@@ -1,6 +1,6 @@
 {
-  "calc_time": "2026-12-21",
-  "update_time": "2026-12-21",
+  "calc_time": "2026-12-22",
+  "update_time": "2026-12-22",
   "method": "①持仓周期≤10d + ②≥3信号共振 + ③市场regime门控(grind/panic)",
   "backtest_sample": {
     "stocks_analyzed": 1314,
@@ -11,15 +11,15 @@
   },
   "optimized": {
     "label": "🎯 优化策略(≥3共振+regime+5~10d)",
-    "total_signals": 38454,
+    "total_signals": 37980,
     "periods": {
       "T+5": {
-        "win_rate_pct": 49.5,
-        "avg_return_pct": 0.06
+        "win_rate_pct": 49.4,
+        "avg_return_pct": 0.05
       },
       "T+10": {
-        "win_rate_pct": 50.4,
-        "avg_return_pct": 0.29
+        "win_rate_pct": 50.3,
+        "avg_return_pct": 0.27
       }
     },
     "data_ok": true
@@ -27,13 +27,13 @@
   "baseline_ge3": {
     "T+5": {
       "win_rate_pct": 47.0,
-      "avg_return_pct": -0.32
+      "avg_return_pct": -0.33
     },
     "T+10": {
-      "win_rate_pct": 48.8,
-      "avg_return_pct": -0.19
+      "win_rate_pct": 48.7,
+      "avg_return_pct": -0.2
     },
-    "total_signals": 114592
+    "total_signals": 112378
   },
   "config": {
     "enabled": true,

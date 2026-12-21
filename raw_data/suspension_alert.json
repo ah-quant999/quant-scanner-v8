@@ -1,52 +1,52 @@
 {
-  "update_time": "2026-12-21 21:29:46",
+  "update_time": "2026-12-22 01:04:30",
   "suspended": [
     {
       "code": "603213",
       "name": "镇洋发展",
-      "days": 17,
+      "days": 18,
       "reason": "刊登重要公告"
     },
     {
       "code": "301611",
       "name": "珂玛科技",
-      "days": 10,
+      "days": 11,
       "reason": "拟筹划重大资产重组"
     },
     {
       "code": "603359",
       "name": "*ST东珠",
-      "days": 6,
+      "days": 7,
       "reason": "刊登重要公告"
     },
     {
       "code": "600180",
       "name": "*ST瑞茂",
-      "days": 6,
+      "days": 7,
       "reason": "刊登重要公告"
     },
     {
       "code": "688311",
       "name": "盟升电子",
-      "days": 5,
+      "days": 6,
       "reason": "拟筹划重大资产重组"
     },
     {
       "code": "600491",
       "name": "ST龙元",
-      "days": 0,
+      "days": 1,
       "reason": "刊登重要公告"
     },
     {
       "code": "301073",
       "name": "君亭酒店",
-      "days": 0,
+      "days": 1,
       "reason": "刊登重要公告"
     },
     {
       "code": "603159",
       "name": "上海亚虹",
-      "days": 0,
+      "days": 1,
       "reason": "刊登重要公告"
     }
   ],

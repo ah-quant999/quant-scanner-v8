@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-21 22:15:47",
-  "update_time": "2026-12-21 22:15:47",
+  "generated": "2026-12-22 01:34:29",
+  "update_time": "2026-12-22 01:34:29",
   "card": "最终推荐 · 每日 Top3 历史",
   "method": "真实每日选股 dated 快照汇总（raw_data/history/final_recommend_YYYYMMDD.json）",
   "attribution_rule": "update_time 小时 < 9 归前一自然日；同一归因日多份归档只认最新",
@@ -2316,9 +2316,9 @@
     },
     "2026-12-21": {
       "date": "2026-12-21",
-      "update_time": "2026-12-21 22:00:10",
-      "file": "final_recommend_20261221.json",
-      "degraded": true,
+      "update_time": "2026-12-22 01:31:19",
+      "file": "final_recommend_20261222.json",
+      "degraded": false,
       "top3": [
         {
           "rank": 1,
@@ -2334,11 +2334,11 @@
         },
         {
           "rank": 2,
-          "code": "601088",
-          "name": "中国神华",
-          "close": 50.15,
+          "code": "000530",
+          "name": "冰山冷热",
+          "close": 10.59,
           "close_date": "2026-12-21",
-          "final_score": 6.1,
+          "final_score": 6.0,
           "resonance": 1,
           "sources": [
             "因子榜"

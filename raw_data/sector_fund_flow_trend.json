@@ -1,12 +1,12 @@
 {
-  "update_time": "2026-12-21 21:30",
+  "update_time": "2026-12-22 01:05",
   "data_type": "real",
   "summary": {
     "in_count": 20,
     "out_count": 20,
     "in_text": "融资融券(421.2亿)、深股通(340.5亿)、人工智能(274.6亿)、华为概念(264.5亿)、机器人概念(245.7亿)",
     "out_text": "高股息精选(-34.6亿)、半导体(-24.8亿)、银行(-22.8亿)、同花顺中特估100(-19.7亿)、贵金属(-18.2亿)",
-    "alert": "🔥 20个板块大幅流入；⚠️ 20个板块大幅流出；🚀 融资融券+421.2亿、深股通+340.5亿、人工智能+274.6亿；💨 高股息精选-34.6亿、半导体-24.8亿(连3天)、银行-22.8亿"
+    "alert": "🔥 20个板块大幅流入；⚠️ 20个板块大幅流出；🚀 融资融券+421.2亿(连2天)、深股通+340.5亿(连2天)、人工智能+274.6亿(连2天)；💨 高股息精选-34.6亿(连2天)、半导体-24.8亿(连4天)、银行-22.8亿(连2天)"
   },
   "sectors_in": [
     {
@@ -22,7 +22,7 @@
       "net_60d": -10293.0,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -38,7 +38,7 @@
       "net_60d": -5528.59,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -54,7 +54,7 @@
       "net_60d": -2105.48,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -70,7 +70,7 @@
       "net_60d": -2520.5,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -86,7 +86,7 @@
       "net_60d": -2012.64,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -102,7 +102,7 @@
       "net_60d": -709.13,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -118,7 +118,7 @@
       "net_60d": -878.53,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -134,7 +134,7 @@
       "net_60d": -481.64,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -150,7 +150,7 @@
       "net_60d": -741.5,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -166,7 +166,7 @@
       "net_60d": -1063.9,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -182,7 +182,7 @@
       "net_60d": -486.83,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -198,17 +198,20 @@
       "net_60d": -1714.02,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
       "name": "东数西算(算力)",
       "net": 128.64,
-      "net_5d": 0,
+      "net_5d": -192.15,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
-      "trend": "in"
+      "consecutive_days": 2,
+      "trend": "in",
+      "net_60d": -192.15,
+      "net_5d_days": 5,
+      "net_60d_days": 5
     },
     {
       "name": "数字经济",
@@ -223,7 +226,7 @@
       "net_60d": -392.71,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -239,7 +242,7 @@
       "net_60d": -366.0,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -255,7 +258,7 @@
       "net_60d": -594.95,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -271,7 +274,7 @@
       "net_60d": -922.63,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -287,7 +290,7 @@
       "net_60d": -1535.38,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -303,7 +306,7 @@
       "net_60d": -539.91,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -319,7 +322,7 @@
       "net_60d": -886.81,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     }
   ],
@@ -327,11 +330,14 @@
     {
       "name": "高股息精选",
       "net": -34.59,
-      "net_5d": 0,
+      "net_5d": 22.08,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
-      "trend": "out"
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_60d": 22.08,
+      "net_5d_days": 5,
+      "net_60d_days": 5
     },
     {
       "name": "半导体",
@@ -346,26 +352,32 @@
       "net_20d_days": 20,
       "net_60d": -819.43,
       "net_60d_days": 60,
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "out"
     },
     {
       "name": "银行",
       "net": -22.82,
-      "net_5d": 0,
+      "net_5d": 7.97,
       "net_20d": 0,
       "type": "行业",
-      "consecutive_days": 1,
-      "trend": "out"
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_60d": 7.97,
+      "net_5d_days": 5,
+      "net_60d_days": 5
     },
     {
       "name": "同花顺中特估100",
       "net": -19.68,
-      "net_5d": 0,
+      "net_5d": -26.1,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
-      "trend": "out"
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_60d": -26.1,
+      "net_5d_days": 5,
+      "net_60d_days": 5
     },
     {
       "name": "贵金属",
@@ -380,7 +392,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 4,
+      "consecutive_days": 5,
       "trend": "out"
     },
     {
@@ -396,7 +408,7 @@
       "net_60d": -185.06,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -412,17 +424,20 @@
       "net_60d": -372.83,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
       "name": "国家大基金持股",
       "net": -16.83,
-      "net_5d": 0,
+      "net_5d": -22.98,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
-      "trend": "out"
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_60d": -22.98,
+      "net_5d_days": 5,
+      "net_60d_days": 5
     },
     {
       "name": "新股与次新股",
@@ -430,7 +445,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -439,7 +454,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -453,7 +468,7 @@
       "net_10d_days": 10,
       "net_20d_days": 20,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -469,7 +484,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -478,7 +493,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -494,7 +509,7 @@
       "net_60d": -753.36,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 4,
+      "consecutive_days": 5,
       "trend": "out"
     },
     {
@@ -507,8 +522,10 @@
       "net_10d": 0.68,
       "net_10d_days": 10,
       "net_20d_days": 20,
+      "net_60d": -49.43,
+      "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -524,7 +541,7 @@
       "net_60d": -1143.34,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -538,7 +555,7 @@
       "net_10d_days": 10,
       "net_20d_days": 20,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -551,8 +568,10 @@
       "net_10d": -7.61,
       "net_10d_days": 10,
       "net_20d_days": 20,
+      "net_60d": -196.92,
+      "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -568,7 +587,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -577,7 +596,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     }
   ],
@@ -595,7 +614,7 @@
       "net_60d": -10293.0,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -611,7 +630,7 @@
       "net_60d": -5528.59,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -627,7 +646,7 @@
       "net_60d": -2105.48,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -643,7 +662,7 @@
       "net_60d": -2520.5,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -659,7 +678,7 @@
       "net_60d": -2012.64,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -675,7 +694,7 @@
       "net_60d": -709.13,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -691,7 +710,7 @@
       "net_60d": -878.53,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -707,7 +726,7 @@
       "net_60d": -481.64,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -723,7 +742,7 @@
       "net_60d": -741.5,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -739,7 +758,7 @@
       "net_60d": -1063.9,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -755,7 +774,7 @@
       "net_60d": -486.83,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -771,17 +790,20 @@
       "net_60d": -1714.02,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
       "name": "东数西算(算力)",
       "net": 128.64,
-      "net_5d": 0,
+      "net_5d": -192.15,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
-      "trend": "in"
+      "consecutive_days": 2,
+      "trend": "in",
+      "net_60d": -192.15,
+      "net_5d_days": 5,
+      "net_60d_days": 5
     },
     {
       "name": "数字经济",
@@ -796,7 +818,7 @@
       "net_60d": -392.71,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -812,7 +834,7 @@
       "net_60d": -366.0,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -828,7 +850,7 @@
       "net_60d": -594.95,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -844,7 +866,7 @@
       "net_60d": -922.63,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -860,7 +882,7 @@
       "net_60d": -1535.38,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -876,7 +898,7 @@
       "net_60d": -539.91,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -892,17 +914,20 @@
       "net_60d": -886.81,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
       "name": "高股息精选",
       "net": -34.59,
-      "net_5d": 0,
+      "net_5d": 22.08,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
-      "trend": "out"
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_60d": 22.08,
+      "net_5d_days": 5,
+      "net_60d_days": 5
     },
     {
       "name": "半导体",
@@ -917,26 +942,32 @@
       "net_20d_days": 20,
       "net_60d": -819.43,
       "net_60d_days": 60,
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "out"
     },
     {
       "name": "银行",
       "net": -22.82,
-      "net_5d": 0,
+      "net_5d": 7.97,
       "net_20d": 0,
       "type": "行业",
-      "consecutive_days": 1,
-      "trend": "out"
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_60d": 7.97,
+      "net_5d_days": 5,
+      "net_60d_days": 5
     },
     {
       "name": "同花顺中特估100",
       "net": -19.68,
-      "net_5d": 0,
+      "net_5d": -26.1,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
-      "trend": "out"
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_60d": -26.1,
+      "net_5d_days": 5,
+      "net_60d_days": 5
     },
     {
       "name": "贵金属",
@@ -951,7 +982,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 4,
+      "consecutive_days": 5,
       "trend": "out"
     },
     {
@@ -967,7 +998,7 @@
       "net_60d": -185.06,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -983,17 +1014,20 @@
       "net_60d": -372.83,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
       "name": "国家大基金持股",
       "net": -16.83,
-      "net_5d": 0,
+      "net_5d": -22.98,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
-      "trend": "out"
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_60d": -22.98,
+      "net_5d_days": 5,
+      "net_60d_days": 5
     },
     {
       "name": "新股与次新股",
@@ -1001,7 +1035,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1010,7 +1044,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1024,7 +1058,7 @@
       "net_10d_days": 10,
       "net_20d_days": 20,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1040,7 +1074,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1049,7 +1083,7 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1065,7 +1099,7 @@
       "net_60d": -753.36,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 4,
+      "consecutive_days": 5,
       "trend": "out"
     },
     {
@@ -1078,8 +1112,10 @@
       "net_10d": 0.68,
       "net_10d_days": 10,
       "net_20d_days": 20,
+      "net_60d": -49.43,
+      "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1095,7 +1131,7 @@
       "net_60d": -1143.34,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1109,7 +1145,7 @@
       "net_10d_days": 10,
       "net_20d_days": 20,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1122,8 +1158,10 @@
       "net_10d": -7.61,
       "net_10d_days": 10,
       "net_20d_days": 20,
+      "net_60d": -196.92,
+      "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1139,7 +1177,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1148,169 +1186,169 @@
       "net_5d": 0,
       "net_20d": 0,
       "type": "概念",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     }
   ],
   "consecutive": {
     "融资融券": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "深股通": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "人工智能": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "华为概念": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "机器人概念": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "DeepSeek概念": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "AI应用": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "AI智能体": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "人形机器人": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "商业航天": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "AIGC概念": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "新能源汽车": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "东数西算(算力)": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "数字经济": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "数据要素": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "低空经济": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "军工": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "数据中心(AIDC)": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "虚拟现实": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "区块链": {
-      "days": 1,
+      "days": 2,
       "trend": "in"
     },
     "高股息精选": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "半导体": {
-      "days": 3,
+      "days": 4,
       "trend": "out"
     },
     "银行": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "同花顺中特估100": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "贵金属": {
-      "days": 4,
+      "days": 5,
       "trend": "out"
     },
     "证金持股": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "黄金概念": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "国家大基金持股": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "新股与次新股": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "科创次新股": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "金属铅": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "电力": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "注册制次新股": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "元件": {
-      "days": 4,
+      "days": 5,
       "trend": "out"
     },
     "自由贸易港": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "存储芯片": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "金属铜": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "金属锌": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "超级品牌": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     },
     "PCB概念": {
-      "days": 1,
+      "days": 2,
       "trend": "out"
     }
   },
@@ -1366,7 +1404,7 @@
       "net_60d": -741.5,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -1382,7 +1420,7 @@
       "net_60d": -2012.64,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -1398,23 +1436,35 @@
       "net_60d": -481.64,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
+    },
+    {
+      "name": "高股息精选",
+      "net": -34.59,
+      "net_5d": 22.08,
+      "net_20d": 0,
+      "type": "概念",
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_5d_days": 5,
+      "net_60d": 22.08,
+      "net_60d_days": 5
     },
     {
       "name": "虚拟现实",
       "net": 113.09,
-      "net_5d": 17.98,
-      "net_20d": -43.47,
+      "net_5d": 17.97,
+      "net_20d": -43.48,
       "type": "概念",
       "net_5d_days": 5,
-      "net_10d": 13.19,
+      "net_10d": 13.18,
       "net_10d_days": 10,
       "net_20d_days": 20,
-      "net_60d": -539.91,
+      "net_60d": -539.93,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -1430,8 +1480,20 @@
       "net_60d": -1063.9,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
+    },
+    {
+      "name": "银行",
+      "net": -22.82,
+      "net_5d": 7.97,
+      "net_20d": 0,
+      "type": "行业",
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_5d_days": 5,
+      "net_60d": 7.97,
+      "net_60d_days": 5
     },
     {
       "name": "半导体",
@@ -1446,7 +1508,7 @@
       "net_20d_days": 20,
       "net_60d": -819.43,
       "net_60d_days": 60,
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "out"
     },
     {
@@ -1462,7 +1524,7 @@
       "net_60d": -366.0,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -1478,7 +1540,7 @@
       "net_60d": -753.36,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 4,
+      "consecutive_days": 5,
       "trend": "out"
     },
     {
@@ -1491,8 +1553,10 @@
       "net_10d": 0.68,
       "net_10d_days": 10,
       "net_20d_days": 20,
+      "net_60d": -49.43,
+      "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1508,40 +1572,8 @@
       "net_60d": -1714.02,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
-    },
-    {
-      "name": "华为概念",
-      "net": 264.48,
-      "net_5d": -7.24,
-      "net_20d": -219.93,
-      "type": "概念",
-      "net_5d_days": 5,
-      "net_10d": -139.43,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d": -2520.5,
-      "net_60d_days": 60,
-      "source": "东财日K",
-      "consecutive_days": 1,
-      "trend": "in"
-    },
-    {
-      "name": "存储芯片",
-      "net": -9.02,
-      "net_5d": -8.23,
-      "net_20d": -6.59,
-      "type": "概念",
-      "net_5d_days": 5,
-      "net_10d": 47.95,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d": -1143.34,
-      "net_60d_days": 60,
-      "source": "东财日K",
-      "consecutive_days": 1,
-      "trend": "out"
     }
   ],
   "trend_10d": [
@@ -1558,7 +1590,7 @@
       "net_60d": -741.5,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -1574,7 +1606,7 @@
       "net_20d_days": 20,
       "net_60d": -819.43,
       "net_60d_days": 60,
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "out"
     },
     {
@@ -1590,7 +1622,7 @@
       "net_60d": -1714.02,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -1606,7 +1638,7 @@
       "net_60d": -1143.34,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1622,23 +1654,23 @@
       "net_60d": -2012.64,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
       "name": "虚拟现实",
       "net": 113.09,
-      "net_5d": 17.98,
-      "net_20d": -43.47,
+      "net_5d": 17.97,
+      "net_20d": -43.48,
       "type": "概念",
       "net_5d_days": 5,
-      "net_10d": 13.19,
+      "net_10d": 13.18,
       "net_10d_days": 10,
       "net_20d_days": 20,
-      "net_60d": -539.91,
+      "net_60d": -539.93,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -1654,7 +1686,7 @@
       "net_60d": -481.64,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -1670,7 +1702,7 @@
       "net_60d": -366.0,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -1683,8 +1715,10 @@
       "net_10d": 0.68,
       "net_10d_days": 10,
       "net_20d_days": 20,
+      "net_60d": -49.43,
+      "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1700,7 +1734,7 @@
       "net_60d": -1063.9,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -1714,7 +1748,7 @@
       "net_10d_days": 10,
       "net_20d_days": 20,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1727,8 +1761,10 @@
       "net_10d": -7.61,
       "net_10d_days": 10,
       "net_20d_days": 20,
+      "net_60d": -196.92,
+      "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     }
   ],
@@ -1746,7 +1782,7 @@
       "net_20d_days": 20,
       "net_60d": -819.43,
       "net_60d_days": 60,
-      "consecutive_days": 3,
+      "consecutive_days": 4,
       "trend": "out"
     },
     {
@@ -1760,7 +1796,7 @@
       "net_10d_days": 10,
       "net_20d_days": 20,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1776,7 +1812,7 @@
       "net_60d": -741.5,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -1792,7 +1828,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 4,
+      "consecutive_days": 5,
       "trend": "out"
     },
     {
@@ -1806,7 +1842,7 @@
       "net_10d_days": 10,
       "net_20d_days": 20,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1819,8 +1855,10 @@
       "net_10d": 0.68,
       "net_10d_days": 10,
       "net_20d_days": 20,
+      "net_60d": -49.43,
+      "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1836,7 +1874,7 @@
       "net_60d": -1143.34,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1849,24 +1887,26 @@
       "net_10d": -7.61,
       "net_10d_days": 10,
       "net_20d_days": 20,
+      "net_60d": -196.92,
+      "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
       "name": "数字经济",
       "net": 128.31,
-      "net_5d": -12.25,
-      "net_20d": -12.28,
+      "net_5d": -12.26,
+      "net_20d": -12.29,
       "type": "概念",
       "net_5d_days": 5,
-      "net_10d": -31.55,
+      "net_10d": -31.56,
       "net_10d_days": 10,
       "net_20d_days": 20,
-      "net_60d": -392.71,
+      "net_60d": -392.72,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     },
     {
@@ -1882,7 +1922,7 @@
       "net_60d": -372.83,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1898,7 +1938,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1914,11 +1954,75 @@
       "net_60d": -481.64,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     }
   ],
   "trend_60d": [
+    {
+      "name": "高股息精选",
+      "net": -34.59,
+      "net_5d": 22.08,
+      "net_20d": 0,
+      "type": "概念",
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_5d_days": 5,
+      "net_60d": 22.08,
+      "net_60d_days": 5
+    },
+    {
+      "name": "银行",
+      "net": -22.82,
+      "net_5d": 7.97,
+      "net_20d": 0,
+      "type": "行业",
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_5d_days": 5,
+      "net_60d": 7.97,
+      "net_60d_days": 5
+    },
+    {
+      "name": "国家大基金持股",
+      "net": -16.83,
+      "net_5d": -22.98,
+      "net_20d": 0,
+      "type": "概念",
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_5d_days": 5,
+      "net_60d": -22.98,
+      "net_60d_days": 5
+    },
+    {
+      "name": "同花顺中特估100",
+      "net": -19.68,
+      "net_5d": -26.1,
+      "net_20d": 0,
+      "type": "概念",
+      "consecutive_days": 2,
+      "trend": "out",
+      "net_5d_days": 5,
+      "net_60d": -26.1,
+      "net_60d_days": 5
+    },
+    {
+      "name": "自由贸易港",
+      "net": -9.13,
+      "net_5d": -5.49,
+      "net_20d": -4.67,
+      "type": "概念",
+      "net_5d_days": 5,
+      "net_10d": 0.68,
+      "net_10d_days": 10,
+      "net_20d_days": 20,
+      "net_60d": -49.43,
+      "net_60d_days": 60,
+      "source": "东财日K",
+      "consecutive_days": 2,
+      "trend": "out"
+    },
     {
       "name": "贵金属",
       "net": -18.23,
@@ -1932,7 +2036,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 4,
+      "consecutive_days": 5,
       "trend": "out"
     },
     {
@@ -1948,7 +2052,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1964,7 +2068,35 @@
       "net_60d": -185.06,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
+      "trend": "out"
+    },
+    {
+      "name": "东数西算(算力)",
+      "net": 128.64,
+      "net_5d": -192.15,
+      "net_20d": 0,
+      "type": "概念",
+      "consecutive_days": 2,
+      "trend": "in",
+      "net_5d_days": 5,
+      "net_60d": -192.15,
+      "net_60d_days": 5
+    },
+    {
+      "name": "金属锌",
+      "net": -8.45,
+      "net_5d": -15.44,
+      "net_20d": -7.39,
+      "type": "概念",
+      "net_5d_days": 5,
+      "net_10d": -7.61,
+      "net_10d_days": 10,
+      "net_20d_days": 20,
+      "net_60d": -196.92,
+      "net_60d_days": 60,
+      "source": "东财日K",
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1980,7 +2112,7 @@
       "source": "东财日K",
       "net_5d_days": 5,
       "net_20d_days": 20,
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "out"
     },
     {
@@ -1996,128 +2128,16 @@
       "net_60d": -366.0,
       "net_60d_days": 60,
       "source": "东财日K",
-      "consecutive_days": 1,
-      "trend": "in"
-    },
-    {
-      "name": "黄金概念",
-      "net": -16.84,
-      "net_5d": -29.94,
-      "net_20d": -14.24,
-      "type": "概念",
-      "net_5d_days": 5,
-      "net_10d": -20.27,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d": -372.83,
-      "net_60d_days": 60,
-      "source": "东财日K",
-      "consecutive_days": 1,
-      "trend": "out"
-    },
-    {
-      "name": "数字经济",
-      "net": 128.31,
-      "net_5d": -12.25,
-      "net_20d": -12.28,
-      "type": "概念",
-      "net_5d_days": 5,
-      "net_10d": -31.55,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d": -392.71,
-      "net_60d_days": 60,
-      "source": "东财日K",
-      "consecutive_days": 1,
-      "trend": "in"
-    },
-    {
-      "name": "AI智能体",
-      "net": 197.18,
-      "net_5d": 24.2,
-      "net_20d": -39.4,
-      "type": "概念",
-      "net_5d_days": 5,
-      "net_10d": 9.15,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d": -481.64,
-      "net_60d_days": 60,
-      "source": "东财日K",
-      "consecutive_days": 1,
-      "trend": "in"
-    },
-    {
-      "name": "AIGC概念",
-      "net": 139.88,
-      "net_5d": -16.84,
-      "net_20d": -108.05,
-      "type": "概念",
-      "net_5d_days": 5,
-      "net_10d": -16.67,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d": -486.83,
-      "net_60d_days": 60,
-      "source": "东财日K",
-      "consecutive_days": 1,
-      "trend": "in"
-    },
-    {
-      "name": "虚拟现实",
-      "net": 113.09,
-      "net_5d": 17.98,
-      "net_20d": -43.47,
-      "type": "概念",
-      "net_5d_days": 5,
-      "net_10d": 13.19,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d": -539.91,
-      "net_60d_days": 60,
-      "source": "东财日K",
-      "consecutive_days": 1,
-      "trend": "in"
-    },
-    {
-      "name": "低空经济",
-      "net": 124.34,
-      "net_5d": -17.81,
-      "net_20d": -90.56,
-      "type": "概念",
-      "net_5d_days": 5,
-      "net_10d": -21.21,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d": -594.95,
-      "net_60d_days": 60,
-      "source": "东财日K",
-      "consecutive_days": 1,
-      "trend": "in"
-    },
-    {
-      "name": "DeepSeek概念",
-      "net": 242.31,
-      "net_5d": -27.34,
-      "net_20d": -94.45,
-      "type": "概念",
-      "net_5d_days": 5,
-      "net_10d": -71.06,
-      "net_10d_days": 10,
-      "net_20d_days": 20,
-      "net_60d": -709.13,
-      "net_60d_days": 60,
-      "source": "东财日K",
-      "consecutive_days": 1,
+      "consecutive_days": 2,
       "trend": "in"
     }
   ],
   "semi_gate": {
     "name": "半导体",
-    "days": 3,
+    "days": 4,
     "trend": "out",
     "today_net": -24.81,
-    "last_date": "2026-12-21",
+    "last_date": "2026-12-22",
     "is_today": true,
     "series": [
       {
@@ -2134,6 +2154,10 @@
       },
       {
         "date": "2026-12-21",
+        "net": -24.81
+      },
+      {
+        "date": "2026-12-22",
         "net": -24.81
       }
     ],
