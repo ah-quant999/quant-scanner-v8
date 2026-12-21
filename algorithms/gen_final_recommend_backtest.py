@@ -262,7 +262,10 @@ def load_versions():
             c = str(s.get("code") or "").strip().lstrip(".")
             if not c:
                 continue
-            stocks.append((c, str(s.get("name") or ""), s.get("rank")))
+            # 🆕 2026-12-21 主人令「短线长线的跟踪回测要加上」：逐笔带 horizon 池标签，
+            #   空标签归「中长线」（早期快照无此字段，口径与最终推荐页默认池一致）。
+            stocks.append((c, str(s.get("name") or ""), s.get("rank"),
+                           str(s.get("horizon") or "中长线")))
         # 🔴 2026-11-08 一劳永逸兜底：_quote_snapshot bug 致 11-01~11-08 快照 stocks 为空、
         #   且 consensus 内价亦 None；当 stocks 为空但 consensus_stocks 含真实选股代码时，
         #   退回 consensus_stocks（真实算法 Top3 选股）作信号源，避免回测恒显「0 筹」失真。
@@ -272,7 +275,10 @@ def load_versions():
                 c = str(s.get("code") or "").strip().lstrip(".")
                 if not c:
                     continue
-                stocks.append((c, str(s.get("name") or ""), s.get("rank")))
+                # 🆕 2026-12-21 主人令「短线长线的跟踪回测要加上」：consensus 兜底同样带 horizon 池标签，
+            #   空标签归「中长线」（早期快照无此字段，口径与最终推荐页默认池一致）。
+            stocks.append((c, str(s.get("name") or ""), s.get("rank"),
+                           str(s.get("horizon") or "中长线")))
         out.append({
             "file": p.name,
             "file_date": fd,
@@ -305,7 +311,7 @@ def main(argv=None):
           f"已剔除 {_before - len(versions)} 个修复前垃圾样本）")
 
     # ── 市场日历 = 全部涉及股票日K日期并集（推荐股均为流动性标的，并集即市场交易日）──
-    all_codes = sorted({c for v in versions for c, _, _ in v["stocks"]})
+    all_codes = sorted({c for v in versions for c, *_ in v["stocks"]})
     calendar = set()
     for c in all_codes:
         s = bars_of(c)
@@ -345,17 +351,23 @@ def main(argv=None):
 
     # ── 信号集 ───────────────────────────────────────────────────────────
     signals = []          # (code, entry_date)
+    signals_short = []    # 🆕 12-21 分池：horizon=「短线」
+    signals_ml = []       # 🆕 12-21 分池：horizon=「中长线」（含未标旧样本）
     detail = []
     missing_kline = []
     for e in sorted(groups):
         v = groups[e]
-        for c, nm, rk in v["stocks"]:
+        for c, nm, rk, hz in v["stocks"]:
             if bars_of(c) is None:
                 missing_kline.append((c, e))
                 continue
             signals.append((c, e))
+            if hz == "短线":
+                signals_short.append((c, e))
+            else:
+                signals_ml.append((c, e))
             detail.append({"entry_date": e, "code": c, "name": nm,
-                           "rank": rk, "src_file": v["file"]})
+                           "rank": rk, "horizon": hz, "src_file": v["file"]})
     if missing_kline:
         print(f"  ⚠️ {len(missing_kline)} 笔信号缺 K 线缓存，如实跳过: "
               f"{missing_kline[:5]}{'…' if len(missing_kline) > 5 else ''}")
@@ -375,6 +387,15 @@ def main(argv=None):
                   f"最好={v['best_return']}% 最差={v['worst_return']}% 回撤={v['max_drawdown']}%")
         else:
             print(f"    T+{k:<3d} 未成熟（样本不足以覆盖此持有期，累积中）")
+
+    # 🆕 2026-12-21 主人令「短线长线的跟踪回测要加上」：分池 periods 同口径同源产出。
+    #   全量 periods 原样保留（现有卡零改动兼容）；分池样本数与全量之和恒等。
+    periods_short = build_periods(signals_short)
+    periods_ml = build_periods(signals_ml)
+    _ps_ok = sum(1 for v in periods_short.values() if v.get("samples"))
+    _pm_ok = sum(1 for v in periods_ml.values() if v.get("samples"))
+    print(f"  · 分池：短线 {len(signals_short)} 笔（成熟 {_ps_ok} 档）/ "
+          f"中长线 {len(signals_ml)} 笔（成熟 {_pm_ok} 档）")
 
     payload = {
         "generated": now_cst().strftime("%Y-%m-%d %H:%M:%S"),
@@ -405,6 +426,15 @@ def main(argv=None):
         "signal_date_range": (f"{days[0]} ~ {days[-1]}" if days else None),
         "kline_calendar_range": f"{cal[0]} ~ {cal[-1]}",
         "periods": periods,
+        "periods_short": periods_short,
+        "periods_midlong": periods_ml,
+        "pool_split": {
+            "note": ("🆕 12-21 主人令分池回测：horizon=「短线」入 periods_short，"
+                     "其余（含早期未标样本）入 periods_midlong；口径与全量 periods 完全同源，"
+                     "分池样本数之和=全量。样本过小（<5 笔）的档位请勿当结论只当观测。"),
+            "short_signals": len(signals_short),
+            "midlong_signals": len(signals_ml),
+        },
         "detail": detail,
     }
 
