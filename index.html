@@ -15842,6 +15842,28 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
              + '<div style="display:flex;height:' + H + 'px;align-items:center">' + bars + '</div></div>';
           h += '<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:3px"><span>' + daily[0][0] + '</span><span>0 轴居中 &#183; 红=净流入 绿=净流出</span><span>' + daily[daily.length-1][0] + '</span></div>';
         }
+        /* 🆕 2026-12-21 主人令：卡面补「解读 &#183; 近期趋势判断」段 —— 全部由本卡已有序列直算推导，不引外部口径、不指方向。 */
+        var _d20 = (A.daily || []).slice(-20);
+        if(_d20.length >= 2){
+          var _lastV = Number(_d20[_d20.length-1][1]) || 0;
+          var _streak = 0;
+          for(var _k = _d20.length-1; _k >= 0; _k--){
+            var _v = Number(_d20[_k][1]) || 0;
+            if(_v !== 0 && ((_v > 0) === (_lastV > 0))) _streak++;
+            else break;
+          }
+          var _inN = 0; for(var _k = 0; _k < _d20.length; _k++){ if(Number(_d20[_k][1]) > 0) _inN++; }
+          var _avg5 = S.sum5 / 5, _avg20 = S.sum20 / _d20.length;
+          var _dirTxt = (_streak >= 2) ? (_lastV > 0 ? '已连续 <b style="color:' + _col(_lastV) + '">' + _streak + ' 个交易日净流入</b>' : '已连续 <b style="color:' + _col(_lastV) + '">' + _streak + ' 个交易日净流出</b>') : (_lastV > 0 ? '最新交易日转为净流入' : (_lastV < 0 ? '最新交易日转为净流出' : '最新交易日大体持平'));
+          var _moment = (_avg5 > _avg20 * 1.15) ? '近5日日均较近20日<b style="color:' + _col(_avg5) + '">明显放大</b>' : (_avg5 < _avg20 * 0.85 ? '近5日日均较近20日明显收敛' : '近5日日均与近20日大体持平');
+          var _trendTxt = (S.sum20 > 0) ? '近20日整体为净流入（申购方占优）' : ((S.sum20 < 0) ? '近20日整体为净流出（赎回方占优）' : '近20日流入流出大体平衡');
+          var _ratio = Math.round(_inN / _d20.length * 100);
+          h += '<div style="font-size:12px;color:var(--txt);line-height:1.8;margin:10px 0 0;padding:8px 10px;border:1px dashed rgba(65,201,255,.35);border-radius:8px;background:rgba(65,201,255,.05)">'
+             + '<b style="color:#41c9ff">&#x1F9ED; 解读 &#183; 近期趋势：</b>'
+             + '<span style="color:' + _col(S.sum20) + '">' + _trendTxt + '</span>（近20日中 ' + _inN + '/' + _d20.length + ' 日为净流入，占 ' + _ratio + '%）；'
+             + _dirTxt + '，' + _moment + '（近5日日均 ' + _sign(_avg5) + _avg5.toFixed(1) + ' 亿 vs 近20日日均 ' + _sign(_avg20) + _avg20.toFixed(1) + ' 亿）。'
+             + '<span style="color:var(--dim)">全部由本卡序列直算，仅观测，不构成投资建议。</span></div>';
+        }
         /* 口径说明 */
         h += '<div style="font-size:11.5px;color:var(--sub);line-height:1.7;margin:10px 0 0;padding:8px 10px;background:var(--bg2);border-radius:8px;border:1px solid var(--border)">'
            + '<div><b style="color:#ffd024">&#x1F4CC; 口径：</b>' + (isKimi ? '全市场股票型ETF（不含债券/货币/商品/跨境）日度资金净流入合计；主站另有交易所官方份额申赎口径见「盘后数据 > 资金热度·净申赎」。' : '交易所官方基金份额日环比 × 单位净值（股票型子集，不含深市）——与全市场流量口径<b style="color:#f97316">有系统性差异</b>，仅供断源期间承接观测。') + '</div>'
@@ -16038,7 +16060,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     var stamp=String(V.update_time||'').replace(/[^0-9]/g,'').slice(0,12);
     // today.html 不在 ?v 戳体系内（独立文件）：verdict 时间戳 + 构建号双保险。
     // 构建号每次改 today.html 必须 +1，否则浏览器会一直吃旧页（「改了没生效」多半是这个）。
-    var build='b2612211125';
+    var build='b2612211524';
     var src='today.html?embed=1&b='+build+(stamp?('&t='+stamp):'');
     host.setAttribute('data-ready','1');
 
@@ -16367,6 +16389,53 @@ h += '<div class="card" id="etfFlowObsCard" style="display:none;margin-bottom:16
    + '<span class="fresh" id="etfFlowObsFresh">&#x2014;</span>'
    + '<span style="font-size:12px;color:var(--dim)">观测类 &#183; Wind 口径 &#183; 主备双源</span></div>'
    + '<div id="etfFlowObsBody"><div class="note">加载中&#x2026;</div></div></div>';
+h += '</div>'; // /ulPaneResearch（研判类子页）
+
+// ═══ 🎯 2026-11-24 主人令：个股类子页（2026-11-30 删现金流榜一卡后 5 卡）═══
+//   顺序=主人贴图顺序：涨停热力·板块龙头 → ETF·龙头参考 → 最终推荐龙头 → 主题空间 → 隔夜美股映射
+h += '<div id="ulPaneStock" style="display:none">'
+
+
+// 🌡️ 2026-11-26 主人令：涨停热力 · 板块龙头股（个股类，置于「主升/启动 板块·龙头股」上方）。
+//   数据 window.SECTOR_LEADERS.lu_sectors（scripts/fetch_sector_leaders.py 扩展节）；
+//   板块清单 = LIMIT_UP_HEATMAP 当日涨停家数 TOP（剔除「其他」），个股 = 成分股当日涨幅前 5。
+h += '<div class="card" id="luLeadersCard" style="display:none;margin-bottom:16px;border-left:4px solid #ff9f43">'
+   + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">'
+   + '<span style="font-size:15px;font-weight:700;color:#ff9f43">&#x1F321;&#xFE0F; 涨停热力 &#183; 板块龙头股</span>'
+   + '<span class="fresh" id="luLeadersFresh">&#x2014;</span>'
+   + '<span style="font-size:12px;color:var(--dim)">个股类 &#183; 跟随「涨停热力矩阵」日更</span></div>'
+   + '<div style="border:1px solid rgba(255,159,67,0.63);border-radius:7px;padding:8px 11px;margin-bottom:10px;font-size:12px;line-height:1.7;color:var(--txt)">'
+   + '<b style="color:#ff9f43">&#x1F4CC; 核心：</b>把「涨停热力矩阵」当日涨停家数最多的板块直接翻译成龙头股。板块名单 = 矩阵当日 TOP（剔除「其他」汇总桶）<b>同源同序</b>；个股 = 主源对应板块成分股当日涨幅前 5。</div>'
+   + '<div id="luLeadersBody"><div class="note">加载中&#x2026;</div></div>'
+   + '<div style="font-size:11px;color:var(--dim);line-height:1.6;margin-top:8px">&#x26A0;&#xFE0F; 个股为板块内当日涨幅排序，<b style="color:#ffd024">非推荐信号，不构成投资建议</b>。</div></div>';
+
+// 🚚 2026-11-24 10:10 主人令：主升/启动 板块·龙头股卡移入「个股类」，置于「概念/行业→ETF·龙头参考」卡上方。
+//   数据 window.SECTOR_LEADERS（data/SECTOR_LEADERS.js，scripts/fetch_sector_leaders.py 盘后生成）。
+//   🚚 2026-11-24 主人令：空态不再隐藏——无主升/启动板块或源未产出 ⇒ 亮卡用真实数据说明情况（周期分布实况）。
+h += '<div class="card" id="sectorLeadersCard" style="display:none;margin-bottom:16px;border-left:4px solid #ff5252">'
+   + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">'
+   + '<span style="font-size:15px;font-weight:700;color:#ff5252">&#x1F680; 主升/启动 板块 &#183; 龙头股</span>'
+   + '<span class="fresh" id="prLeadersFresh">&#x2014;</span>'
+   + '<span style="font-size:12px;color:var(--dim)">个股类 · 板块周期龙头（当日涨幅前5）</span></div>'
+   + '<div id="sectorLeadersBody"><div class="note">加载中&#x2026;</div></div>'
+   + '<div style="font-size:11px;color:var(--dim);line-height:1.6;margin-top:8px">&#x26A0;&#xFE0F; 「主升/启动」判定与「板块资金趋势」卡<b style="color:#ff5252">同源同规则</b>（同一份 SECTOR_RS 数据 + 同一个判定函数）&#8658; 两卡板块计数一致（主升 5日&gt;3%且20日&gt;5%；启动 5日&gt;1.5%且20日&gt;-8%）；个股为板块内当日涨幅排序，<b style="color:#ffd024">非推荐信号，不构成投资建议</b>。</div></div>';
+
+// 🗑 2026-11-27 主人令：原「概念/行业 → ETF·龙头 参考」卡（dbgEtfMapBody）整卡删除，见 _fillEtfMap 处说明。
+
+// 📊 最终推荐 · 强势板块龙头股（个股类第 3 卡；卡壳 id frLeadersCard 未变，填充 _fillFrLeaders）
+h += '<div class="card" id="frLeadersCard" style="display:none;margin-bottom:16px;border-left:4px solid #ffd024">'
+   + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">'
+   + '<span style="font-size:15px;font-weight:700;color:#ffd024">&#x1F4CA; 最终推荐 &#183; 强势板块龙头股</span>'
+   + '<span class="fresh" id="frLeadersFresh">&#x2014;</span>'
+   + '<span style="font-size:12px;color:var(--dim)">个股类 &#183; 跟随「最终推荐」日更</span></div>'
+   + '<div style="border:1px solid rgba(255,208,36,0.63);border-radius:7px;padding:8px 11px;margin-bottom:10px;font-size:12px;line-height:1.7;color:var(--txt)">'
+   + '<b style="color:#ffd024">&#x1F4CC; 核心：</b>把「最终推荐」判定的强势板块直接翻译成龙头股。板块名单 = 最终推荐卡顶部「当前强势板块（相对强度 TOP）」<b>同一份名单、同一顺序</b>；个股 = 主源对应板块成分股当日涨幅前 5。</div>'
+   + '<div id="frLeadersBody"><div class="note">加载中&#x2026;</div></div>'
+   + '<div style="font-size:11px;color:var(--dim);line-height:1.6;margin-top:8px">&#x26A0;&#xFE0F; 个股为板块内当日涨幅排序，<b style="color:#ffd024">非推荐信号，不构成投资建议</b>。</div></div>';
+
+// 🔭 主题空间 · 概念资金热度（个股类第 4 卡；容器 id themeValueBody 未变）
+h += '<div class="card" id="themeValueBody" style="margin-bottom:16px;border-left:4px solid var(--cyan)"><div class="note" style="padding:20px;text-align:center;color:var(--dim)">&#x1F52D; 主题空间 · 概念资金热度 加载中&#x2026;</div></div>';
+
 
 
 
