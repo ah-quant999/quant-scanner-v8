@@ -1,11 +1,11 @@
 {
- "update_time": "2026-12-22 00:25:38",
+ "update_time": "2026-12-22 03:07:05",
  "meta": {
   "method": "信号日次一交易日开盘买入，持有N日收盘卖出；扣双边0.30%；真实日K",
   "cost_pct_roundtrip": 0.3,
   "shrinkage_k": 10,
   "score_formula": "winrate_score = Σ_h [avg_shrunk_h×w_a + (win_shrunk_h−50)×w_w] × conf(n_h)；h∈{5:(6.0,0.15),10:(2.0,0.1)}；conf(n)=max(0.15,min(1,n/12)) 小样本可信度折扣（2026-11-01 防小样本霸榜）；2026-11-18 主人令收益率再平衡：T+5均益唯一主项、T+10慢变量减权、胜率腿减半(占比≤8%)",
-  "n_signals": 2817,
+  "n_signals": 2819,
   "n_stocks": 430,
   "signal_date_range": [
    "2026-06-06",
@@ -394,14 +394,14 @@
      "avg_shrunk": 6.47
     },
     "20": {
-     "n": 13,
-     "win": 69.2,
-     "avg": 7.29,
-     "med": 13.34,
-     "best": 23.09,
+     "n": 14,
+     "win": 71.4,
+     "avg": 8.7,
+     "med": 16.88,
+     "best": 26.98,
      "worst": -18.54,
-     "win_shrunk": 60.9,
-     "avg_shrunk": 4.12
+     "win_shrunk": 62.5,
+     "avg_shrunk": 5.07
     }
    },
    "winrate_score": 41.47,
@@ -526,14 +526,14 @@
      "avg_shrunk": 7.66
     },
     "20": {
-     "n": 10,
-     "win": 90.0,
-     "avg": 30.33,
-     "med": 22.95,
+     "n": 11,
+     "win": 90.9,
+     "avg": 29.68,
+     "med": 23.25,
      "best": 64.19,
      "worst": -1.69,
-     "win_shrunk": 70.0,
-     "avg_shrunk": 15.16
+     "win_shrunk": 71.4,
+     "avg_shrunk": 15.55
     }
    },
    "winrate_score": 34.57,
@@ -749,14 +749,14 @@
    "is_final": true,
    "horizons": {
     "1": {
-     "n": 17,
-     "win": 47.1,
-     "avg": -0.49,
-     "med": -3.04,
+     "n": 19,
+     "win": 42.1,
+     "avg": -0.7,
+     "med": -2.42,
      "best": 7.14,
      "worst": -5.95,
-     "win_shrunk": 48.1,
-     "avg_shrunk": -0.31
+     "win_shrunk": 44.8,
+     "avg_shrunk": -0.46
     },
     "3": {
      "n": 17,
@@ -3697,14 +3697,14 @@
    "is_final": false,
    "horizons": {
     "1": {
-     "n": 9,
-     "win": 11.1,
-     "avg": -2.44,
+     "n": 10,
+     "win": 10.0,
+     "avg": -2.72,
      "med": -3.94,
      "best": 7.28,
      "worst": -6.09,
-     "win_shrunk": 31.6,
-     "avg_shrunk": -1.16
+     "win_shrunk": 30.0,
+     "avg_shrunk": -1.36
     },
     "3": {
      "n": 8,
@@ -4895,7 +4895,7 @@
   {
    "code": "600887",
    "name": "伊利股份",
-   "n_signals": 9,
+   "n_signals": 10,
    "kinds": [
     "final",
     "top10"
@@ -5111,14 +5111,14 @@
      "avg_shrunk": 0.35
     },
     "3": {
-     "n": 2,
-     "win": 50.0,
-     "avg": -2.75,
-     "med": -2.75,
-     "best": 1.75,
+     "n": 3,
+     "win": 66.7,
+     "avg": 0.51,
+     "med": 1.75,
+     "best": 7.02,
      "worst": -7.25,
-     "win_shrunk": 50.0,
-     "avg_shrunk": -0.46
+     "win_shrunk": 53.8,
+     "avg_shrunk": 0.12
     },
     "5": {
      "n": 2,
