@@ -10,11 +10,11 @@
 //    已登记于 PROTECTED_FILES.json，由 guard_protected_files.py 守卫。
 //
 // 生成器：build_sector_cycle_archive.py
-// 最后更新：2026-12-21 10:20:37
+// 最后更新：2026-12-21 10:27:24
 // ═══════════════════════════════════════════════════════════════════════
 
 window.SECTOR_CYCLE_ARCHIVE = {
-  "update_time": "2026-12-21 10:20:37",
+  "update_time": "2026-12-21 10:27:24",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
