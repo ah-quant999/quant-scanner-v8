@@ -1,9 +1,9 @@
 {
- "update_time": "2026-12-20 02:55:51",
+ "update_time": "2026-12-21 18:45:04",
  "data_date": "2026-09-02",
  "universe": {
-  "total": 1037,
-  "scanned": 1032
+  "total": 1043,
+  "scanned": 1038
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
@@ -99,7 +99,7 @@
   },
   {
    "code": "600519",
-   "name": "XD贵州茅",
+   "name": "贵州茅台",
    "case": false,
    "price": 1516.44,
    "above_ma20": true,
