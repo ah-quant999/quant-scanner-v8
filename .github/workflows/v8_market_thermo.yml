@@ -198,3 +198,5 @@ jobs:
             exit 1
           }
           Write-Host "[GATE] gen+audit+push full chain OK [OK]" -ForegroundColor Green
+
+# 🔁 2026-12-21 结构性变更（强制 GitHub 重注册 schedule）：主人令「这些都一劳永逸修复」——本 workflow cron 于 12-21 静默注销（12-19/20/21 零触发），变更本行即重注册。
