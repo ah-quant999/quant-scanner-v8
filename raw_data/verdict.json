@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-21 18:45:10",
+ "update_time": "2026-12-21 22:20:24",
  "data_date": "2026-12-21",
  "data_flags": {
   "zt_is_prev": false,
@@ -11,7 +11,7 @@
   "leader_expect": "2026-12-18",
   "leader_note": "",
   "stop_src": "STOCK_STOP_DATA",
-  "stop_date": "2026-12-20"
+  "stop_date": "2026-12-21"
  },
  "head": {
   "label": "观 · 上限 3 成",
@@ -58,12 +58,12 @@
     "code": "600887",
     "name": "伊利股份",
     "rank": 1,
-    "close": 33.9,
-    "chg": 0.0,
+    "close": 33.69,
+    "chg": -0.619,
     "close_source": "STOCK_STOP_DATA",
-    "stop": 30.51,
+    "stop": 30.32,
     "target": 35.01,
-    "rr": 0.33,
+    "rr": 0.39,
     "industry": "食品制造业",
     "same_theme": false,
     "sig_count": 0,
@@ -74,12 +74,12 @@
     "code": "601088",
     "name": "中国神华",
     "rank": 2,
-    "close": 50.99,
-    "chg": -1.63,
+    "close": 50.15,
+    "chg": -1.647,
     "close_source": "STOCK_STOP_DATA",
-    "stop": 45.89,
+    "stop": 45.13,
     "target": 53.0,
-    "rr": 0.39,
+    "rr": 0.57,
     "industry": "煤炭开采和洗选业",
     "same_theme": false,
     "sig_count": 0,
@@ -90,17 +90,17 @@
     "code": "000530",
     "name": "冰山冷热",
     "rank": 3,
-    "close": 10.36,
-    "chg": -8.36,
+    "close": 10.59,
+    "chg": 2.22,
     "close_source": "STOCK_STOP_DATA",
-    "stop": 9.32,
+    "stop": 9.53,
     "target": 16.88,
-    "rr": 6.29,
+    "rr": 5.94,
     "industry": "通用设备制造业",
     "same_theme": false,
     "sig_count": 0,
     "buyable": false,
-    "why": "今日因子榜第 3 名 · 信号 0 个 · 当日 -8.4% 在跌，等企稳 · 今日无信号命中 · 与资金主线不同向，别急着买"
+    "why": "今日因子榜第 3 名 · 信号 0 个 · 今日无信号命中 · 与资金主线不同向，别急着买"
    }
   ],
   "conflict": true,
@@ -168,14 +168,14 @@
    "name": "榜单有效",
    "gate": true,
    "need": "update_time=2026-12-18 / validity=ok（分辩度过地板且不低于近20日中位数75%、头部有区分、缺失维度<3）",
-   "now": "榜单2026-12-18 · validity=ok · 乘子前最高分=12.8 · 择时闸门×0.52",
+   "now": "榜单2026-12-21 · validity=ok · 乘子前最高分=12.6 · 择时闸门×0.52",
    "met": true,
    "why": "榜单有效",
-   "date": "2026-12-18",
+   "date": "2026-12-21",
    "expect_date": "2026-12-18",
    "status": "ok",
-   "max_score": 6.7,
-   "raw_max_score": 12.8,
+   "max_score": 6.6,
+   "raw_max_score": 12.6,
    "gate_multiplier": 0.5249,
    "data_missing": []
   },
@@ -214,7 +214,7 @@
    "dist": true
   }
  ],
- "avoid_note": "另有 44 只「缩量新高」票别追高（金徽酒、威迈斯、华友钴业 等）。这类票历史上信号后 20 日平均跑输基准 3.0 个百分点。",
+ "avoid_note": "另有 38 只「缩量新高」票别追高（西部超导、新相微、新 和 成 等）。这类票历史上信号后 20 日平均跑输基准 3.0 个百分点。",
  "sizing": {
   "per_stock_pct": 0.0,
   "first_batch_pct": 0.0,
@@ -276,14 +276,14 @@
      "name": "榜单有效",
      "gate": true,
      "need": "update_time=2026-12-18 / validity=ok（分辩度过地板且不低于近20日中位数75%、头部有区分、缺失维度<3）",
-     "now": "榜单2026-12-18 · validity=ok · 乘子前最高分=12.8 · 择时闸门×0.52",
+     "now": "榜单2026-12-21 · validity=ok · 乘子前最高分=12.6 · 择时闸门×0.52",
      "met": true,
      "why": "榜单有效",
-     "date": "2026-12-18",
+     "date": "2026-12-21",
      "expect_date": "2026-12-18",
      "status": "ok",
-     "max_score": 6.7,
-     "raw_max_score": 12.8,
+     "max_score": 6.6,
+     "raw_max_score": 12.6,
      "gate_multiplier": 0.5249,
      "data_missing": []
     }
@@ -329,11 +329,11 @@
   }
  },
  "list_check": {
-  "date": "2026-12-18",
+  "date": "2026-12-21",
   "expect_date": "2026-12-18",
   "status": "ok",
-  "max_score": 6.7,
-  "raw_max_score": 12.8,
+  "max_score": 6.6,
+  "raw_max_score": 12.6,
   "gate_multiplier": 0.5249,
   "data_missing": [],
   "met": true,
@@ -341,8 +341,8 @@
  },
  "alpha": {
   "verdict": "FAIL",
-  "ir_oos": -0.643,
-  "update_time": "2026-12-20 07:56:47"
+  "ir_oos": -0.648,
+  "update_time": "2026-12-21 20:54:38"
  },
  "evidence": [
   {
@@ -373,10 +373,10 @@
  ],
  "caveat": "本卡是「把已有 9 个信号收敛成一个动作」的纪律工具，**不是**预测模型。其中「情绪周期当仓位闸门」这条规则**还没有样本外验证**（涨停热力历史只有 30 天），从今天起每天留痕，攒够 3-6 个月再回测。在此之前它只约束你别乱来，不代表能提高收益。",
  "sources": {
-  "tactic": "2026-12-21 18:45:10",
-  "verdict": "2026-12-21 18:45:10",
-  "senti": "2026-12-21 18:43:02",
-  "flow": "2026-12-21 17:32:47",
-  "trend": "2026-12-21 18:30"
+  "tactic": "2026-12-21 22:20:24",
+  "verdict": "2026-12-21 22:20:24",
+  "senti": "2026-12-21 22:18:28",
+  "flow": "2026-12-21 18:41:42",
+  "trend": "2026-12-21 21:30"
  }
 }

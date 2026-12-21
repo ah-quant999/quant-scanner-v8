@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "generated": "2026-12-21 18:45:10",
+ "generated": "2026-12-21 22:20:24",
  "verdict": {
   "cap_pct": 30,
   "label": "观"
@@ -18,7 +18,7 @@
   "crisis": 29.1,
   "sh_close": 3624.26,
   "sh_chg": 0.12,
-  "zz1000_close": 6130.16,
+  "zz1000_close": 7945.96,
   "flow_in_cnt": 20,
   "top_sectors": [],
   "top_stocks": [

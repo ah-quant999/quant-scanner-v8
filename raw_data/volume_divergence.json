@@ -1,55 +1,25 @@
 {
- "update_time": "2026-12-21 18:45:04",
- "data_date": "2026-09-02",
+ "update_time": "2026-12-21 22:20:21",
+ "data_date": "2026-12-21",
  "universe": {
-  "total": 1043,
-  "scanned": 1038
+  "total": 927,
+  "scanned": 922
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
   {
-   "code": "603919",
-   "name": "金徽酒",
+   "code": "688122",
+   "name": "西部超导",
    "case": false,
-   "price": 17.88,
+   "price": 47.82,
    "above_ma20": true,
-   "vol_ratio": 0.561,
+   "vol_ratio": 0.739,
    "off_high20": 0.0,
    "hit_now": true,
    "recent": {
-    "date": "2026-09-02",
+    "date": "2026-12-21",
     "days_ago": 0,
-    "vol_ratio": 0.561
-   }
-  },
-  {
-   "code": "688612",
-   "name": "威迈斯",
-   "case": false,
-   "price": 36.15,
-   "above_ma20": true,
-   "vol_ratio": 0.615,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-09-03",
-    "days_ago": 0,
-    "vol_ratio": 0.615
-   }
-  },
-  {
-   "code": "603799",
-   "name": "华友钴业",
-   "case": false,
-   "price": 34.32,
-   "above_ma20": true,
-   "vol_ratio": 0.721,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-12-16",
-    "days_ago": 0,
-    "vol_ratio": 0.721
+    "vol_ratio": 0.739
    }
   },
   {
@@ -110,66 +80,6 @@
     "date": "2026-12-18",
     "days_ago": 0,
     "vol_ratio": 0.774
-   }
-  },
-  {
-   "code": "301287",
-   "name": "康力源",
-   "case": false,
-   "price": 45.0,
-   "above_ma20": true,
-   "vol_ratio": 0.806,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-09-08",
-    "days_ago": 0,
-    "vol_ratio": 0.806
-   }
-  },
-  {
-   "code": "688289",
-   "name": "圣湘生物",
-   "case": false,
-   "price": 16.53,
-   "above_ma20": true,
-   "vol_ratio": 0.812,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-09-21",
-    "days_ago": 0,
-    "vol_ratio": 0.812
-   }
-  },
-  {
-   "code": "688126",
-   "name": "沪硅产业",
-   "case": false,
-   "price": 26.27,
-   "above_ma20": true,
-   "vol_ratio": 0.831,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-12-18",
-    "days_ago": 0,
-    "vol_ratio": 0.831
-   }
-  },
-  {
-   "code": "688309",
-   "name": "恒誉科技",
-   "case": false,
-   "price": 81.65,
-   "above_ma20": true,
-   "vol_ratio": 0.833,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-09-08",
-    "days_ago": 0,
-    "vol_ratio": 0.833
    }
   },
   {
@@ -275,6 +185,21 @@
     "date": "2026-12-17",
     "days_ago": 1,
     "vol_ratio": 0.762
+   }
+  },
+  {
+   "code": "688126",
+   "name": "沪硅产业",
+   "case": false,
+   "price": 26.16,
+   "above_ma20": true,
+   "vol_ratio": 0.747,
+   "off_high20": -0.42,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-18",
+    "days_ago": 1,
+    "vol_ratio": 0.831
    }
   },
   {
@@ -428,6 +353,21 @@
    }
   },
   {
+   "code": "603799",
+   "name": "华友钴业",
+   "case": false,
+   "price": 33.84,
+   "above_ma20": true,
+   "vol_ratio": 0.55,
+   "off_high20": -1.4,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-16",
+    "days_ago": 3,
+    "vol_ratio": 0.721
+   }
+  },
+  {
    "code": "300487",
    "name": "蓝晓科技",
    "case": false,
@@ -560,36 +500,6 @@
     "date": "2026-12-15",
     "days_ago": 3,
     "vol_ratio": 0.808
-   }
-  },
-  {
-   "code": "601601",
-   "name": "中国太保",
-   "case": false,
-   "price": 32.98,
-   "above_ma20": true,
-   "vol_ratio": 0.955,
-   "off_high20": 0.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-11-16",
-    "days_ago": 4,
-    "vol_ratio": 0.806
-   }
-  },
-  {
-   "code": "688697",
-   "name": "纽威数控",
-   "case": false,
-   "price": 15.09,
-   "above_ma20": true,
-   "vol_ratio": 1.275,
-   "off_high20": -3.21,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-08-27",
-    "days_ago": 4,
-    "vol_ratio": 0.763
    }
   },
   {

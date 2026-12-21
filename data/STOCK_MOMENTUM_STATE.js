@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-21 22:07",
- "generated": "2026-12-21 22:07",
+ "update_time": "2026-12-21 22:18",
+ "generated": "2026-12-21 22:18",
  "meta": {
-  "generated": "2026-12-21 22:07",
+  "generated": "2026-12-21 22:18",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 6,
   "days_with_consensus": 0,
@@ -1397,6 +1397,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "002045",
+      "name": "国光电器",
+      "change_pct": 10.03,
+      "price": 14.81,
+      "category": "突破"
+     },
+     {
       "code": "002724",
       "name": "海洋王",
       "change_pct": 10.009,
@@ -1408,6 +1415,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "能辉科技",
       "change_pct": 4.456,
       "price": 23.44,
+      "category": "突破"
+     },
+     {
+      "code": "300674",
+      "name": "宇信科技",
+      "change_pct": 19.975,
+      "price": 19.52,
       "category": "突破"
      },
      {
@@ -1679,6 +1693,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "加速"
      },
      {
+      "code": "002045",
+      "name": "国光电器",
+      "change_pct": 10.03,
+      "price": 14.81,
+      "category": "加速"
+     },
+     {
       "code": "002724",
       "name": "海洋王",
       "change_pct": 10.009,
@@ -1690,6 +1711,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "能辉科技",
       "change_pct": 4.456,
       "price": 23.44,
+      "category": "加速"
+     },
+     {
+      "code": "300674",
+      "name": "宇信科技",
+      "change_pct": 19.975,
+      "price": 19.52,
       "category": "加速"
      },
      {
@@ -1842,6 +1870,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "002045",
+      "name": "国光电器",
+      "change_pct": 10.03,
+      "price": 14.81,
+      "category": "短线选股"
+     },
+     {
       "code": "002724",
       "name": "海洋王",
       "change_pct": 10.009,
@@ -1853,6 +1888,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "能辉科技",
       "change_pct": 4.456,
       "price": 23.44,
+      "category": "短线选股"
+     },
+     {
+      "code": "300674",
+      "name": "宇信科技",
+      "change_pct": 19.975,
+      "price": 19.52,
       "category": "短线选股"
      },
      {
