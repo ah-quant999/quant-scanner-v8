@@ -26,7 +26,7 @@
 # ============================================================================
 
 meta:
-  updated: "2026-12-19 16:45"
+  updated: "2026-12-21 12:20"
   updated_by: 小九的工程师
   # 🔴 并发写协议（2026-09-21 小九裁决 A+C+D，见 item handoff-concurrent-write）
   #   A 一次 push 只改自己 owner 的 item
@@ -5403,19 +5403,22 @@ items:
       回落幅度≥0.15 / 抬升幅度≥0.15 / 变动不足0.15 全命中，无 stage='中性区间' 残留，六态区 3 列残留 0，
       简要卡 __renderOptionVolBrief 在位；未授权根路径 401 + WWW-Authenticate: Basic realm="Jiubao Console" ✅。
 
-- id: sinkhub-audit-1221
-  date: 2026-12-21
-  task: sinkhub 全量审计+补齐（主人令「再审计一遍，不能出错，不要重复，该删就删，不要冲突踩踏风暴」）
-  status: done
-  changes:
-    - 补齐缺档11条schtasks：risk08/12/16(08/12/16:09五档对齐原版)、selfheal09/12/18(09/12/15/18:15四档对齐)、deadlock08/18/22(08/16/18/20/22:25五档对齐)、relay0010(00:10·MO-SA)、cn2145(21:45)
-    - 漏网LLM户下沉2个：接力推进器00:10(8dff6d5f)、盘后链cn兜底守卫21:45(98e60e82)→sinkhub新增t_cn2145(含cn runner离线30min降级trigger_algo口径)
-    - 修2个真bug：①gate子进程GBK管道打⏸即UnicodeEncodeError崩溃(09:25首轮实证)→run()统一PYTHONIOENCODING=utf-8+main自reconfigure ②cn2145 utc2cst对象切片TypeError
-    - wave误报修正：幂等跳过(内容无变化/跳过推送)不再告警
-    - 删过时scripts/register_v8_guard_tasks.bat(与线上已修正时段的任务有漂移风险)
-  audit_conclusions:
-    - sink任务54条无重名无遗漏；ACTIVE automation 27个全部为C类真LLM活，零重复接管
-    - 踩踏排查：gate最坏32min<档位间隔60min无并发；night_postclose_watch自带20min防风暴+单轮1派；gate告警per-slot每日去重
-    - 时段扎堆仅10:25/21:40/09:15三对，目标互不相干，非风暴
-    - 已知既有病灶(非本次引入)：cockpit_tier_recommend.json停在09-03、logic.full.html两副本不一致(待主人裁决新版)
-  evidence: v8_sinkhub_log.txt / schtasks Query 54条 / dry冒烟43+11全过
+  - id: sinkhub-audit-1221
+    date: 2026-12-21
+    priority: low
+    owner: 小九的工程师
+    updated: "2026-12-21 12:20"
+    task: sinkhub 全量审计+补齐（主人令「再审计一遍，不能出错，不要重复，该删就删，不要冲突踩踏风暴」）
+    status: done
+    changes:
+      - 补齐缺档11条schtasks：risk08/12/16(08/12/16:09五档对齐原版)、selfheal09/12/18(09/12/15/18:15四档对齐)、deadlock08/18/22(08/16/18/20/22:25五档对齐)、relay0010(00:10·MO-SA)、cn2145(21:45)
+      - 漏网LLM户下沉2个：接力推进器00:10(8dff6d5f)、盘后链cn兜底守卫21:45(98e60e82)→sinkhub新增t_cn2145(含cn runner离线30min降级trigger_algo口径)
+      - 修2个真bug：①gate子进程GBK管道打⏸即UnicodeEncodeError崩溃(09:25首轮实证)→run()统一PYTHONIOENCODING=utf-8+main自reconfigure ②cn2145 utc2cst对象切片TypeError
+      - wave误报修正：幂等跳过(内容无变化/跳过推送)不再告警
+      - 删过时scripts/register_v8_guard_tasks.bat(与线上已修正时段的任务有漂移风险)
+    audit_conclusions:
+      - sink任务54条无重名无遗漏；ACTIVE automation 27个全部为C类真LLM活，零重复接管
+      - 踩踏排查：gate最坏32min<档位间隔60min无并发；night_postclose_watch自带20min防风暴+单轮1派；gate告警per-slot每日去重
+      - 时段扎堆仅10:25/21:40/09:15三对，目标互不相干，非风暴
+      - 已知既有病灶(非本次引入)：cockpit_tier_recommend.json停在09-03、logic.full.html两副本不一致(待主人裁决新版)
+    evidence: v8_sinkhub_log.txt / schtasks Query 54条 / dry冒烟43+11全过
