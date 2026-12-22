@@ -95,17 +95,17 @@ def dc_query(params, host=DC, referer="https://data.eastmoney.com/"):
 # --------------------------------------------------------------------------
 # 1) 社保基金持仓（最新季报）
 # --------------------------------------------------------------------------
-def latest_report_date():
+def latest_report_date(org_type=ORG_TYPE):
     j = dc_query({
         "reportName": "RPT_MAIN_ORGHOLD",
         "columns": "REPORT_DATE",
-        "filter": '(ORG_TYPE="%s")' % ORG_TYPE,
+        "filter": '(ORG_TYPE="%s")' % org_type,
         "sortColumns": "REPORT_DATE", "sortTypes": "-1", "pageSize": 1, "pageNumber": 1,
     })
     return j["result"]["data"][0]["REPORT_DATE"][:10]
 
 
-def fetch_org_hold(report_date):
+def fetch_org_hold(report_date, org_type=ORG_TYPE):
     rows, page = [], 1
     while True:
         j = dc_query({
@@ -113,7 +113,7 @@ def fetch_org_hold(report_date):
             "columns": "SECURITY_CODE,SECURITY_NAME_ABBR,REPORT_DATE,ORG_TYPE,ORG_TYPE_NAME,"
                        "TOTAL_SHARES,HOLD_VALUE,FREESHARES_RATIO,HOLDCHA,HOLDCHA_NUM,HOLDCHA_VALUE,"
                        "QCHANGE_RATE,FREE_MARKET_CAP",
-            "filter": '(ORG_TYPE="%s")(REPORT_DATE=\'%s\')' % (ORG_TYPE, report_date),
+            "filter": '(ORG_TYPE="%s")(REPORT_DATE=\'%s\')' % (org_type, report_date),
             "sortColumns": "HOLD_VALUE", "sortTypes": "-1",
             "pageSize": 500, "pageNumber": page,
         })
