@@ -1747,6 +1747,20 @@ def main():
         _beat()
     if not _deadline_hit:
         _ex.shutdown(wait=False)
+    # 🛡🛡 2026-12-22 配对原子性（小九 · 12-22 GOLD_POOL 两层劈叉事故根治）：
+    #   池类 raw（gold_pool.json）防倒退被拦时，派生 data/GOLD_POOL.js 是 update_v8
+    #   从同一份本地池转换出来的——raw 拦、data 推 ⇒ 两层劈叉（data 比 raw 新）⇒
+    #   次日跨层一致性闸门（v8_verify_layer_parity）判「真错位」拦全部云端构建部署
+    #   （12-22 实证连拦 4 次）。修法：池类 raw regressed ⇒ 同批剔除派生 data js
+    #   （blob 即使已传也不进提交，孤儿 blob 无害）。
+    #   等价不变式：金股池两层要么同版、要么都不动。
+    _RAW_DATA_PAIRS = {"raw_data/gold_pool.json": "data/GOLD_POOL.js"}
+    _regressed_raws = {p for p, _, _ in regressed if p in _RAW_DATA_PAIRS}
+    for _rp in sorted(_regressed_raws):
+        _dp = _RAW_DATA_PAIRS[_rp]
+        if _dp in new_entries:
+            del new_entries[_dp]
+            print(f"  🛡️ 配对原子性：{_rp} 防倒退被拦 ⇒ 派生 {_dp} 同批跳过（防两层劈叉）")
     print(f"📊 并发推送收工：耗时 %.0fs / 未变化 %d / 防倒退 %d / 未核验 %d / 待更新 %d / 失败 %d"
           % (_t.time() - _t0_push, unchanged, len(regressed), len(_guard_noverify),
              len(new_entries), len(failed_paths)))
