@@ -1,23 +1,23 @@
 {
  "date": "2026-12-22",
- "generated": "2026-12-22 08:00:37",
+ "generated": "2026-12-22 15:17:49",
  "verdict": {
   "cap_pct": 30,
-  "label": "观"
+  "label": "守"
  },
  "inputs": {
-  "tactic_score": 0,
-  "tactic_exposure": 0.5,
-  "senti_phase": "狂热",
-  "senti_score": 89.0,
-  "zt": 86,
+  "tactic_score": -3,
+  "tactic_exposure": 0.3,
+  "senti_phase": "退潮",
+  "senti_score": 56.0,
+  "zt": 33,
   "max_ladder": 4,
   "up": 1607,
   "down": 3459,
   "breadth": 0.3172127911567311,
   "crisis": 28.9,
-  "sh_close": 3624.26,
-  "sh_chg": 0.12,
+  "sh_close": 3603.83,
+  "sh_chg": -0.56,
   "zz1000_close": 6259.0,
   "flow_in_cnt": 20,
   "top_sectors": [],
@@ -27,12 +27,12 @@
    "冰山冷热"
   ]
  },
- "checks_hit": 5,
+ "checks_hit": 2,
  "checks_total": 8,
  "list_gate_ok": true,
  "list_gate_why": "榜单有效",
  "forward_ref": {
-  "sh_close": 3624.26,
+  "sh_close": 3603.83,
   "date": "2026-12-22"
  }
 }
