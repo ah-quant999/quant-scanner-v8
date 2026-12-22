@@ -2011,6 +2011,164 @@ def _get_zt_pool(date_str=None):
 
 # ───────────────────────── 各模块抓取（akshare） ─────────────────────────
 
+# ── ETF 成交额口径（2026-12-22 主人令）：「两市 ETF 成交额 + 分类型成交额 + 较昨日同刻放量」────
+#   三件套：① 成交额官方五分类（股票型/债券型/货币型/商品型/跨境型，与份额卡同口径）；
+#          ② 15 分钟刻度分时累计（raw_data/etf_amount_hist.json 跨轮沉淀，工作流推回 main）；
+#          ③ 昨日同刻对比（d_total_yi / d_stock_yi / pct）。
+_ETF_TYPE_MAP_CACHE = {"map": None, "bond_codes": None}
+
+
+def _etf_official_type_map():
+    """东财官方基金类型表 code→类型文本（进程内缓存；失败返回 {}，走名称关键词兜底）。
+    顺带筛出「债券型 ETF」代码清单（基金简称含 ETF 且类型为固收/债）——东财 clist 的 ETF
+    板块（MK0021~24）不含债券 ETF，成交额需另行用腾讯批量行情补齐。"""
+    if _ETF_TYPE_MAP_CACHE["map"] is not None:
+        return _ETF_TYPE_MAP_CACHE["map"]
+    out = {}
+    bonds = []
+    try:
+        import akshare as ak
+        fn = ak.fund_name_em()
+        for _, r in fn.iterrows():
+            c = str(r.get("基金代码", "")).strip().zfill(6)
+            t = str(r.get("基金类型", "") or "")
+            out[c] = t
+            nm = str(r.get("基金简称", "") or "")
+            if ("固收" in t or "债" in t.split("-")[0]) and "ETF" in nm.upper():
+                bonds.append(c)
+        _ETF_TYPE_MAP_CACHE["bond_codes"] = bonds
+        print(f"  ✅ ETF 官方类型表加载(成交额口径): {len(out)} 只（债券型 ETF {len(bonds)} 只）")
+    except Exception as e:
+        _ETF_TYPE_MAP_CACHE["bond_codes"] = []
+        print(f"  ⚠️ ETF 官方类型表加载失败（成交额五分类按名称关键词降级）: {e}")
+    _ETF_TYPE_MAP_CACHE["map"] = out
+    return out
+
+
+def _etf_bond_amounts():
+    """债券型 ETF 成交额（亿元）与只数：用类型表筛出的债券 ETF 代码 → 腾讯批量行情（成交额字段）。
+    返回 (amount_yi, count)；失败返回 (0.0, 0)。"""
+    codes = list(_ETF_TYPE_MAP_CACHE.get("bond_codes") or [])
+    if not codes:
+        return 0.0, 0
+    pref = [("sh" if c.startswith("5") else "sz") + c for c in codes]
+    q = _tencent_quotes(pref) if codes else {}
+    tot = 0.0
+    cnt = 0
+    for c, v in (q or {}).items():
+        nm = str(v.get("name") or "")
+        if "ETF" not in nm.upper():
+            continue
+        a = float(v.get("amount_wan") or 0) / 1e4  # 万元 → 亿元
+        if a > 0:
+            tot += a
+            cnt += 1
+    return round(tot, 1), cnt
+
+
+def _etf_official_cat(code, name, type_map=None):
+    """ETF 官方五分类（股票型/债券型/货币型/商品型/跨境型）。
+    ⚠️ 2026-12-22 主人令：成交额（f_etf_intraday_heat）与份额申赎（f_etf_net_subscription）
+    必须共用本函数 —— 单一口径，禁止两套标准。官方类型表优先，名称关键词兜底。"""
+    t = (type_map or {}).get(str(code or "").zfill(6), "")
+    if t:
+        if "债券" in t or "债" in t.split("-")[0]:
+            return "债券型"
+        if "货币" in t:
+            return "货币型"
+        if "商品" in t or "另类" in t:
+            return "商品型"
+        if "海外" in t or "QDII" in t.upper() or "REITs" in t.upper() or "港股" in t:
+            return "跨境型"
+    n = str(name or "")
+    # ⚠️ 2026-12-22 名称兜底补丁：去「现金」（否则现金流ETF→货币型）、去「能源/有色」（否则新能源/
+    #   有色ETF→商品型）、补「日利/理财」（否则银华日利→股票型）。官方类型表可用时走表，不依赖兜底。
+    if any(k in n for k in ["恒生", "纳斯达克", "标普", "纳指", "日经", "德国", "法国", "美国",
+                             "道琼斯", "港股", "中概", "H股", "日本", "东南亚", "沙特", "越南",
+                             "亚太", "跨境", "中韩"]):
+        return "跨境型"
+    if any(k in n for k in ["国债", "地方债", "信用债", "短融", "转债", "可转债", "政金债", "科创债", "公司债", "债"]):
+        return "债券型"
+    if any(k in n for k in ["货币", "日利", "添益", "增利", "快线", "保证金", "理财", "添富通", "薪钱包", "收益宝"]):
+        return "货币型"
+    if any(k in n for k in ["黄金", "白银", "原油", "石油", "豆粕", "能源化工", "商品", "CRB"]) and "黄金股" not in n and "有色" not in n:
+        return "商品型"
+    return "股票型"
+
+
+def _etf_slot_label(now):
+    """盘中时刻 → 15 分钟刻度标签（午休归 11:30，收盘后归 15:00，开盘前返回 None）。"""
+    hm = now.hour * 60 + now.minute
+    if hm < 9 * 60 + 30:
+        return None
+    if hm > 15 * 60:
+        hm = 15 * 60
+    if 11 * 60 + 30 < hm < 13 * 60:
+        hm = 11 * 60 + 30
+    hm = (hm // 15) * 15
+    return f"{hm // 60:02d}:{hm % 60:02d}"
+
+
+def _etf_slot_minutes(slot):
+    try:
+        h, m = str(slot).split(":")
+        return int(h) * 60 + int(m)
+    except Exception:
+        return None
+
+
+def _etf_amount_hist_update(today, slot, total_yi, stock_yi):
+    """把今日该时刻的两市 ETF 成交额（合计/股票型，亿元）写入 raw_data/etf_amount_hist.json，
+    返回 (今日分时列表 [[slot,total,stock],...], 昨日同刻对比 dict|None)。
+    跨轮沉淀依赖工作流「推送 raw_data/」把该文件推回 main。"""
+    path = RAW_DIR / "etf_amount_hist.json"
+    hist = {"days": {}}
+    try:
+        if path.exists():
+            _h = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(_h, dict) and isinstance(_h.get("days"), dict):
+                hist = _h
+    except Exception:
+        hist = {"days": {}}
+    days = hist.setdefault("days", {})
+    if slot:
+        days.setdefault(today, {})[slot] = [round(total_yi, 1), round(stock_yi, 1)]
+    for d in sorted(days.keys())[:-6]:
+        days.pop(d, None)
+    hist["updated"] = now_cst().strftime("%Y-%m-%d %H:%M:%S")
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(_safe_json_dumps(hist))
+        print(f"  💾 etf_amount_hist: {today} {slot or '-'} total={total_yi:.1f}亿 stock={stock_yi:.1f}亿")
+    except Exception as e:
+        print(f"  ⚠️ etf_amount_hist 写盘失败: {e}")
+    intraday = [[k, round(v[0], 1), round(v[1], 1)] for k, v in sorted((days.get(today) or {}).items())]
+    prev = None
+    prev_dates = sorted([d for d in days.keys() if d < today])
+    if prev_dates and slot:
+        pd = prev_dates[-1]
+        ps_dict = days.get(pd) or {}
+        ps = slot if slot in ps_dict else None
+        if ps is None and ps_dict:
+            tgt = _etf_slot_minutes(slot)
+            if tgt is not None:
+                cand = [(abs((_etf_slot_minutes(k) or 0) - tgt), k) for k in ps_dict.keys()]
+                cand = [x for x in cand if x[0] <= 45]
+                if cand:
+                    ps = sorted(cand)[0][1]
+        if ps:
+            pt, stk = ps_dict[ps][0], ps_dict[ps][1]
+            d_total = round(total_yi - pt, 1)
+            d_stock = round(stock_yi - stk, 1)
+            prev = {
+                "date": pd, "slot": ps, "total_yi": pt, "stock_yi": stk,
+                "d_total_yi": d_total, "d_stock_yi": d_stock,
+                "pct_total": (round(d_total / pt * 100, 1) if pt else None),
+                "pct_stock": (round(d_stock / stk * 100, 1) if stk else None),
+            }
+    return intraday, prev
+
+
 def f_etf_intraday_heat():
     # ETF 主力净流入真实排名（东财 push2delay，ETF 市场 m:1+t:9，fid=f62）。
     # 返回：items(净流入TOP，含成交额供内联卡) + categories(宽基/行业/主题/跨境 分类净流入)
@@ -2043,6 +2201,7 @@ def f_etf_intraday_heat():
             print(f"  ⚠️ ETF_INTRADAY_HEAT: 全市场快照未拼齐 ⇒ 降级用 {scope}（{len(snap)} 只样本）")
     if not snap:
         return None
+    tmap = _etf_official_type_map()
     recs = []
     for code, r in snap.items():
         try:
@@ -2056,6 +2215,7 @@ def f_etf_intraday_heat():
                 "chg": round(float(r.get("f3") or 0), 2),
                 "main_net_inflow": round(float(r.get("f62") or 0), 2),  # 元
                 "pct": round(float(r.get("f184") or 0), 2),
+                "otype": _etf_official_cat(code, name, tmap),  # 官方五分类（股票型/债券型/货币型/商品型/跨境型）
             })
         except Exception:
             continue
@@ -2065,7 +2225,13 @@ def f_etf_intraday_heat():
     inflow_top = ranked[:30]
     outflow_top = sorted(recs, key=lambda x: x["main_net_inflow"])[:30]
 
-    def cat_of(name):
+    def cat_of(name, otype=None):
+        # 🛡 2026-12-22 主人令：债券/货币 ETF 单列，不再落进「行业」（旧实现银华日利等货币 ETF
+        #   无关键词命中 → 归「行业」，把套利资金混进行业净流入，属静默错口径）。
+        if otype == "债券型":
+            return "债券"
+        if otype == "货币型":
+            return "货币"
         n = str(name or "")
         # 1) 宽基
         if any(k in n for k in ["沪深300", "中证500", "中证1000", "创业板", "科创", "上证50",
@@ -2088,9 +2254,9 @@ def f_etf_intraday_heat():
             return "主题"
         return "行业"
 
-    cats = {"宽基": [], "行业": [], "主题": [], "跨境": [], "商品": []}
+    cats = {"宽基": [], "行业": [], "主题": [], "跨境": [], "商品": [], "债券": [], "货币": []}
     for r in recs:
-        cats[cat_of(r["name"])].append(r)
+        cats[cat_of(r["name"], r.get("otype"))].append(r)
     categories = {}
     for cn, lst in cats.items():
         net_yi = sum(x["main_net_inflow"] for x in lst) / 1e8
@@ -2104,12 +2270,57 @@ def f_etf_intraday_heat():
             "top_outflow": [{"code": x["code"], "name": x["name"],
                              "main_net_inflow": x["main_net_inflow"], "pct": x["pct"]} for x in top_out],
         }
+
+    # ---- 成交额口径（官方五分类）：两市 ETF 成交额 + 分类型成交额 + 较昨日同刻放量 ----
+    otypes = ["股票型", "债券型", "货币型", "商品型", "跨境型"]
+    amt_by_type = {k: {"amount_yi": 0.0, "count": 0, "net_inflow_yi": 0.0} for k in otypes}
+    total_amt = 0.0
+    for x in recs:
+        a = float(x.get("成交额") or 0)
+        total_amt += a
+        t = x.get("otype") or "股票型"
+        b = amt_by_type.setdefault(t, {"amount_yi": 0.0, "count": 0, "net_inflow_yi": 0.0})
+        b["amount_yi"] += a
+        b["count"] += 1
+        b["net_inflow_yi"] += x.get("main_net_inflow", 0)
+    for v in amt_by_type.values():
+        v["amount_yi"] = round(v["amount_yi"] / 1e8, 1)
+        v["net_inflow_yi"] = round(v["net_inflow_yi"] / 1e8, 2)
+    # 债券型 ETF 不在东财 clist ETF 板块（MK0021~24）→ 腾讯批量行情补成交额（无主力净流入字段，置 null）
+    _bond_yi, _bond_cnt = _etf_bond_amounts()
+    if _bond_yi > 0:
+        amt_by_type["债券型"]["amount_yi"] = _bond_yi
+        amt_by_type["债券型"]["count"] = _bond_cnt
+        amt_by_type["债券型"]["net_inflow_yi"] = None
+        amt_by_type["债券型"]["src"] = "腾讯行情补齐(东财ETF板块不含债券ETF)"
+    _now = now_cst()
+    _slot = _etf_slot_label(_now)
+    _total_yi = round(total_amt / 1e8 + _bond_yi, 1)
+    _stock_yi = round(amt_by_type["股票型"]["amount_yi"], 1)
+    # 降级样本（非全市场）不做「较昨日同刻」时序沉淀，避免半截样本污染历史
+    if scope == "全市场" and _slot:
+        _intraday, _prev = _etf_amount_hist_update(_now.strftime("%Y-%m-%d"), _slot, _total_yi, _stock_yi)
+    else:
+        _intraday, _prev = [], None
+    amount = {
+        "slot": _slot or "",
+        "total_yi": _total_yi,
+        "stock_yi": _stock_yi,
+        "by_type": amt_by_type,
+        "intraday": _intraday,
+        "scope": scope,
+        "note": "两市 ETF 成交额（全市场快照 f6 求和 + 债券ETF 腾讯行情补齐）；by_type 为东财官方五分类；单位亿元",
+    }
+    if _prev:
+        amount["prev"] = _prev
+
     return {
         "items": inflow_top,
         "inflow_top": inflow_top,
         "outflow_top": outflow_top,
         "categories": categories,
-        "note": f"ETF主力净流入真实排名(东财clist, fs=b:MK0021,b:MK0022,b:MK0023,b:MK0024 沪深两市, fid=f62)；本次样本={scope}；净流入单位元，分类按名称关键词",
+        "amount": amount,
+        "note": f"ETF主力净流入真实排名(东财clist, fs=b:MK0021,b:MK0022,b:MK0023,b:MK0024 沪深两市, fid=f62)；本次样本={scope}；净流入单位元，分类=宽基/行业/主题/跨境/商品/债券/货币（债券/货币按官方类型单列）",
         "update_time": now_cst().strftime("%Y-%m-%d %H:%M:%S"),
     }
 
@@ -2254,39 +2465,12 @@ def f_etf_net_subscription():
     #   同一份真实份额日环比数据，按东财官方基金类型（fund_name_em）二次归类，
     #   由 update_v8 派生 data/ETF_SUBSCRIPTION_TYPE.js（单源双视图，禁止两套标准）。
     #   兜底：fund_name_em 失败/未命中时按名称关键词降级（与 _cat_of 同源思想，宁全勿缺）。
-    em_type_map = {}
-    try:
-        _fn = ak.fund_name_em()
-        for _, r in _fn.iterrows():
-            _c = str(r.get("基金代码", "")).strip().zfill(6)
-            em_type_map[_c] = str(r.get("基金类型", "") or "")
-        print(f"  ✅ 东财基金类型表加载: {len(em_type_map)} 只")
-    except Exception as e:
-        print(f"  ⚠️ fund_name_em 失败（五分类按名称关键词降级）: {e}")
+    # 2026-12-22 统一：与成交额口径共用模块级类型表（进程内缓存，避免重复拉 3 万条基金类型）
+    em_type_map = _etf_official_type_map()
 
     def _em_cat_of(code, name):
-        t = em_type_map.get(str(code), "")
-        if t:
-            if "债券" in t or "债" in t.split("-")[0]:
-                return "债券型"
-            if "货币" in t:
-                return "货币型"
-            if "商品" in t or "另类" in t:
-                return "商品型"
-            if "海外" in t or "QDII" in t.upper() or "REITs" in t.upper() or "港股" in t:
-                return "跨境型"
-        n = str(name or "")
-        if any(k in n for k in ["黄金", "白银", "原油", "石油", "豆粕", "能源", "矿业", "商品"]):
-            return "商品型"
-        if any(k in n for k in ["恒生", "纳斯达克", "标普", "纳指", "日经", "德国", "法国", "美国",
-                                 "道琼斯", "港股", "中概", "H股", "日本", "东南亚", "沙特", "越南",
-                                 "亚太", "跨境"]):
-            return "跨境型"
-        if any(k in n for k in ["国债", "地方债", "信用债", "短融", "转债", "可转债", "政金债", "债"]):
-            return "债券型"
-        if any(k in n for k in ["货币", "现金", "添益", "增利", "快线", "保证金"]):
-            return "货币型"
-        return "股票型"
+        # 2026-12-22 统一：成交额（f_etf_intraday_heat）与份额申赎共用模块级 _etf_official_cat（单一口径）
+        return _etf_official_cat(code, name, em_type_map)
 
     base = {}
     for _, r in df0.iterrows():
