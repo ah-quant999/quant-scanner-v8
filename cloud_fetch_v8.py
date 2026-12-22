@@ -4554,13 +4554,20 @@ def _etf_after_close():
 
 
 def _etf_fresh_skip():
-    """底表 _ETF_FRESH_S 秒内刚更新过 ⇒ 本轮不必再抓（省请求、少撞限流）。"""
+    """底表 _ETF_FRESH_S 秒内刚更新过 ⇒ 本轮不必再抓（省请求、少撞限流）。
+    ⚠️ 2026-12-22 主人令修复「新鲜度自锁」：旧实现读 raw_data/etf_daily_monitor.json 的
+    update_time 当底表新鲜度——但该产物每轮都由「复用缓存底表重算」重写 update_time，
+    ⇒ 每轮都判「20 分钟内刚更新」⇒ 底表自 10:44 起整天不再真抓（实测 12:10 线上
+    ETF 数据仍是 10:44 快照：银华日利 61.7 亿 vs 实时 107 亿，两市成交额 2521 vs 3020）。
+    现改看底表缓存文件 raw_data/etf_snapshot_pages.json 自身的 update_time（只有真正
+    抓取成功才写），并要求缓存日期为今日。"""
     try:
-        _p = RAW_DIR / "etf_daily_monitor.json"
+        _p = _ETF_CACHE
         if not _p.exists():
             return False
-        _ts = (json.loads(_p.read_text(encoding="utf-8")) or {}).get("update_time")
-        if not _ts:
+        _c = json.loads(_p.read_text(encoding="utf-8")) or {}
+        _ts = _c.get("update_time")
+        if not _ts or str(_c.get("date") or "") != now_cst().strftime("%Y%m%d"):
             return False
         _dt = datetime.strptime(str(_ts)[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=CST)
         _age = (now_cst() - _dt).total_seconds()
