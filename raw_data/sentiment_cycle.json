@@ -1,42 +1,42 @@
 {
-  "update_time": "2026-12-22 07:40:30",
+  "update_time": "2026-12-22 17:23:35",
   "data_date": "2026-12-22",
   "source": "LIMIT_UP_HEATMAP",
-  "phase": "狂热",
-  "color": "#ef5350",
-  "score": 89.0,
-  "delta_pct": 0.0,
-  "advice": "🔥 情绪狂热：警惕追高，等待分歧后的二波机会",
+  "phase": "退潮",
+  "color": "#26a69a",
+  "score": 55.0,
+  "delta_pct": -62.79,
+  "advice": "⚠️ 情绪退潮中：高位股注意回撤，关注高低切换",
   "metrics": {
-    "total_up": 86,
+    "total_up": 32,
     "max_ladder": 4,
-    "high_ladder_count": 6,
+    "high_ladder_count": 2,
     "sectors_count": 11
   },
   "ladder_dist": {
-    "1": 77,
-    "2": 3,
-    "3": 5,
+    "1": 20,
+    "2": 10,
+    "3": 1,
     "4": 1
   },
   "leaders": [
     {
-      "code": "002045",
-      "name": "国光电器",
-      "lbc": 4,
-      "chg": 10.03
-    },
-    {
       "code": "000573",
       "name": "粤宏远Ａ",
-      "lbc": 3,
-      "chg": 10.06
+      "lbc": 4,
+      "chg": 10.04
     },
     {
-      "code": "002583",
-      "name": "海能达",
+      "code": "000796",
+      "name": "凯撒旅业",
       "lbc": 3,
-      "chg": 10.05
+      "chg": 9.95
+    },
+    {
+      "code": "002482",
+      "name": "广田集团",
+      "lbc": 2,
+      "chg": 10.31
     }
   ],
   "prev_total": 86,
