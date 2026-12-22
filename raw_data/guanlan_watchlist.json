@@ -1,11 +1,44 @@
 {
   "version": "2.0",
-  "updated": "2026-12-22 03:26:56",
+  "updated": "2026-12-22 15:58:16",
   "sources": [
     "guanlan"
   ],
-  "total": 2,
+  "total": 4,
   "stocks": [
+    {
+      "name": "阿里巴巴",
+      "code": "09988",
+      "full_code": "09988.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "摩根大通",
+      "rating": "中性",
+      "source": "外资研投",
+      "added_date": "2026-12-22"
+    },
+    {
+      "name": "贵州茅台",
+      "code": "600519",
+      "full_code": "600519.SH",
+      "exchange": "SH",
+      "market": "沪市",
+      "institution": "摩根士丹利",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-22"
+    },
+    {
+      "name": "地平线机器人-W",
+      "code": "9660",
+      "full_code": "9660.HK",
+      "exchange": "HK",
+      "market": "港股",
+      "institution": "摩根士丹利",
+      "rating": "未评级",
+      "source": "外资研投",
+      "added_date": "2026-12-22"
+    },
     {
       "name": "机器人",
       "code": "300024",
@@ -14,17 +47,6 @@
       "market": "深市",
       "institution": "摩根士丹利",
       "rating": "未评级",
-      "source": "外资研投",
-      "added_date": "2026-12-21"
-    },
-    {
-      "name": "惠而浦",
-      "code": "600983",
-      "full_code": "sh600983",
-      "exchange": "SH",
-      "market": "沪市",
-      "institution": "摩根大通",
-      "rating": "卖出",
       "source": "外资研投",
       "added_date": "2026-12-21"
     }
