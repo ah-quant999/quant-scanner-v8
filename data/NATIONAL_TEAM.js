@@ -1,9 +1,9 @@
 window.NATIONAL_TEAM = {
   "data_date": "2026-12-21",
   "a_data_date": "2026-12-21",
-  "update_time": "2026-12-22 18:29:01",
-  "source_time": "2026-12-22 17:37",
-  "score": 76.9,
+  "update_time": "2026-12-22 20:55:56",
+  "source_time": "2026-12-22 20:55:51",
+  "score": 76.7,
   "verdict": "高活跃·国家队明确托盘",
   "verdict_color": "#ef5350",
   "ready_count": 4,
@@ -14,9 +14,9 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "T+1",
-      "value": 124.0,
+      "value": 121.1,
       "unit": "亿",
-      "detail": "宽基净申购 124.0 亿（官方宽基分类 183 只·全量口径）",
+      "detail": "宽基净申购 121.1 亿（官方宽基分类 183 只·全量口径）",
       "status": "✅活跃"
     },
     {
@@ -25,9 +25,9 @@ window.NATIONAL_TEAM = {
       "weight": 30,
       "ready": true,
       "freq": "盘后",
-      "value": -0.38,
+      "value": -0.51,
       "unit": "%",
-      "detail": "大金融 relative_5d 均值 -0.38%（多元金融/保险/证券/银行）",
+      "detail": "大金融 relative_5d 均值 -0.51%（保险/多元金融/银行/证券）",
       "status": "🟡中性"
     },
     {
@@ -62,5 +62,5 @@ window.NATIONAL_TEAM = {
     "D": "盘中（成交额实时，当日盘后亦可复核）"
   },
   "lag_summary": "盘中 1 路（D=25%） · 盘后 2 路（B+C=45%） · T+1 1 路（A=30%）",
-  "oneline": "综合 76.9（高活跃·国家队明确托盘）：宽基ETF净申购 124.0 亿＝国资托盘指纹明确，大金融中性，大金融资金净流出 3.3 亿，宽基ETF放量 2.94×＝疑似托盘进场。"
+  "oneline": "综合 76.7（高活跃·国家队明确托盘）：宽基ETF净申购 121.1 亿＝国资托盘指纹明确，大金融中性，大金融资金净流出 3.3 亿，宽基ETF放量 2.94×＝疑似托盘进场。"
 };
