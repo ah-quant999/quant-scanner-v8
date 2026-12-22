@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-22 07:57:58",
+  "update_time": "2026-12-22 21:08:17",
   "source": "akshare/stock_index_pe_lg",
   "indices": [
     {
@@ -7,7 +7,7 @@
       "code": "000300",
       "style": "大盘价值",
       "current_pe": 12.69,
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "percentile_5y": 0.7459,
       "percentile_3y": 0.6081,
       "percentile_1y": 0.1923,
@@ -20,10 +20,10 @@
       "name": "中证500",
       "code": "000905",
       "style": "中盘均衡",
-      "current_pe": 21.68,
-      "date": "2026-12-21",
-      "percentile_5y": 0.6475,
-      "percentile_3y": 0.4189,
+      "current_pe": 21.48,
+      "date": "2026-12-22",
+      "percentile_5y": 0.6311,
+      "percentile_3y": 0.3919,
       "percentile_1y": 0.0385,
       "bucket_5y": "偏高",
       "bucket_3y": "偏低",
@@ -34,15 +34,15 @@
       "name": "中证1000",
       "code": "000852",
       "style": "小盘成长",
-      "current_pe": 24.43,
-      "date": "2026-12-21",
-      "percentile_5y": 0.5164,
-      "percentile_3y": 0.3378,
-      "percentile_1y": 0.1154,
-      "bucket_5y": "偏高",
-      "bucket_3y": "偏低",
+      "current_pe": 24.03,
+      "date": "2026-12-22",
+      "percentile_5y": 0.4508,
+      "percentile_3y": 0.2568,
+      "percentile_1y": 0.0385,
+      "bucket_5y": "偏低",
+      "bucket_3y": "低估",
       "bucket_1y": "低估",
-      "signal": "谨慎"
+      "signal": "标配"
     }
   ],
   "strategy": {
