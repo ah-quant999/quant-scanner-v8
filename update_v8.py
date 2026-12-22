@@ -846,6 +846,16 @@ def _write_js(var_name, obj, force=False):
                 if _v:
                     _src_ts = str(_v)
                     break
+            # 🛡 2026-12-22 小九（BACKTEST_EXPECTANCY update_time 永冻根治）：
+            #   backtest_expectancy 语义时间在 meta.generated（嵌套一层），顶层四键全空
+            #   ⇒ 恒走 _existing_file_ts 兜底 ⇒ update_time 永冻 11-21（内容每轮新鲜、
+            #   时间戳自我复制，与 09-29 心跳死锁同构）。语义源补一层 meta.generated /
+            #   meta.last_update；仅在顶层四键全空时生效，其余文件行为不变。
+            if not _src_ts:
+                _meta = obj.get("meta") or {}
+                _mg = _meta.get("generated") or _meta.get("last_update") or ""
+                if _mg:
+                    _src_ts = str(_mg)
         if _src_ts and (not existing or _src_ts > existing):
             return _src_ts
         if existing:
