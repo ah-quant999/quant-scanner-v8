@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-23 03:05:01",
+ "update_time": "2026-12-23 04:30:32",
  "data_date": "2026-12-22",
  "universe": {
   "total": 922,
@@ -50,6 +50,21 @@
     "date": "2026-12-22",
     "days_ago": 0,
     "vol_ratio": 0.69
+   }
+  },
+  {
+   "code": "000157",
+   "name": "中联重科",
+   "case": false,
+   "price": 6.23,
+   "above_ma20": true,
+   "vol_ratio": 0.727,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-12-22",
+    "days_ago": 0,
+    "vol_ratio": 0.727
    }
   },
   {
@@ -308,21 +323,6 @@
    }
   },
   {
-   "code": "600547",
-   "name": "山东黄金",
-   "case": false,
-   "price": 25.05,
-   "above_ma20": true,
-   "vol_ratio": 0.681,
-   "off_high20": -1.34,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-17",
-    "days_ago": 1,
-    "vol_ratio": 0.749
-   }
-  },
-  {
    "code": "300633",
    "name": "开立医疗",
    "case": false,
@@ -410,6 +410,21 @@
     "date": "2026-12-21",
     "days_ago": 1,
     "vol_ratio": 0.695
+   }
+  },
+  {
+   "code": "600570",
+   "name": "恒生电子",
+   "case": false,
+   "price": 24.08,
+   "above_ma20": true,
+   "vol_ratio": 0.725,
+   "off_high20": -0.5,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-21",
+    "days_ago": 1,
+    "vol_ratio": 0.717
    }
   },
   {
@@ -758,6 +773,21 @@
    }
   },
   {
+   "code": "002439",
+   "name": "启明星辰",
+   "case": false,
+   "price": 15.63,
+   "above_ma20": true,
+   "vol_ratio": 0.96,
+   "off_high20": -5.22,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-21",
+    "days_ago": 1,
+    "vol_ratio": 0.793
+   }
+  },
+  {
    "code": "002583",
    "name": "海能达",
    "case": false,
@@ -785,21 +815,6 @@
     "date": "2026-12-18",
     "days_ago": 2,
     "vol_ratio": 0.831
-   }
-  },
-  {
-   "code": "300825",
-   "name": "阿尔特",
-   "case": false,
-   "price": 13.51,
-   "above_ma20": true,
-   "vol_ratio": 0.993,
-   "off_high20": -0.66,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-16",
-    "days_ago": 2,
-    "vol_ratio": 0.774
    }
   },
   {
@@ -860,6 +875,21 @@
     "date": "2026-12-15",
     "days_ago": 3,
     "vol_ratio": 0.836
+   }
+  },
+  {
+   "code": "600547",
+   "name": "山东黄金",
+   "case": false,
+   "price": 24.16,
+   "above_ma20": false,
+   "vol_ratio": 0.808,
+   "off_high20": -4.84,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-17",
+    "days_ago": 3,
+    "vol_ratio": 0.749
    }
   },
   {
@@ -998,18 +1028,18 @@
    }
   },
   {
-   "code": "002364",
-   "name": "中恒电气",
+   "code": "300825",
+   "name": "阿尔特",
    "case": false,
-   "price": 27.99,
+   "price": 13.89,
    "above_ma20": true,
-   "vol_ratio": 2.508,
-   "off_high20": 0.0,
+   "vol_ratio": 1.303,
+   "off_high20": -4.86,
    "hit_now": false,
    "recent": {
-    "date": "2026-12-14",
+    "date": "2026-12-16",
     "days_ago": 4,
-    "vol_ratio": 0.675
+    "vol_ratio": 0.774
    }
   },
   {

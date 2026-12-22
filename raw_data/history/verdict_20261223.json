@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "generated": "2026-12-23 03:05:03",
+ "generated": "2026-12-23 04:30:34",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
@@ -8,7 +8,7 @@
  "inputs": {
   "tactic_score": -2,
   "tactic_exposure": 0.3,
-  "senti_phase": "退潮",
+  "senti_phase": "回暖",
   "senti_score": 55.0,
   "zt": 32,
   "max_ladder": 4,
@@ -27,7 +27,7 @@
    "江丰电子"
   ]
  },
- "checks_hit": 2,
+ "checks_hit": 3,
  "checks_total": 8,
  "list_gate_ok": true,
  "list_gate_why": "榜单有效",

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 03:04:52",
+ "generated": "2026-12-23 04:30:24",
  "method": "信号日次一交易日开盘买入，持有 N 个交易日收盘价卖出（真实日K；已扣双边交易成本 0.30%）",
  "cost_pct_roundtrip": 0.3,
  "cost_bps_per_side": 15,
@@ -68,46 +68,46 @@
    "bench_days": 56
   },
   "2d": {
-   "samples": 153,
+   "samples": 155,
    "immature": false,
-   "win": 76,
-   "loss": 77,
+   "win": 77,
+   "loss": 78,
    "win_rate": 49.7,
-   "avg_return": 1.44,
+   "avg_return": 1.41,
    "median_return": -0.08,
    "best_return": 31.46,
    "worst_return": -22.68,
-   "max_drawdown": -2.95,
+   "max_drawdown": -2.98,
    "bench_avg_return": -0.4101,
    "bench_win_rate": 44.39,
    "bench_days": 56
   },
   "3d": {
-   "samples": 152,
+   "samples": 154,
    "immature": false,
-   "win": 89,
-   "loss": 63,
-   "win_rate": 58.6,
-   "avg_return": 2.49,
-   "median_return": 0.96,
+   "win": 90,
+   "loss": 64,
+   "win_rate": 58.4,
+   "avg_return": 2.38,
+   "median_return": 0.87,
    "best_return": 43.7,
    "worst_return": -22.44,
-   "max_drawdown": -4.04,
+   "max_drawdown": -4.11,
    "bench_avg_return": -0.7335,
    "bench_win_rate": 42.15,
    "bench_days": 56
   },
   "5d": {
-   "samples": 147,
+   "samples": 148,
    "immature": false,
-   "win": 76,
+   "win": 77,
    "loss": 71,
-   "win_rate": 51.7,
-   "avg_return": 2.13,
-   "median_return": 0.31,
+   "win_rate": 52.0,
+   "avg_return": 2.31,
+   "median_return": 0.33,
    "best_return": 51.55,
    "worst_return": -28.42,
-   "max_drawdown": -6.82,
+   "max_drawdown": -6.8,
    "bench_avg_return": -1.0845,
    "bench_win_rate": 41.28,
    "bench_days": 55
@@ -173,16 +173,16 @@
    "bench_days": 54
   },
   "60d": {
-   "samples": 40,
+   "samples": 41,
    "immature": false,
    "win": 30,
-   "loss": 10,
-   "win_rate": 75.0,
-   "avg_return": 21.89,
-   "median_return": 13.28,
+   "loss": 11,
+   "win_rate": 73.2,
+   "avg_return": 20.62,
+   "median_return": 11.51,
    "best_return": 104.44,
-   "worst_return": -29.93,
-   "max_drawdown": -24.44,
+   "worst_return": -30.21,
+   "max_drawdown": -24.65,
    "bench_avg_return": -7.4353,
    "bench_win_rate": 27.31,
    "bench_days": 46
@@ -243,7 +243,7 @@
   }
  },
  "oos_segment": {
-  "generated": "2026-12-23 03:04 CST",
+  "generated": "2026-12-23 04:30 CST",
   "method": "信号日次一交易日开盘买入，T+5/T+10/T+20 收盘卖出，扣双边 0.30%",
   "split_rule": "按信号日时间顺序取 60% 分位为切点；first_selected < split = 样本内，>= split = 样本外；不在 OOS 重拟合",
   "min_oos_required": 30,
@@ -272,9 +272,9 @@
   },
   "out_of_sample": {
    "5": {
-    "n": 57,
-    "win_rate": 45.6,
-    "avg_return": -0.5
+    "n": 58,
+    "win_rate": 46.6,
+    "avg_return": 0.01
    },
    "10": {
     "n": 47,
@@ -295,6 +295,6 @@
    "out_of_sample_signals": 97,
    "note": "全量信号按 first_selected 时间顺序切；各档 n 随持有期成熟度自然衰减"
   },
-  "verdict": "fail：OOS T+5 胜率 45.6%/均益 -0.50%（n=57）未达门槛"
+  "verdict": "fail：OOS T+5 胜率 46.6%/均益 +0.01%（n=58）未达门槛"
  }
 }
