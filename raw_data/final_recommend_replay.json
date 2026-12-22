@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22 21:09:53",
+  "generated": "2026-12-23 01:15:32",
   "card": "最终推荐 Top3 · 全 OOS 段历史回放回测（口径 A+）",
   "method": "历史回放：归档当日真实 Top3 + 当日 final_score（无前视），次一交易日开盘买入，持有 N 交易日收盘卖出，扣双边成本 0.30%；剔beta=个股收益−同日全市场等权收益",
   "disclaimer": "历史回放 ≠ 实盘真跑；信号为归档真实选股但当日无真实下单。11-01~11-13 归档全空（断流期）无信号可回放，未伪造补齐。本段信号以 11-01 修复前旧算法（四量终极）为主，非新算法历史成绩。",
@@ -1139,7 +1139,7 @@
           "final_score": 40.4,
           "rank": 1,
           "return_pct": 5.7,
-          "bench_pct": -0.4205,
+          "bench_pct": -0.4206,
           "excess_pct": 6.12,
           "mdd_pct": 0.0
         },
@@ -1150,7 +1150,7 @@
           "final_score": 37.6,
           "rank": 2,
           "return_pct": 3.08,
-          "bench_pct": -0.4205,
+          "bench_pct": -0.4206,
           "excess_pct": 3.5,
           "mdd_pct": 0.0
         },
@@ -1161,7 +1161,7 @@
           "final_score": 34.3,
           "rank": 3,
           "return_pct": 7.38,
-          "bench_pct": -0.4205,
+          "bench_pct": -0.4206,
           "excess_pct": 7.8,
           "mdd_pct": 0.0
         },
@@ -1172,7 +1172,7 @@
           "final_score": 40.3,
           "rank": 1,
           "return_pct": 3.08,
-          "bench_pct": -0.4205,
+          "bench_pct": -0.4206,
           "excess_pct": 3.5,
           "mdd_pct": 0.0
         },
@@ -1183,7 +1183,7 @@
           "final_score": 36.4,
           "rank": 2,
           "return_pct": 5.7,
-          "bench_pct": -0.4205,
+          "bench_pct": -0.4206,
           "excess_pct": 6.12,
           "mdd_pct": 0.0
         },
@@ -1194,7 +1194,7 @@
           "final_score": 36.0,
           "rank": 3,
           "return_pct": 7.38,
-          "bench_pct": -0.4205,
+          "bench_pct": -0.4206,
           "excess_pct": 7.8,
           "mdd_pct": 0.0
         },
@@ -1205,7 +1205,7 @@
           "final_score": 36.8,
           "rank": 1,
           "return_pct": 3.08,
-          "bench_pct": -0.4205,
+          "bench_pct": -0.4206,
           "excess_pct": 3.5,
           "mdd_pct": 0.0
         },
@@ -1216,7 +1216,7 @@
           "final_score": 29.2,
           "rank": 2,
           "return_pct": 5.7,
-          "bench_pct": -0.4205,
+          "bench_pct": -0.4206,
           "excess_pct": 6.12,
           "mdd_pct": 0.0
         },
@@ -1227,7 +1227,7 @@
           "final_score": 28.0,
           "rank": 3,
           "return_pct": 3.11,
-          "bench_pct": -0.4205,
+          "bench_pct": -0.4206,
           "excess_pct": 3.53,
           "mdd_pct": 0.0
         },
@@ -2845,7 +2845,7 @@
           "final_score": 40.4,
           "rank": 1,
           "return_pct": -1.56,
-          "bench_pct": -2.2846,
+          "bench_pct": -2.2845,
           "excess_pct": 0.72,
           "mdd_pct": -1.26
         },
@@ -2856,7 +2856,7 @@
           "final_score": 36.0,
           "rank": 2,
           "return_pct": -1.14,
-          "bench_pct": -2.2846,
+          "bench_pct": -2.2845,
           "excess_pct": 1.14,
           "mdd_pct": -1.21
         },
@@ -2867,7 +2867,7 @@
           "final_score": 33.5,
           "rank": 3,
           "return_pct": 3.06,
-          "bench_pct": -2.2846,
+          "bench_pct": -2.2845,
           "excess_pct": 5.34,
           "mdd_pct": 0.0
         },
@@ -2878,7 +2878,7 @@
           "final_score": 32.3,
           "rank": 4,
           "return_pct": 1.86,
-          "bench_pct": -2.2846,
+          "bench_pct": -2.2845,
           "excess_pct": 4.14,
           "mdd_pct": 0.0
         },
@@ -2889,7 +2889,7 @@
           "final_score": 32.3,
           "rank": 5,
           "return_pct": -8.27,
-          "bench_pct": -2.2846,
+          "bench_pct": -2.2845,
           "excess_pct": -5.99,
           "mdd_pct": -7.97
         },
@@ -3747,7 +3747,7 @@
           "final_score": 22.8,
           "rank": 1,
           "return_pct": 12.66,
-          "bench_pct": -2.012,
+          "bench_pct": -2.0119,
           "excess_pct": 14.67,
           "mdd_pct": 0.0
         },
@@ -3758,7 +3758,7 @@
           "final_score": 21.9,
           "rank": 2,
           "return_pct": -4.54,
-          "bench_pct": -2.012,
+          "bench_pct": -2.0119,
           "excess_pct": -2.53,
           "mdd_pct": -4.51
         },
@@ -3769,7 +3769,7 @@
           "final_score": 20.4,
           "rank": 3,
           "return_pct": 6.02,
-          "bench_pct": -2.012,
+          "bench_pct": -2.0119,
           "excess_pct": 8.03,
           "mdd_pct": -0.27
         },
@@ -3846,7 +3846,7 @@
           "final_score": 15.7,
           "rank": 1,
           "return_pct": -5.87,
-          "bench_pct": -0.1379,
+          "bench_pct": -0.138,
           "excess_pct": -5.73,
           "mdd_pct": -5.57
         },
@@ -3857,7 +3857,7 @@
           "final_score": 14.6,
           "rank": 2,
           "return_pct": -3.9,
-          "bench_pct": -0.1379,
+          "bench_pct": -0.138,
           "excess_pct": -3.76,
           "mdd_pct": -4.78
         },
@@ -3868,7 +3868,7 @@
           "final_score": 12.5,
           "rank": 3,
           "return_pct": -15.01,
-          "bench_pct": -0.1379,
+          "bench_pct": -0.138,
           "excess_pct": -14.87,
           "mdd_pct": -14.71
         },
@@ -3978,7 +3978,7 @@
           "final_score": 45.3,
           "rank": 1,
           "return_pct": -6.17,
-          "bench_pct": -3.5936,
+          "bench_pct": -3.5935,
           "excess_pct": -2.58,
           "mdd_pct": -10.39
         },
@@ -3989,7 +3989,7 @@
           "final_score": 25.3,
           "rank": 2,
           "return_pct": 0.36,
-          "bench_pct": -3.5936,
+          "bench_pct": -3.5935,
           "excess_pct": 3.95,
           "mdd_pct": -2.66
         },
@@ -4000,7 +4000,7 @@
           "final_score": 18.7,
           "rank": 3,
           "return_pct": -8.39,
-          "bench_pct": -3.5936,
+          "bench_pct": -3.5935,
           "excess_pct": -4.8,
           "mdd_pct": -12.05
         },
@@ -4011,7 +4011,7 @@
           "final_score": 45.3,
           "rank": 1,
           "return_pct": -6.17,
-          "bench_pct": -3.5936,
+          "bench_pct": -3.5935,
           "excess_pct": -2.58,
           "mdd_pct": -10.39
         },
@@ -4022,7 +4022,7 @@
           "final_score": 25.3,
           "rank": 2,
           "return_pct": 0.36,
-          "bench_pct": -3.5936,
+          "bench_pct": -3.5935,
           "excess_pct": 3.95,
           "mdd_pct": -2.66
         },
@@ -4033,7 +4033,7 @@
           "final_score": 18.5,
           "rank": 3,
           "return_pct": -8.39,
-          "bench_pct": -3.5936,
+          "bench_pct": -3.5935,
           "excess_pct": -4.8,
           "mdd_pct": -12.05
         },
@@ -4875,7 +4875,7 @@
           "final_score": 14.1,
           "rank": 1,
           "return_pct": -7.8,
-          "bench_pct": -2.8096,
+          "bench_pct": -2.8095,
           "excess_pct": -4.99,
           "mdd_pct": -11.22
         },
@@ -4886,7 +4886,7 @@
           "final_score": 12.1,
           "rank": 2,
           "return_pct": -3.78,
-          "bench_pct": -2.8096,
+          "bench_pct": -2.8095,
           "excess_pct": -0.97,
           "mdd_pct": -5.23
         },
@@ -4897,7 +4897,7 @@
           "final_score": 11.5,
           "rank": 3,
           "return_pct": 0.51,
-          "bench_pct": -2.8096,
+          "bench_pct": -2.8095,
           "excess_pct": 3.32,
           "mdd_pct": -0.69
         },
@@ -4908,7 +4908,7 @@
           "final_score": 11.3,
           "rank": 4,
           "return_pct": -8.87,
-          "bench_pct": -2.8096,
+          "bench_pct": -2.8095,
           "excess_pct": -6.06,
           "mdd_pct": -8.57
         },
@@ -4919,7 +4919,7 @@
           "final_score": 11.2,
           "rank": 5,
           "return_pct": -11.86,
-          "bench_pct": -2.8096,
+          "bench_pct": -2.8095,
           "excess_pct": -9.05,
           "mdd_pct": -12.26
         },
@@ -4930,7 +4930,7 @@
           "final_score": 16.8,
           "rank": 1,
           "return_pct": -1.36,
-          "bench_pct": -2.939,
+          "bench_pct": -2.9389,
           "excess_pct": 1.58,
           "mdd_pct": -11.3
         },
@@ -4941,7 +4941,7 @@
           "final_score": 16.7,
           "rank": 2,
           "return_pct": -7.24,
-          "bench_pct": -2.939,
+          "bench_pct": -2.9389,
           "excess_pct": -4.3,
           "mdd_pct": -17.59
         },
@@ -4952,7 +4952,7 @@
           "final_score": 16.2,
           "rank": 3,
           "return_pct": -5.16,
-          "bench_pct": -2.939,
+          "bench_pct": -2.9389,
           "excess_pct": -2.22,
           "mdd_pct": -13.84
         },
@@ -4963,7 +4963,7 @@
           "final_score": 15.0,
           "rank": 4,
           "return_pct": -1.19,
-          "bench_pct": -2.939,
+          "bench_pct": -2.9389,
           "excess_pct": 1.75,
           "mdd_pct": -10.55
         },
@@ -4974,7 +4974,7 @@
           "final_score": 14.7,
           "rank": 5,
           "return_pct": -6.44,
-          "bench_pct": -2.939,
+          "bench_pct": -2.9389,
           "excess_pct": -3.5,
           "mdd_pct": -12.59
         },
@@ -4985,7 +4985,7 @@
           "final_score": 16.8,
           "rank": 1,
           "return_pct": -1.36,
-          "bench_pct": -2.939,
+          "bench_pct": -2.9389,
           "excess_pct": 1.58,
           "mdd_pct": -11.3
         },
@@ -4996,7 +4996,7 @@
           "final_score": 16.7,
           "rank": 2,
           "return_pct": -7.24,
-          "bench_pct": -2.939,
+          "bench_pct": -2.9389,
           "excess_pct": -4.3,
           "mdd_pct": -17.59
         },
@@ -5007,7 +5007,7 @@
           "final_score": 16.3,
           "rank": 3,
           "return_pct": -2.64,
-          "bench_pct": -2.939,
+          "bench_pct": -2.9389,
           "excess_pct": 0.3,
           "mdd_pct": -9.17
         },
@@ -5018,7 +5018,7 @@
           "final_score": 16.2,
           "rank": 4,
           "return_pct": -5.16,
-          "bench_pct": -2.939,
+          "bench_pct": -2.9389,
           "excess_pct": -2.22,
           "mdd_pct": -13.84
         },
@@ -5029,7 +5029,7 @@
           "final_score": 15.0,
           "rank": 5,
           "return_pct": -1.19,
-          "bench_pct": -2.939,
+          "bench_pct": -2.9389,
           "excess_pct": 1.75,
           "mdd_pct": -10.55
         },
@@ -5585,7 +5585,7 @@
           "final_score": 40.4,
           "rank": 1,
           "return_pct": -22.87,
-          "bench_pct": -5.6258,
+          "bench_pct": -5.6257,
           "excess_pct": -17.24,
           "mdd_pct": -22.57
         },
@@ -5596,7 +5596,7 @@
           "final_score": 36.0,
           "rank": 2,
           "return_pct": -23.91,
-          "bench_pct": -5.6258,
+          "bench_pct": -5.6257,
           "excess_pct": -18.28,
           "mdd_pct": -23.89
         },
@@ -5607,7 +5607,7 @@
           "final_score": 33.5,
           "rank": 3,
           "return_pct": 5.61,
-          "bench_pct": -5.6258,
+          "bench_pct": -5.6257,
           "excess_pct": 11.24,
           "mdd_pct": -7.78
         },
@@ -5618,7 +5618,7 @@
           "final_score": 32.3,
           "rank": 4,
           "return_pct": -3.88,
-          "bench_pct": -5.6258,
+          "bench_pct": -5.6257,
           "excess_pct": 1.75,
           "mdd_pct": -8.26
         },
@@ -5629,7 +5629,7 @@
           "final_score": 32.3,
           "rank": 5,
           "return_pct": -5.92,
-          "bench_pct": -5.6258,
+          "bench_pct": -5.6257,
           "excess_pct": -0.29,
           "mdd_pct": -10.78
         },
@@ -7109,7 +7109,7 @@
           "final_score": 32.9,
           "rank": 1,
           "return_pct": -7.92,
-          "bench_pct": -12.5363,
+          "bench_pct": -12.5362,
           "excess_pct": 4.62,
           "mdd_pct": -16.47
         },
@@ -7120,7 +7120,7 @@
           "final_score": 28.6,
           "rank": 2,
           "return_pct": -57.51,
-          "bench_pct": -12.5363,
+          "bench_pct": -12.5362,
           "excess_pct": -44.97,
           "mdd_pct": -57.21
         },
@@ -7131,7 +7131,7 @@
           "final_score": 26.1,
           "rank": 3,
           "return_pct": -49.69,
-          "bench_pct": -12.5363,
+          "bench_pct": -12.5362,
           "excess_pct": -37.15,
           "mdd_pct": -49.39
         },
@@ -7142,7 +7142,7 @@
           "final_score": 23.6,
           "rank": 4,
           "return_pct": -37.61,
-          "bench_pct": -12.5363,
+          "bench_pct": -12.5362,
           "excess_pct": -25.07,
           "mdd_pct": -37.71
         },
@@ -7153,7 +7153,7 @@
           "final_score": 22.4,
           "rank": 5,
           "return_pct": -32.48,
-          "bench_pct": -12.5363,
+          "bench_pct": -12.5362,
           "excess_pct": -19.94,
           "mdd_pct": -32.18
         },
@@ -7164,7 +7164,7 @@
           "final_score": 31.1,
           "rank": 1,
           "return_pct": -7.92,
-          "bench_pct": -12.5363,
+          "bench_pct": -12.5362,
           "excess_pct": 4.62,
           "mdd_pct": -16.47
         },
@@ -7175,7 +7175,7 @@
           "final_score": 26.7,
           "rank": 2,
           "return_pct": -57.51,
-          "bench_pct": -12.5363,
+          "bench_pct": -12.5362,
           "excess_pct": -44.97,
           "mdd_pct": -57.21
         },
@@ -7186,7 +7186,7 @@
           "final_score": 24.2,
           "rank": 3,
           "return_pct": -49.69,
-          "bench_pct": -12.5363,
+          "bench_pct": -12.5362,
           "excess_pct": -37.15,
           "mdd_pct": -49.39
         },
@@ -7197,7 +7197,7 @@
           "final_score": 23.6,
           "rank": 4,
           "return_pct": -37.61,
-          "bench_pct": -12.5363,
+          "bench_pct": -12.5362,
           "excess_pct": -25.07,
           "mdd_pct": -37.71
         },
@@ -7208,7 +7208,7 @@
           "final_score": 22.4,
           "rank": 5,
           "return_pct": -32.48,
-          "bench_pct": -12.5363,
+          "bench_pct": -12.5362,
           "excess_pct": -19.94,
           "mdd_pct": -32.18
         },
@@ -7802,7 +7802,7 @@
           "final_score": 22.8,
           "rank": 1,
           "return_pct": -6.69,
-          "bench_pct": -3.9757,
+          "bench_pct": -3.9756,
           "excess_pct": -2.71,
           "mdd_pct": -25.98
         },
@@ -7813,7 +7813,7 @@
           "final_score": 21.9,
           "rank": 2,
           "return_pct": -39.23,
-          "bench_pct": -3.9757,
+          "bench_pct": -3.9756,
           "excess_pct": -35.25,
           "mdd_pct": -44.12
         },
@@ -7824,7 +7824,7 @@
           "final_score": 20.4,
           "rank": 3,
           "return_pct": -24.14,
-          "bench_pct": -3.9757,
+          "bench_pct": -3.9756,
           "excess_pct": -20.16,
           "mdd_pct": -31.68
         },
@@ -7901,7 +7901,7 @@
           "final_score": 15.7,
           "rank": 1,
           "return_pct": -22.96,
-          "bench_pct": -4.8192,
+          "bench_pct": -4.8193,
           "excess_pct": -18.14,
           "mdd_pct": -22.66
         },
@@ -7912,7 +7912,7 @@
           "final_score": 14.6,
           "rank": 2,
           "return_pct": -21.92,
-          "bench_pct": -4.8192,
+          "bench_pct": -4.8193,
           "excess_pct": -17.1,
           "mdd_pct": -25.8
         },
@@ -7923,7 +7923,7 @@
           "final_score": 12.5,
           "rank": 3,
           "return_pct": -36.72,
-          "bench_pct": -4.8192,
+          "bench_pct": -4.8193,
           "excess_pct": -31.9,
           "mdd_pct": -37.8
         },
@@ -8066,7 +8066,7 @@
           "final_score": 44.7,
           "rank": 1,
           "return_pct": -15.61,
-          "bench_pct": -10.479,
+          "bench_pct": -10.4789,
           "excess_pct": -5.13,
           "mdd_pct": -21.82
         },
@@ -8077,7 +8077,7 @@
           "final_score": 24.6,
           "rank": 2,
           "return_pct": -20.6,
-          "bench_pct": -10.479,
+          "bench_pct": -10.4789,
           "excess_pct": -10.12,
           "mdd_pct": -27.25
         },
@@ -8088,7 +8088,7 @@
           "final_score": 19.8,
           "rank": 3,
           "return_pct": -3.25,
-          "bench_pct": -10.479,
+          "bench_pct": -10.4789,
           "excess_pct": 7.23,
           "mdd_pct": -17.21
         },
@@ -8099,7 +8099,7 @@
           "final_score": 43.9,
           "rank": 1,
           "return_pct": -15.61,
-          "bench_pct": -10.479,
+          "bench_pct": -10.4789,
           "excess_pct": -5.13,
           "mdd_pct": -21.82
         },
@@ -8110,7 +8110,7 @@
           "final_score": 24.7,
           "rank": 2,
           "return_pct": -41.14,
-          "bench_pct": -10.479,
+          "bench_pct": -10.4789,
           "excess_pct": -30.66,
           "mdd_pct": -45.98
         },
@@ -8121,7 +8121,7 @@
           "final_score": 24.5,
           "rank": 3,
           "return_pct": -25.55,
-          "bench_pct": -10.479,
+          "bench_pct": -10.4789,
           "excess_pct": -15.07,
           "mdd_pct": -29.54
         },
