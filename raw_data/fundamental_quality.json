@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-21 23:15:58",
+  "update_time": "2026-12-22 16:45:48",
   "total": 1585,
   "grade_summary": {
     "A": 28,
@@ -4058,7 +4058,13 @@
       "revenue_growth": 42.826,
       "reason": "ROE偏低(6.1%) | 营收高增(42.8%)",
       "cfo_to_asset": -3.47,
-      "cf_queried": true
+      "cf_queried": true,
+      "news": {
+        "score": 8,
+        "tags": [
+          "中标"
+        ]
+      }
     },
     "sh_603051": {
       "score": 30,
@@ -4764,7 +4770,13 @@
       "revenue_growth": 31.502999999999997,
       "reason": "ROE偏低(7.8%) | 营收高增(31.5%)",
       "cfo_to_asset": 3.78,
-      "cf_queried": true
+      "cf_queried": true,
+      "news": {
+        "score": -5,
+        "tags": [
+          "诉讼"
+        ]
+      }
     },
     "sh_603598": {
       "score": 45,
@@ -5798,13 +5810,7 @@
       "revenue_growth": 18.9047,
       "reason": "ROE差(0.9%) | 营收增长(18.9%)",
       "cfo_to_asset": -2.05,
-      "cf_queried": true,
-      "news": {
-        "score": 8,
-        "tags": [
-          "回购"
-        ]
-      }
+      "cf_queried": true
     },
     "sh_688065": {
       "score": 15,
@@ -5867,7 +5873,13 @@
       "revenue_growth": 10.2956,
       "reason": "ROE差(-8.4%) | 营收增长(10.3%)",
       "cfo_to_asset": -10.88,
-      "cf_queried": true
+      "cf_queried": true,
+      "news": {
+        "score": -5,
+        "tags": [
+          "诉讼"
+        ]
+      }
     },
     "sh_688082": {
       "score": 40,
@@ -7686,10 +7698,9 @@
       "cfo_to_asset": 8.47,
       "cf_queried": true,
       "news": {
-        "score": -5,
+        "score": -15,
         "tags": [
-          "中报预减",
-          "收购"
+          "中报预减"
         ]
       }
     },
@@ -8060,10 +8071,9 @@
       "cfo_to_asset": 0.67,
       "cf_queried": true,
       "news": {
-        "score": 20,
+        "score": 5,
         "tags": [
-          "中报略增",
-          "收购"
+          "中报略增"
         ]
       }
     },
@@ -9125,13 +9135,7 @@
       "revenue_growth": 148.655,
       "reason": "ROE差(4.4%) | 营收高增(148.7%)",
       "cfo_to_asset": -1.09,
-      "cf_queried": true,
-      "news": {
-        "score": 8,
-        "tags": [
-          "中标"
-        ]
-      }
+      "cf_queried": true
     },
     "sz_000039": {
       "score": 30,
@@ -10297,13 +10301,7 @@
       "revenue_growth": 21.5514,
       "reason": "ROE差(2.3%) | 营收高增(21.6%)",
       "cfo_to_asset": -0.14,
-      "cf_queried": true,
-      "news": {
-        "score": 8,
-        "tags": [
-          "中标"
-        ]
-      }
+      "cf_queried": true
     },
     "sz_002101": {
       "score": 30,
@@ -10763,7 +10761,13 @@
       "revenue_growth": 11.4781,
       "reason": "ROE差(4.8%) | 营收增长(11.5%)",
       "cfo_to_asset": 3.55,
-      "cf_queried": true
+      "cf_queried": true,
+      "news": {
+        "score": 8,
+        "tags": [
+          "回购"
+        ]
+      }
     },
     "sz_002311": {
       "score": 45,
@@ -14045,13 +14049,7 @@
       "revenue_growth": 9.6451,
       "reason": "ROE差(3.7%) | 营收持平(9.6%)",
       "cfo_to_asset": 0.27,
-      "cf_queried": true,
-      "news": {
-        "score": -5,
-        "tags": [
-          "诉讼"
-        ]
-      }
+      "cf_queried": true
     },
     "sz_300665": {
       "score": 25,
@@ -15392,7 +15390,13 @@
       "revenue_growth": 45.1164,
       "reason": "ROE差(3.4%) | 营收高增(45.1%)",
       "cfo_to_asset": -3.09,
-      "cf_queried": true
+      "cf_queried": true,
+      "news": {
+        "score": 8,
+        "tags": [
+          "回购"
+        ]
+      }
     },
     "sz_301456": {
       "score": 0,
