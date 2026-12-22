@@ -1,5 +1,5 @@
 {
- "update_time": "2026-12-23 01:30:53",
+ "update_time": "2026-12-23 03:05:01",
  "data_date": "2026-12-22",
  "universe": {
   "total": 922,
@@ -53,18 +53,18 @@
    }
   },
   {
-   "code": "000157",
-   "name": "中联重科",
+   "code": "688593",
+   "name": "新相微",
    "case": false,
-   "price": 6.23,
+   "price": 24.04,
    "above_ma20": true,
-   "vol_ratio": 0.727,
+   "vol_ratio": 0.74,
    "off_high20": 0.0,
    "hit_now": true,
    "recent": {
-    "date": "2026-12-22",
+    "date": "2026-12-18",
     "days_ago": 0,
-    "vol_ratio": 0.727
+    "vol_ratio": 0.74
    }
   },
   {
@@ -188,21 +188,6 @@
    }
   },
   {
-   "code": "688203",
-   "name": "海正生材",
-   "case": false,
-   "price": 22.64,
-   "above_ma20": true,
-   "vol_ratio": 0.809,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-12-22",
-    "days_ago": 0,
-    "vol_ratio": 0.809
-   }
-  },
-  {
    "code": "603527",
    "name": "众源新材",
    "case": false,
@@ -278,6 +263,21 @@
    }
   },
   {
+   "code": "688192",
+   "name": "迪哲医药-U",
+   "case": false,
+   "price": 65.34,
+   "above_ma20": true,
+   "vol_ratio": 0.845,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-12-18",
+    "days_ago": 0,
+    "vol_ratio": 0.845
+   }
+  },
+  {
    "code": "301063",
    "name": "海锅股份",
    "case": false,
@@ -305,6 +305,21 @@
     "date": "2026-12-21",
     "days_ago": 1,
     "vol_ratio": 0.644
+   }
+  },
+  {
+   "code": "600547",
+   "name": "山东黄金",
+   "case": false,
+   "price": 25.05,
+   "above_ma20": true,
+   "vol_ratio": 0.681,
+   "off_high20": -1.34,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-17",
+    "days_ago": 1,
+    "vol_ratio": 0.749
    }
   },
   {
@@ -395,21 +410,6 @@
     "date": "2026-12-21",
     "days_ago": 1,
     "vol_ratio": 0.695
-   }
-  },
-  {
-   "code": "600570",
-   "name": "恒生电子",
-   "case": false,
-   "price": 24.08,
-   "above_ma20": true,
-   "vol_ratio": 0.725,
-   "off_high20": -0.5,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-21",
-    "days_ago": 1,
-    "vol_ratio": 0.717
    }
   },
   {
@@ -653,6 +653,21 @@
    }
   },
   {
+   "code": "688208",
+   "name": "道通科技",
+   "case": false,
+   "price": 19.25,
+   "above_ma20": true,
+   "vol_ratio": 0.828,
+   "off_high20": -1.58,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-17",
+    "days_ago": 1,
+    "vol_ratio": 0.833
+   }
+  },
+  {
    "code": "300187",
    "name": "永清环保",
    "case": false,
@@ -695,21 +710,6 @@
     "date": "2026-12-21",
     "days_ago": 1,
     "vol_ratio": 0.79
-   }
-  },
-  {
-   "code": "603127",
-   "name": "昭衍新药",
-   "case": false,
-   "price": 39.4,
-   "above_ma20": true,
-   "vol_ratio": 0.894,
-   "off_high20": -3.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-21",
-    "days_ago": 1,
-    "vol_ratio": 0.803
    }
   },
   {
@@ -758,21 +758,6 @@
    }
   },
   {
-   "code": "002439",
-   "name": "启明星辰",
-   "case": false,
-   "price": 15.63,
-   "above_ma20": true,
-   "vol_ratio": 0.96,
-   "off_high20": -5.22,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-21",
-    "days_ago": 1,
-    "vol_ratio": 0.793
-   }
-  },
-  {
    "code": "002583",
    "name": "海能达",
    "case": false,
@@ -803,33 +788,18 @@
    }
   },
   {
-   "code": "688593",
-   "name": "新相微",
+   "code": "300825",
+   "name": "阿尔特",
    "case": false,
-   "price": 23.25,
+   "price": 13.51,
    "above_ma20": true,
-   "vol_ratio": 0.988,
-   "off_high20": -3.29,
+   "vol_ratio": 0.993,
+   "off_high20": -0.66,
    "hit_now": false,
    "recent": {
-    "date": "2026-12-18",
+    "date": "2026-12-16",
     "days_ago": 2,
-    "vol_ratio": 0.74
-   }
-  },
-  {
-   "code": "688192",
-   "name": "迪哲医药-U",
-   "case": false,
-   "price": 65.11,
-   "above_ma20": true,
-   "vol_ratio": 1.02,
-   "off_high20": -1.42,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-18",
-    "days_ago": 2,
-    "vol_ratio": 0.845
+    "vol_ratio": 0.774
    }
   },
   {
@@ -878,33 +848,18 @@
    }
   },
   {
-   "code": "600547",
-   "name": "山东黄金",
+   "code": "688696",
+   "name": "极米科技",
    "case": false,
-   "price": 24.16,
-   "above_ma20": false,
-   "vol_ratio": 0.808,
-   "off_high20": -4.84,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-17",
-    "days_ago": 3,
-    "vol_ratio": 0.749
-   }
-  },
-  {
-   "code": "688208",
-   "name": "道通科技",
-   "case": false,
-   "price": 19.61,
+   "price": 119.47,
    "above_ma20": true,
-   "vol_ratio": 0.849,
-   "off_high20": -1.01,
+   "vol_ratio": 0.723,
+   "off_high20": -4.0,
    "hit_now": false,
    "recent": {
-    "date": "2026-12-17",
+    "date": "2026-12-15",
     "days_ago": 3,
-    "vol_ratio": 0.833
+    "vol_ratio": 0.836
    }
   },
   {
@@ -1043,18 +998,18 @@
    }
   },
   {
-   "code": "300825",
-   "name": "阿尔特",
+   "code": "002364",
+   "name": "中恒电气",
    "case": false,
-   "price": 13.89,
+   "price": 27.99,
    "above_ma20": true,
-   "vol_ratio": 1.303,
-   "off_high20": -4.86,
+   "vol_ratio": 2.508,
+   "off_high20": 0.0,
    "hit_now": false,
    "recent": {
-    "date": "2026-12-16",
+    "date": "2026-12-14",
     "days_ago": 4,
-    "vol_ratio": 0.774
+    "vol_ratio": 0.675
    }
   },
   {
@@ -1070,21 +1025,6 @@
     "date": "2026-09-09",
     "days_ago": 5,
     "vol_ratio": 0.819
-   }
-  },
-  {
-   "code": "688696",
-   "name": "极米科技",
-   "case": false,
-   "price": 120.65,
-   "above_ma20": true,
-   "vol_ratio": 0.652,
-   "off_high20": -3.05,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-15",
-    "days_ago": 5,
-    "vol_ratio": 0.836
    }
   },
   {
@@ -1175,6 +1115,21 @@
     "date": "2026-12-15",
     "days_ago": 5,
     "vol_ratio": 0.591
+   }
+  },
+  {
+   "code": "688611",
+   "name": "杭州柯林",
+   "case": false,
+   "price": 69.35,
+   "above_ma20": true,
+   "vol_ratio": 1.215,
+   "off_high20": -12.72,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-11",
+    "days_ago": 5,
+    "vol_ratio": 0.796
    }
   }
  ],
