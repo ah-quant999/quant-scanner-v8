@@ -1,9 +1,9 @@
 window.STOCK_MOMENTUM_STATE = (function() {
   var data = {
- "update_time": "2026-12-23 01:14",
- "generated": "2026-12-23 01:14",
+ "update_time": "2026-12-23 01:30",
+ "generated": "2026-12-23 01:30",
  "meta": {
-  "generated": "2026-12-23 01:14",
+  "generated": "2026-12-23 01:30",
   "source": "h_reverse_upgraded_breakout(脱离PDF OCR)",
   "total_days": 8,
   "days_with_consensus": 0,
@@ -2461,6 +2461,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "603069",
+      "name": "海汽集团",
+      "change_pct": 10.041,
+      "price": 13.37,
+      "category": "突破"
+     },
+     {
       "code": "002255",
       "name": "海陆重工",
       "change_pct": 4.286,
@@ -2475,17 +2482,17 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "突破"
      },
      {
+      "code": "600588",
+      "name": "用友网络",
+      "change_pct": 7.35,
+      "price": 9.64,
+      "category": "突破"
+     },
+     {
       "code": "688139",
       "name": "海尔生物",
       "change_pct": 3.344,
       "price": 35.23,
-      "category": "突破"
-     },
-     {
-      "code": "603926",
-      "name": "铁流股份",
-      "change_pct": 4.081,
-      "price": 28.31,
       "category": "突破"
      }
     ],
@@ -2509,6 +2516,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "name": "*ST皇庭",
       "change_pct": 4.545,
       "price": 2.3,
+      "category": "加速"
+     },
+     {
+      "code": "603069",
+      "name": "海汽集团",
+      "change_pct": 10.041,
+      "price": 13.37,
       "category": "加速"
      }
     ],
@@ -2535,6 +2549,13 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "603069",
+      "name": "海汽集团",
+      "change_pct": 10.041,
+      "price": 13.37,
+      "category": "短线选股"
+     },
+     {
       "code": "002255",
       "name": "海陆重工",
       "change_pct": 4.286,
@@ -2549,17 +2570,17 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "短线选股"
      },
      {
+      "code": "600588",
+      "name": "用友网络",
+      "change_pct": 7.35,
+      "price": 9.64,
+      "category": "短线选股"
+     },
+     {
       "code": "688139",
       "name": "海尔生物",
       "change_pct": 3.344,
       "price": 35.23,
-      "category": "短线选股"
-     },
-     {
-      "code": "603926",
-      "name": "铁流股份",
-      "change_pct": 4.081,
-      "price": 28.31,
       "category": "短线选股"
      }
     ],
@@ -2579,17 +2600,17 @@ window.STOCK_MOMENTUM_STATE = (function() {
       "category": "强势股"
      },
      {
+      "code": "600588",
+      "name": "用友网络",
+      "change_pct": 7.35,
+      "price": 9.64,
+      "category": "强势股"
+     },
+     {
       "code": "688139",
       "name": "海尔生物",
       "change_pct": 3.344,
       "price": 35.23,
-      "category": "强势股"
-     },
-     {
-      "code": "603926",
-      "name": "铁流股份",
-      "change_pct": 4.081,
-      "price": 28.31,
       "category": "强势股"
      }
     ]

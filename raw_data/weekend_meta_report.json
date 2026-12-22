@@ -1,17 +1,13 @@
 {
-"update_time": "2026-12-22 20:57:54",
-"total": 0,
+"update_time": "2026-12-23 01:10:04",
+"total": 9695,
 "new_listings_count": 0,
 "delisted_count": 0,
 "new_listings": [],
 "delisted": [],
 "meta_enriched": 0,
-"guard_tripped": true,
-"guard_reasons": [
-"fresh 总数过小(0 < 1000)，fetch_stock_names 疑似失败",
-"口径塌缩：fresh(0) < old(9695) 的 90%",
-"单轮退市 9695 只 > 阈值 96 只（真实退市每日 0~5 只）"
-],
+"guard_tripped": false,
+"guard_reasons": [],
 "old_universe": 9695,
-"fresh_universe": 0
+"fresh_universe": 9695
 }

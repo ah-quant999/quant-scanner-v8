@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-22",
+ "generated": "2026-12-23 01:30:56",
+ "verdict": {
+  "cap_pct": 30,
+  "label": "守"
+ },
+ "inputs": {
+  "tactic_score": -2,
+  "tactic_exposure": 0.3,
+  "senti_phase": "退潮",
+  "senti_score": 55.0,
+  "zt": 32,
+  "max_ladder": 4,
+  "up": 1607,
+  "down": 3459,
+  "breadth": 0.3172127911567311,
+  "crisis": 39.5,
+  "sh_close": 3603.06,
+  "sh_chg": -0.58,
+  "zz1000_close": 6132.67,
+  "flow_in_cnt": 32,
+  "top_sectors": [],
+  "top_stocks": [
+   "安集科技",
+   "华虹宏力",
+   "江丰电子"
+  ]
+ },
+ "checks_hit": 2,
+ "checks_total": 8,
+ "list_gate_ok": true,
+ "list_gate_why": "榜单有效",
+ "forward_ref": {
+  "sh_close": 3603.06,
+  "date": "2026-12-22"
+ }
+}
