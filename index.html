@@ -164,7 +164,7 @@ window.__domReadyFns=[];
     <!-- A2 懒加载：STOCK_QUOTE 移至文末 loader 按需注入 -->
     <script src="data/MACRO_DATA.js?v=3bab75f65d" defer></script>
     <!-- 🔮 2026-10-05 主人令：未来预测子TAB（牛转熊指标观测台）数据，gen_market_thermo.py 日更 -->
-    <script src="data/MARKET_THERMO.js?v=53e39e6d17" defer></script>
+    <script src="data/MARKET_THERMO.js?v=7a3dfa49df" defer></script>
     <script src="data/OPTION_VOL.js?v=161902d7da" defer></script><!-- 🌡 波动率温度计（2026-12-18 主人令「这个很好，就这么做」：上交所官方平值IV+沪深PCR） -->
     <script src="data/MACRO_BRIEF.js?v=5fbf8dba66" defer></script>
     <!-- 🗑 2026-09-30 主人令：「宏观景气背景 · K 型分层」整卡退役（巡检自动化已消亡、09-23 后死数据；生产者/渲染/派发/时窗一并清理，见 git 历史） -->
@@ -1499,7 +1499,7 @@ window._buildJudgmentEnvHTML = _buildJudgmentEnvHTML;
     <script src="data/CITIC_PE_THERMO.js?v=6bc95368e2" defer></script>
     <script src="data/CITIC_PE_BACKTEST.js?v=2dce70e881" defer></script>
     <!-- 2026-09-09 / 2026-09-13 主人令：A股指数估值分位 + 价格中枢 合并为「A股指数观测」卡（暂未上架·大盘观测） -->
-    <script src="data/VALUATION_PERCENTILE.js?v=ec6784dbfc" defer></script>
+    <script src="data/VALUATION_PERCENTILE.js?v=1923bc96c2" defer></script>
     <!-- 🛡 2026-11-21 主人令「哪些卡没更新·一劳永逸修复」：回撤闸/策略跨期验证 生成器已挂 E 批链尾，
          data/*.js 恢复真实日更（下方 defer 标签线上文件会覆盖内联冻结快照；内联仅作文件缺失时兜底） -->
     <script src="data/RISK_GUARD.js?v=1a10c5cdb0" defer></script>
@@ -2194,7 +2194,7 @@ window.STRATEGY_WALKFORWARD = {
     </script>
     <!-- 🔧 2026-09-30 23:0x CN runner2号机的工程师：补 INDEX_VALUE_FRAMEWORK 注入（建卡漏注入=恒 undefined
          ⇒ 卡上「最新价/门控/120日中枢/短长趋势」四列全为「—」，而线上文件本身有数据）。 -->
-    <script src="data/INDEX_VALUE_FRAMEWORK.js?v=f5e7a206c2" defer></script>
+    <script src="data/INDEX_VALUE_FRAMEWORK.js?v=dae7dbdb28" defer></script>
     <!-- 2026-09-09 / 2026-09-13 主人令：A股指数估值分位 + 价格中枢 合并为「A股指数观测」卡（暂未上架·大盘观测） -->
     <!-- 🆕 2026-09-19 主人令（CN runner2号机的工程师）：跨期验证 真值（verdict / IR_跨期 / 跑赢基准率），
          供「🧮 每日指标计算」卡读 P5 段闸门真值（指标库页唯一消费者）。
