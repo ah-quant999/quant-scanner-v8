@@ -284,6 +284,9 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
       <div class="act" id="heroAct">—</div>
       <div class="actsay" id="heroSay">—</div>
       <div class="pills" id="heroPills"></div>
+      <!-- 🔴 2026-12-22 主人令（截图「加仓条件 4/7」看不出差哪条，「不要模棱两可」）：
+           为什么不买·逐条核对直接进 hero 卡，胶囊行下方、平均股价胶囊上方 -->
+      <div id="heroGate" style="margin-top:10px"></div>
       <!-- 💰 平均股价·官方（2026-12-21 主人令：AI速览同款搬入，置于胶囊行下方、与「不买」三行拉开距离） -->
       <div id="heroAvg" style="margin-top:14px"></div>
     </div>
@@ -662,6 +665,46 @@ function renderHero(D){
   if(lc.met === false) pills += '<span class="pill down">第8条·榜单无效</span>';
   else if(lc.met === true) pills += '<span class="pill up">第8条·榜单有效</span>';
   $('heroPills').innerHTML = pills;
+
+  /* 🔴 2026-12-22 主人令（「不买为什么不买要写清楚，不要模棱两可」）：
+     为什么不买·逐条核对 —— 数据源 triggers.add.items（gen_verdict.py build_triggers 产出，
+     已在 V8_VERDICT.js，name/need/now/met 四元组），7 条逐条 ✓/✗ + 现值；
+     不达标行红框醒目（站内 .dot.bad 同款警示色）；buy.conflict=true 追加方向否决行（引用当日 buy.answer 原文）。
+     纯展示零新预测、零新数据源；items 缺失 ⇒ 整段不渲染，不产空壳。 */
+  (function(){
+    var _g = $('heroGate');
+    if(!_g) return;
+    var _items = (add && add.items) || [];
+    if(!_items.length){ _g.innerHTML = ''; return; }
+    var _need = Number(add.need) || 5, _hit = Number(add.hit) || 0, _tot = Number(add.total) || _items.length;
+    var _rows = '';
+    for(var gi = 0; gi < _items.length; gi++){
+      var it = _items[gi] || {};
+      if(it.gate) continue;   /* 第 8 条「榜单有效」一票否决走胶囊行，不进网格 */
+      var met = !!it.met;
+      _rows += '<div style="display:flex;gap:6px;align-items:flex-start;padding:3px 8px;border-radius:6px;'
+             + (met ? '' : 'background:rgba(239,83,80,.08);border:1px solid rgba(239,83,80,.30);') + '">'
+             +  '<span style="flex:0 0 auto;font-weight:800;font-size:12px;color:' + (met ? 'var(--down)' : 'var(--up)') + '">' + (met ? '✓' : '✗') + '</span>'
+             +  '<span style="flex:0 0 auto;font-size:11.5px;font-weight:600;color:' + (met ? 'var(--sub)' : 'var(--txt)') + ';white-space:nowrap">' + esc(it.name || '') + '</span>'
+             +  '<span style="flex:1 1 20px;min-width:0;font-size:11px;line-height:1.6;color:' + (met ? 'var(--dim)' : 'var(--up)') + '">' + (it.now ? ('现值 ' + esc(it.now)) : esc(it.why || '')) + '</span>'
+             +  '</div>';
+    }
+    var _vd = (_hit >= _need)
+      ? '门限已过 ' + _hit + '/' + _tot + '（能否买还看第 8 条与方向否决）'
+      : '当前 ' + _hit + '/' + _tot + '，还差 ' + Math.max(_need - _hit, 0) + ' 条到 ≥' + _need + ' ⇒ 未过门限';
+    var _cf = (buy.conflict === true)
+      ? '<div style="margin-top:6px;padding:5px 8px;border-radius:6px;background:rgba(239,83,80,.08);border:1px solid rgba(239,83,80,.30);font-size:11px;line-height:1.7;color:var(--up)">⛔ 方向否决（一票）：' + esc(String(buy.answer || '因子榜候选与资金主线不同向 —— 方向与标的对不上，硬凑就是送钱')) + '</div>'
+      : '';
+    var _tt = (Number(buy.quota_pct) > 0) ? '今日可买依据 · 逐条核对' : '为什么不买 · 逐条核对';
+    _g.innerHTML = '<div style="border:1px solid rgba(255,255,255,.10);border-radius:8px;padding:8px 10px;background:rgba(255,255,255,.03)">'
+      + '<div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:5px">'
+      + '<span style="font-size:11px;font-weight:700;color:var(--gold)">' + _tt + '</span>'
+      + '<span style="font-size:10.5px;color:var(--dim)">满足 ≥' + _need + ' 条才升档 · ' + esc(_vd) + '</span>'
+      + '</div>'
+      + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:3px 10px">' + _rows + '</div>'
+      + _cf
+      + '</div>';
+  })();
 }
 
 /* ══════════ 二、大盘定性 + 第 8 条闸门 ══════════ */
