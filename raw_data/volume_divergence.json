@@ -1,9 +1,9 @@
 {
- "update_time": "2026-12-23 04:30:32",
+ "update_time": "2026-12-23 05:56:15",
  "data_date": "2026-12-22",
  "universe": {
-  "total": 922,
-  "scanned": 918
+  "total": 926,
+  "scanned": 922
  },
  "signal": "收盘创20日新高 且 5日均量<0.85×20日均量（量价背离·缩量新高）",
  "hits": [
@@ -65,21 +65,6 @@
     "date": "2026-12-22",
     "days_ago": 0,
     "vol_ratio": 0.727
-   }
-  },
-  {
-   "code": "688593",
-   "name": "新相微",
-   "case": false,
-   "price": 24.04,
-   "above_ma20": true,
-   "vol_ratio": 0.74,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-12-18",
-    "days_ago": 0,
-    "vol_ratio": 0.74
    }
   },
   {
@@ -203,6 +188,21 @@
    }
   },
   {
+   "code": "688203",
+   "name": "海正生材",
+   "case": false,
+   "price": 22.64,
+   "above_ma20": true,
+   "vol_ratio": 0.809,
+   "off_high20": 0.0,
+   "hit_now": true,
+   "recent": {
+    "date": "2026-12-22",
+    "days_ago": 0,
+    "vol_ratio": 0.809
+   }
+  },
+  {
    "code": "603527",
    "name": "众源新材",
    "case": false,
@@ -278,21 +278,6 @@
    }
   },
   {
-   "code": "688192",
-   "name": "迪哲医药-U",
-   "case": false,
-   "price": 65.34,
-   "above_ma20": true,
-   "vol_ratio": 0.845,
-   "off_high20": 0.0,
-   "hit_now": true,
-   "recent": {
-    "date": "2026-12-18",
-    "days_ago": 0,
-    "vol_ratio": 0.845
-   }
-  },
-  {
    "code": "301063",
    "name": "海锅股份",
    "case": false,
@@ -320,6 +305,21 @@
     "date": "2026-12-21",
     "days_ago": 1,
     "vol_ratio": 0.644
+   }
+  },
+  {
+   "code": "300883",
+   "name": "龙利得",
+   "case": false,
+   "price": 5.21,
+   "above_ma20": true,
+   "vol_ratio": 0.665,
+   "off_high20": -0.95,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-21",
+    "days_ago": 1,
+    "vol_ratio": 0.62
    }
   },
   {
@@ -578,6 +578,21 @@
    }
   },
   {
+   "code": "301022",
+   "name": "海泰科",
+   "case": false,
+   "price": 18.45,
+   "above_ma20": true,
+   "vol_ratio": 0.783,
+   "off_high20": -1.34,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-21",
+    "days_ago": 1,
+    "vol_ratio": 0.755
+   }
+  },
+  {
    "code": "600218",
    "name": "全柴动力",
    "case": false,
@@ -668,21 +683,6 @@
    }
   },
   {
-   "code": "688208",
-   "name": "道通科技",
-   "case": false,
-   "price": 19.25,
-   "above_ma20": true,
-   "vol_ratio": 0.828,
-   "off_high20": -1.58,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-17",
-    "days_ago": 1,
-    "vol_ratio": 0.833
-   }
-  },
-  {
    "code": "300187",
    "name": "永清环保",
    "case": false,
@@ -725,6 +725,21 @@
     "date": "2026-12-21",
     "days_ago": 1,
     "vol_ratio": 0.79
+   }
+  },
+  {
+   "code": "603127",
+   "name": "昭衍新药",
+   "case": false,
+   "price": 39.4,
+   "above_ma20": true,
+   "vol_ratio": 0.894,
+   "off_high20": -3.0,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-21",
+    "days_ago": 1,
+    "vol_ratio": 0.803
    }
   },
   {
@@ -818,6 +833,36 @@
    }
   },
   {
+   "code": "688593",
+   "name": "新相微",
+   "case": false,
+   "price": 23.25,
+   "above_ma20": true,
+   "vol_ratio": 0.988,
+   "off_high20": -3.29,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-18",
+    "days_ago": 2,
+    "vol_ratio": 0.74
+   }
+  },
+  {
+   "code": "688192",
+   "name": "迪哲医药-U",
+   "case": false,
+   "price": 65.11,
+   "above_ma20": true,
+   "vol_ratio": 1.02,
+   "off_high20": -1.42,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-18",
+    "days_ago": 2,
+    "vol_ratio": 0.845
+   }
+  },
+  {
    "code": "300759",
    "name": "康龙化成",
    "case": false,
@@ -863,21 +908,6 @@
    }
   },
   {
-   "code": "688696",
-   "name": "极米科技",
-   "case": false,
-   "price": 119.47,
-   "above_ma20": true,
-   "vol_ratio": 0.723,
-   "off_high20": -4.0,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-15",
-    "days_ago": 3,
-    "vol_ratio": 0.836
-   }
-  },
-  {
    "code": "600547",
    "name": "山东黄金",
    "case": false,
@@ -890,6 +920,21 @@
     "date": "2026-12-17",
     "days_ago": 3,
     "vol_ratio": 0.749
+   }
+  },
+  {
+   "code": "688208",
+   "name": "道通科技",
+   "case": false,
+   "price": 19.61,
+   "above_ma20": true,
+   "vol_ratio": 0.849,
+   "off_high20": -1.01,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-17",
+    "days_ago": 3,
+    "vol_ratio": 0.833
    }
   },
   {
@@ -1058,6 +1103,21 @@
    }
   },
   {
+   "code": "688696",
+   "name": "极米科技",
+   "case": false,
+   "price": 120.65,
+   "above_ma20": true,
+   "vol_ratio": 0.652,
+   "off_high20": -3.05,
+   "hit_now": false,
+   "recent": {
+    "date": "2026-12-15",
+    "days_ago": 5,
+    "vol_ratio": 0.836
+   }
+  },
+  {
    "code": "000333",
    "name": "美的集团",
    "case": false,
@@ -1145,21 +1205,6 @@
     "date": "2026-12-15",
     "days_ago": 5,
     "vol_ratio": 0.591
-   }
-  },
-  {
-   "code": "688611",
-   "name": "杭州柯林",
-   "case": false,
-   "price": 69.35,
-   "above_ma20": true,
-   "vol_ratio": 1.215,
-   "off_high20": -12.72,
-   "hit_now": false,
-   "recent": {
-    "date": "2026-12-11",
-    "days_ago": 5,
-    "vol_ratio": 0.796
    }
   }
  ],

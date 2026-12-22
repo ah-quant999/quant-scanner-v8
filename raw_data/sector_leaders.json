@@ -1,6 +1,6 @@
 {
   "update_time": "2026-12-23 01:10",
-  "republish_time": "2026-12-23 04:32:44",
+  "republish_time": "2026-12-23 05:58:39",
   "data_date": "2026-12-22",
   "rule_ver": 2,
   "top_n": 5,
@@ -422,42 +422,42 @@
     {
       "name": "金属新材料",
       "bk": "BK1288",
-      "cons_count": 34,
+      "cons_count": 31,
       "leaders": [
         {
           "code": "000795",
           "name": "英洛华",
           "price": 9.17,
           "chg": 9.95,
-          "main_net": 279407353.0
+          "main_net": null
         },
         {
           "code": "301141",
           "name": "中科磁业",
           "price": 40.64,
           "chg": 6.61,
-          "main_net": 44947641.0
+          "main_net": null
         },
         {
           "code": "300748",
           "name": "金力永磁",
           "price": 26.18,
           "chg": 4.76,
-          "main_net": -43351470.0
+          "main_net": null
         },
         {
           "code": "600366",
           "name": "宁波韵升",
           "price": 10.12,
           "chg": 3.16,
-          "main_net": 5577965.0
+          "main_net": null
         },
         {
           "code": "688077",
           "name": "大地熊",
           "price": 23.2,
           "chg": 2.34,
-          "main_net": 2605981.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -465,42 +465,42 @@
     {
       "name": "计算机设备",
       "bk": "BK0735",
-      "cons_count": 86,
+      "cons_count": 79,
       "leaders": [
         {
           "code": "605118",
           "name": "力鼎光电",
           "price": 29.29,
           "chg": 9.99,
-          "main_net": 88273368.0
+          "main_net": null
         },
         {
           "code": "300449",
           "name": "汉邦高科",
           "price": 6.0,
           "chg": 3.63,
-          "main_net": 8437424.0
+          "main_net": null
         },
         {
           "code": "300508",
           "name": "维宏股份",
           "price": 56.34,
           "chg": 2.72,
-          "main_net": 63213589.0
+          "main_net": null
         },
         {
           "code": "300588",
           "name": "熙菱信息",
           "price": 17.32,
           "chg": 2.36,
-          "main_net": 12431251.0
+          "main_net": null
         },
         {
           "code": "002528",
           "name": "*ST英飞",
           "price": 5.64,
           "chg": 0.89,
-          "main_net": 2787881.0
+          "main_net": null
         }
       ],
       "match": "exact"
@@ -1152,5 +1152,5 @@
   "neo_fallback_count": 0,
   "retained_count": 0,
   "em_boards_source": "cache",
-  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-23 04:32:44 跟随 FINAL 重算(一劳永逸)"
+  "note": "板块清单与 phase/pct_5d/pct_20d 直接取自 SECTOR_RS（与前端「板块资金趋势」卡同源同规则）；个股涨幅/价格为东方财富实时口径；leaders_error=1=个股行情本轮抓取失败待补抓；no_match=1=该板块在东财无对应行业板块（需补 MANUAL_ALIAS）；match 记录匹配方式(exact/norm/alias:*) | fr_sectors 已于 2026-12-23 05:58:39 跟随 FINAL 重算(一劳永逸)"
 }

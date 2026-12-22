@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "generated": "2026-12-23 04:30:34",
+ "generated": "2026-12-23 05:56:17",
  "verdict": {
   "cap_pct": 30,
   "label": "守"
@@ -19,7 +19,7 @@
   "sh_close": 3603.06,
   "sh_chg": -0.58,
   "zz1000_close": 6132.67,
-  "flow_in_cnt": 20,
+  "flow_in_cnt": 32,
   "top_sectors": [],
   "top_stocks": [
    "安集科技",
