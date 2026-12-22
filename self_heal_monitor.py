@@ -199,7 +199,21 @@ def heal_candidate_guanlan(dry_run=False):
         return False, "watchlist 解析失败: " + str(e)
     if dry_run:
         return True, "[DRY_RUN] 将并入外资研投数据并 push"
-    # 3. 执行合并
+    # 3. 合并基座强制对齐远端真身（🔴 2026-12-22 审计修复：本地 raw_data/candidate.json 是
+    #    stage_to_raw 从本地陈旧数据派生的镜像，直接在其上合并再推 = 整池回退炸弹。
+    #    单文件 checkout origin/main，绝不 pull --rebase。刷新失败则 fail-closed 放弃本次修复。）
+    log("合并基座对齐远端真身 (raw_data/candidate.json)...", "RUN")
+    _fr = subprocess.run(["git", "fetch", "origin", "main"], capture_output=True,
+                         text=True, cwd=str(ROOT), timeout=300)
+    _co = subprocess.run(
+        ["git", "checkout", "origin/main", "--",
+         CANDIDATE_FILE.relative_to(ROOT).as_posix()],
+        capture_output=True, text=True, cwd=str(ROOT), timeout=180
+    )
+    if _co.returncode != 0:
+        return False, "合并基座刷新失败(fail-closed，绝不在陈旧镜像上合并): " + (_co.stderr or _fr.stderr or "")[-180:]
+    log("基座已对齐远端 (update_time 见文件)", "OK")
+    # 4. 执行合并
     log("开始增量并入外资研投到 candidate.json...", "RUN")
     merge_result = _merge_guanlan_to_candidate()
     if not merge_result["success"]:
@@ -281,85 +295,78 @@ def _merge_guanlan_to_candidate():
 
 
 def _push_candidate(merge_result):
+    """🔴 2026-12-22 重写（主人令审计「先查清楚，该修就修」）。
+    旧流程 = git pull --rebase --autostash + 本地 commit + git push，在本机工作区有两颗雷：
+      ① 本地 main 停在 12-10 且 shallow graft 截断历史（merge-base 为空、git 报 unrelated
+        histories）⇒ pull --rebase 会把几十个本地提交当孤儿逐个重放 ⇒ 冲突地狱；实测 pull 60s 超时。
+      ② 本地 raw_data/candidate.json 是 stage_to_raw 从本地陈旧数据派生的镜像（外资研投
+        last_seen 停在 12-09，远端真身是 12-16）⇒ 在陈旧基座上合并再推 = 整池回退炸弹。
+    新流程：
+      ① 合并基座强制取远端真身（heal 主流程 step3 已先 git checkout origin/main 单文件刷新）；
+      ② 推送走 Git Database API 单文件通道（blob→tree→commit→ref，基于远端 tip，与净室同款），
+        绝不动本地 git 状态、绝不重放历史。"""
     stats = merge_result.get("stats", {})
     added_val = stats.get("added", 0)
     msg = "fix(candidate): 自愈并入外资研投(+" + str(added_val) + ") [self_heal_monitor]"
     try:
-        # 先检查是否有未解决的冲突
-        check_r = subprocess.run(
-            ["git", "status", "--porcelain"],
-            capture_output=True, text=True, cwd=str(ROOT), timeout=15
-        )
-        if "UU" in check_r.stdout or "AA" in check_r.stdout or "DU" in check_r.stdout:
-            log("检测到未解决冲突，先 abort rebase...", "WARN")
-            subprocess.run(["git", "rebase", "--abort"], capture_output=True, timeout=15, cwd=str(ROOT))
-            # 重新合并（因为 abort 会丢弃工作区改动）
-            retry_merge = _merge_guanlan_to_candidate()
-            if not retry_merge["success"]:
-                return {"success": False, "message": "冲突abort后重合并失败: " + retry_merge["message"]}
-            merge_result = retry_merge
-
-        # 同步远端
-        pull_r = subprocess.run(
-            ["git", "pull", "--rebase", "--autostash", "origin", "main"],
-            capture_output=True, text=True, cwd=str(ROOT), timeout=60
-        )
-        # 检查 rebase 后是否有冲突
-        status_r = subprocess.run(
-            ["git", "status", "--porcelain"],
-            capture_output=True, text=True, cwd=str(ROOT), timeout=15
-        )
-        if "UU" in status_r.stdout or "AA" in status_r.stdout:
-            log("rebase 后出现冲突，自动解决...", "WARN")
-            # 对冲突文件取 --theirs（远端版本），只保留 candidate.json 的本地改动
-            for line in status_r.stdout.strip().splitlines():
-                fpath = line[3:] if len(line) > 3 else ""
-                if line.startswith("UU") and "candidate" not in fpath:
-                    subprocess.run(["git", "checkout", "--theirs", fpath],
-                                   capture_output=True, timeout=10, cwd=str(ROOT))
-                    subprocess.run(["git", "add", fpath],
-                                   capture_output=True, timeout=10, cwd=str(ROOT))
-            # 重新检查 candidate 是否被覆盖
-            d = json.load(open(CANDIDATE_FILE, encoding="utf-8"))
-            if "外资研投" not in (d.get("source_dist") or {}):
-                log("rebase 冲突导致外资研投被覆盖，重新并入...", "WARN")
-                retry2 = _merge_guanlan_to_candidate()
-                if not retry2["success"]:
-                    return {"success": False, "message": "冲突后重合并失败: " + retry2["message"]}
-                subprocess.run(["git", "add", str(CANDIDATE_FILE)],
-                               capture_output=True, timeout=10, cwd=str(ROOT))
-
-        r = subprocess.run(
-            ["git", "add", str(CANDIDATE_FILE)],
-            capture_output=True, text=True, cwd=str(ROOT), timeout=30
-        )
-        r = subprocess.run(
-            # 🔴 2026-09-21 小九·纵深防御：补 pathspec，杜绝吞掉陈旧暂存区（数据回滚地雷）。
-            ["git", "commit", "-m", msg, "--", str(CANDIDATE_FILE)],
-            capture_output=True, text=True, cwd=str(ROOT), timeout=30
-        )
-        if r.returncode != 0 and "nothing to commit" not in (r.stdout + r.stderr):
-            return {"success": False, "message": "commit 失败: " + r.stderr[-200:]}
-        r = subprocess.run(
-            ["git", "push", "origin", "main"],
-            capture_output=True, text=True, cwd=str(ROOT), timeout=60
-        )
-        if r.returncode != 0:
-            subprocess.run(
-                ["git", "pull", "--rebase", "--autostash", "origin", "main"],
-                capture_output=True, text=True, cwd=str(ROOT), timeout=60
-            )
-            r2 = subprocess.run(
-                ["git", "push", "origin", "main"],
-                capture_output=True, text=True, cwd=str(ROOT), timeout=60
-            )
-            if r2.returncode != 0:
-                return {"success": False, "message": "push 失败(含重试): " + r2.stderr[-200:]}
-        return {"success": True, "message": "已推送: " + merge_result["message"]}
-    except subprocess.TimeoutExpired as e:
-        return {"success": False, "message": "git 操作超时: " + str(e)}
+        content = CANDIDATE_FILE.read_bytes()
+        rel = CANDIDATE_FILE.relative_to(ROOT).as_posix()
+        return _api_push_file(rel, content, msg, ok_msg="已推送: " + merge_result["message"])
     except Exception as e:
-        return {"success": False, "message": "git 异常: " + str(e)}
+        return {"success": False, "message": "API 推送异常: " + str(e)}
+
+
+def _gh_token():
+    for _env in ("V8_GH_TOKEN", "GITHUB_TOKEN", "GH_TOKEN"):
+        _v = os.environ.get(_env)
+        if _v and _v.strip():
+            return _v.strip()
+    try:
+        return (Path.home() / ".workbuddy" / "v8_gh_token.txt").read_text(
+            encoding="utf-8").strip()
+    except Exception:
+        return ""
+
+
+def _api_push_file(repo_path, content_bytes, msg, ok_msg="", _retries=2):
+    """Git Database API 单文件推送：blob → tree(base_tree=远端tip) → commit(parent=远端tip) → ref。
+    tip 有竞态（数据 bot 连环推）时 409，重取 tip 重试。"""
+    import base64 as _b64
+    import urllib.request as _ur
+    tok = _gh_token()
+    if not tok:
+        return {"success": False, "message": "无 GitHub token（V8_GH_TOKEN/GITHUB_TOKEN/~/.workbuddy/v8_gh_token.txt），无法 API 推送"}
+    H = {"Authorization": "token " + tok, "Accept": "application/vnd.github+json",
+         "User-Agent": "self-heal-bot"}
+    API = "https://api.github.com/repos/ah-quant999/quant-scanner-v8/git/"
+
+    def api(url, data=None):
+        req = _ur.Request(url, headers=H,
+                          data=json.dumps(data).encode("utf-8") if data is not None else None,
+                          method="POST" if data is not None else "GET")
+        return json.loads(_ur.urlopen(req, timeout=90).read())
+
+    last_err = ""
+    for attempt in range(_retries + 1):
+        try:
+            ref = api(API + "ref/heads/main")
+            tip = ref["object"]["sha"]
+            tip_c = api(API + "commits/" + tip)
+            blob = api(API + "blobs", {"content": _b64.b64encode(content_bytes).decode("ascii"),
+                                       "encoding": "base64"})
+            tree = api(API + "trees", {"base_tree": tip_c["tree"]["sha"],
+                                       "tree": [{"path": repo_path, "mode": "100644",
+                                                 "type": "blob", "sha": blob["sha"]}]})
+            new_c = api(API + "commits", {"message": msg, "tree": tree["sha"],
+                                          "parents": [tip]})
+            api(API + "refs/heads/main", {"sha": new_c["sha"], "force": False})
+            log("API 单文件推送成功: %s commit=%s" % (repo_path, new_c["sha"][:10]), "OK")
+            return {"success": True, "message": ok_msg or ("已推送(API commit %s)" % new_c["sha"][:10])}
+        except Exception as e:
+            last_err = str(e)
+            if attempt < _retries:
+                log("API 推送第 %d 次失败（%s），重取 tip 重试..." % (attempt + 1, last_err[:120]), "WARN")
+    return {"success": False, "message": "API 推送失败(重试耗尽): " + last_err[-200:]}
 
 
 # ── P0-2: STOCK_MOMENTUM_STATE.js 新鲜度 ────────────────
