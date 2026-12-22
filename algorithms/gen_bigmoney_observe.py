@@ -473,6 +473,7 @@ def update_track(track, report_date, pool, quotes, today):
         "avg_pe": round(sum(p["pe_kcf"] for p in pool) / len(pool), 1) if pool else None,
         "avg_chg": round(sum(p["chg_since_report"] for p in pool) / len(pool), 1) if pool else None,
         "top": [p["code"] for p in sorted(pool, key=lambda x: -x["score"])[:5]],
+        "codes": {p["code"]: p["name"] for p in pool},
     }
     d = [x for x in d if x.get("date") != today]
     d.append(snap)
@@ -485,7 +486,7 @@ def update_track(track, report_date, pool, quotes, today):
 # --------------------------------------------------------------------------
 # 7) 每日分析文本（规则生成，非编造）
 # --------------------------------------------------------------------------
-def build_analysis(report_date, funnel, pool, today, verdict_txt):
+def build_analysis(report_date, funnel, pool, today, verdict_txt, track=None):
     lag = (date.today() - datetime.strptime(report_date, "%Y-%m-%d").date()).days
     lines = []
     lines.append(
@@ -514,6 +515,29 @@ def build_analysis(report_date, funnel, pool, today, verdict_txt):
             new_n, add_n, pe_avg, chg_avg))
     else:
         lines.append("今日观测池为空：社保持仓中暂无同时满足「新进/增仓 + 扣非低估 + 未脱离成本区」的标的；宁缺毋滥，不凑数。")
+    # 日变化（与上一交易日快照对比）
+    try:
+        daily = (track or {}).get("daily") or []
+        prev = None
+        for snap in daily:
+            if snap.get("date") and snap.get("date") != today:
+                prev = snap
+        if prev and isinstance(prev.get("codes"), dict):
+            cur_map = {p["code"]: p["name"] for p in pool}
+            old_map = prev.get("codes") or {}
+            adds = [cur_map[c] for c in cur_map if c not in old_map]
+            dels = [old_map[c] for c in old_map if c not in cur_map]
+            if adds or dels:
+                seg = []
+                if adds:
+                    seg.append("新入池 %d 只（%s）" % (len(adds), "、".join(adds[:8]) + ("…" if len(adds) > 8 else "")))
+                if dels:
+                    seg.append("移出池 %d 只（%s）" % (len(dels), "、".join(dels[:8]) + ("…" if len(dels) > 8 else "")))
+                lines.append("较 %s：" % prev.get("date") + "；".join(seg) + "。")
+            else:
+                lines.append("较 %s：观测池无变化。" % prev.get("date"))
+    except Exception:
+        pass
     if verdict_txt:
         lines.append("系统闸门（今日操作指南）：%s —— 观测池 ≠ 买入信号，买点仍由系统七条加仓条件决定。" % verdict_txt)
     headline = "今日观测池 %d 只（新进 %d / 增仓 %d）" % (
@@ -696,7 +720,7 @@ def main():
 
     # 7) 每日分析
     verdict_txt = _load_verdict_txt()
-    analysis = build_analysis(report_date, funnel, pool, today, verdict_txt)
+    analysis = build_analysis(report_date, funnel, pool, today, verdict_txt, track)
 
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
     payload = {
