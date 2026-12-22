@@ -2130,6 +2130,28 @@ def _etf_amount_hist_update(today, slot, total_yi, stock_yi):
                 hist = _h
     except Exception:
         hist = {"days": {}}
+    # 🛡 2026-12-22 竞态根治（14:46 实证：长跑 run 检出旧基线 ⇒ 单槽覆盖掉 5 槽累积）：
+    #   本工作流多条链分属不同 concurrency 组（scheduled / intraday 兜底 / 自托管应急），
+    #   组间天然并行 ⇒ 慢 run 的检出基线可能落后于远端最新累积。写盘前先拉远端权威
+    #   hist 合并（远端为底、本地同槽 overlay 覆盖、本槽最后写），单 GET 小文件、
+    #   15s 超时、失败静默回落本地口径——任何并发形态都不再丢槽。
+    try:
+        import urllib.request as _urq
+        _req = _urq.Request(
+            "https://raw.githubusercontent.com/AH-quant999/quant-scanner-v8/main/raw_data/etf_amount_hist.json?_="
+            + now_cst().strftime("%Y%m%d%H%M%S"),
+            headers={"User-Agent": "v8-cloud-fetch"})
+        _rh = json.loads(_urq.urlopen(_req, timeout=15).read().decode("utf-8"))
+        if isinstance(_rh, dict) and isinstance(_rh.get("days"), dict):
+            _base = _rh["days"]
+            for _d, _slots in (hist.get("days") or {}).items():
+                _base.setdefault(_d, {})
+                if isinstance(_slots, dict):
+                    _base[_d].update(_slots)
+            hist["days"] = _base
+            print("  🔁 etf_amount_hist: 已并入远端权威（%d 个交易日）" % len(_base))
+    except Exception:
+        pass
     days = hist.setdefault("days", {})
     if slot:
         days.setdefault(today, {})[slot] = [round(total_yi, 1), round(stock_yi, 1)]
