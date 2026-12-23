@@ -1,0 +1,603 @@
+{
+  "version": 1,
+  "update_time": "2026-12-23 09:29:12",
+  "task": "A·增持榜回测（股东增持是否在底部、随后是否回暖拉升）",
+  "board_update_time": "2026-12-10 11:27",
+  "sample": {
+    "source": "东财上游全量明细（复用 fetch_shareholder_change.fetch_page，近120日，未来时戳截断）",
+    "window_days": 120,
+    "announcements": 604,
+    "unique_codes": 248,
+    "excluded": {
+      "no_kline": 4,
+      "signal_out_of_range": 0
+    },
+    "maturity": {
+      "T5": {
+        "mature": 210,
+        "immature_or_missing": 394
+      },
+      "T10": {
+        "mature": 181,
+        "immature_or_missing": 423
+      },
+      "T20": {
+        "mature": 138,
+        "immature_or_missing": 466
+      }
+    },
+    "errors": []
+  },
+  "method": {
+    "signal": "公告日（NOTICE_DATE，未来时戳截断）；公告日≠增持执行日，公告滞后",
+    "entry_exit": "公告后首个交易日开盘买入，持有 T+N 交易日收盘卖出（N=5/10/20）",
+    "cost": "双边 0.30%（15bps×2），胜率按净收益判定；同时给毛收益",
+    "bottom": "pos250≤0.30 且 收盘≤MA60；250日高低点/MA60 用公告日前定稿日K",
+    "benchmark": "上证指数 raw_data/index_history.json 同窗口，超额=净收益−指数收益",
+    "missing_policy": "未成熟/缺K线/缺指数对齐 → null，绝不写 0"
+  },
+  "bottom": {
+    "definition": "pos250 ≤ 0.30 且 公告日收盘 ≤ MA60（K线≥250根）",
+    "valid": 407,
+    "bottom_cnt": 137,
+    "bottom_pct": 33.7,
+    "bottom_missing": 197,
+    "rise_from_low250_median": 25.3,
+    "dev_ma60_median": 1.7,
+    "pos250_median": 0.271,
+    "yes_T20": {
+      "n": 46,
+      "small_sample": false,
+      "win_rate": 37.0,
+      "avg_net": -3.53,
+      "med_net": -3.0,
+      "avg_gross": -3.23,
+      "avg_excess": -2.84,
+      "excess_win_rate": 39.1,
+      "n_excess": 46,
+      "avg_mdd": -14.54,
+      "avg_index_mdd": -4.19,
+      "mdd_better_than_index_pct": 6.5
+    },
+    "no_T20": {
+      "n": 51,
+      "small_sample": false,
+      "win_rate": 54.9,
+      "avg_net": 5.62,
+      "med_net": 3.55,
+      "avg_gross": 5.92,
+      "avg_excess": 7.01,
+      "excess_win_rate": 60.8,
+      "n_excess": 51,
+      "avg_mdd": -11.37,
+      "avg_index_mdd": -4.18,
+      "mdd_better_than_index_pct": 17.6
+    }
+  },
+  "price_position_buckets": [
+    {
+      "label": "≤10%",
+      "n": 68,
+      "T20": {
+        "n": 19,
+        "small_sample": false,
+        "win_rate": 42.1,
+        "avg_net": -2.54,
+        "med_net": -1.15,
+        "avg_gross": -2.24,
+        "avg_excess": -2.2,
+        "excess_win_rate": 36.8,
+        "n_excess": 19,
+        "avg_mdd": -13.39,
+        "avg_index_mdd": -4.6,
+        "mdd_better_than_index_pct": 0.0
+      }
+    },
+    {
+      "label": "10~25%",
+      "n": 130,
+      "T20": {
+        "n": 30,
+        "small_sample": false,
+        "win_rate": 30.0,
+        "avg_net": -4.15,
+        "med_net": -3.83,
+        "avg_gross": -3.85,
+        "avg_excess": -2.74,
+        "excess_win_rate": 43.3,
+        "n_excess": 30,
+        "avg_mdd": -13.75,
+        "avg_index_mdd": -4.29,
+        "mdd_better_than_index_pct": 13.3
+      }
+    },
+    {
+      "label": "25~50%",
+      "n": 115,
+      "T20": {
+        "n": 35,
+        "small_sample": false,
+        "win_rate": 60.0,
+        "avg_net": 7.91,
+        "med_net": 7.04,
+        "avg_gross": 8.21,
+        "avg_excess": 8.69,
+        "excess_win_rate": 62.9,
+        "n_excess": 35,
+        "avg_mdd": -12.56,
+        "avg_index_mdd": -3.89,
+        "mdd_better_than_index_pct": 5.7
+      }
+    },
+    {
+      "label": ">50%",
+      "n": 94,
+      "T20": {
+        "n": 13,
+        "small_sample": false,
+        "win_rate": 53.8,
+        "avg_net": 1.54,
+        "med_net": 9.36,
+        "avg_gross": 1.84,
+        "avg_excess": 3.59,
+        "excess_win_rate": 53.8,
+        "n_excess": 13,
+        "avg_mdd": -10.95,
+        "avg_index_mdd": -4.11,
+        "mdd_better_than_index_pct": 46.2
+      }
+    }
+  ],
+  "overall": {
+    "T5": {
+      "n": 210,
+      "small_sample": false,
+      "win_rate": 45.2,
+      "avg_net": 0.21,
+      "med_net": -0.52,
+      "avg_gross": 0.51,
+      "avg_excess": 0.47,
+      "excess_win_rate": 45.7,
+      "n_excess": 197,
+      "avg_mdd": -3.97,
+      "avg_index_mdd": -1.43,
+      "mdd_better_than_index_pct": 18.1
+    },
+    "T10": {
+      "n": 181,
+      "small_sample": false,
+      "win_rate": 42.5,
+      "avg_net": 0.28,
+      "med_net": -0.77,
+      "avg_gross": 0.58,
+      "avg_excess": 1.05,
+      "excess_win_rate": 46.1,
+      "n_excess": 180,
+      "avg_mdd": -7.08,
+      "avg_index_mdd": -2.54,
+      "mdd_better_than_index_pct": 14.4
+    },
+    "T20": {
+      "n": 138,
+      "small_sample": false,
+      "win_rate": 36.2,
+      "avg_net": -1.04,
+      "med_net": -3.71,
+      "avg_gross": -0.74,
+      "avg_excess": 0.55,
+      "excess_win_rate": 42.8,
+      "n_excess": 138,
+      "avg_mdd": -11.94,
+      "avg_index_mdd": -4.3,
+      "mdd_better_than_index_pct": 13.8
+    }
+  },
+  "groups": {
+    "bottom": {
+      "definition": "pos250 ≤ 0.30 且 公告日收盘 ≤ MA60（K线≥250根）",
+      "valid": 407,
+      "bottom_cnt": 137,
+      "bottom_pct": 33.7,
+      "bottom_missing": 197,
+      "rise_from_low250_median": 25.3,
+      "dev_ma60_median": 1.7,
+      "pos250_median": 0.271,
+      "yes_T20": {
+        "n": 46,
+        "small_sample": false,
+        "win_rate": 37.0,
+        "avg_net": -3.53,
+        "med_net": -3.0,
+        "avg_gross": -3.23,
+        "avg_excess": -2.84,
+        "excess_win_rate": 39.1,
+        "n_excess": 46,
+        "avg_mdd": -14.54,
+        "avg_index_mdd": -4.19,
+        "mdd_better_than_index_pct": 6.5
+      },
+      "no_T20": {
+        "n": 51,
+        "small_sample": false,
+        "win_rate": 54.9,
+        "avg_net": 5.62,
+        "med_net": 3.55,
+        "avg_gross": 5.92,
+        "avg_excess": 7.01,
+        "excess_win_rate": 60.8,
+        "n_excess": 51,
+        "avg_mdd": -11.37,
+        "avg_index_mdd": -4.18,
+        "mdd_better_than_index_pct": 17.6
+      }
+    },
+    "amount": {
+      "note": "按增持金额中位数二分（亿元）",
+      "threshold": 0.14015,
+      "large_T20": {
+        "n": 94,
+        "small_sample": false,
+        "win_rate": 36.2,
+        "avg_net": -0.77,
+        "med_net": -2.85,
+        "avg_gross": -0.47,
+        "avg_excess": 1.05,
+        "excess_win_rate": 45.7,
+        "n_excess": 94,
+        "avg_mdd": -12.21,
+        "avg_index_mdd": -4.35,
+        "mdd_better_than_index_pct": 13.8
+      },
+      "small_T20": {
+        "n": 42,
+        "small_sample": false,
+        "win_rate": 33.3,
+        "avg_net": -2.38,
+        "med_net": -4.39,
+        "avg_gross": -2.08,
+        "avg_excess": -1.13,
+        "excess_win_rate": 33.3,
+        "n_excess": 42,
+        "avg_mdd": -11.33,
+        "avg_index_mdd": -4.28,
+        "mdd_better_than_index_pct": 14.3
+      }
+    },
+    "ratio": {
+      "note": "⚠ 源字段 ratio=HOLD_RATIO「变动后持股比例」，不是本次增持比例；本次增持比例 [MISSING]",
+      "threshold": 9.795,
+      "high_T20": {
+        "n": 56,
+        "small_sample": false,
+        "win_rate": 25.0,
+        "avg_net": -3.04,
+        "med_net": -5.76,
+        "avg_gross": -2.74,
+        "avg_excess": -0.54,
+        "excess_win_rate": 33.9,
+        "n_excess": 56,
+        "avg_mdd": -11.38,
+        "avg_index_mdd": -4.69,
+        "mdd_better_than_index_pct": 16.1
+      },
+      "low_T20": {
+        "n": 37,
+        "small_sample": false,
+        "win_rate": 35.1,
+        "avg_net": -1.18,
+        "med_net": -4.25,
+        "avg_gross": -0.88,
+        "avg_excess": 0.38,
+        "excess_win_rate": 40.5,
+        "n_excess": 37,
+        "avg_mdd": -12.74,
+        "avg_index_mdd": -4.32,
+        "mdd_better_than_index_pct": 8.1
+      },
+      "increase_pct_field": "[MISSING] 上游无期初持股/变动比例字段，禁止用 ratio 冒充"
+    },
+    "regime": {
+      "note": "公告日上证收盘 vs MA20：bull=上方 / bear=下方（raw_data/index_history.json）",
+      "bull_T20": {
+        "n": 17,
+        "small_sample": false,
+        "win_rate": 17.6,
+        "avg_net": -1.3,
+        "med_net": -4.25,
+        "avg_gross": -1.0,
+        "avg_excess": 1.47,
+        "excess_win_rate": 29.4,
+        "n_excess": 17,
+        "avg_mdd": -9.88,
+        "avg_index_mdd": -3.74,
+        "mdd_better_than_index_pct": 0.0
+      },
+      "bear_T20": {
+        "n": 121,
+        "small_sample": false,
+        "win_rate": 38.8,
+        "avg_net": -1.0,
+        "med_net": -2.9,
+        "avg_gross": -0.7,
+        "avg_excess": 0.42,
+        "excess_win_rate": 44.6,
+        "n_excess": 121,
+        "avg_mdd": -12.23,
+        "avg_index_mdd": -4.38,
+        "mdd_better_than_index_pct": 15.7
+      }
+    },
+    "holder_type": {
+      "产业资本/机构": {
+        "n": 112,
+        "small_sample": false,
+        "win_rate": 35.7,
+        "avg_net": -1.55,
+        "med_net": -4.21,
+        "avg_gross": -1.25,
+        "avg_excess": 0.16,
+        "excess_win_rate": 43.8,
+        "n_excess": 112,
+        "avg_mdd": -11.98,
+        "avg_index_mdd": -4.36,
+        "mdd_better_than_index_pct": 13.4
+      },
+      "自然人": {
+        "n": 20,
+        "small_sample": false,
+        "win_rate": 40.0,
+        "avg_net": 1.4,
+        "med_net": -2.02,
+        "avg_gross": 1.7,
+        "avg_excess": 2.24,
+        "excess_win_rate": 40.0,
+        "n_excess": 20,
+        "avg_mdd": -10.48,
+        "avg_index_mdd": -3.84,
+        "mdd_better_than_index_pct": 20.0
+      },
+      "高管": {
+        "n": 6,
+        "small_sample": true,
+        "win_rate": 33.3,
+        "avg_net": 0.4,
+        "med_net": -3.99,
+        "avg_gross": 0.69,
+        "avg_excess": 2.05,
+        "excess_win_rate": 33.3,
+        "n_excess": 6,
+        "avg_mdd": -16.15,
+        "avg_index_mdd": -4.79,
+        "mdd_better_than_index_pct": 0.0
+      }
+    }
+  },
+  "sample_preview": [
+    {
+      "date": "2026-12-23",
+      "code": "002769",
+      "name": "普路通",
+      "amount": 0.1412,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "688525",
+      "name": "佰维存储",
+      "amount": 0.7958,
+      "bottom": true,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "002667",
+      "name": "*ST威领",
+      "amount": 0.1917,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "300500",
+      "name": "ST启设",
+      "amount": 0.0242,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "300500",
+      "name": "ST启设",
+      "amount": 0.0894,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "300500",
+      "name": "ST启设",
+      "amount": 0.0919,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "300500",
+      "name": "ST启设",
+      "amount": 0.0316,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "300500",
+      "name": "ST启设",
+      "amount": 0.1183,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "300500",
+      "name": "ST启设",
+      "amount": 0.0727,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "000677",
+      "name": "ST海龙",
+      "amount": 0.0816,
+      "bottom": null,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "600673",
+      "name": "东阳光",
+      "amount": 2.8372,
+      "bottom": true,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "600810",
+      "name": "神马股份",
+      "amount": 0.5732,
+      "bottom": true,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "000793",
+      "name": "ST华闻",
+      "amount": 0.243,
+      "bottom": true,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "600239",
+      "name": "ST云城",
+      "amount": 0.0344,
+      "bottom": true,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "000729",
+      "name": "燕京啤酒",
+      "amount": 0.385,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "688525",
+      "name": "佰维存储",
+      "amount": 2.413,
+      "bottom": true,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "300500",
+      "name": "ST启设",
+      "amount": 0.0437,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "300088",
+      "name": "长信科技",
+      "amount": 0.2893,
+      "bottom": null,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "300500",
+      "name": "ST启设",
+      "amount": 0.1475,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-22",
+      "code": "300500",
+      "name": "ST启设",
+      "amount": 0.0113,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-21",
+      "code": "300819",
+      "name": "聚杰微纤",
+      "amount": 0.1644,
+      "bottom": null,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-19",
+      "code": "605007",
+      "name": "五洲特纸",
+      "amount": 0.0398,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-19",
+      "code": "002501",
+      "name": "*ST利源",
+      "amount": 0.0288,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-19",
+      "code": "002501",
+      "name": "*ST利源",
+      "amount": 0.1152,
+      "bottom": false,
+      "T5": null,
+      "T20": null
+    },
+    {
+      "date": "2026-12-19",
+      "code": "002323",
+      "name": "*ST雅博",
+      "amount": 0.2127,
+      "bottom": true,
+      "T5": null,
+      "T20": null
+    }
+  ],
+  "boundary": "观测统计，非预测。公告日滞后于增持执行期；近120日样本市场环境单一；ratio 为变动后持股比例非增持比例；同一股票多公告相关；小样本组已标注。不进 Top3 / 终选，不构成投资建议。"
+}
