@@ -33,6 +33,7 @@ import datetime as _dt
 import json
 import os
 import ssl
+import time
 import sys
 import tempfile
 import urllib.parse
@@ -86,6 +87,9 @@ def fetch_holder(holder_name: str, page_size: int = 500, retries: int = 3):
         except Exception as e:  # noqa: BLE001
             last = "%s: %s" % (type(e).__name__, e)
             _log("  重试 %d/%d %s → %s" % (i + 1, retries, holder_name[:12], last))
+            # 🛡 2026-12-23：EastMoney 403 是风控拉黑窗口（秒级重试撞同一窗口必败），
+            #   12-23 16:22 实证 3 连 403。改渐进退避（15s/30s），让拉黑窗口过期。
+            time.sleep(15 * (i + 1))
     raise RuntimeError("拉取失败 %s（%s）" % (holder_name, last))
 
 
