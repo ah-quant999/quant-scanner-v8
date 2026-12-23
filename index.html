@@ -416,7 +416,7 @@ window.V8_CAL = {weeks:[],legend:[]};
       light='yellow'; lightColor='#ffd024'; lightIcon='⚠️'; lightVerdict='谨慎·小仓试错';
     }
     var _sigN = (od.optimized && od.optimized.total_signals) || null;
-    var evidence = '亮灯口径（2026-11-19 主人令）：市场不行（阴跌磨底/恐慌下行）一律禁开新仓；市场行（企稳整理/反弹分歧）+盘中偏强=可开新仓，其余谨慎小仓。'
+    var evidence = '亮灯口径：市场不行（阴跌磨底/恐慌下行）一律禁开新仓；市场行（企稳整理/反弹分歧）+盘中偏强=可开新仓，其余谨慎小仓。'
       + '回测参考：' + (edge != null ? ('T+10 胜率 ' + p10.win_rate_pct + '% vs 无门控基准 ' + b10.win_rate_pct + '%（优势 ' + (edge >= 0 ? '+' : '') + edge + 'pp）') : '回测优势数据缺失')
       + (_sigN ? ('，样本 ' + _sigN + ' 信号') : '');
     return {
@@ -3867,7 +3867,7 @@ c.innerHTML = h;
        note: "同期同持有期全市场等权基准超额（pp）—— 剔除大盘 β，识别真 alpha"},
       {name: "样本量", gate5: 500, gate4: 100, gate3: 30, hard: "n<30不评级；n<100最高4⭐",
        score: false,
-       note: "🔴 2026-09-17 主人令（审计第②处缺陷）：样本量**不再参与评分**，"
+       note: "🔴 审计修复（2026-09-17）：样本量**不再参与评分**，"
            + "改为**纯硬门槛**。原设计给它 0.30 权重且只加分 ⇒ 样本多者白送分"
            + "（实证：三重共识 121 样本白送 0.857 分），而样本量衡量的是「证据强度」，"
            + "不是「策略优劣」，混进得分是量纲错误。门槛已按原文落地：n<30 不评级、n<100 封顶 4⭐。"},
@@ -3980,7 +3980,7 @@ c.innerHTML = h;
       tip: '长档依赖 β · 样本外无效：持有 250 日 L1(最强分位) 胜率 79.8%，'
          + '而 L5(最弱分位) 也有 70.9% —— 长档收益绝大部分是大盘 β；'
          + '异常换手指标样本外多空价差 −0.042%（无预测力）。'
-         + '⚠️ 2026-09-18 主人令：本项**不是星级**，是挂在卡片角标上的数据基座警示；'
+         + '⚠️ 口径提示（2026-09-18 定）：本项**不是星级**，是挂在卡片角标上的数据基座警示；'
          + '指标库已改为**不评星级**（见 __STAR_PROFILE_OF 注释）。'
     }
   };
@@ -4877,7 +4877,7 @@ c.innerHTML = h;
         var _ov = (window.__MODULE_STARS_OVERRIDE || {})[card];
         if(_ov != null){
           var _s=''; for(var _i=0;_i<_ov;_i++) _s+='⭐';
-          return '<span style="font-size:10.5px;color:#ffd024" title="主人令人工固定 '
+          return '<span style="font-size:10.5px;color:#ffd024" title="人工固定 '
                + _ov + '⭐（不随回测数据自动升降）">'+_s+'</span>';
         }
         var rt = (typeof window.__committeeRate === 'function') ? window.__committeeRate(card) : null;
@@ -6940,7 +6940,7 @@ c.innerHTML = h;
       // 2026-09-13 主人令：A/B/C 分档后不再截断，删除「仅展示前 N 只」提示行。
       + '<div style="font-size:10.5px;color:var(--dim);margin-top:8px;line-height:1.6">口径：板块资金取概念类板块当日主力净额（亿元），个股资金 = Σ(其命中概念板块净额)；'
       + '⚠️ 主题净额为<b>跨板块直加</b>，成分股跨板块重叠会放大绝对值（如算力·CPO 聚合 13 板块）——看<b>相对排序</b>更可靠，绝对值仅供参考；'
-      + 'chip 按<b>当日真实净额降序</b>排列（2026-11-21 主人令：长期主题不再固定席位），🏃5日 = TREND 多日持续流出真实证据。'
+      + 'chip 按<b>当日真实净额降序</b>排列（长期主题不再固定席位），🏃5日 = TREND 多日持续流出真实证据。'
       + '卡内符号：🚀=未来空间分（成长+质量+拐点合成，越高越具大涨空间）/ 🔥=资金流入+基本面证据 / 📈=有基本面证据但资金未流入，仅作交叉提示、非买卖信号。仅研究参考，不构成投资建议。</div>'
       + '</div>';   // /padding 12 14
   };
@@ -11704,7 +11704,7 @@ function drawUpDownChart(){
 
           {name:'行业树图·细分赛道', source:'SECTOR_FUND_FLOW', freq:'盘中每30分', maturity:'盘中实时', slots:['09:00','09:30','10:00','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:00','15:30'], note:'行业涨跌 treemap'},
           {name:'市场预警', source:'MARKET_ALERTS', freq:'盘中实时(每30分)', slots:['09:00','09:30','10:00','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:00','15:30'], note:'盘中预警信号'},
-          {name:'个股行情', source:'STOCK_QUOTE', freq:'盘后两档 16:00/20:00', slots:['16:00','20:00'], note:'个股报价·2026-11-26 主人令退出盘中，只留盘后两档'},
+          {name:'个股行情', source:'STOCK_QUOTE', freq:'盘后两档 16:00/20:00', slots:['16:00','20:00'], note:'个股报价·盘后两档（已退出盘中）'},
           {name:'ETF资金热度', source:'ETF_INTRADAY_HEAT', freq:'盘中实时 T+0', slots:['09:00','09:30','10:00','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:00','15:30'], note:'ETF 资金热度'},
           {name:'平均股价(880003口径)', source:'AVG_PRICE_DATA', freq:'盘中每30分', slots:['09:00','09:30','10:00','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:00','15:30'], note:'全A算术平均·均线'},
 
@@ -11749,7 +11749,7 @@ function drawUpDownChart(){
 
         cards:[
 
-          {name:'最终推荐·Top3', source:'TOP10_DAILY', freq:'收盘后1次', slots:['19:15','20:15'], note:'指标积分榜前3同序同分（2026-10-20 主人令：口径和评分都一致；2026-10-27 曾升 Top5，2026-11-30 主人令回 Top3）'},
+          {name:'最终推荐·Top3', source:'TOP10_DAILY', freq:'收盘后1次', slots:['19:15','20:15'], note:'指标积分榜前3同序同分（口径和评分都一致；2026-10-27 曾升 Top5，2026-11-30 回 Top3）'},
 
           {name:'今日推荐候选池聚合', source:'CANDIDATE', freq:'收盘后1次', slots:['2','0',':','0','0'], note:'候选池聚合'},
 
@@ -11860,7 +11860,7 @@ function drawUpDownChart(){
 
 
           {name:'强势跟踪水源(v8_ima_strong_stock)', source:'IMA_STRONG_STOCK', freq:'工作日15:45', slots:['15:45'], note:'ima 短线情绪选股'},
-          {name:'国家队活跃度(v8_national_team)', source:'NATIONAL_TEAM', freq:'工作日20:50', maturity:'季频·汇金', slots:['20:50'], note:'盘后数据·托盘代理信号（4路·含宽基ETF放量异动，2026-11-05 主人令新接入）'},
+          {name:'国家队活跃度(v8_national_team)', source:'NATIONAL_TEAM', freq:'工作日20:50', maturity:'季频·汇金', slots:['20:50'], note:'盘后数据·托盘代理信号（4路·含宽基ETF放量异动，2026-11-05 新接入）'},
 
 
           {name:'龙虎榜抓取(v8_lhb_fetch)', source:'LHB_DATA', freq:'工作日17:30', slots:['17:30'], note:'三通道卡水源（共振日历页已下架）'},
@@ -14170,7 +14170,7 @@ function lifeRenderBacktest(bodyId, noteId, periods, meta){
     var _ov = (window.__MODULE_STARS_OVERRIDE || {})[card];
     if(_ov != null){
       var _s=''; for(var _i=0;_i<_ov;_i++) _s+='⭐';
-      return '<span style="color:#ffd024;font-size:12px;letter-spacing:1px" title="主人令人工固定 '
+      return '<span style="color:#ffd024;font-size:12px;letter-spacing:1px" title="人工固定 '
            + _ov + '⭐（不随回测数据自动升降）">'+_s+'</span>';
     }
     var rt = (typeof window.__committeeRate === 'function') ? window.__committeeRate(card) : null;
@@ -19844,7 +19844,7 @@ window.__renderV8CalToday();
     // 🔴 2026-10-20 主人令「口径和评分都一致」：Top3 全部来自当日指标榜 ⇒ 评分
     //   直接显示 final_score（=指标积分榜 total_score，两张卡一眼可比）；
     //   10-14 的 mix_pct 池内归一化竞位分已废止（不再作为 Top 卡展示口径）。
-    if(s.final_score!=null) h+='<span class="fr-tag" style="color:#f59e0b;border-color:rgba(245,158,11,.4);font-weight:800" title="指标总分 = 指标积分榜 total_score 同口径（2026-10-20 主人令：口径和评分都一致）">⭐ 指标分 '+_fn(s.final_score,1)+'</span>';
+    if(s.final_score!=null) h+='<span class="fr-tag" style="color:#f59e0b;border-color:rgba(245,158,11,.4);font-weight:800" title="指标总分 = 指标积分榜 total_score 同口径（口径和评分都一致）">⭐ 指标分 '+_fn(s.final_score,1)+'</span>';
     h+='</div>';
 
     // 概念标签
@@ -20584,7 +20584,7 @@ window.__renderV8CalToday();
       el.innerHTML='<div style="padding:26px;text-align:center">'
         +'<div style="font-size:16px;font-weight:700;color:var(--sub);margin-bottom:10px">📭 今日最终推荐未算出</div>'
         +'<div style="font-size:12.5px;color:var(--dim);line-height:1.8">'+_why+'</div>'
-        +'<div style="font-size:11.5px;color:var(--dim);margin-top:10px">按主人令"宁缺毋滥"：无真收益率最高推荐时，不展示任何陈旧/替代数据。</div>'
+        +'<div style="font-size:11.5px;color:var(--dim);margin-top:10px">按"宁缺毋滥"口径：无真收益率最高推荐时，不展示任何陈旧/替代数据。</div>'
         +'</div>';
       var _sbN=document.getElementById('finalStatusBadges'); if(_sbN) _sbN.innerHTML='<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:600;background:rgba(148,163,184,.14);color:#94a3b8;border:1px solid rgba(148,163,184,.3);white-space:nowrap">📭 今日未算出</span>';
       var _ntN=document.getElementById('finalTopN'); if(_ntN) _ntN.textContent='3';  /* 🔴 2026-11-20 主人令: 空态不显示 Top 0，保持名义 TopN；🔴 2026-11-30 口径 Top3 */
@@ -20770,7 +20770,7 @@ window.__renderV8CalToday();
       el.innerHTML='<div style="padding:26px;text-align:center">'
         +'<div style="font-size:16px;font-weight:700;color:var(--sub);margin-bottom:10px">📭 今日推荐候选池未算出</div>'
         +'<div style="font-size:12.5px;color:var(--dim);line-height:1.8">'+_cwhy+'</div>'
-        +'<div style="font-size:11.5px;color:var(--dim);margin-top:10px">按主人令"宁缺毋滥"：无真候选时，不展示任何陈旧/替代数据。</div>'
+        +'<div style="font-size:11.5px;color:var(--dim);margin-top:10px">按"宁缺毋滥"口径：无真候选时，不展示任何陈旧/替代数据。</div>'
         +'</div>';
       var _csb=document.getElementById('finalCandBadges'); if(_csb) _csb.innerHTML='<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:600;background:rgba(148,163,184,.14);color:#94a3b8;border:1px solid rgba(148,163,184,.3);white-space:nowrap">📭 今日未算出</span>';
       return;
