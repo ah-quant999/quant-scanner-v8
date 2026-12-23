@@ -397,6 +397,11 @@ def main(argv=None):
     print(f"  · 分池：短线 {len(signals_short)} 笔（成熟 {_ps_ok} 档）/ "
           f"中长线 {len(signals_ml)} 笔（成熟 {_pm_ok} 档）")
 
+    # 🛡 2026-12-23 主人令「标注清楚从几号开始跟踪的」：各池跟踪起始日如实标注
+    #   （= 该池最早入场日；各池样本自真实分池之日起累积，不虚标不冒充）。
+    _short_since = min((d for _, d in signals_short), default=None)
+    _ml_since = min((d for _, d in signals_ml), default=None)
+
     payload = {
         "generated": now_cst().strftime("%Y-%m-%d %H:%M:%S"),
         # 🔴 必须自带 update_time：本脚本直写 data/*.js（不经 update_v8 桥接注入），
@@ -424,16 +429,21 @@ def main(argv=None):
         "total_signals": total_trades,
         "signal_days": len(days),
         "signal_date_range": (f"{days[0]} ~ {days[-1]}" if days else None),
+        # 🛡 2026-12-23：跟踪起始日 = 信号流首日（更早样本属旧算法，已按口径剔除）
+        "tracking_since": (days[0] if days else None),
+        "tracking_since_note": (f"自 {days[0]} 起跟踪（此前为旧算法样本，已按口径剔除）" if days else None),
         "kline_calendar_range": f"{cal[0]} ~ {cal[-1]}",
         "periods": periods,
         "periods_short": periods_short,
         "periods_midlong": periods_ml,
         "pool_split": {
-            "note": ("🆕 12-21 主人令分池回测：horizon=「短线」入 periods_short，"
-                     "其余（含早期未标样本）入 periods_midlong；口径与全量 periods 完全同源，"
-                     "分池样本数之和=全量。样本过小（<5 笔）的档位请勿当结论只当观测。"),
+            "note": ("分池口径：horizon=「短线」入 periods_short，其余（含早期未标样本）入 periods_midlong；"
+                     "口径与全量 periods 完全同源，分池样本数之和=全量。"
+                     "样本过小（<5 笔）的档位请勿当结论只当观测。"),
             "short_signals": len(signals_short),
             "midlong_signals": len(signals_ml),
+            "short_since": _short_since,
+            "midlong_since": _ml_since,
         },
         "detail": detail,
     }

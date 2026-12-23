@@ -118,6 +118,20 @@ def main():
                         codes.add(c)
         except Exception:
             pass
+    # 🛡 2026-12-23 根治（分池跟踪短线 n=1 根因，主人令「怎么才 1 只」）：
+    #   归档信号股出池后 kline 冻结（实证 002522 止 09-18 / 600371 止 10-28），云端
+    #   真实信号流回测（final_recommend_backtest 等）遇「K 线未覆盖」静默跳过 ⇒
+    #   线上 8 笔短线信号只剩 1 笔。修法：raw_data/history/ 归档里出现过的全部代码
+    #   并入刷新集合（幂等跳过逻辑照旧；增量 ~300 只，12 workers 约 +2~3min）。
+    for p in glob.glob(os.path.join(RAW, "history", "*.json")):
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+            for s in (d.get("stocks") or []) + (d.get("consensus_stocks") or []):
+                c = str((s.get("code") if isinstance(s, dict) else s) or "").strip().lstrip(".")
+                if re.match(r"^\d{6}$", c):
+                    codes.add(c)
+        except Exception:
+            pass
     # 🛡 2026-11-20 根治（Alpha 空转根因链）：旧串行版 958 只 × (0.4s sleep + 境外IP延迟 + 失败冷却6s)
     #   每次都 >40min 硬超时被杀 → 金股池深缓存(≥800根)从未建成 → kline_cache 全局日期轴仅 ~251 天
     #   < factor_walkforward MIN_BARS=515 → stock_forward_alpha 调仓点恒为 0 →「无有效持有期结果」
