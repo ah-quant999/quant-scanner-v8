@@ -11,9 +11,9 @@
    "entry_chg_since": 1.8,
    "entry_pe_kcf": 8.7,
    "entry_score": 91.0,
-   "last_price": 14.41,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.56
+   "last_price": 14.34,
+   "last_date": "2026-12-23",
+   "ret_pct": 0.07
   },
   {
    "code": "603225",
@@ -25,9 +25,9 @@
    "entry_chg_since": -2.6,
    "entry_pe_kcf": 9.7,
    "entry_score": 90.0,
-   "last_price": 16.06,
-   "last_date": "2026-12-22",
-   "ret_pct": -1.35
+   "last_price": 15.93,
+   "last_date": "2026-12-23",
+   "ret_pct": -2.15
   },
   {
    "code": "002345",
@@ -39,9 +39,9 @@
    "entry_chg_since": 11.4,
    "entry_pe_kcf": 11.2,
    "entry_score": 89.0,
-   "last_price": 9.24,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.11
+   "last_price": 9.2,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.54
   },
   {
    "code": "600780",
@@ -53,9 +53,9 @@
    "entry_chg_since": -4.6,
    "entry_pe_kcf": 9.8,
    "entry_score": 88.0,
-   "last_price": 5.85,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.0
+   "last_price": 5.84,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.17
   },
   {
    "code": "002064",
@@ -67,9 +67,9 @@
    "entry_chg_since": -0.1,
    "entry_pe_kcf": 13.6,
    "entry_score": 87.2,
-   "last_price": 9.48,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.11
+   "last_price": 9.52,
+   "last_date": "2026-12-23",
+   "ret_pct": 0.32
   },
   {
    "code": "002283",
@@ -81,9 +81,9 @@
    "entry_chg_since": -2.8,
    "entry_pe_kcf": 19.5,
    "entry_score": 87.0,
-   "last_price": 7.23,
-   "last_date": "2026-12-22",
-   "ret_pct": -1.09
+   "last_price": 7.06,
+   "last_date": "2026-12-23",
+   "ret_pct": -3.42
   },
   {
    "code": "002250",
@@ -95,9 +95,9 @@
    "entry_chg_since": -2.5,
    "entry_pe_kcf": 21.8,
    "entry_score": 86.0,
-   "last_price": 13.8,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.15
+   "last_price": 13.74,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.29
   },
   {
    "code": "002701",
@@ -109,9 +109,9 @@
    "entry_chg_since": 0.9,
    "entry_pe_kcf": 17.3,
    "entry_score": 84.0,
-   "last_price": 4.32,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.92
+   "last_price": 4.31,
+   "last_date": "2026-12-23",
+   "ret_pct": -1.15
   },
   {
    "code": "600820",
@@ -123,9 +123,9 @@
    "entry_chg_since": -1.3,
    "entry_pe_kcf": 7.3,
    "entry_score": 81.5,
-   "last_price": 5.23,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.0
+   "last_price": 5.24,
+   "last_date": "2026-12-23",
+   "ret_pct": 0.19
   },
   {
    "code": "000589",
@@ -138,7 +138,7 @@
    "entry_pe_kcf": 9.1,
    "entry_score": 81.3,
    "last_price": 3.94,
-   "last_date": "2026-12-22",
+   "last_date": "2026-12-23",
    "ret_pct": -0.51
   },
   {
@@ -151,9 +151,9 @@
    "entry_chg_since": -0.3,
    "entry_pe_kcf": 19.0,
    "entry_score": 80.8,
-   "last_price": 18.31,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.05
+   "last_price": 18.12,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.98
   },
   {
    "code": "601101",
@@ -165,9 +165,9 @@
    "entry_chg_since": -8.6,
    "entry_pe_kcf": 14.6,
    "entry_score": 80.1,
-   "last_price": 11.57,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.26
+   "last_price": 11.6,
+   "last_date": "2026-12-23",
+   "ret_pct": 0.52
   },
   {
    "code": "300827",
@@ -179,9 +179,9 @@
    "entry_chg_since": -4.2,
    "entry_pe_kcf": 24.7,
    "entry_score": 80.0,
-   "last_price": 23.13,
-   "last_date": "2026-12-22",
-   "ret_pct": -1.32
+   "last_price": 22.33,
+   "last_date": "2026-12-23",
+   "ret_pct": -4.74
   },
   {
    "code": "300428",
@@ -193,9 +193,9 @@
    "entry_chg_since": 7.1,
    "entry_pe_kcf": 12.3,
    "entry_score": 79.6,
-   "last_price": 20.45,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.58
+   "last_price": 20.12,
+   "last_date": "2026-12-23",
+   "ret_pct": -2.19
   },
   {
    "code": "002746",
@@ -207,9 +207,9 @@
    "entry_chg_since": -1.1,
    "entry_pe_kcf": 18.3,
    "entry_score": 79.5,
-   "last_price": 6.14,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.16
+   "last_price": 6.09,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.98
   },
   {
    "code": "000415",
@@ -221,9 +221,9 @@
    "entry_chg_since": 16.0,
    "entry_pe_kcf": 9.8,
    "entry_score": 78.1,
-   "last_price": 4.83,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.84
+   "last_price": 4.85,
+   "last_date": "2026-12-23",
+   "ret_pct": 1.25
   },
   {
    "code": "002432",
@@ -235,9 +235,9 @@
    "entry_chg_since": 15.1,
    "entry_pe_kcf": 5.6,
    "entry_score": 78.0,
-   "last_price": 66.71,
-   "last_date": "2026-12-22",
-   "ret_pct": -4.01
+   "last_price": 69.85,
+   "last_date": "2026-12-23",
+   "ret_pct": 0.5
   },
   {
    "code": "002850",
@@ -249,9 +249,9 @@
    "entry_chg_since": 7.6,
    "entry_pe_kcf": 22.8,
    "entry_score": 78.0,
-   "last_price": 158.82,
-   "last_date": "2026-12-22",
-   "ret_pct": -5.23
+   "last_price": 152.8,
+   "last_date": "2026-12-23",
+   "ret_pct": -8.82
   },
   {
    "code": "603013",
@@ -263,9 +263,9 @@
    "entry_chg_since": 8.2,
    "entry_pe_kcf": 14.7,
    "entry_score": 77.0,
-   "last_price": 15.32,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.71
+   "last_price": 15.14,
+   "last_date": "2026-12-23",
+   "ret_pct": -1.88
   },
   {
    "code": "603606",
@@ -277,9 +277,9 @@
    "entry_chg_since": -1.3,
    "entry_pe_kcf": 21.4,
    "entry_score": 77.0,
-   "last_price": 35.67,
-   "last_date": "2026-12-22",
-   "ret_pct": -1.03
+   "last_price": 34.35,
+   "last_date": "2026-12-23",
+   "ret_pct": -4.69
   },
   {
    "code": "603689",
@@ -291,9 +291,9 @@
    "entry_chg_since": 0.9,
    "entry_pe_kcf": 11.6,
    "entry_score": 76.1,
-   "last_price": 7.76,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.26
+   "last_price": 7.78,
+   "last_date": "2026-12-23",
+   "ret_pct": 0.52
   },
   {
    "code": "603889",
@@ -306,7 +306,7 @@
    "entry_pe_kcf": 12.6,
    "entry_score": 76.0,
    "last_price": 7.37,
-   "last_date": "2026-12-22",
+   "last_date": "2026-12-23",
    "ret_pct": -0.14
   },
   {
@@ -319,9 +319,9 @@
    "entry_chg_since": 12.9,
    "entry_pe_kcf": 18.3,
    "entry_score": 75.4,
-   "last_price": 25.45,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.93
+   "last_price": 25.54,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.58
   },
   {
    "code": "301175",
@@ -334,7 +334,7 @@
    "entry_pe_kcf": 18.7,
    "entry_score": 75.4,
    "last_price": 5.68,
-   "last_date": "2026-12-22",
+   "last_date": "2026-12-23",
    "ret_pct": -0.35
   },
   {
@@ -347,9 +347,9 @@
    "entry_chg_since": -9.1,
    "entry_pe_kcf": 15.6,
    "entry_score": 75.3,
-   "last_price": 14.16,
-   "last_date": "2026-12-22",
-   "ret_pct": -1.26
+   "last_price": 14.44,
+   "last_date": "2026-12-23",
+   "ret_pct": 0.7
   },
   {
    "code": "002001",
@@ -361,9 +361,9 @@
    "entry_chg_since": 2.1,
    "entry_pe_kcf": 11.3,
    "entry_score": 75.0,
-   "last_price": 26.19,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.38
+   "last_price": 26.26,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.11
   },
   {
    "code": "603871",
@@ -375,9 +375,9 @@
    "entry_chg_since": 6.2,
    "entry_pe_kcf": 12.5,
    "entry_score": 74.8,
-   "last_price": 12.57,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.96
+   "last_price": 12.73,
+   "last_date": "2026-12-23",
+   "ret_pct": 2.25
   },
   {
    "code": "601139",
@@ -389,9 +389,9 @@
    "entry_chg_since": 5.1,
    "entry_pe_kcf": 11.7,
    "entry_score": 74.0,
-   "last_price": 6.56,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.15
+   "last_price": 6.64,
+   "last_date": "2026-12-23",
+   "ret_pct": 1.07
   },
   {
    "code": "600763",
@@ -403,9 +403,9 @@
    "entry_chg_since": 1.7,
    "entry_pe_kcf": 28.3,
    "entry_score": 73.0,
-   "last_price": 34.0,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.58
+   "last_price": 33.36,
+   "last_date": "2026-12-23",
+   "ret_pct": -2.46
   },
   {
    "code": "605050",
@@ -417,9 +417,9 @@
    "entry_chg_since": -8.1,
    "entry_pe_kcf": 13.1,
    "entry_score": 73.0,
-   "last_price": 9.12,
-   "last_date": "2026-12-22",
-   "ret_pct": -1.3
+   "last_price": 9.06,
+   "last_date": "2026-12-23",
+   "ret_pct": -1.95
   },
   {
    "code": "600125",
@@ -431,9 +431,9 @@
    "entry_chg_since": 3.3,
    "entry_pe_kcf": 13.7,
    "entry_score": 72.4,
-   "last_price": 5.39,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.0
+   "last_price": 5.41,
+   "last_date": "2026-12-23",
+   "ret_pct": 0.37
   },
   {
    "code": "002299",
@@ -445,9 +445,9 @@
    "entry_chg_since": 10.2,
    "entry_pe_kcf": 19.6,
    "entry_score": 72.3,
-   "last_price": 16.95,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.53
+   "last_price": 16.82,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.24
   },
   {
    "code": "000680",
@@ -459,9 +459,9 @@
    "entry_chg_since": -9.6,
    "entry_pe_kcf": 9.0,
    "entry_score": 72.0,
-   "last_price": 8.25,
-   "last_date": "2026-12-22",
-   "ret_pct": 1.85
+   "last_price": 8.35,
+   "last_date": "2026-12-23",
+   "ret_pct": 3.09
   },
   {
    "code": "603379",
@@ -473,9 +473,9 @@
    "entry_chg_since": 1.1,
    "entry_pe_kcf": 14.7,
    "entry_score": 72.0,
-   "last_price": 49.13,
-   "last_date": "2026-12-22",
-   "ret_pct": -1.11
+   "last_price": 48.93,
+   "last_date": "2026-12-23",
+   "ret_pct": -1.51
   },
   {
    "code": "603093",
@@ -487,9 +487,9 @@
    "entry_chg_since": -8.7,
    "entry_pe_kcf": 17.2,
    "entry_score": 71.5,
-   "last_price": 11.94,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.67
+   "last_price": 11.89,
+   "last_date": "2026-12-23",
+   "ret_pct": -1.08
   },
   {
    "code": "002539",
@@ -501,9 +501,9 @@
    "entry_chg_since": -3.8,
    "entry_pe_kcf": 15.8,
    "entry_score": 71.4,
-   "last_price": 11.29,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.09
+   "last_price": 11.22,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.71
   },
   {
    "code": "002236",
@@ -515,9 +515,9 @@
    "entry_chg_since": -3.1,
    "entry_pe_kcf": 16.9,
    "entry_score": 71.0,
-   "last_price": 14.88,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.27
+   "last_price": 14.71,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.88
   },
   {
    "code": "002441",
@@ -529,9 +529,9 @@
    "entry_chg_since": 0.8,
    "entry_pe_kcf": 21.9,
    "entry_score": 70.8,
-   "last_price": 8.28,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.48
+   "last_price": 8.22,
+   "last_date": "2026-12-23",
+   "ret_pct": -1.2
   },
   {
    "code": "600801",
@@ -543,9 +543,9 @@
    "entry_chg_since": 19.4,
    "entry_pe_kcf": 16.7,
    "entry_score": 70.3,
-   "last_price": 27.99,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.61
+   "last_price": 28.32,
+   "last_date": "2026-12-23",
+   "ret_pct": 1.8
   },
   {
    "code": "000729",
@@ -557,9 +557,9 @@
    "entry_chg_since": 13.6,
    "entry_pe_kcf": 17.9,
    "entry_score": 70.0,
-   "last_price": 12.51,
-   "last_date": "2026-12-22",
-   "ret_pct": 1.05
+   "last_price": 12.44,
+   "last_date": "2026-12-23",
+   "ret_pct": 0.48
   },
   {
    "code": "603901",
@@ -571,9 +571,9 @@
    "entry_chg_since": 20.3,
    "entry_pe_kcf": 28.3,
    "entry_score": 70.0,
-   "last_price": 10.92,
-   "last_date": "2026-12-22",
-   "ret_pct": -2.15
+   "last_price": 10.49,
+   "last_date": "2026-12-23",
+   "ret_pct": -6.0
   },
   {
    "code": "688518",
@@ -585,9 +585,9 @@
    "entry_chg_since": 10.6,
    "entry_pe_kcf": 26.8,
    "entry_score": 70.0,
-   "last_price": 21.51,
-   "last_date": "2026-12-22",
-   "ret_pct": -3.28
+   "last_price": 21.38,
+   "last_date": "2026-12-23",
+   "ret_pct": -3.87
   },
   {
    "code": "601228",
@@ -599,9 +599,9 @@
    "entry_chg_since": 1.3,
    "entry_pe_kcf": 32.0,
    "entry_score": 69.0,
-   "last_price": 3.14,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.0
+   "last_price": 3.22,
+   "last_date": "2026-12-23",
+   "ret_pct": 2.55
   },
   {
    "code": "603699",
@@ -613,9 +613,9 @@
    "entry_chg_since": 5.7,
    "entry_pe_kcf": 22.2,
    "entry_score": 69.0,
-   "last_price": 45.76,
-   "last_date": "2026-12-22",
-   "ret_pct": 1.19
+   "last_price": 48.1,
+   "last_date": "2026-12-23",
+   "ret_pct": 6.37
   },
   {
    "code": "688665",
@@ -627,9 +627,9 @@
    "entry_chg_since": -2.0,
    "entry_pe_kcf": 33.1,
    "entry_score": 69.0,
-   "last_price": 39.24,
-   "last_date": "2026-12-22",
-   "ret_pct": -2.49
+   "last_price": 37.97,
+   "last_date": "2026-12-23",
+   "ret_pct": -5.64
   },
   {
    "code": "600352",
@@ -641,9 +641,9 @@
    "entry_chg_since": -6.0,
    "entry_pe_kcf": 19.5,
    "entry_score": 68.7,
-   "last_price": 11.83,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.0
+   "last_price": 11.85,
+   "last_date": "2026-12-23",
+   "ret_pct": 0.17
   },
   {
    "code": "000581",
@@ -655,9 +655,9 @@
    "entry_chg_since": 1.1,
    "entry_pe_kcf": 24.1,
    "entry_score": 68.1,
-   "last_price": 18.1,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.0
+   "last_price": 17.97,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.72
   },
   {
    "code": "300693",
@@ -669,9 +669,9 @@
    "entry_chg_since": -8.8,
    "entry_pe_kcf": 18.2,
    "entry_score": 68.0,
-   "last_price": 32.05,
-   "last_date": "2026-12-22",
-   "ret_pct": -2.23
+   "last_price": 31.08,
+   "last_date": "2026-12-23",
+   "ret_pct": -5.19
   },
   {
    "code": "300628",
@@ -683,9 +683,9 @@
    "entry_chg_since": 13.0,
    "entry_pe_kcf": 20.5,
    "entry_score": 66.8,
-   "last_price": 44.76,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.34
+   "last_price": 46.31,
+   "last_date": "2026-12-23",
+   "ret_pct": 3.81
   },
   {
    "code": "002262",
@@ -697,9 +697,9 @@
    "entry_chg_since": 2.5,
    "entry_pe_kcf": 21.3,
    "entry_score": 66.1,
-   "last_price": 23.3,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.04
+   "last_price": 23.2,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.39
   },
   {
    "code": "002452",
@@ -711,9 +711,9 @@
    "entry_chg_since": 3.3,
    "entry_pe_kcf": 25.7,
    "entry_score": 66.0,
-   "last_price": 11.58,
-   "last_date": "2026-12-22",
-   "ret_pct": -1.36
+   "last_price": 11.21,
+   "last_date": "2026-12-23",
+   "ret_pct": -4.51
   },
   {
    "code": "601888",
@@ -725,9 +725,9 @@
    "entry_chg_since": 2.5,
    "entry_pe_kcf": 26.2,
    "entry_score": 66.0,
-   "last_price": 52.3,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.02
+   "last_price": 51.21,
+   "last_date": "2026-12-23",
+   "ret_pct": -2.1
   },
   {
    "code": "603298",
@@ -739,9 +739,9 @@
    "entry_chg_since": 22.0,
    "entry_pe_kcf": 15.6,
    "entry_score": 66.0,
-   "last_price": 26.43,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.0
+   "last_price": 27.0,
+   "last_date": "2026-12-23",
+   "ret_pct": 2.16
   },
   {
    "code": "002461",
@@ -753,9 +753,9 @@
    "entry_chg_since": 4.9,
    "entry_pe_kcf": 22.4,
    "entry_score": 65.1,
-   "last_price": 8.79,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.11
+   "last_price": 8.7,
+   "last_date": "2026-12-23",
+   "ret_pct": -1.14
   },
   {
    "code": "603992",
@@ -767,9 +767,9 @@
    "entry_chg_since": 3.9,
    "entry_pe_kcf": 36.7,
    "entry_score": 65.0,
-   "last_price": 19.81,
-   "last_date": "2026-12-22",
-   "ret_pct": -1.64
+   "last_price": 19.44,
+   "last_date": "2026-12-23",
+   "ret_pct": -3.48
   },
   {
    "code": "688087",
@@ -781,9 +781,9 @@
    "entry_chg_since": 17.7,
    "entry_pe_kcf": 21.0,
    "entry_score": 64.0,
-   "last_price": 37.05,
-   "last_date": "2026-12-22",
-   "ret_pct": -1.8
+   "last_price": 37.21,
+   "last_date": "2026-12-23",
+   "ret_pct": -1.38
   },
   {
    "code": "603600",
@@ -795,9 +795,9 @@
    "entry_chg_since": 21.2,
    "entry_pe_kcf": 15.9,
    "entry_score": 63.6,
-   "last_price": 12.3,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.65
+   "last_price": 12.28,
+   "last_date": "2026-12-23",
+   "ret_pct": 0.49
   },
   {
    "code": "300908",
@@ -809,9 +809,9 @@
    "entry_chg_since": 12.2,
    "entry_pe_kcf": 20.5,
    "entry_score": 63.3,
-   "last_price": 19.38,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.26
+   "last_price": 19.16,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.88
   },
   {
    "code": "002050",
@@ -823,9 +823,9 @@
    "entry_chg_since": 0.1,
    "entry_pe_kcf": 37.2,
    "entry_score": 63.0,
-   "last_price": 35.28,
-   "last_date": "2026-12-22",
-   "ret_pct": -1.31
+   "last_price": 34.32,
+   "last_date": "2026-12-23",
+   "ret_pct": -4.0
   },
   {
    "code": "300083",
@@ -837,9 +837,9 @@
    "entry_chg_since": -8.0,
    "entry_pe_kcf": 26.7,
    "entry_score": 63.0,
-   "last_price": 10.37,
-   "last_date": "2026-12-22",
-   "ret_pct": -1.98
+   "last_price": 10.16,
+   "last_date": "2026-12-23",
+   "ret_pct": -3.97
   },
   {
    "code": "300953",
@@ -851,9 +851,9 @@
    "entry_chg_since": 18.7,
    "entry_pe_kcf": 35.8,
    "entry_score": 63.0,
-   "last_price": 109.06,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.32
+   "last_price": 102.01,
+   "last_date": "2026-12-23",
+   "ret_pct": -6.76
   },
   {
    "code": "301603",
@@ -865,9 +865,9 @@
    "entry_chg_since": -6.6,
    "entry_pe_kcf": 25.2,
    "entry_score": 63.0,
-   "last_price": 102.5,
-   "last_date": "2026-12-22",
-   "ret_pct": -2.9
+   "last_price": 101.28,
+   "last_date": "2026-12-23",
+   "ret_pct": -4.05
   },
   {
    "code": "001301",
@@ -879,9 +879,9 @@
    "entry_chg_since": -9.4,
    "entry_pe_kcf": 16.2,
    "entry_score": 59.0,
-   "last_price": 42.23,
-   "last_date": "2026-12-22",
-   "ret_pct": -1.56
+   "last_price": 43.43,
+   "last_date": "2026-12-23",
+   "ret_pct": 1.24
   },
   {
    "code": "600009",
@@ -893,9 +893,9 @@
    "entry_chg_since": 8.6,
    "entry_pe_kcf": 27.9,
    "entry_score": 58.0,
-   "last_price": 24.72,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.77
+   "last_price": 24.76,
+   "last_date": "2026-12-23",
+   "ret_pct": 0.94
   },
   {
    "code": "600415",
@@ -907,9 +907,9 @@
    "entry_chg_since": 16.4,
    "entry_pe_kcf": 17.8,
    "entry_score": 56.9,
-   "last_price": 12.82,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.31
+   "last_price": 12.99,
+   "last_date": "2026-12-23",
+   "ret_pct": 1.64
   },
   {
    "code": "002832",
@@ -921,9 +921,9 @@
    "entry_chg_since": 21.0,
    "entry_pe_kcf": 27.2,
    "entry_score": 56.6,
-   "last_price": 31.83,
-   "last_date": "2026-12-22",
-   "ret_pct": 1.47
+   "last_price": 31.77,
+   "last_date": "2026-12-23",
+   "ret_pct": 1.28
   },
   {
    "code": "300832",
@@ -935,9 +935,9 @@
    "entry_chg_since": 23.5,
    "entry_pe_kcf": 27.2,
    "entry_score": 56.0,
-   "last_price": 61.2,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.79
+   "last_price": 61.4,
+   "last_date": "2026-12-23",
+   "ret_pct": 1.12
   },
   {
    "code": "688475",
@@ -949,9 +949,9 @@
    "entry_chg_since": 16.9,
    "entry_pe_kcf": 33.8,
    "entry_score": 56.0,
-   "last_price": 32.11,
-   "last_date": "2026-12-22",
-   "ret_pct": 1.33
+   "last_price": 31.39,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.95
   },
   {
    "code": "002594",
@@ -963,9 +963,9 @@
    "entry_chg_since": -9.9,
    "entry_pe_kcf": 22.8,
    "entry_score": 55.5,
-   "last_price": 74.66,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.56
+   "last_price": 74.95,
+   "last_date": "2026-12-23",
+   "ret_pct": -0.17
   },
   {
    "code": "603129",
@@ -977,9 +977,9 @@
    "entry_chg_since": 19.0,
    "entry_pe_kcf": 29.4,
    "entry_score": 55.2,
-   "last_price": 339.22,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.66
+   "last_price": 337.9,
+   "last_date": "2026-12-23",
+   "ret_pct": -1.05
   },
   {
    "code": "301608",
@@ -991,9 +991,9 @@
    "entry_chg_since": 14.3,
    "entry_pe_kcf": 33.0,
    "entry_score": 54.0,
-   "last_price": 55.0,
-   "last_date": "2026-12-22",
-   "ret_pct": -3.83
+   "last_price": 53.41,
+   "last_date": "2026-12-23",
+   "ret_pct": -6.61
   },
   {
    "code": "688036",
@@ -1005,9 +1005,9 @@
    "entry_chg_since": 11.7,
    "entry_pe_kcf": 34.7,
    "entry_score": 54.0,
-   "last_price": 59.63,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.78
+   "last_price": 57.96,
+   "last_date": "2026-12-23",
+   "ret_pct": -3.56
   },
   {
    "code": "603868",
@@ -1019,9 +1019,9 @@
    "entry_chg_since": 22.3,
    "entry_pe_kcf": 30.6,
    "entry_score": 50.3,
-   "last_price": 37.98,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.13
+   "last_price": 37.5,
+   "last_date": "2026-12-23",
+   "ret_pct": -1.39
   },
   {
    "code": "002351",
@@ -1033,9 +1033,9 @@
    "entry_chg_since": 25.9,
    "entry_pe_kcf": 25.6,
    "entry_score": 45.8,
-   "last_price": 12.33,
-   "last_date": "2026-12-22",
-   "ret_pct": -0.48
+   "last_price": 12.01,
+   "last_date": "2026-12-23",
+   "ret_pct": -3.07
   },
   {
    "code": "600035",
@@ -1047,9 +1047,9 @@
    "entry_chg_since": -1.9,
    "entry_pe_kcf": 9.1,
    "entry_score": 82.1,
-   "last_price": 3.67,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.0
+   "last_price": 3.71,
+   "last_date": "2026-12-23",
+   "ret_pct": 1.09
   },
   {
    "code": "601128",
@@ -1061,9 +1061,9 @@
    "entry_chg_since": 2.0,
    "entry_pe_kcf": 5.2,
    "entry_score": 78.8,
-   "last_price": 6.25,
-   "last_date": "2026-12-22",
-   "ret_pct": 0.0
+   "last_price": 6.26,
+   "last_date": "2026-12-23",
+   "ret_pct": 0.16
   }
  ],
  "daily": [
@@ -1153,15 +1153,94 @@
     "603868": "飞科电器",
     "002351": "漫步者"
    }
+  },
+  {
+   "date": "2026-12-23",
+   "pool_cnt": 61,
+   "new_cnt": 15,
+   "add_cnt": 46,
+   "added_entries": 0,
+   "avg_pe": 18.5,
+   "avg_chg": 6.2,
+   "top": [
+    "002034",
+    "603225",
+    "002345",
+    "600780",
+    "002064"
+   ],
+   "codes": {
+    "002034": "旺能环境",
+    "603225": "新凤鸣",
+    "002345": "潮宏基",
+    "600780": "通宝能源",
+    "002064": "华峰化学",
+    "002250": "联化科技",
+    "300428": "立中集团",
+    "002701": "奥瑞金",
+    "600035": "楚天高速",
+    "600820": "隧道股份",
+    "002541": "鸿路钢构",
+    "601101": "昊华能源",
+    "002746": "仙坛股份",
+    "601128": "常熟银行",
+    "000415": "渤海租赁",
+    "002283": "天润工业",
+    "002432": "九安医疗",
+    "603013": "亚普股份",
+    "603901": "永创智能",
+    "603689": "皖天然气",
+    "603889": "新澳股份",
+    "000975": "山金国际",
+    "301175": "中科环保",
+    "600985": "淮北矿业",
+    "002001": "新和成",
+    "603871": "嘉友国际",
+    "601139": "深圳燃气",
+    "300953": "震裕科技",
+    "605050": "福然德",
+    "600125": "铁龙物流",
+    "000589": "贵州轮胎",
+    "002299": "圣农发展",
+    "000680": "山推股份",
+    "603379": "三美股份",
+    "002539": "云图控股",
+    "002441": "众业达",
+    "600801": "华新建材",
+    "000729": "燕京啤酒",
+    "688518": "联赢激光",
+    "601228": "广州港",
+    "603699": "纽威股份",
+    "600352": "浙江龙盛",
+    "000581": "威孚高科",
+    "603298": "杭叉集团",
+    "002461": "珠江啤酒",
+    "603992": "松霖科技",
+    "688087": "英科再生",
+    "603600": "永艺股份",
+    "300908": "仲景食品",
+    "002050": "三花智控",
+    "300628": "亿联网络",
+    "001301": "尚太科技",
+    "600009": "上海机场",
+    "600415": "小商品城",
+    "002832": "比音勒芬",
+    "300832": "新产业",
+    "688475": "萤石网络",
+    "002351": "漫步者",
+    "603129": "春风动力",
+    "301608": "博实结",
+    "603868": "飞科电器"
+   }
   }
  ],
  "stats": {
   "entries": 76,
-  "avg_ret": -0.52,
-  "win_rate": 28.9,
-  "best": 1.85,
-  "worst": -5.23,
-  "updated": "2026-12-22"
+  "avg_ret": -1.03,
+  "win_rate": 35.5,
+  "best": 6.37,
+  "worst": -8.82,
+  "updated": "2026-12-23"
  },
- "update_time": "2026-12-22 17:45"
+ "update_time": "2026-12-23 17:45"
 }
