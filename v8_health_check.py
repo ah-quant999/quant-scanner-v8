@@ -2953,7 +2953,9 @@ _STATIC_ARCHIVE_FILES = {
     #     ② 生命周期终点：本卡保留 11-23 那一次**真实**回测结果做静态展示，前端明示「回测已暂停」，
     #        待生成器补齐后恢复（不悄悄删卡，明细与结论仍可见，可随时回滚）；
     #     ③ 前端可装载：data/SHAREHOLDER_INCREASE_BACKTEST.js 结构不变，只读不写。
-    "SHAREHOLDER_INCREASE_BACKTEST",
+    #    🔴 2026-12-23 复活（主人令「为什么断更一个月」）：生成器已补交入库
+    #       （algorithms/gen_shareholder_increase_backtest.py，12-09 注明的恢复条件兑现），
+    #       周链自动真跑 ⇒ 本静态归档登记移除，恢复按 9 天红线（_LOW_FREQ_MAX_AGE）正常判龄。
 }
 
 # ⏱ 2026-09-21（本批）小九：低频产物「按生产者节拍判龄」表 ——
@@ -3256,9 +3258,7 @@ def check_all_data_files():
                 #   last_update / age_min 照旧输出，仅为可观测（便于肉眼确认归档没被悄悄换掉），
                 #   **不参与 status 判定** —— 否则又变回「到期必假红」，等于没修。
                 _age_sa = (now_cst() - dt).total_seconds() / 60 if dt is not None else None
-                _sa_note = ("回测链已暂停：生成器从未入仓，本卡只展示 2026-11-23 那一次真实回测结果"
-                            if vid == "SHAREHOLDER_INCREASE_BACKTEST"
-                            else "回放口径 · 一次性产出 · 无周期生产者")
+                _sa_note = ("回放口径 · 一次性产出 · 无周期生产者")
                 results.append({
                     "id": f"all_{vid}", "name": vid, "page": "全量数据", "freq": "—",
                     "status": "ok", "last_update": rel,
