@@ -41,7 +41,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 /* 2026-12-01 主人令「不买那块整卡 和 仓位上限那块整卡，平分宽度」：
    原为 1fr 322px（右侧写死 322px）⇒ 左卡吃掉近 3/4，右侧仓位上限只有一条窄栏。
    改为 1fr 1fr，与下方 .cols2 同口径，两栏上下对齐。 */
-#hero{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px}
+#hero{display:grid;grid-template-columns:1fr;gap:11px;margin-bottom:11px}
 .heroL{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center}
 .act{font-size:var(--fs-act);font-weight:800;line-height:1.06;letter-spacing:.5px}
 .actsay{margin-top:8px;font-size:13px;color:var(--txt);line-height:1.6}
@@ -279,6 +279,12 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
 
   <!-- 一、今日动作 + 今日额度（🔴 2026-12-08：右卡标题由「仓位上限」改「今日额度」——
        上限是环境天花板，额度才是今天能动多少；旧标题让「不买」与「80%」并列像自打嘴巴） -->
+  <!-- ═══ 2026-12-23 主人令（截图：「这两卡是不是重复的？可以合并吗？」）：
+       「今日额度」capbox 从 hero 右列整块迁入下方「🎯 今日可买」卡顶 ——
+       额度 0 时可买卡只剩占位、与额度大卡信息完全重复，合并后一张卡说完
+       「今天能动多少（额度大字+三项依据）→ 有没有指令 → 买什么」。
+       heroL 随之改单列占满；heroCap/heroCapSub/heroCapRows 三个 ID 原样保留，
+       renderHero 填充逻辑零改动。💰 平均股价·官方 同令迁往「⛔ 别碰」卡底部（heroAvg 仍由 renderAvg 填充）。 -->
   <section id="hero">
     <div class="heroL">
       <div class="act" id="heroAct">—</div>
@@ -287,15 +293,6 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
       <!-- 🔴 2026-12-22 主人令（截图「加仓条件 4/7」看不出差哪条，「不要模棱两可」）：
            为什么不买·逐条核对直接进 hero 卡，胶囊行下方、平均股价胶囊上方 -->
       <div id="heroGate" style="margin-top:10px"></div>
-      <!-- 💰 平均股价·官方（2026-12-21 主人令：AI速览同款搬入，置于胶囊行下方、与「不买」三行拉开距离） -->
-      <div id="heroAvg" style="margin-top:14px"></div>
-    </div>
-    <div class="capbox">
-      <div class="ct">今日额度</div>
-      <div class="capbig" id="heroCap">—</div>
-      <div class="capsub" id="heroCapSub">取以下三项的最小值</div>
-      <div id="heroCapRows"></div>
-      <div class="capfoot">上限＝环境「能给」多少（不是让你买多少）；额度＝上限 × 今日因子，才是「今天能动」多少。任一闸门否决 ⇒ 额度归零，上限不启用。</div>
     </div>
   </section>
 
@@ -310,6 +307,15 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
     </div>
     <div class="card" id="buyCard">
       <h2>🎯 今日可买<span class="pill upd" id="buyTs" data-cad="盘中">盘中更新</span><span class="rt" id="buyR"></span></h2>
+      <!-- 🔴 2026-12-23 主人令：「今日额度」并入本卡（原 hero 右列 capbox 整块迁入，去重复卡）。
+           三个 ID 原样保留，renderHero 填充逻辑零改动；capbig 卡内降一档字号。 -->
+      <div class="capbox" style="margin-bottom:10px">
+        <div class="ct">今日额度</div>
+        <div class="capbig" id="heroCap" style="font-size:24px">—</div>
+        <div class="capsub" id="heroCapSub">取以下三项的最小值</div>
+        <div id="heroCapRows"></div>
+        <div class="capfoot">上限＝环境「能给」多少（不是让你买多少）；额度＝上限 × 今日因子，才是「今天能动」多少。任一闸门否决 ⇒ 额度归零，上限不启用。</div>
+      </div>
       <div class="body" id="buyBox"></div>
     </div>
   </div>
@@ -321,9 +327,12 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
       <h2>🧭 当日机构裁决<span class="pill upd" id="adjTs" data-cad="盘中">盘中更新</span><span class="rt" id="adjR"></span></h2>
       <div class="body" id="adjBox"><div class="miss">裁决数据加载中…</div></div>
     </div>
-    <div class="card" id="avoidCard" style="flex:1 1 0;min-width:212px;margin:0">
+    <div class="card" id="avoidCard" style="flex:1 1 0;min-width:212px;margin:0;display:flex;flex-direction:column">
       <h2>⛔ 别碰<span class="pill upd" id="avoidTs" data-cad="盘中">盘中更新</span><span class="rt" id="avoidR"></span></h2>
-      <div class="body" id="avoidBox"></div>
+      <div class="body" id="avoidBox" style="flex:1"></div>
+      <!-- 💰 平均股价·官方（2026-12-23 主人令：从 hero 卡迁入本卡最下方、靠底部展示；
+           与 adjCard 等高拉伸，内容少时始终贴卡底。仍由 renderAvg 填充 $heroAvg，缺失时不渲染不占位） -->
+      <div id="heroAvg" style="margin-top:10px"></div>
     </div>
   </div>
 
@@ -708,8 +717,9 @@ function renderHero(D){
 }
 
 /* ══════════ 二、大盘定性 + 第 8 条闸门 ══════════ */
-/* ═══ 💰 平均股价·官方 胶囊（2026-12-21 主人令：AI速览同款搬进今日操作指南）═══
-   位置：判定位「不买」三行（大字/副题/胶囊行）下方，margin-top 14px 拉开距离，三行靠上。
+/* ═══ 💰 平均股价·官方 胶囊（2026-12-21 主人令：AI速览同款搬进今日操作指南；
+   2026-12-23 主人令再迁：hero 卡 → 「⛔ 别碰」卡最下方、靠底部展示）═══
+   位置：别碰卡 body 之下、贴卡底（卡与当日机构裁决 flex 等高拉伸）。
    数据源：AVG_PRICE_DATA（boot KEYS 已加取数；缺失时整段不渲染，不产空壳）。
    字段口径与主站 AI速览完全一致：均价 / 等权涨跌幅（红涨绿跌） / MA30偏离 / KDJ K（官方源优先）；
    数据日 ≥3 天金色明标（2026-12-10 主站治本同款）；口径中性化「官方」（2026-11-23 主站令）。 */
@@ -819,12 +829,12 @@ function renderBuy(D){
   var h = '';
 
   if(noBuy){
-    var capTxt = pos.cap_pct == null ? '—' : Math.round(pos.cap_pct) + '%';
-    var facTxt = factor == null ? '—' : factor.toFixed(2);
+    /* 🔴 2026-12-23 主人令：额度并入本卡卡顶大字后，这里不再复述「可买额度 0%（…）」——
+       只保留「为什么不列个股」的行为说明，数字口径一律以卡顶为准。 */
     h += '<div class="nobuy">'
       +  '<div class="nt">今日无买入指令</div>'
-      +  '<div class="nd">可买额度 <b>0%</b>（环境上限 ' + esc(capTxt) + ' × 今日因子 ' + esc(facTxt) + '）。'
-      +  '<b>这一栏今天不列个股</b> —— 没有指令还挂票，容易被当成买点。</div>'
+      +  '<div class="nd">今日额度为 <b>0</b>（见上方额度区），<b>这一栏今天不列个股</b>'
+      +  ' —— 没有指令还挂票，容易被当成买点。</div>'
       +  '</div>';
     h += '<div class="slotph">位置保留 · 额度恢复当日，这里会直接列出候选票（含止损 / 目标 / 盈亏比）</div>';
   } else {
