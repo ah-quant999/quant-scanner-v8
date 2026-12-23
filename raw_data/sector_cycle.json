@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-23 09:33:34",
+  "update_time": "2026-12-23 09:41:21",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -12,19 +12,19 @@
     "12/23"
   ],
   "columns": 16,
-  "cycle_count": 12,
+  "cycle_count": 13,
   "cycles": [
     {
       "sector": "AI算力",
       "start": "12/02",
-      "end": "12/22",
+      "end": "12/23",
       "start_idx": 0,
-      "end_idx": 14,
-      "days": 15,
-      "hot_days": 15,
+      "end_idx": 15,
+      "days": 16,
+      "hot_days": 16,
       "peak": 36,
       "peak_date": "12/02",
-      "total": 250,
+      "total": 254,
       "ongoing": true
     },
     {
@@ -37,7 +37,7 @@
       "hot_days": 16,
       "peak": 120,
       "peak_date": "12/14",
-      "total": 731,
+      "total": 751,
       "ongoing": true
     },
     {
@@ -76,46 +76,46 @@
       "hot_days": 16,
       "peak": 8,
       "peak_date": "12/08",
-      "total": 86,
+      "total": 85,
       "ongoing": true
     },
     {
       "sector": "新能源车",
       "start": "12/02",
-      "end": "12/22",
+      "end": "12/23",
       "start_idx": 0,
-      "end_idx": 14,
-      "days": 15,
-      "hot_days": 15,
+      "end_idx": 15,
+      "days": 16,
+      "hot_days": 16,
       "peak": 21,
       "peak_date": "12/22",
-      "total": 140,
+      "total": 148,
       "ongoing": true
     },
     {
       "sector": "机器人",
       "start": "12/02",
-      "end": "12/22",
+      "end": "12/23",
       "start_idx": 0,
-      "end_idx": 14,
-      "days": 15,
-      "hot_days": 15,
+      "end_idx": 15,
+      "days": 16,
+      "hot_days": 16,
       "peak": 33,
       "peak_date": "12/02",
-      "total": 303,
+      "total": 307,
       "ongoing": true
     },
     {
       "sector": "消费电子",
       "start": "12/02",
-      "end": "12/22",
+      "end": "12/23",
       "start_idx": 0,
-      "end_idx": 14,
-      "days": 15,
-      "hot_days": 15,
+      "end_idx": 15,
+      "days": 16,
+      "hot_days": 16,
       "peak": 20,
       "peak_date": "12/02",
-      "total": 187,
+      "total": 196,
       "ongoing": true
     },
     {
@@ -160,14 +160,27 @@
     {
       "sector": "通信设备",
       "start": "12/10",
-      "end": "12/22",
+      "end": "12/23",
       "start_idx": 6,
-      "end_idx": 14,
-      "days": 9,
-      "hot_days": 9,
+      "end_idx": 15,
+      "days": 10,
+      "hot_days": 10,
       "peak": 5,
       "peak_date": "12/10",
-      "total": 36,
+      "total": 41,
+      "ongoing": true
+    },
+    {
+      "sector": "白酒消费",
+      "start": "12/23",
+      "end": "12/23",
+      "start_idx": 15,
+      "end_idx": 15,
+      "days": 1,
+      "hot_days": 1,
+      "peak": 4,
+      "peak_date": "12/23",
+      "total": 4,
       "ongoing": true
     }
   ]
