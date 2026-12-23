@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-23 14:26:45",
+  "update_time": "2026-12-23 14:40:29",
   "version": 1,
   "source": "raw_data/limit_up_heatmap.json",
   "params": {
@@ -37,7 +37,7 @@
       "hot_days": 15,
       "peak": 120,
       "peak_date": "12/14",
-      "total": 717,
+      "total": 721,
       "ongoing": true
     },
     {
