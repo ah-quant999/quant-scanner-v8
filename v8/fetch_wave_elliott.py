@@ -147,7 +147,10 @@ def sync_local():
         print("· 警告：fetch 失败，沿用本地副本（远端新鲜度未知，不跳过推送）")
         return False
     blob = git(["show", "origin/main:data/WAVE_ELLIOTT.js"])
-    if blob.returncode != 0 or not blob.stdout.strip():
+    if blob.returncode != 0 or not (blob.stdout or "").strip():
+        # 🛡 2026-12-23：capture_output 理论上不产 stdout=None，但 12-23 16:00 实测
+        #   一例 AttributeError 崩溃（rc=0 且 stdout=None，机理未复现，疑系统资源
+        #   紧张下管道异常）。防御性兜底：None 视为远端无文件，走既有 False 路径。
         print("· 警告：远端无 data/WAVE_ELLIOTT.js，沿用本地副本")
         return False
     cur = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else ""
