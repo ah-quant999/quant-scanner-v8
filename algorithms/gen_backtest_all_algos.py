@@ -183,8 +183,8 @@ SOURCES = [
          parser="bigmoney_res", label_prefix="共振", primary="共振 T+5",
          method="大资金 ≥2 源共振历史回放：T+1 开盘买 → T+N 收盘卖（扣双边 0.30%，基准=候选宇宙等权）",
          chain_member=False,
-         chain_note="非算法链成员：由本地 schtasks sinkresbt1755 调 algorithms/gen_bigmoney_resonance_bt.py 产出"
-                    "（云端禁网跑不了），真停更由本表 fresh 护栏标注"),
+         chain_note="非算法链成员：由本地 schtasks sinkbigmoney（17:45）调 algorithms/gen_bigmoney_resonance_bt.py "
+                    "随大资金日更链产出（云端禁网跑不了），真停更由本表 fresh 护栏标注"),
 ]
 
 # 🆕 2026-09-13 主人令：全部接入算法链的选股策略统一 10 档（同源 HOLD_LADDER）。
