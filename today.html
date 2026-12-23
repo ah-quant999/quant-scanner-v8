@@ -301,9 +301,12 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
 
   <!-- 大盘定性 + 今日可买 -->
   <div class="cols2">
-    <div class="card" id="whyCard">
+    <div class="card" id="whyCard" style="display:flex;flex-direction:column">
       <h2>🧭 大盘定性<span class="pill upd" id="whyTs" data-cad="盘中">盘中更新</span><span class="rt" id="whyR"></span></h2>
-      <div class="body" id="whyBox"></div>
+      <div class="body" id="whyBox" style="flex:1"></div>
+      <!-- 💰 平均股价·官方（2026-12-23 主人令：从「⛔ 别碰」卡底迁入本卡最下方、靠底部展示；
+           与「🎯 今日可买」等高拉伸，内容少时始终贴卡底。仍由 renderAvg 填充 $heroAvg，缺失时不渲染不占位） -->
+      <div id="heroAvg" style="margin-top:10px"></div>
     </div>
     <div class="card" id="buyCard">
       <h2>🎯 今日可买<span class="pill upd" id="buyTs" data-cad="盘中">盘中更新</span><span class="rt" id="buyR"></span></h2>
@@ -327,12 +330,9 @@ footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
       <h2>🧭 当日机构裁决<span class="pill upd" id="adjTs" data-cad="盘中">盘中更新</span><span class="rt" id="adjR"></span></h2>
       <div class="body" id="adjBox"><div class="miss">裁决数据加载中…</div></div>
     </div>
-    <div class="card" id="avoidCard" style="flex:1 1 0;min-width:212px;margin:0;display:flex;flex-direction:column">
+    <div class="card" id="avoidCard" style="flex:1 1 0;min-width:212px;margin:0">
       <h2>⛔ 别碰<span class="pill upd" id="avoidTs" data-cad="盘中">盘中更新</span><span class="rt" id="avoidR"></span></h2>
-      <div class="body" id="avoidBox" style="flex:1"></div>
-      <!-- 💰 平均股价·官方（2026-12-23 主人令：从 hero 卡迁入本卡最下方、靠底部展示；
-           与 adjCard 等高拉伸，内容少时始终贴卡底。仍由 renderAvg 填充 $heroAvg，缺失时不渲染不占位） -->
-      <div id="heroAvg" style="margin-top:10px"></div>
+      <div class="body" id="avoidBox"></div>
     </div>
   </div>
 
@@ -718,8 +718,8 @@ function renderHero(D){
 
 /* ══════════ 二、大盘定性 + 第 8 条闸门 ══════════ */
 /* ═══ 💰 平均股价·官方 胶囊（2026-12-21 主人令：AI速览同款搬进今日操作指南；
-   2026-12-23 主人令再迁：hero 卡 → 「⛔ 别碰」卡最下方、靠底部展示）═══
-   位置：别碰卡 body 之下、贴卡底（卡与当日机构裁决 flex 等高拉伸）。
+   2026-12-23 主人令两迁：hero 卡 → 「⛔ 别碰」卡底 → 「🧭 大盘定性」卡最下方、靠底部展示）═══
+   位置：大盘定性卡 body 之下、贴卡底（卡与「🎯 今日可买」flex 等高拉伸）。
    数据源：AVG_PRICE_DATA（boot KEYS 已加取数；缺失时整段不渲染，不产空壳）。
    字段口径与主站 AI速览完全一致：均价 / 等权涨跌幅（红涨绿跌） / MA30偏离 / KDJ K（官方源优先）；
    数据日 ≥3 天金色明标（2026-12-10 主站治本同款）；口径中性化「官方」（2026-11-23 主站令）。 */
