@@ -43,6 +43,8 @@ DATA_SOURCES = {
     # 🆕 2026-11-21 主人令「因子审计·一劳永逸」：backtest_expectancy 回测产物发布为 data/*.js，
     #   消除因子计分卡 P2 显示层硬表镜像的 2 个月滞后（卡片动态读取链①已预埋 window.BACKTEST_EXPECTANCY）。
     "backtest_expectancy.json":    "BACKTEST_EXPECTANCY",
+    # 🆕 2026-12-23 主人令「可，加回测吧」：大资金共振回放回测（本地 sinkresbt1755 产出）
+    "backtest_bigmoney_resonance.json": "BACKTEST_BIGMONEY_RESONANCE",
     # 🆕 2026-11-22 主人令：回调企稳池展示数据源（gen_pullback_pool.py 产出，
     #   顶层 dict（带 stocks list）直接转换，「选股策略 → 🔄 回调池」子tab 消费 window.PULLBACK_POOL）。
     "pullback_pool.json":          "PULLBACK_POOL",

@@ -170,6 +170,21 @@ SOURCES = [
          chain_note="非算法链成员：由 update_v8.py 的 experiment 段调用 "
                     "algorithms/backtest_life_cards.py 产出，归属 post_close；"
                     "真停更由 v8_health_check.py 的 IMA_STRONG_BACKTEST(max_age=1440) 兜底告警"),
+    # 🆕 2026-12-23 主人令「可，加回测吧」：大资金多源共振加权因子回放回测。
+    #   口径：公告（回购21日/增持14日/举牌14日）按日期逐日精确重放+当日收盘价评分（复用
+    #   gen_bigmoney_ext 纯函数），季报源（险资/养老金）用 Q3 静态池（回放自 11-01 起，
+    #   Q3 披露截止 10-31 之后，无未来函数；合格判定用当前评分快照近似——产物 meta.assumptions 声明）。
+    #   T 收盘信号 → T+1 开盘买（一字/开盘涨停弃）→ T+1+N 收盘卖（跌停顺延≤3）→ 扣双边 0.30%；
+    #   基准 = 候选宇宙同档等权（β 代理，与 backtest_expectancy baseline 同构）。
+    #   ⚠️ 需在线拉公告/机构持仓 ⇒ 云端 V8_NO_NET 链跑不了 ⇒ 本地生成，
+    #      schtasks sinkresbt1755 每日 17:55 重放（窗口自动延展，样本逐日累积）。
+    dict(card="大资金共振", kind="strategy", page="策略回测", icon="💰", cat="trade",
+         var="BACKTEST_BIGMONEY_RESONANCE", rel="data/BACKTEST_BIGMONEY_RESONANCE.js",
+         parser="bigmoney_res", label_prefix="共振", primary="共振 T+5",
+         method="大资金 ≥2 源共振历史回放：T+1 开盘买 → T+N 收盘卖（扣双边 0.30%，基准=候选宇宙等权）",
+         chain_member=False,
+         chain_note="非算法链成员：由本地 schtasks sinkresbt1755 调 algorithms/gen_bigmoney_resonance_bt.py 产出"
+                    "（云端禁网跑不了），真停更由本表 fresh 护栏标注"),
 ]
 
 # 🆕 2026-09-13 主人令：全部接入算法链的选股策略统一 10 档（同源 HOLD_LADDER）。
@@ -670,6 +685,36 @@ def parse_factor_lab(src, obj):
     return rows
 
 
+def parse_bigmoney_res(src, obj):
+    """🆕 2026-12-23 大资金共振回放回测（summary.T+N: n/win_rate/avg_ret/baseline/excess）。
+
+    每档一行：主表 label=「共振 T+N」。样本小（回放期短、日更累积中）时如实标注，
+    不用 0 冒充（铁律⑭由 _mk_row 统一兜底）。
+    """
+    rows = []
+    summ = obj.get("summary") or {}
+    meta = obj.get("meta") or {}
+    _win = (meta.get("replay_window") or ["?"])[0]
+    for label in ("T+1", "T+5", "T+10", "T+20"):
+        s = summ.get(label) or {}
+        n = s.get("n") or 0
+        st = None
+        exc = s.get("excess")
+        if exc is not None and s.get("baseline") is not None:
+            st = "超额 %+.2f%%（基准 %.2f%%）" % (exc, s.get("baseline"))
+        if n and n < 30:
+            st = (st + "；" if st else "") + "样本 %d 条（回放自 %s，日更累积中）" % (n, _win)
+        try:
+            hold = int(str(label)[2:])
+        except Exception:
+            hold = None
+        rows.append(_mk_row(src, "共振 " + label, s.get("n"), s.get("win_rate"),
+                            s.get("avg_ret"), hold, status=st))
+    if not rows:
+        return [_mk_row(src, "—", None, None, None, None, status="无回放数据（等待下一次跑批）")]
+    return rows
+
+
 PARSERS = {
     # 🔴 2026-10-11：「comprehensive」解析器随三重共识下架删除（已无登记源）。
     "by_period": parse_by_period,
@@ -678,6 +723,7 @@ PARSERS = {
     "tdx": parse_tdx,
     # 🗑 2026-09-19：algo_compare 解析器随「强势突破」全站删除一并摘除（见上墓碑）。
     "factor_lab": parse_factor_lab,
+    "bigmoney_res": parse_bigmoney_res,  # 🆕 2026-12-23 大资金共振回放回测
 }
 
 
